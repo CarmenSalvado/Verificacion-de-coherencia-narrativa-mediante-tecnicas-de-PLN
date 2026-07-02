@@ -1,0 +1,273 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 3.
+- One chunk from chapter 3, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "William the Conqueror's cause favoured by the pope",
+    "reason": "understanding the context of William's rise to power"
+  },
+  {
+    "query": "Edwin and Morcar, the earls of Mercia and Northumbria",
+    "reason": "key figures in supporting William's claim to the throne"
+  },
+  {
+    "query": "Stigand, the patriotic archbishop of Canterbury",
+    "reason": "his role in supporting William's claim"
+  },
+  {
+    "query": "Edgar Atheling",
+    "reason": "mentioned as meeting William and offering him the crown"
+  },
+  {
+    "query": "William's conduct at first was moderate",
+    "reason": "understanding the initial behavior of William"
+  },
+  {
+    "query": "insolence of his Normans",
+    "reason": "cause of William's change in behavior"
+  },
+  {
+    "query": "Caucus-race",
+    "reason": "understanding the rules and purpose of the race"
+  },
+  {
+    "query": "The race is over",
+    "reason": "determining the end of the race"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 3.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 3,
+  "chunk_id": "ch03_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 3:
+[
+  {
+    "text_id": "cap2_ch02_chunk_02",
+    "chapter": 2,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6982,
+    "char_end": 10953,
+    "text": "Just then she heard something splashing about in the pool a little way\noff, and she swam nearer to make out what it was: at first she thought\nit must be a walrus or hippopotamus, but then she remembered how small\nshe was now, and she soon made out that it was only a mouse that had\nslipped in like herself.\n\n“Would it be of any use, now,” thought Alice, “to speak to this mouse?\nEverything is so out-of-the-way down here, that I should think very\nlikely it can talk: at any rate, there’s no harm in trying.” So she\nbegan: “O Mouse, do you know the way out of this pool? I am very tired\nof swimming about here, O Mouse!” (Alice thought this must be the right\nway of speaking to a mouse: she had never done such a thing before, but\nshe remembered having seen in her brother’s Latin Grammar, “A mouse—of\na mouse—to a mouse—a mouse—O mouse!”) The Mouse looked at her rather\ninquisitively, and seemed to her to wink with one of its little eyes,\nbut it said nothing.\n\n“Perhaps it doesn’t understand English,” thought Alice; “I daresay it’s\na French mouse, come over with William the Conqueror.” (For, with all\nher knowledge of history, Alice had no very clear notion how long ago\nanything had happened.) So she began again: “Où est ma chatte?” which\nwas the first sentence in her French lesson-book. The Mouse gave a\nsudden leap out of the water, and seemed to quiver all over with\nfright. “Oh, I beg your pardon!” cried Alice hastily, afraid that she\nhad hurt the poor animal’s feelings. “I quite forgot you didn’t like\ncats.”\n\n“Not like cats!” cried the Mouse, in a shrill, passionate voice. “Would\n_you_ like cats if you were me?”\n\n“Well, perhaps not,” said Alice in a soothing tone: “don’t be angry\nabout it. And yet I wish I could show you our cat Dinah: I think you’d\ntake a fancy to cats if you could only see her. She is such a dear\nquiet thing,” Alice went on, half to herself, as she swam lazily about\nin the pool, “and she sits purring so nicely by the fire, licking her\npaws and washing her face—and she is such a nice soft thing to\nnurse—and she’s such a capital one for catching mice—oh, I beg your\npardon!” cried Alice again, for this time the Mouse was bristling all\nover, and she felt certain it must be really offended. “We won’t talk\nabout her any more if you’d rather not.”\n\n“We indeed!” cried the Mouse, who was trembling down to the end of his\ntail. “As if _I_ would talk on such a subject! Our family always\n_hated_ cats: nasty, low, vulgar things! Don’t let me hear the name\nagain!”\n\n“I won’t indeed!” said Alice, in a great hurry to change the subject of\nconversation. “Are you—are you fond—of—of dogs?” The Mouse did not\nanswer, so Alice went on eagerly: “There is such a nice little dog near\nour house I should like to show you! A little bright-eyed terrier, you\nknow, with oh, such long curly brown hair! And it’ll fetch things when\nyou throw them, and it’ll sit up and beg for its dinner, and all sorts\nof things—I can’t remember half of them—and it belongs to a farmer, you\nknow, and he says it’s so useful, it’s worth a hundred pounds! He says\nit kills all the rats and—oh dear!” cried Alice in a sorrowful tone,\n“I’m afraid I’ve offended it again!” For the Mouse was swimming away\nfrom her as hard as it could go, and making quite a commotion in the\npool as it went.\n\nSo she called softly after it, “Mouse dear! Do come back again, and we\nwon’t talk about cats or dogs either, if you don’t like them!” When the\nMouse heard this, it turned round and swam slowly back to her: its face\nwas quite pale (with passion, Alice thought), and it said in a low\ntrembling voice, “Let us get to the shore, and then I’ll tell you my\nhistory, and you’ll understand why it is I hate cats and dogs.”\n\nIt was high time to go, for the pool was getting quite crowded with the\nbirds and animals that had fallen into it: there were a Duck and a\nDodo, a Lory and an Eaglet, and several other curious creatures. Alice\nled the way, and the whole party swam to the shore.",
+    "_retrieval_score": 1.0,
+    "_retrieval_query_index": 5,
+    "_retrieval_query": "William's conduct at first was moderate"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+CHAPTER III.
+A Caucus-Race and a Long Tale
+
+They were indeed a queer-looking party that assembled on the bank—the
+birds with draggled feathers, the animals with their fur clinging close
+to them, and all dripping wet, cross, and uncomfortable.
+
+The first question of course was, how to get dry again: they had a
+consultation about this, and after a few minutes it seemed quite
+natural to Alice to find herself talking familiarly with them, as if
+she had known them all her life. Indeed, she had quite a long argument
+with the Lory, who at last turned sulky, and would only say, “I am
+older than you, and must know better;” and this Alice would not allow
+without knowing how old it was, and, as the Lory positively refused to
+tell its age, there was no more to be said.
+
+At last the Mouse, who seemed to be a person of authority among them,
+called out, “Sit down, all of you, and listen to me! _I’ll_ soon make
+you dry enough!” They all sat down at once, in a large ring, with the
+Mouse in the middle. Alice kept her eyes anxiously fixed on it, for she
+felt sure she would catch a bad cold if she did not get dry very soon.
+
+“Ahem!” said the Mouse with an important air, “are you all ready? This
+is the driest thing I know. Silence all round, if you please! ‘William
+the Conqueror, whose cause was favoured by the pope, was soon submitted
+to by the English, who wanted leaders, and had been of late much
+accustomed to usurpation and conquest. Edwin and Morcar, the earls of
+Mercia and Northumbria—’”
+
+“Ugh!” said the Lory, with a shiver.
+
+“I beg your pardon!” said the Mouse, frowning, but very politely: “Did
+you speak?”
+
+“Not I!” said the Lory hastily.
+
+“I thought you did,” said the Mouse. “—I proceed. ‘Edwin and Morcar,
+the earls of Mercia and Northumbria, declared for him: and even
+Stigand, the patriotic archbishop of Canterbury, found it advisable—’”
+
+“Found _what_?” said the Duck.
+
+“Found _it_,” the Mouse replied rather crossly: “of course you know
+what ‘it’ means.”
+
+“I know what ‘it’ means well enough, when _I_ find a thing,” said the
+Duck: “it’s generally a frog or a worm. The question is, what did the
+archbishop find?”
+
+The Mouse did not notice this question, but hurriedly went on, “‘—found
+it advisable to go with Edgar Atheling to meet William and offer him
+the crown. William’s conduct at first was moderate. But the insolence
+of his Normans—’ How are you getting on now, my dear?” it continued,
+turning to Alice as it spoke.
+
+“As wet as ever,” said Alice in a melancholy tone: “it doesn’t seem to
+dry me at all.”
+
+“In that case,” said the Dodo solemnly, rising to its feet, “I move
+that the meeting adjourn, for the immediate adoption of more energetic
+remedies—”
+
+“Speak English!” said the Eaglet. “I don’t know the meaning of half
+those long words, and, what’s more, I don’t believe you do either!” And
+the Eaglet bent down its head to hide a smile: some of the other birds
+tittered audibly.
+
+“What I was going to say,” said the Dodo in an offended tone, “was,
+that the best thing to get us dry would be a Caucus-race.”
+
+“What _is_ a Caucus-race?” said Alice; not that she wanted much to
+know, but the Dodo had paused as if it thought that _somebody_ ought to
+speak, and no one else seemed inclined to say anything.
+
+“Why,” said the Dodo, “the best way to explain it is to do it.” (And,
+as you might like to try the thing yourself, some winter day, I will
+tell you how the Dodo managed it.)
+
+First it marked out a race-course, in a sort of circle, (“the exact
+shape doesn’t matter,” it said,) and then all the party were placed
+along the course, here and there. There was no “One, two, three, and
+away,” but they began running when they liked, and left off when they
+liked, so that it was not easy to know when the race was over. However,
+when they had been running half an hour or so, and were quite dry
+again, the Dodo suddenly called out “The race is over!” and they all
+crowded round it, panting, and asking, “But who has won?”
+
+This question the Dodo could not answer without a great deal of
+thought, and it sat for a long time with one finger pressed upon its
+forehead (the position in which you usually see Shakespeare, in the
+pictures of him), while the rest waited in silence. At last the Dodo
+said, “_Everybody_ has won, and all must have prizes.”
+
+“But who is to give the prizes?” quite a chorus of voices asked.
+
+“Why, _she_, of course,” said the Dodo, pointing to Alice with one
+finger; and the whole party at once crowded round her, calling out in a
+confused way, “Prizes! Prizes!”
+
+Alice had no idea what to do, and in despair she put her hand in her
+pocket, and pulled out tiny golden key, (luckily the salt water had
+not got into it), and handed them round as prizes. There was exactly
+one a-piece, all round.
+
+“But she must have a prize herself, you know,” said the Mouse.
+
+“Of course,” the Dodo replied very gravely. “What else have you got in
+your pocket?” he went on, turning to Alice.
+
+“Only DRINK ME bottle,” said Alice sadly.
+
+“Hand it over here,” said the Dodo.
+
+Then they all crowded round her once more, while the White Rabbit solemnly
+presented the thimble, saying “We beg your acceptance of this elegant
+thimble;” and, when it had finished this short speech, they all
+cheered.
+
+Alice thought the whole thing very absurd, but they all looked so grave
+that she did not dare to laugh; and, as she could not think of anything
+to say, she simply bowed, and took the thimble, looking as solemn as
+she could.
+
+The next thing was to eat the comfits: this caused some noise and
+confusion, as the large birds complained that they could not taste
+theirs, and the small ones choked and had to be patted on the back.
+However, it was over at last, and they sat down again in a ring, and
+begged the Mouse to tell them something more.
+
+“You promised to tell me your history, you know,” said Alice, “and why
+it is you hate—C and D,” she added in a whisper, half afraid that it
+would be offended again.
+
+“Mine is a long and a sad tale!” said the Mouse, turning to Alice, and
+sighing.
+
+“It _is_ a long tail, certainly,” said Alice, looking down with wonder
+at the Mouse’s tail; “but why do you call it sad?” And she kept on
+puzzling about it while the Mouse was speaking, so that her idea of the
+tale was something like this:—
+
+“Fury said to a mouse, That he met in the house, ‘Let us both
+         go to law: _I_ will prosecute _you_.—Come, I’ll take no
+         denial; We must have a trial: For really this morning I’ve
+         nothing to do.’ Said the mouse to the cur, ‘Such a trial, dear
+         sir, With no jury or judge, would be wasting our breath.’
+         ‘I’ll be judge, I’ll be jury,’ Said cunning old Fury: ‘I’ll
+         try the whole cause, and condemn you to death.’”
+
+“You are not attending!” said the Mouse to Alice severely. “What are
+you thinking of?”
+
+“I beg your pardon,” said Alice very humbly: “you had got to the fifth
+bend, I think?”
+
+“I had _not!_” cried the Mouse, sharply and very angrily.

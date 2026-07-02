@@ -1,0 +1,143 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 2.
+- One chunk from chapter 2, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Mr. Hyde key",
+    "reason": "Mr. Hyde has a key"
+  },
+  {
+    "query": "Mr. Hyde trust",
+    "reason": "Mr. Hyde has a lot of trust"
+  },
+  {
+    "query": "Mr. Hyde orders",
+    "reason": "we have all orders to obey him."
+  },
+  {
+    "query": "Mr. Hyde dines",
+    "reason": "he never dines here,"
+  },
+  {
+    "query": "Mr. Hyde side of the house",
+    "reason": "mostly comes and goes by the laboratory."
+  },
+  {
+    "query": "Mr. Hyde past",
+    "reason": "His past was fairly blameless; few men could read the rolls of their life with less apprehension;"
+  },
+  {
+    "query": "Mr. Hyde secrets",
+    "reason": "black secrets, by the look of him;"
+  },
+  {
+    "query": "Mr. Hyde inherit",
+    "reason": "he may grow impatient to inherit."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 2.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 2,
+  "chunk_id": "ch02_chunk_03",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 2:
+[
+  {
+    "text_id": "cap1_ch01_chunk_02",
+    "chapter": 1,
+    "chunk_index": 2,
+    "chunk_count": 3,
+    "char_start": 4369,
+    "char_end": 11236,
+    "text": "“Well, it was this way,” returned Mr. Enfield: “I was coming home from\nsome place at the end of the world, about three o’clock of a black\nwinter morning, and my way lay through a part of town where there was\nliterally nothing to be seen but lamps. Street after street and all the\nfolks asleep—street after street, all lighted up as if for a procession\nand all as empty as a church—till at last I got into that state of mind\nwhen a man listens and listens and begins to long for the sight of a\npoliceman. All at once, I saw two figures: one a little man who was\nstumping along eastward at a good walk, and the other a girl of maybe\neight or ten who was running as hard as she was able down a cross\nstreet. Well, sir, the two ran into one another naturally enough at the\ncorner; and then came the horrible part of the thing; for the man\ntrampled calmly over the child’s body and left her screaming on the\nground. It sounds nothing to hear, but it was hellish to see. It wasn’t\nlike a man; it was like some damned Juggernaut. I gave a few halloa,\ntook to my heels, collared my gentleman, and brought him back to where\nthere was already quite a group about the screaming child. He was\nperfectly cool and made no resistance, but gave me one look, so ugly\nthat it brought out the sweat on me like running. The people who had\nturned out were the girl’s own family; and pretty soon, the doctor, for\nwhom she had been sent, put in his appearance. Well, the child was not\nmuch the worse, more frightened, according to the sawbones; and there\nyou might have supposed would be an end to it. But there was one\ncurious circumstance. I had taken a loathing to my gentleman at first\nsight. So had the child’s family, which was only natural. But the\ndoctor’s case was what struck me. He was the usual cut and dry\napothecary, of no particular age and colour, with a strong Edinburgh\naccent and about as emotional as a bagpipe. Well, sir, he was like the\nrest of us; every time he looked at my prisoner, I saw that sawbones\nturn sick and white with the desire to kill him. I knew what was in his\nmind, just as he knew what was in mine; and killing being out of the\nquestion, we did the next best. We told the man we could and would make\nsuch a scandal out of this as should make his name stink from one end\nof London to the other. If he had any friends or any credit, we\nundertook that he should lose them. And all the time, as we were\npitching it in red hot, we were keeping the women off him as best we\ncould for they were as wild as harpies. I never saw a circle of such\nhateful faces; and there was the man in the middle, with a kind of\nblack sneering coolness—frightened too, I could see that—but carrying\nit off, sir, really like Satan. ‘If you choose to make capital out of\nthis accident,’ said he, ‘I am naturally helpless. No gentleman but\nwishes to avoid a scene,’ says he. ‘Name your figure.’ Well, we screwed\nhim up to a hundred pounds for the child’s family; he would have\nclearly liked to stick out; but there was something about the lot of us\nthat meant mischief, and at last he struck. The next thing was to get\nthe money; and where do you think he carried us but to that place with\nthe door?—whipped out a key, went in, and presently came back with the\nmatter of ten pounds in gold and a cheque for the balance on Coutts’s,\ndrawn payable to bearer and signed with a name that I can’t mention,\nthough it’s one of the points of my story, but it was a name at least\nvery well known and often printed. The figure was stiff; but the\nsignature was good for more than that if it was only genuine. I took\nthe liberty of pointing out to my gentleman that the whole business\nlooked apocryphal, and that a man does not, in real life, walk into a\ncellar door at four in the morning and come out with another man’s\ncheque for close upon a hundred pounds. But he was quite easy and\nsneering. ‘Set your mind at rest,’ says he, ‘I will stay with you till\nthe banks open and cash the cheque myself.’ So we all set off, the\ndoctor, and the child’s father, and our friend and myself, and passed\nthe rest of the night in my chambers; and next day, when we had\nbreakfasted, went in a body to the bank. I gave in the cheque myself,\nand said I had every reason to believe it was a forgery. Not a bit of\nit. The cheque was genuine.”\n\n“Tut-tut!” said Mr. Utterson.\n\n“I see you feel as I do,” said Mr. Enfield. “Yes, it’s a bad story. For\nmy man was a fellow that nobody could have to do with, a really\ndamnable man; and the person that drew the cheque is the very pink of\nthe proprieties, celebrated too, and (what makes it worse) one of your\nfellows who do what they call good. Blackmail, I suppose; an honest man\npaying through the nose for some of the capers of his youth. Black Mail\nHouse is what I call the place with the door, in consequence. Though\neven that, you know, is far from explaining all,” he added, and with\nthe words fell into a vein of musing.\n\nFrom this he was recalled by Mr. Utterson asking rather suddenly: “And\nyou don’t know if the drawer of the cheque lives there?”\n\n“A likely place, isn’t it?” returned Mr. Enfield. “But I happen to have\nnoticed his address; he lives in some square or other.”\n\n“And you never asked about the—place with the door?” said Mr. Utterson.\n\n“No, sir; I had a delicacy,” was the reply. “I feel very strongly about\nputting questions; it partakes too much of the style of the day of\njudgment. You start a question, and it’s like starting a stone. You sit\nquietly on the top of a hill; and away the stone goes, starting others;\nand presently some bland old bird (the last you would have thought of)\nis knocked on the head in his own back garden and the family have to\nchange their name. No sir, I make it a rule of mine: the more it looks\nlike Queer Street, the less I ask.”\n\n“A very good rule, too,” said the lawyer.\n\n“But I have studied the place for myself,” continued Mr. Enfield. “It\nseems scarcely a house. There is no other door, and nobody goes in or\nout of that one but, once in a great while, the gentleman of my\nadventure. There are three windows looking on the court on the first\nfloor; none below; the windows are always shut but they’re clean. And\nthen there is a chimney which is generally smoking; so somebody must\nlive there. And yet it’s not so sure; for the buildings are so packed\ntogether about the court, that it’s hard to say where one ends and\nanother begins.”\n\nThe pair walked on again for a while in silence; and then “Enfield,”\nsaid Mr. Utterson, “that’s a good rule of yours.”\n\n“Yes, I think it is,” returned Enfield.\n\n“But for all that,” continued the lawyer, “there’s one point I want to\nask. I want to ask the name of that man who walked over the child.”\n\n“Well,” said Mr. Enfield, “I can’t see what harm it would do. It was a\nman of the name of Hyde.”\n\n“Hm,” said Mr. Utterson. “What sort of a man is he to see?”",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Mr. Hyde key"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+“Quite right, Mr. Utterson, sir,” replied the servant. “Mr. Hyde has a
+key.”
+
+“Your master seems to repose a great deal of trust in that young man,
+Poole,” resumed the other musingly.
+
+“Yes, sir, he does indeed,” said Poole. “We have all orders to obey
+him.”
+
+“I do not think I ever met Mr. Hyde?” asked Utterson.
+
+“O, dear no, sir. He never _dines_ here,” replied the butler. “Indeed
+we see very little of him on this side of the house; he mostly comes
+and goes by the laboratory.”
+
+“Well, good-night, Poole.”
+
+“Good-night, Mr. Utterson.”
+
+And the lawyer set out homeward with a very heavy heart. “Poor Harry
+Jekyll,” he thought, “my mind misgives me he is in deep waters! He was
+wild when he was young; a long while ago to be sure; but in the law of
+God, there is no statute of limitations. Ay, it must be that; the ghost
+of some old sin, the cancer of some concealed disgrace: punishment
+coming, _pede claudo_, years after memory has forgotten and self-love
+condoned the fault.” And the lawyer, scared by the thought, brooded
+awhile on his own past, groping in all the corners of memory, lest by
+chance some Jack-in-the-Box of an old iniquity should leap to light
+there. His past was fairly blameless; few men could read the rolls of
+their life with less apprehension; yet he was humbled to the dust by
+the many ill things he had done, and raised up again into a sober and
+fearful gratitude by the many he had come so near to doing yet avoided.
+And then by a return on his former subject, he conceived a spark of
+hope. “This Master Hyde, if he were studied,” thought he, “must have
+secrets of his own; black secrets, by the look of him; secrets compared
+to which poor Jekyll’s worst would be like sunshine. Things cannot
+continue as they are. It turns me cold to think of this creature
+stealing like a thief to Harry’s bedside; poor Harry, what a wakening!
+And the danger of it; for if this Hyde suspects the existence of the
+will, he may grow impatient to inherit. Ay, I must put my shoulders to
+the wheel—if Jekyll will but let me,” he added, “if Jekyll will only
+let me.” For once more he saw before his mind’s eye, as clear as
+transparency, the strange clauses of the will.

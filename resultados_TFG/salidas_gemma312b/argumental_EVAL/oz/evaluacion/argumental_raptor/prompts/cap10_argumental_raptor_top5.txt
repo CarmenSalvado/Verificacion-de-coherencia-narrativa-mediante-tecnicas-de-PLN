@@ -1,0 +1,232 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 10.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 10,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: oz_hasta_cap9:L1:42
+kind: summary
+layer: 1
+node_index: 42
+similarity: 0.6752483255505178
+text: A farmer created a Scarecrow, painting its ears and then its eyes, one larger than the other, followed by a nose and mouth. The Scarecrow was placed on a tall stick in a cornfield to scare crows, but the birds quickly realized it was stuffed with straw. An old crow told the Scarecrow it lacked brains, prompting the Scarecrow to desire them. Dorothy arrived and pulled the Scarecrow from the stake, leading it to believe the Wizard of Oz would grant it brains. They encountered a Tin Woodman rusted solid, whom Dorothy and the Scarecrow oiled, freeing him. The Tin Woodman recounted his story of being a wood-chopper whose enchanted axe cut off his leg, leading to his transformation into a tin man. He lamented his lack of a heart and expressed a desire for one. The Lion joined them, and despite offering to hunt a deer for breakfast, the Tin Woodman requested he not do so to avoid causing him to weep and rust. The Scarecrow found nuts for Dorothy to eat, and they camped out for the night.
+
+[SUMMARY 2]
+node_id: oz_hasta_cap9:L1:46
+kind: summary
+layer: 1
+node_index: 46
+similarity: 0.6684933462866554
+text: Dorothy, Toto, the Scarecrow, the Tin Woodman, and the Cowardly Lion continued their journey along a road of yellow brick, eventually reaching a large forest. They pressed on despite the fading light, reasoning that the road must lead to the Emerald City. After an hour, darkness fell, and Dorothy and her companions struggled to navigate. The Scarecrow, able to see in the dark, led them to a small cottage built of logs and branches, where Dorothy slept soundly. The next morning, they encountered a gulf and the Scarecrow, wanting to ensure everyone's safety, volunteered to ride on the Lion’s back to cross. They successfully leaped across, and then Dorothy and the Tin Woodman followed. They then found a broad river blocking their path. The Scarecrow suggested the Tin Woodman build a raft, while he found a tree full of fruit for Dorothy to eat. While constructing the raft, the current swept it downstream, separating them from the Scarecrow, who was left clinging to a pole in the river. The Lion swam to shore and pulled the raft, rescuing Dorothy and the Tin Woodman. They realized the river had carried them far from the yellow brick road. They walked along the
+
+[SUMMARY 3]
+node_id: oz_hasta_cap9:L1:44
+kind: summary
+layer: 1
+node_index: 44
+similarity: 0.6342724066171562
+text: Dorothy, upset by the Lion's attempted bite of Toto, scolded him and called him a coward. The Lion admitted his cowardice and expressed unhappiness about it, noting that he roared to frighten others despite his fear. Dorothy and the Lion discussed the Scarecrow and the Tin Woodman, noting the Scarecrow was stuffed with straw and the Woodman was made of tin. The Lion expressed a desire for courage and joined Dorothy, Toto, the Scarecrow, and the Tin Woodman on their journey to see the Wizard of Oz, hoping for courage. Toto initially disliked the Lion but eventually befriended him. The Tin Woodman accidentally killed a beetle, causing him great sorrow and temporarily rusting his jaw, which the Scarecrow fixed with oil. They then encountered the Kalidahs, monstrous beasts with bear bodies and tiger heads, and narrowly escaped them when the Scarecrow instructed the Tin Woodman to chop down a tree to bridge a gulf, causing the Kalidahs to fall into the chasm. The Lion, despite his fear, roared at the Kalidahs, and Dorothy rode on his back as they continued their journey.
+
+[SUMMARY 4]
+node_id: oz_hasta_cap9:L1:48
+kind: summary
+layer: 1
+node_index: 48
+similarity: 0.6145810513621239
+text: Dorothy, traveling to the Emerald City to ask the Great Oz to send her back to Kansas, encounters a Scarecrow perched on a pole. She removes the pole, freeing him. The Scarecrow, who lacks brains due to being stuffed with straw, joins Dorothy on her journey. They discuss Dorothy's desire to return to Kansas, and the Scarecrow expresses a wish for Oz to grant him brains. He explains his construction and inability to feel pain. They continue their journey, finding the landscape increasingly desolate. They rest by a brook, where Dorothy shares her bread, which the Scarecrow declines due to his painted mouth. Dorothy tells the Scarecrow about Kansas, prompting him to question her desire to leave the beautiful land. Later, they encounter a Tin Woodman who is motionless and has been repeatedly injured by an axe wielded by the Wicked Witch of the East, resulting in tin replacements for his limbs and head. The Tin Woodman laments the loss of his love for a Munchkin girl due to the lack of a heart. The group then encounters a field of poppies, which cause Dorothy and Toto to fall asleep. The Scarecrow and Tin Woodman carry Dorothy and Toto out of the poppy field, finding the Lion asleep nearby.
+
+[SUMMARY 5]
+node_id: oz_hasta_cap9:L1:47
+kind: summary
+layer: 1
+node_index: 47
+similarity: 0.6007907708678641
+text: Dorothy, accompanied by Toto, was walking along a yellow brick road toward the Emerald City to seek Oz's help in returning to Kansas. She encountered the Scarecrow, who wished Oz would give him brains. Dorothy offered to help the Scarecrow, and they continued down the road together. Toto initially distrusted the Scarecrow. The Scarecrow carried Dorothy's basket and revealed his fear of lighted matches. The road became rough, and the Scarecrow, lacking brains, frequently stumbled and fell. Dorothy helped him up, and they laughed about his mishaps. Later, they met the Tin Woodman, who desired a heart from Oz so he could marry the Munchkin maiden he loved. He joined their party, carrying his axe and requesting Dorothy to keep his oil-can for use in case of rain. The Tin Woodman cleared a path through a thick forest with his axe. Dorothy and her companions then encountered a Cowardly Lion, who also sought Oz's assistance. While walking through the woods, they lost the Scarecrow, who had fallen into a river and was perched on a pole. A Stork rescued the Scarecrow and returned him to the group. The Scarecrow expressed his gratitude and vowed to repay the
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter IX
+The Queen of the Field Mice
+
+
+“We cannot be far from the road of yellow brick, now,” remarked the
+Scarecrow, as he stood beside the girl, “for we have come nearly as far
+as the river carried us away.”
+
+The Tin Woodman was about to reply when he heard a low growl, and
+turning his head (which worked beautifully on hinges) he saw a strange
+beast come bounding over the grass toward them. It was, indeed, a great
+yellow Wildcat, and the Woodman thought it must be chasing something,
+for its ears were lying close to its head and its mouth was wide open,
+showing two rows of ugly teeth, while its red eyes glowed like balls of
+fire. As it came nearer the Tin Woodman saw that running before the
+beast was a little gray field mouse, and although he had no heart he
+knew it was wrong for the Wildcat to try to kill such a pretty,
+harmless creature.
+
+So the Woodman raised his axe, and as the Wildcat ran by he gave it a
+quick blow that cut the beast’s head clean off from its body, and it
+rolled over at his feet in two pieces.
+
+The field mouse, now that it was freed from its enemy, stopped short;
+and coming slowly up to the Woodman it said, in a squeaky little voice:
+
+“Oh, thank you! Thank you ever so much for saving my life.”
+
+“Don’t speak of it, I beg of you,” replied the Woodman. “I have no
+heart, you know, so I am careful to help all those who may need a
+friend, even if it happens to be only a mouse.”
+
+“Only a mouse!” cried the little animal, indignantly. “Why, I am a
+Queen—the Queen of all the Field Mice!”
+
+“Oh, indeed,” said the Woodman, making a bow.
+
+“Therefore you have done a great deed, as well as a brave one, in
+saving my life,” added the Queen.
+
+At that moment several mice were seen running up as fast as their
+little legs could carry them, and when they saw their Queen they
+exclaimed:
+
+“Oh, your Majesty, we thought you would be killed! How did you manage
+to escape the great Wildcat?” They all bowed so low to the little Queen
+that they almost stood upon their heads.
+
+“This funny tin man,” she answered, “killed the Wildcat and saved my
+life. So hereafter you must all serve him, and obey his slightest
+wish.”
+
+“We will!” cried all the mice, in a shrill chorus. And then they
+scampered in all directions, for Toto had awakened from his sleep, and
+seeing all these mice around him he gave one bark of delight and jumped
+right into the middle of the group. Toto had always loved to chase mice
+when he lived in Kansas, and he saw no harm in it.
+
+But the Tin Woodman caught the dog in his arms and held him tight,
+while he called to the mice, “Come back! Come back! Toto shall not hurt
+you.”
+
+At this the Queen of the Mice stuck her head out from underneath a
+clump of grass and asked, in a timid voice, “Are you sure he will not
+bite us?”
+
+“I will not let him,” said the Woodman; “so do not be afraid.”
+
+One by one the mice came creeping back, and Toto did not bark again,
+although he tried to get out of the Woodman’s arms, and would have
+bitten him had he not known very well he was made of tin. Finally one
+of the biggest mice spoke.
+
+“Is there anything we can do,” it asked, “to repay you for saving the
+life of our Queen?”
+
+“Nothing that I know of,” answered the Woodman; but the Scarecrow, who
+had been trying to think, but could not because his head was stuffed
+with straw, said, quickly, “Oh, yes; you can save our friend, the
+Cowardly Lion, who is asleep in the poppy bed.”
+
+“A Lion!” cried the little Queen. “Why, he would eat us all up.”
+
+“Oh, no,” declared the Scarecrow; “this Lion is a coward.”
+
+“Really?” asked the Mouse.
+
+“He says so himself,” answered the Scarecrow, “and he would never hurt
+anyone who is our friend. If you will help us to save him I promise
+that he shall treat you all with kindness.”
+
+“Very well,” said the Queen, “we trust you. But what shall we do?”
+
+“Are there many of these mice which call you Queen and are willing to
+obey you?”
+
+“Oh, yes; there are thousands,” she replied.
+
+“Then send for them all to come here as soon as possible, and let each
+one bring a long piece of string.”
+
+The Queen turned to the mice that attended her and told them to go at
+once and get all her people. As soon as they heard her orders they ran
+away in every direction as fast as possible.
+
+“Now,” said the Scarecrow to the Tin Woodman, “you must go to those
+trees by the riverside and make a truck that will carry the Lion.”
+
+So the Woodman went at once to the trees and began to work; and he soon
+made a truck out of the limbs of trees, from which he chopped away all
+the leaves and branches. He fastened it together with wooden pegs and
+made the four wheels out of short pieces of a big tree trunk. So fast
+and so well did he work that by the time the mice began to arrive the
+truck was all ready for them.
+
+They came from all directions, and there were thousands of them: big
+mice and little mice and middle-sized mice; and each one brought a
+piece of string in his mouth. It was about this time that Dorothy woke
+from her long sleep and opened her eyes. She was greatly astonished to
+find herself lying upon the grass, with thousands of mice standing
+around and looking at her timidly. But the Scarecrow told her about
+everything, and turning to the dignified little Mouse, he said:
+
+“Permit me to introduce to you her Majesty, the Queen.”
+
+Dorothy nodded gravely and the Queen made a curtsy, after which she
+became quite friendly with the little girl.
+
+The Scarecrow and the Woodman now began to fasten the mice to the
+truck, using the strings they had brought. One end of a string was tied
+around the neck of each mouse and the other end to the truck. Of course
+the truck was a thousand times bigger than any of the mice who were to
+draw it; but when all the mice had been harnessed, they were able to
+pull it quite easily. Even the Scarecrow and the Tin Woodman could sit
+on it, and were drawn swiftly by their queer little horses to the place
+where the Lion lay asleep.
+
+After a great deal of hard work, for the Lion was heavy, they managed
+to get him up on the truck. Then the Queen hurriedly gave her people
+the order to start, for she feared if the mice stayed among the poppies
+too long they also would fall asleep.
+
+At first the little creatures, many though they were, could hardly stir
+the heavily loaded truck; but the Woodman and the Scarecrow both pushed
+from behind, and they got along better. Soon they rolled the Lion out
+of the poppy bed to the green fields, where he could breathe the sweet,
+fresh air again, instead of the poisonous scent of the flowers.
+
+Dorothy came to meet them and thanked the little mice warmly for saving
+her companion from death. She had grown so fond of the big Lion she was
+glad he had been rescued.
+
+Then the mice were unharnessed from the truck and scampered away
+through the grass to their homes. The Queen of the Mice was the last to
+leave.
+
+“If ever you need us again,” she said, “come out into the field and
+call, and we shall hear you and come to your assistance. Good-bye!”
+
+“Good-bye!” they all answered, and away the Queen ran, while Dorothy
+held Toto tightly lest he should run after her and frighten her.
+
+After this they sat down beside the Lion until he should awaken; and
+the Scarecrow brought Dorothy some fruit from a tree near by, which she
+ate for her dinner.

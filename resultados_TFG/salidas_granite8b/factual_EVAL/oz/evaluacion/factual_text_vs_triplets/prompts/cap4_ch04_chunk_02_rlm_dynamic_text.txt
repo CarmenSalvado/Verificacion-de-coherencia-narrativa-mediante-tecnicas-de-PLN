@@ -1,0 +1,190 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 4.
+- One chunk from chapter 4, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Scarecrow's request for brains from Oz",
+    "reason": "Scarecrow expresses desire for brains from Oz."
+  },
+  {
+    "query": "Dorothy's promise to ask Oz for Scarecrow's brains",
+    "reason": "Dorothy agrees to request Oz to grant Scarecrow brains."
+  },
+  {
+    "query": "Scarecrow's fear of being called a fool",
+    "reason": "Scarecrow explains his concern about appearing unintelligent."
+  },
+  {
+    "query": "Dorothy's empathy for Scarecrow's predicament",
+    "reason": "Dorothy shows sympathy towards Scarecrow's lack of brains."
+  },
+  {
+    "query": "Scarecrow's immunity to physical pain",
+    "reason": "Scarecrow mentions his inability to feel pain due to being stuffed."
+  },
+  {
+    "query": "Toto's initial suspicion of the Scarecrow",
+    "reason": "Toto shows unease around the Scarecrow, sniffing and growling."
+  },
+  {
+    "query": "Scarecrow's offer to carry Dorothy's basket",
+    "reason": "Scarecrow volunteers to help Dorothy by carrying her basket."
+  },
+  {
+    "query": "Scarecrow's secret fear of lighted matches",
+    "reason": "Scarecrow reveals his unusual phobia of lighted matches."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 4.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 4,
+  "chunk_id": "ch04_chunk_02",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 4:
+[]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+While Dorothy was looking earnestly into the queer, painted face of the
+Scarecrow, she was surprised to see one of the eyes slowly wink at her.
+She thought she must have been mistaken at first, for none of the
+scarecrows in Kansas ever wink; but presently the figure nodded its
+head to her in a friendly way. Then she climbed down from the fence and
+walked up to it, while Toto ran around the pole and barked.
+
+“Good day,” said the Scarecrow, in a rather husky voice.
+
+“Did you speak?” asked the girl, in wonder.
+
+“Certainly,” answered the Scarecrow. “How do you do?”
+
+“I’m pretty well, thank you,” replied Dorothy politely. “How do you
+do?”
+
+“I’m not feeling well,” said the Scarecrow, with a smile, “for it is
+very tedious being perched up here night and day to scare away crows.”
+
+“Can’t you get down?” asked Dorothy.
+
+“No, for this pole is stuck up my back. If you will please take away
+the pole I shall be greatly obliged to you.”
+
+Dorothy reached up both arms and lifted the figure off the pole, for,
+being stuffed with straw, it was quite light.
+
+“Thank you very much,” said the Scarecrow, when he had been set down on
+the ground. “I feel like a new man.”
+
+Dorothy was puzzled at this, for it sounded queer to hear a stuffed man
+speak, and to see him bow and walk along beside her.
+
+“Who are you?” asked the Scarecrow when he had stretched himself and
+yawned. “And where are you going?”
+
+“My name is Dorothy,” said the girl, “and I am going to the Emerald
+City, to ask the Great Oz to send me back to Kansas.”
+
+“Where is the Emerald City?” he inquired. “And who is Oz?”
+
+“Why, don’t you know?” she returned, in surprise.
+
+“No, indeed. I don’t know anything. You see, I am stuffed, so I have no
+brains at all,” he answered sadly.
+
+“Oh,” said Dorothy, “I’m awfully sorry for you.”
+
+“Do you think,” he asked, “if I go to the Emerald City with you, that
+Oz would give me some brains?”
+
+“I cannot tell,” she returned, “but you may come with me, if you like.
+If Oz will not give you any brains you will be no worse off than you
+are now.”
+
+“That is true,” said the Scarecrow. “You see,” he continued
+confidentially, “I don’t mind my legs and arms and body being stuffed,
+because I cannot get hurt. If anyone treads on my toes or sticks a pin
+into me, it doesn’t matter, for I can’t feel it. But I do not want
+people to call me a fool, and if my head stays stuffed with straw
+instead of with brains, as yours is, how am I ever to know anything?”
+
+“I understand how you feel,” said the little girl, who was truly sorry
+for him. “If you will come with me I’ll ask Oz to do all he can for
+you.”
+
+“Thank you,” he answered gratefully.
+
+They walked back to the road. Dorothy helped him over the fence, and
+they started along the path of yellow brick for the Emerald City.
+
+Toto did not like this addition to the party at first. He smelled
+around the stuffed man as if he suspected there might be a nest of rats
+in the straw, and he often growled in an unfriendly way at the
+Scarecrow.
+
+“Don’t mind Toto,” said Dorothy to her new friend. “He never bites.”
+
+“Oh, I’m not afraid,” replied the Scarecrow. “He can’t hurt the straw.
+Do let me carry that basket for you. I shall not mind it, for I can’t
+get tired. I’ll tell you a secret,” he continued, as he walked along.
+“There is only one thing in the world I am afraid of.”
+
+“What is that?” asked Dorothy; “the Uncle Henry who made you?”
+
+“No,” answered the Scarecrow; “it’s a lighted match.”

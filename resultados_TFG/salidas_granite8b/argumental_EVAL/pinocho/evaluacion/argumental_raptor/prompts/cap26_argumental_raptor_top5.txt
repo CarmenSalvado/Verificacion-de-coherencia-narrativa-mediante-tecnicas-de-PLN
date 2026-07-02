@@ -1,0 +1,172 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 26.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 26,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: pinocho_hasta_cap25:L1:74
+kind: summary
+layer: 1
+node_index: 74
+similarity: 0.7513272378401773
+text: Pinocchio, a marionette, finds himself in the front rows of an orchestra, leaps onto the orchestra leader's head, and lands on the stage. He is greeted with joy by the actors and actresses, but the audience's anger ensues, demanding the play to resume. The marionettes, instead, celebrate Pinocchio by carrying him around the stage. The theater's intimidating Director, Fire Eater, appears, causing the marionettes to tremble. He questions Pinocchio about the disturbance, and after the play ends, Fire Eater decides to cook Pinocchio for dinner. However, Fire Eater spares Pinocchio after the marionettes plead for mercy. The next day, Fire Eater gives Pinocchio five gold pieces for his father, Geppetto. Pinocchio sets out on his journey home but is lured away by a Fox and a Cat, who had previously deceived him. In the woods, Pinocchio encounters the Fox and Cat again and recounts
+
+[SUMMARY 2]
+node_id: pinocho_hasta_cap25:L1:65
+kind: summary
+layer: 1
+node_index: 65
+similarity: 0.7375912623036295
+text: Pinocchio, disregarding the Talking Cricket's advice, embarks on a journey to deliver five gold pieces to his father. Along the way, he encounters a Fox and a Cat who promise to turn the gold into 2,000 if he follows them to the Field of Wonders. They dine at the Inn of the Red Lobster and sleep, leaving Pinocchio alone in the dark. He encounters two men disguised as Assassins who demand his money. Pinocchio bites off one of their paws, revealing it to be a cat's, and flees. The Assassins catch him, tie him to a tree, and plan to return to take his gold pieces hidden under his tongue. Back at home, Pinocchio refuses the Fairy's medicine, leading to the appearance of four black rabbits carrying a coffin, symbolizing death. Pinocchio drinks the medicine after realizing his grave mistake. He then recounts his encounter with the Fox and Cat to the Fairy. Despite her warnings
+
+[SUMMARY 3]
+node_id: pinocho_hasta_cap25:L1:68
+kind: summary
+layer: 1
+node_index: 68
+similarity: 0.7206114926467394
+text: Pinocchio, the wooden puppet, is enticed by the Fox and the Cat to find a Field of Wonders where burying a gold piece results in a tree laden with more gold pieces overnight. The Fox explains that if Pinocchio buries his five gold pieces, he'll find twenty-five hundred new ones the next morning. Excited, Pinocchio agrees to join the Fox and the Cat. They arrive at the Inn of the Red Lobster, where they rest before Pinocchio follows the Fox's instructions to prepare the burial spot. After watering the earth with his shoe, Pinocchio leaves to find his gold tree, impatiently walking towards the Field of Wonders. Upon arrival, he finds no tree with gold coins, despite his daydreams of immense wealth. The narrative then hints at Pinocchio's future misfortune, as he is later robbed and sentenced to four months in prison.
+
+[SUMMARY 4]
+node_id: pinocho_hasta_cap25:L2:76
+kind: summary
+layer: 2
+node_index: 76
+similarity: 0.7193535528561477
+text: Pinocchio, feeling superior to other boys, promises his father, Geppetto, to learn a trade. Geppetto, without money, creates makeshift clothes and an A-B-C book for Pinocchio. Pinocchio, dreaming of earning money to buy his father a new coat, heads to school but sells his A-B-C book to a ragpicker for four pennies along the way. He enters the Marionette Theater, where he's cheered by the marionettes, except for the Director, Fire Eater, who threatens to turn Pinocchio into a real boy, endangering his marionette existence. Later, Pinocchio becomes a watchdog in a farmer's yard, sleeping in a doghouse. One night, he scares off four weasels trying to steal eggs and chickens. Meanwhile, Mastro Cherry discovers a peculiar piece of firewood that speaks and laughs, which he gives to Geppetto to carve into a marionette named Pinoc
+
+[SUMMARY 5]
+node_id: pinocho_hasta_cap25:L2:78
+kind: summary
+layer: 2
+node_index: 78
+similarity: 0.7114136357800991
+text: Pinocchio, a wooden marionette, receives five gold coins from the Fire Eater and plans to buy a coat for his father and an A-B-C book for himself. At the Inn of the Red Lobster, he meets a lame Fox and a blind Cat who promise to turn his gold into 2,000 if he follows them to the Field of Wonders. Pinocchio, excited, agrees and falls asleep, dreaming of a field of gold coins. He wakes to find his companions gone, having left an urgent message about the Cat's sick first-born. Pinocchio pays the inn bill and sets off, unaware of his path, towards the Field of Wonders. On his journey, Pinocchio encounters two men disguised as Assassins who demand his money. He bites off one's paw, revealing it to be a cat's, and flees. The Assassins catch him, tie him to a tree, and plan to return for his gold hidden under his tongue. Back home, Pinocch
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER 26
+
+Pinocchio goes to the seashore with his friends to see the Terrible
+Shark.
+
+
+In the morning, bright and early, Pinocchio started for school.
+
+Imagine what the boys said when they saw a Marionette enter the
+classroom! They laughed until they cried. Everyone played tricks on him.
+One pulled his hat off, another tugged at his coat, a third tried to
+paint a mustache under his nose. One even attempted to tie strings to
+his feet and his hands to make him dance.
+
+For a while Pinocchio was very calm and quiet. Finally, however, he
+lost all patience and turning to his tormentors, he said to them
+threateningly:
+
+“Careful, boys, I haven’t come here to be made fun of. I’ll respect you
+and I want you to respect me.”
+
+“Hurrah for Dr. Know-all! You have spoken like a printed book!” howled
+the boys, bursting with laughter. One of them, more impudent than the
+rest, put out his hand to pull the Marionette’s nose.
+
+But he was not quick enough, for Pinocchio stretched his leg under the
+table and kicked him hard on the shin.
+
+“Oh, what hard feet!” cried the boy, rubbing the spot where the
+Marionette had kicked him.
+
+“And what elbows! They are even harder than the feet!” shouted another
+one, who, because of some other trick, had received a blow in the
+stomach.
+
+With that kick and that blow Pinocchio gained everybody’s favor.
+Everyone admired him, danced attendance upon him, petted and caressed
+him.
+
+As the days passed into weeks, even the teacher praised him, for he saw
+him attentive, hard working, and wide awake, always the first to come in
+the morning, and the last to leave when school was over.
+
+Pinocchio’s only fault was that he had too many friends. Among these
+were many well-known rascals, who cared not a jot for study or for
+success.
+
+The teacher warned him each day, and even the good Fairy repeated to him
+many times:
+
+“Take care, Pinocchio! Those bad companions will sooner or later make
+you lose your love for study. Some day they will lead you astray.”
+
+“There’s no such danger,” answered the Marionette, shrugging his
+shoulders and pointing to his forehead as if to say, “I’m too wise.”
+
+So it happened that one day, as he was walking to school, he met some
+boys who ran up to him and said:
+
+“Have you heard the news?”
+
+“No!”
+
+“A Shark as big as a mountain has been seen near the shore.”
+
+“Really? I wonder if it could be the same one I heard of when my father
+was drowned?”
+
+“We are going to see it. Are you coming?”
+
+“No, not I. I must go to school.”
+
+“What do you care about school? You can go there tomorrow. With a lesson
+more or less, we are always the same donkeys.”
+
+“And what will the teacher say?”
+
+“Let him talk. He is paid to grumble all day long.”
+
+“And my mother?”
+
+“Mothers don’t know anything,” answered those scamps.
+
+“Do you know what I’ll do?” said Pinocchio. “For certain reasons of
+mine, I, too, want to see that Shark; but I’ll go after school. I can
+see him then as well as now.”
+
+“Poor simpleton!” cried one of the boys. “Do you think that a fish of
+that size will stand there waiting for you? He turns and off he goes,
+and no one will ever be the wiser.”
+
+“How long does it take from here to the shore?” asked the Marionette.
+“One hour there and back.”
+
+
+“Very well, then. Let’s see who gets there first!” cried Pinocchio.
+
+At the signal, the little troop, with books under their arms, dashed
+across the fields. Pinocchio led the way, running as if on wings, the
+others following as fast as they could.
+
+Now and again, he looked back and, seeing his followers hot and tired,
+and with tongues hanging out, he laughed out heartily. Unhappy boy! If
+he had only known then the dreadful things that were to happen to him on
+account of his disobedience!

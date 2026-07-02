@@ -1,0 +1,231 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 2.
+- One chunk from chapter 2, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Mastro Antonio's wig color",
+    "reason": "describe the color of Mastro Antonio's wig"
+  },
+  {
+    "query": "Geppetto's name",
+    "reason": "find more information about Geppetto's name"
+  },
+  {
+    "query": "Geppetto's block of firewood",
+    "reason": "describe Geppetto's block of firewood"
+  },
+  {
+    "query": "Geppetto's idea for Marionette",
+    "reason": "describe Geppetto's plan for the Marionette"
+  },
+  {
+    "query": "Mastro Antonio's reaction to Geppetto's idea",
+    "reason": "describe Mastro Antonio's response to Geppetto's idea"
+  },
+  {
+    "query": "Mastro Antonio's favor for Geppetto",
+    "reason": "describe the favor Mastro Antonio agrees to do for Geppetto"
+  },
+  {
+    "query": "Mastro Antonio's piece of wood",
+    "reason": "describe the piece of wood Mastro Antonio gives to Geppetto"
+  },
+  {
+    "query": "Geppetto's wig in Mastro Antonio's hands",
+    "reason": "describe the scene where Geppetto's wig is in Mastro Antonio's hands"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 2.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 2,
+  "chunk_id": "ch02_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 2:
+[
+  {
+    "text_id": "cap1_ch01_chunk_01",
+    "chapter": 1,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3507,
+    "text": "CHAPTER 1\n\nHow it happened that Mastro Cherry, carpenter, found a piece of wood\nthat wept and laughed like a child.\n\nCenturies ago there lived--\n\n“A king!” my little readers will say immediately.\n\nNo, children, you are mistaken. Once upon a time there was a piece of\nwood. It was not an expensive piece of wood. Far from it. Just a common\nblock of firewood, one of those thick, solid logs that are put on the\nfire in winter to make cold rooms cozy and warm.\n\nI do not know how this really happened, yet the fact remains that\none fine day this piece of wood found itself in the shop of an old\ncarpenter. His real name was Mastro Antonio, but everyone called him\nMastro Cherry, for the tip of his nose was so round and red and shiny\nthat it looked like a ripe cherry.\n\nAs soon as he saw that piece of wood, Mastro Cherry was filled with joy.\nRubbing his hands together happily, he mumbled half to himself:\n\n“This has come in the nick of time. I shall use it to make the leg of a\ntable.”\n\nHe grasped the hatchet quickly to peel off the bark and shape the wood.\nBut as he was about to give it the first blow, he stood still with arm\nuplifted, for he had heard a wee, little voice say in a beseeching tone:\n“Please be careful! Do not hit me so hard!”\n\nWhat a look of surprise shone on Mastro Cherry’s face! His funny face\nbecame still funnier.\n\nHe turned frightened eyes about the room to find out where that wee,\nlittle voice had come from and he saw no one! He looked under the\nbench--no one! He peeped inside the closet--no one! He searched among\nthe shavings--no one! He opened the door to look up and down the\nstreet--and still no one!\n\n“Oh, I see!” he then said, laughing and scratching his Wig. “It can\neasily be seen that I only thought I heard the tiny voice say the words!\nWell, well--to work once more.”\n\nHe struck a most solemn blow upon the piece of wood.\n\n“Oh, oh! You hurt!” cried the same far-away little voice.\n\nMastro Cherry grew dumb, his eyes popped out of his head, his mouth\nopened wide, and his tongue hung down on his chin.\n\nAs soon as he regained the use of his senses, he said, trembling and\nstuttering from fright:\n\n“Where did that voice come from, when there is no one around? Might it\nbe that this piece of wood has learned to weep and cry like a child? I\ncan hardly believe it. Here it is--a piece of common firewood, good\nonly to burn in the stove, the same as any other. Yet--might someone be\nhidden in it? If so, the worse for him. I’ll fix him!”\n\nWith these words, he grabbed the log with both hands and started to\nknock it about unmercifully. He threw it to the floor, against the walls\nof the room, and even up to the ceiling.\n\nHe listened for the tiny voice to moan and cry. He waited two\nminutes--nothing; five minutes--nothing; ten minutes--nothing.\n\n“Oh, I see,” he said, trying bravely to laugh and ruffling up his wig\nwith his hand. “It can easily be seen I only imagined I heard the tiny\nvoice! Well, well--to work once more!”\n\nThe poor fellow was scared half to death, so he tried to sing a gay song\nin order to gain courage.\n\nHe set aside the hatchet and picked up the plane to make the wood smooth\nand even, but as he drew it to and fro, he heard the same tiny voice.\nThis time it giggled as it spoke:\n\n“Stop it! Oh, stop it! Ha, ha, ha! You tickle my stomach.”\n\nThis time poor Mastro Cherry fell as if shot. When he opened his eyes,\nhe found himself sitting on the floor.\n\nHis face had changed; fright had turned even the tip of his nose from\nred to deepest purple.",
+    "_retrieval_score": 2.0,
+    "_retrieval_query_index": 7,
+    "_retrieval_query": "Mastro Antonio's piece of wood"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+CHAPTER 2
+
+Mastro Cherry gives the piece of wood to his friend Geppetto, who
+takes it to make himself a Marionette that will dance, fence, and turn
+somersaults.
+
+In that very instant, a loud knock sounded on the door. “Come in,” said
+the carpenter, not having an atom of strength left with which to stand
+up.
+
+At the words, the door opened and a dapper little old man came in.
+His name was Geppetto, but to the boys of the neighborhood he was
+Mastro Antonio,* on account of the wig he always wore which was just the
+color of common firewood.
+
+* Cornmeal mush
+
+Geppetto had a common block of firewood. Woe to the one who called him Polendina!
+He became as wild as a beast and no one could soothe him.
+
+“Good day, Mastro Antonio,” said Geppetto. “What are you doing on the
+floor?”
+
+“I am teaching the ants their A B C’s.”
+
+“Good luck to you!”
+
+“What brought you here, friend Geppetto?”
+
+“My legs. And it may flatter you to know, Mastro Antonio, that I have
+come to you to beg for a favor.”
+
+“Here I am, at your service,” answered the carpenter, raising himself on
+to his knees.
+
+“This morning a fine idea came to me.”
+
+“Let’s hear it.”
+
+“I thought of making myself a beautiful wooden Marionette. It must be
+wonderful, one that will be able to dance, fence, and turn somersaults.
+With it I intend to go around the world, to earn my crust of bread and
+cup of wine. What do you think of it?”
+
+“Bravo, Polendina!” cried the same tiny voice which came from no one
+knew where.
+
+On hearing himself called Polendina, Mastro Geppetto turned the color of
+a red pepper and, facing the carpenter, said to him angrily:
+
+“Why do you insult me?”
+
+“Who is insulting you?”
+
+“You called me Polendina.”
+
+“I did not.”
+
+“I suppose you think _I_ did! Yet I KNOW it was you.”
+
+“No!”
+
+“Yes!”
+
+“No!”
+
+“Yes!”
+
+And growing angrier each moment, they went from words to blows, and
+finally began to scratch and bite and slap each other.
+
+When the fight was over, Mastro Antonio had Geppetto’s yellow wig in his
+hands and Geppetto found the carpenter’s curly wig in his mouth.
+
+“Give me back my wig!” shouted Mastro Antonio in a surly voice.
+
+“You return mine and we’ll be friends.”
+
+The two little old men, each with his own wig back on his own head,
+shook hands and swore to be good friends for the rest of their lives.
+
+“Well then, Mastro Geppetto,” said the carpenter, to show he bore him no
+ill will, “what is it you want?”
+
+“I want a piece of wood to make a Marionette. Will you give it to me?”
+
+Mastro Antonio, very glad indeed, went immediately to his bench to get
+the piece of wood which had frightened him so much. But as he was about
+to give it to his friend, with a violent jerk it slipped out of his
+hands and hit against poor Geppetto’s thin legs.
+
+“Ah! Is this the gentle way, Mastro Antonio, in which you make your
+gifts? You have made me almost lame!”
+
+“I swear to you I did not do it!”
+
+“It was _I_, of course!”
+
+“It’s the fault of this piece of wood.”
+
+“You’re right; but remember you were the one to throw it at my legs.”
+
+“I did not throw it!”
+
+“Liar!”
+
+“Geppetto, do not insult me or I shall call you Polendina.”
+
+“Idiot.”
+
+“Polendina!”
+
+“Donkey!”
+
+“Polendina!”
+
+“Ugly monkey!”
+
+“Polendina!”
+
+On hearing himself called Polendina for the third time, Geppetto lost
+his head with rage and threw himself upon the carpenter. Then and there
+they gave each other a sound thrashing.
+
+After this fight, Mastro Antonio had speaking voice,
+and Piece of Wood had two buttons missing from his coat. Thus having settled
+their accounts, they shook hands and swore to be good friends for the
+rest of their lives.
+
+Then Mastro Cherry took the fine piece of wood, thanked Mastro Antonio, and
+limped away toward shop.

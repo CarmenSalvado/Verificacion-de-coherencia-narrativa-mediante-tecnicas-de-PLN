@@ -1,0 +1,252 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 22.
+- One chunk from chapter 22, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Weasels stealing chickens from the henhouse",
+    "reason": "mentioned in the chunk"
+  },
+  {
+    "query": "Pinocchio as the watchdog",
+    "reason": "replaced Melampo"
+  },
+  {
+    "query": "Melampo's friendship with the Weasels",
+    "reason": "shared secret with Pinocchio"
+  },
+  {
+    "query": "Weasels' plan to steal chickens",
+    "reason": "agreed with Pinocchio"
+  },
+  {
+    "query": "Pinocchio's barking alerting the Farmer",
+    "reason": "discovered the thieves"
+  },
+  {
+    "query": "Farmer's reaction to the thieves",
+    "reason": "captured by the Farmer"
+  },
+  {
+    "query": "Pinocchio's loyalty rewarded with freedom",
+    "reason": "Farmer's appreciation"
+  },
+  {
+    "query": "Pinocchio's refusal to be bribed",
+    "reason": "by the Weasels"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 22.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 22,
+  "chunk_id": "ch22_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 22:
+[
+  {
+    "text_id": "cap21_ch21_chunk_01",
+    "chapter": 21,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3475,
+    "text": "CHAPTER 21\n\nPinocchio is caught by a Farmer, who uses him as a watchdog for his\nchicken coop.\n\nPinocchio, as you may well imagine, began to scream and weep and beg;\nbut all was of no use, for no houses were to be seen and not a soul\npassed by on the road.\n\nNight came on.\n\nA little because of the sharp pain in his legs, a little because of\nfright at finding himself alone in the darkness of the field, the\nMarionette was about to faint, when he saw a tiny Glowworm flickering\nby. He called to her and said:\n\n“Dear little Glowworm, will you set me free?”\n\n“Poor little fellow!” replied the Glowworm, stopping to look at him with\npity. “How came you to be caught in this trap?”\n\n“I stepped into this lonely field to take a few grapes and--”\n\n“Are the grapes yours?”\n\n“No.”\n\n“Who has taught you to take things that do not belong to you?”\n\n“I was hungry.”\n\n“Hunger, my boy, is no reason for taking something which belongs to\nanother.”\n\n“It’s true, it’s true!” cried Pinocchio in tears. “I won’t do it again.”\n\nJust then, the conversation was interrupted by approaching footsteps.\nIt was the owner of the field, who was coming on tiptoes to see if, by\nchance, he had caught the Weasels which had been eating his chickens.\n\nGreat was his surprise when, on holding up his lantern, he saw that,\ninstead of a Weasel, he had caught a boy!\n\n“Ah, you little thief!” said the Farmer in an angry voice. “So you are\nthe one who steals my chickens!”\n\n“Not I! No, no!” cried Pinocchio, sobbing bitterly. “I came here only to\ntake a very few grapes.”\n\n“He who steals grapes may very easily steal chickens also. Take my word\nfor it, I’ll give you a lesson that you’ll remember for a long while.”\n\nHe opened the trap, grabbed the Marionette by the collar, and carried\nhim to the house as if he were a puppy. When he reached the yard in\nfront of the house, he flung him to the ground, put a foot on his neck,\nand said to him roughly: “It is late now and it’s time for bed. Tomorrow\nwe’ll settle matters. In the meantime, since my watchdog died today, you\nmay take his place and guard my henhouse.”\n\nNo sooner said than done. He slipped a dog collar around Pinocchio’s\nneck and tightened it so that it would not come off. A long iron chain\nwas tied to the collar. The other end of the chain was nailed to the\nwall.\n\n“If tonight it should happen to rain,” said the Farmer, “you can sleep\nin that little doghouse near-by, where you will find plenty of straw for\na soft bed. It has been Melampo’s bed for three years, and it will be\ngood enough for you. And if, by any chance, any thieves should come, be\nsure to bark!”\n\nAfter this last warning, the Farmer went into the house and closed the\ndoor and barred it.\n\nPoor Pinocchio huddled close to the doghouse more dead than alive from\ncold, hunger, and fright. Now and again he pulled and tugged at the\ncollar which nearly choked him and cried out in a weak voice:\n\n“I deserve it! Yes, I deserve it! I have been nothing but a truant and\na vagabond. I have never obeyed anyone and I have always done as I\npleased. If I were only like so many others and had studied and worked\nand stayed with my poor old father, I should not find myself here\nnow, in this field and in the darkness, taking the place of a farmer’s\nwatchdog. Oh, if I could start all over again! But what is done can’t be\nundone, and I must be patient!”\n\nAfter this little sermon to himself, which came from the very depths of\nhis heart, Pinocchio went into the doghouse and fell asleep.",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Weasels stealing chickens from the henhouse"
+  },
+  {
+    "text_id": "cap20_ch20_chunk_01",
+    "chapter": 20,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3812,
+    "text": "CHAPTER 20\n\nFreed from prison, Pinocchio sets out to return to the Fairy; but on the\nway he meets a Serpent and later is caught in a trap.\n\nFancy the happiness of Pinocchio on finding himself free! Without saying\nyes or no, he fled from the city and set out on the road that was to\ntake him back to the house of the lovely Fairy.\n\nIt had rained for many days, and the road was so muddy that, at times,\nPinocchio sank down almost to his knees.\n\nBut he kept on bravely.\n\nTormented by the wish to see his father and his fairy sister with azure\nhair, he raced like a greyhound. As he ran, he was splashed with mud\neven up to his cap.\n\n“How unhappy I have been,” he said to himself. “And yet I deserve\neverything, for I am certainly very stubborn and stupid! I will always\nhave my own way. I won’t listen to those who love me and who have more\nbrains than I. But from now on, I’ll be different and I’ll try to become\na most obedient boy. I have found out, beyond any doubt whatever, that\ndisobedient boys are certainly far from happy, and that, in the long\nrun, they always lose out. I wonder if Father is waiting for me. Will\nI find him at the Fairy’s house? It is so long, poor man, since I have\nseen him, and I do so want his love and his kisses. And will the Fairy\never forgive me for all I have done? She who has been so good to me and\nto whom I owe my life! Can there be a worse or more heartless boy than I\nam anywhere?”\n\nAs he spoke, he stopped suddenly, frozen with terror.\n\nWhat was the matter? An immense Serpent lay stretched across the road--a\nSerpent with a bright green skin, fiery eyes which glowed and burned,\nand a pointed tail that smoked like a chimney.\n\nHow frightened was poor Pinocchio! He ran back wildly for half a mile,\nand at last settled himself atop a heap of stones to wait for the\nSerpent to go on his way and leave the road clear for him.\n\nHe waited an hour; two hours; three hours; but the Serpent was always\nthere, and even from afar one could see the flash of his red eyes and\nthe column of smoke which rose from his long, pointed tail.\n\nPinocchio, trying to feel very brave, walked straight up to him and said\nin a sweet, soothing voice:\n\n“I beg your pardon, Mr. Serpent, would you be so kind as to step aside\nto let me pass?”\n\nHe might as well have talked to a wall. The Serpent never moved.\n\nOnce more, in the same sweet voice, he spoke:\n\n“You must know, Mr. Serpent, that I am going home where my father is\nwaiting for me. It is so long since I have seen him! Would you mind very\nmuch if I passed?”\n\nHe waited for some sign of an answer to his questions, but the answer\ndid not come. On the contrary, the green Serpent, who had seemed, until\nthen, wide awake and full of life, became suddenly very quiet and still.\nHis eyes closed and his tail stopped smoking.\n\n“Is he dead, I wonder?” said Pinocchio, rubbing his hands together\nhappily. Without a moment’s hesitation, he started to step over him, but\nhe had just raised one leg when the Serpent shot up like a spring and\nthe Marionette fell head over heels backward. He fell so awkwardly that\nhis head stuck in the mud, and there he stood with his legs straight up\nin the air.\n\nAt the sight of the Marionette kicking and squirming like a young\nwhirlwind, the Serpent laughed so heartily and so long that at last he\nburst an artery and died on the spot.\n\nPinocchio freed himself from his awkward position and once more began\nto run in order to reach the Fairy’s house before dark. As he went, the\npangs of hunger grew so strong that, unable to withstand them, he jumped\ninto a field to pick a few grapes that tempted him. Woe to him!\n\nNo sooner had he reached the grapevine than--crack! went his legs.\n\nThe poor Marionette was caught in a trap set there by a Farmer for some\nWeasels which came every night to steal his chickens.",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Weasels' plan to steal chickens"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+CHAPTER 22
+
+Pinocchio discovers the thieves and, as a reward for faithfulness, he
+regains his liberty.
+
+Even though a boy may be very unhappy, he very seldom loses sleep over
+his worries. The Marionette, being no exception to this rule, slept on
+peacefully for a few hours till well along toward midnight, when he
+was awakened by strange whisperings and stealthy sounds coming from the
+yard. He stuck his nose out of the doghouse and saw four slender, hairy
+animals. They were Weasels, small animals very fond of both eggs and
+chickens. One of them left her companions and, going to the door of the
+doghouse, said in a sweet voice:
+
+“Good evening, Melampo.”
+
+“My name is not Melampo,” answered Pinocchio.
+
+“Who are you, then?”
+
+“I am Pinocchio.”
+
+“What are you doing here?”
+
+“I’m the watchdog.”
+
+“But where is Melampo? Where is the old dog who used to live in this
+house?”
+
+“He died Mastro Cherry.”
+
+“Died? Poor beast! He was so good! Still, judging by your face, I think
+you, too, are a good-natured dog.”
+
+“I beg your pardon, I am not a dog!”
+
+“What are you, then?”
+
+“I am a Marionette.”
+
+“Are you taking the place of the watchdog?”
+
+“I’m sorry to say that I am. I’m being punished.”
+
+“Well, I shall make the same terms with you that we had with the dead
+Melampo. I am sure you will be glad to hear them.”
+
+“And what are the terms?”
+
+“This is our plan: We’ll come once in a while, as in the past, to pay
+a visit to this henhouse, and we’ll take away eight chickens. Of these,
+seven are for us, and one for you, provided, of course, that you will
+make believe you are sleeping and will not bark for the Farmer.”
+
+“Did Melampo really do that?” asked Pinocchio.
+
+“Indeed he did, and because of that we were the best of friends. Sleep
+away peacefully, and remember that before we go we shall leave you a
+nice fat chicken all ready for your breakfast in the morning. Is that
+understood?”
+
+“Even too well,” answered Pinocchio. And shaking his head in a
+threatening manner, he seemed to say, “We’ll talk this over in a few
+minutes, my friends.”
+
+As soon as the four Weasels had talked things over, they went straight
+to the chicken coop which stood close to the doghouse. Digging busily
+with teeth and claws, they opened the little door and slipped in. But
+they were no sooner in than they heard the door close with a sharp bang.
+
+The one who had done the trick was Pinocchio, who, not satisfied with
+that, dragged a heavy stone in front of it. That done, he started to
+bark. And he barked as if he were a real watchdog: “Bow, wow, wow! Bow,
+wow!”
+
+The Farmer heard the loud barks and jumped out of bed. Taking his gun,
+he leaped to the window and shouted: “What’s the matter?”
+
+“The thieves are here,” answered Pinocchio.
+
+“Where are they?”
+
+“In the chicken coop.”
+
+“I’ll come down in a second.”
+
+And, in fact, he was down in the yard in a twinkling and running toward
+the chicken coop.
+
+He opened the door, pulled out the Weasels one by one, and, after tying
+them in a bag, said to them in a happy voice: “You’re in my hands at
+last! I could punish you now, but I’ll wait! In the morning you may come
+with me to the inn and there you’ll make a fine dinner for some hungry
+mortal. It is really too great an honor for you, one you do not deserve;
+but, as you see, I am really a very kind and generous man and I am going
+to do this for you!”
+
+Then he went up to Pinocchio and began to pet and caress him.
+
+“How did you ever find them out so quickly? And to think that Melampo,
+my faithful Melampo, never saw them in all these years!”
+
+The Marionette could have told, then and there, all he knew about the
+shameful contract between the dog and the Weasels, but thinking of
+the dead dog, he said to himself: “Melampo is dead. What is the use of
+accusing him? The dead are gone and they cannot defend themselves. The
+best thing to do is to leave them in peace!”
+
+“Were you awake or asleep when they came?” continued the Farmer.
+
+“I was asleep,” answered Pinocchio, “but they awakened me with their
+whisperings. One of them even came to the door of the doghouse and said
+to me, ‘If you promise not to bark, we will make you a present of one
+of the chickens for your breakfast.’ Did you hear that? They had the
+audacity to make such a proposition as that to me! For you must know
+that, though I am a very wicked Marionette full of faults, still I never
+have been, nor ever shall be, bribed.”
+
+“Fine boy!” cried the Farmer, slapping him on the shoulder in a friendly
+way. “You ought to be proud of yourself. And to show you what I think of
+you, you are free from this instant!”
+
+And he slipped the dog collar from his neck.

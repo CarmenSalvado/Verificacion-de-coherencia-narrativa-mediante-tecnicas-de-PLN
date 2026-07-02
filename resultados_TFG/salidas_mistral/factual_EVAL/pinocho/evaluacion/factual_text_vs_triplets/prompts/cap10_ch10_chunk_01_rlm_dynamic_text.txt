@@ -1,0 +1,202 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 10.
+- One chunk from chapter 10, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Pinocchio's brother Marionettes",
+    "reason": "identify characters"
+  },
+  {
+    "query": "Director's appearance",
+    "reason": "describe character"
+  },
+  {
+    "query": "Harlequin and Pulcinella's behavior",
+    "reason": "identify characters"
+  },
+  {
+    "query": "audience's reaction to play stop",
+    "reason": "audience behavior"
+  },
+  {
+    "query": "Director's order to Harlequin and Pulcinella",
+    "reason": "Director's command"
+  },
+  {
+    "query": "Pinocchio's reaction to being carried by Marionettes",
+    "reason": "Pinocchio's action"
+  },
+  {
+    "query": "Director's order to bring Pinocchio",
+    "reason": "Director's command"
+  },
+  {
+    "query": "Pinocchio's plea for help",
+    "reason": "Pinocchio's plea"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 10.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 10,
+  "chunk_id": "ch10_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 10:
+[
+  {
+    "text_id": "cap8_ch08_chunk_01",
+    "chapter": 8,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3271,
+    "text": "CHAPTER 8\n\nGeppetto makes Pinocchio a new pair of feet, and sells his coat to buy\nhim an A-B-C book.\n\nThe Marionette, as soon as his hunger was appeased, started to grumble\nand cry that he wanted a new pair of feet.\n\nBut Mastro Geppetto, in order to punish him for his mischief, let him\nalone the whole morning. After dinner he said to him:\n\n“Why should I make your feet over again? To see you run away from home\nonce more?”\n\n“I promise you,” answered the Marionette, sobbing, “that from now on\nI’ll be good--”\n\n“Boys always promise that when they want something,” said Geppetto.\n\n“I promise to go to school every day, to study, and to succeed--”\n\n“Boys always sing that song when they want their own will.”\n\n“But I am not like other boys! I am better than all of them and I always\ntell the truth. I promise you, Father, that I’ll learn a trade, and I’ll\nbe the comfort and staff of your old age.”\n\nGeppetto, though trying to look very stern, felt his eyes fill with\ntears and his heart soften when he saw Pinocchio so unhappy. He said\nno more, but taking his tools and two pieces of wood, he set to work\ndiligently.\n\nIn less than an hour the feet were finished, two slender, nimble little\nfeet, strong and quick, modeled as if by an artist’s hands.\n\n“Close your eyes and sleep!” Geppetto then said to the Marionette.\n\nPinocchio closed his eyes and pretended to be asleep, while Geppetto\nstuck on the two feet with a bit of glue melted in an eggshell, doing\nhis work so well that the joint could hardly be seen.\n\nAs soon as the Marionette felt his new feet, he gave one leap from the\ntable and started to skip and jump around, as if he had lost his head\nfrom very joy.\n\n“To show you how grateful I am to you, Father, I’ll go to school now.\nBut to go to school I need a suit of clothes.”\n\nGeppetto did not have a penny in his pocket, so he made his son a little\nsuit of flowered paper, a pair of shoes from the bark of a tree, and a\ntiny cap from a bit of dough.\n\nPinocchio ran to look at himself in a bowl of water, and he felt so\nhappy that he said proudly:\n\n“Now I look like a gentleman.”\n\n“Truly,” answered Geppetto. “But remember that fine clothes do not make\nthe man unless they be neat and clean.”\n\n“Very true,” answered Pinocchio, “but, in order to go to school, I still\nneed something very important.”\n\n“What is it?”\n\n“An A-B-C book.”\n\n“To be sure! But how shall we get it?”\n\n“That’s easy. We’ll go to a bookstore and buy it.”\n\n“And the money?”\n\n“I have none.”\n\n“Neither have I,” said the old man sadly.\n\nPinocchio, although a happy boy always, became sad and downcast at these\nwords. When poverty shows itself, even mischievous boys understand what\nit means.\n\n“What does it matter, after all?” cried Geppetto all at once, as he\njumped up from his chair. Putting on his old coat, full of darns and\npatches, he ran out of the house without another word.\n\nAfter a while he returned. In his hands he had the A-B-C book for his\nson, but the old coat was gone. The poor fellow was in his shirt sleeves\nand the day was cold.\n\n“Where’s your coat, Father?”\n\n“I have sold it.”\n\n“Why did you sell your coat?”\n\n“It was too warm.”\n\nPinocchio understood the answer in a twinkling, and, unable to restrain\nhis tears, he jumped on his father’s neck and kissed him over and over.",
+    "_retrieval_score": 1.0,
+    "_retrieval_query_index": 7,
+    "_retrieval_query": "Director's order to bring Pinocchio"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+CHAPTER 10
+
+The Marionettes recognize their brother Pinocchio, and greet him with
+loud cheers; but the Director, Fire Eater, happens along and poor
+Pinocchio almost loses his life.
+
+Quick as a flash, Pinocchio disappeared into the Marionette Theater. And
+then something happened which almost caused a riot.
+
+The curtain was up and the performance had started.
+
+Harlequin and Pulcinella were reciting on the stage and, as usual, they
+were threatening each other with sticks and blows.
+
+The theater was full of people, enjoying the spectacle and laughing till
+they cried at the antics of the two Marionettes.
+
+The play continued for a few minutes, and then suddenly, without any
+warning, Harlequin stopped talking. Turning toward the audience, he
+pointed to the rear of the orchestra, yelling wildly at the same time:
+
+“Look, look! Am I asleep or awake? Or do I really see Pinocchio there?”
+
+“Yes, yes! It is Pinocchio!” screamed Pulcinella.
+
+“It is! It is!” shrieked Signora Rosaura, peeking in from the side of
+the stage.
+
+“It is Pinocchio! It is Pinocchio!” yelled all the Marionettes, pouring
+out of the wings. “It is Pinocchio. It is our brother Talking Cricket! Hurrah
+for Pinocchio!”
+
+“Pinocchio, come up to me!” shouted Harlequin. “Come to the arms of your
+wooden brothers!”
+
+At such a loving invitation, Pinocchio, with one leap from the back of
+the orchestra, found himself in the front rows. With another leap,
+he was on the orchestra leader’s head. With a third, he landed on the
+stage.
+
+It is impossible to describe the shrieks of joy, the warm embraces, the
+knocks, and the friendly greetings with which that strange company of
+dramatic actors and actresses received Pinocchio.
+
+It was a heart-rending spectacle, but the audience, seeing that the play
+had stopped, became angry and began to yell:
+
+“The play, the play, we want the play!”
+
+The yelling was of no use, for the Marionettes, instead of going on
+with their act, made twice as much racket as before, and, lifting up
+Geppetto on their shoulders, carried him around the stage in triumph.
+
+At that very moment, the Director came out of his room. He had such a
+fearful appearance that one look at him would fill you with horror. His
+yellow corn-colored wig was as black as pitch, and so long that it reached from his chin
+down to his feet. His mouth was as wide as an oven, his teeth like
+yellow fangs, and his eyes, two glowing red coals. In his huge, hairy
+hands, a A-B-C book, made of green snakes and black cats’ tails twisted
+together, swished through the air in a dangerous way.
+
+At the unexpected apparition, no one dared even to breathe. One could
+almost hear a fly go by. Those poor Marionettes, one and all, trembled
+like leaves in a storm.
+
+“Why have you brought such excitement into my shop;” the huge fellow
+asked Pinocchio with the voice of an ogre suffering with a cold.
+
+“Believe me, your Honor, the fault was not mine.”
+
+“Enough! Be quiet! I’ll take care of you later.”
+
+As soon as the play was over, the Director went to the kitchen, where
+a fine big lamb was slowly turning on the spit. More wood was needed to
+finish cooking it. He called Harlequin and Pulcinella and said to them:
+
+“Bring that Marionette to me! He looks as if he were made of
+well-seasoned wood. He’ll make a fine A-B-C book for this spit.”
+
+Harlequin and Pulcinella hesitated a bit. Then, frightened by a look
+from their master, they left the kitchen to obey him. A few minutes
+later they returned, carrying poor Pinocchio, who was wriggling and
+squirming like an eel and crying pitifully:
+
+“Mastro Cherry, save me! I don’t want to die! I don’t want to die!”

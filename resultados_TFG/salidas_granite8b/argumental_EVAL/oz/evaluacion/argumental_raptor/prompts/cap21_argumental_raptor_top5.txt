@@ -1,0 +1,258 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 21.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 21,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: oz_hasta_cap20:L1:119
+kind: summary
+layer: 1
+node_index: 119
+similarity: 0.6605531764907655
+text: Dorothy, the Scarecrow, Toto, and the Tin Woodman enter a dense forest and eventually find themselves in darkness. They stumble along until the Scarecrow spots a log cabin, where they decide to rest for the night. The next morning, they construct a raft to cross a river, with the Tin Woodman gathering fruit along the way. They successfully cross and continue their journey, now in a beautiful, green landscape, which they identify as the Land of Oz. They encounter emerald-green houses and people, and after a day of travel, Dorothy suggests stopping at a nearby farmhouse for the night. Upon knocking, they are met with suspicion due to the Cowardly Lion's presence. Dorothy convinces the homeowner to let them stay, and they enjoy a meal. The group continues their journey, aiming for the Emerald City, but they become lost in a vast field of yellow flowers. Despite their determination, they wander aimlessly for days, their spirits waning. Eventually,
+
+[SUMMARY 2]
+node_id: oz_hasta_cap20:L1:115
+kind: summary
+layer: 1
+node_index: 115
+similarity: 0.659205738163694
+text: Dorothy, the Tin Woodman, the Cowardly Lion, and the Scarecrow are traveling towards the Emerald City. They encounter a wide, deep ditch blocking their path. The Lion suggests jumping over it, and carries the others one by one on his back. Dorothy falls asleep among poppies, which cause the Lion and Toto to also succumb to their powerful scent. The Scarecrow and Tin Woodman carry Dorothy and Toto through the poppy field. The Lion manages to escape the poppies' influence and returns to help, but he too falls asleep. The Scarecrow and Tin Woodman continue, guided by a river, and find the Lion and Dorothy sleeping among poppies. They manage to revive them and continue their journey. Upon reaching a field of black bees, the Wicked Witch's creation, the Tin Woodman is stung but remains unharmed due to his tin construction. The bees die after breaking their stings against his tin body
+
+[SUMMARY 3]
+node_id: oz_hasta_cap20:L2:123
+kind: summary
+layer: 2
+node_index: 123
+similarity: 0.6453370343632959
+text: Dorothy, the Scarecrow, Tin Woodman, and the Cowardly Lion embark on a journey to the Emerald City in L. Frank Baum's "The Wonderful Wizard of Oz." Along the way, they face various obstacles, including a wide ditch that the Lion helps them cross by carrying each on his back. Dorothy falls asleep amidst poppies, causing the Lion and Toto to also succumb to their influence. The Scarecrow and Tin Woodman manage to revive them and continue the journey. They encounter a field of black bees, a creation of the Wicked Witch, which sting the Tin Woodman but have no effect due to his tin body. Later, they meet the Great Oz, who is revealed to be a regular man operating illusions. Oz admits to his deception, explaining that he cannot grant their wishes: the Tin Woodman cannot receive a heart, the Lion cannot gain courage, and the Scarecrow cannot acquire brains. Despite this,
+
+[SUMMARY 4]
+node_id: oz_hasta_cap20:L1:120
+kind: summary
+layer: 1
+node_index: 120
+similarity: 0.6191086714201435
+text: In this narrative fragment from L. Frank Baum's "The Wonderful Wizard of Oz," Dorothy, the Scarecrow, the Tin Woodman, and the Cowardly Lion are on a journey to the Emerald City. After Dorothy falls asleep in a poppy field due to the flowers' poisonous fragrance, the Scarecrow and Tin Woodman carry her to a safe spot by the river. They encounter a yellow Wildcat chasing a field mouse, and the Tin Woodman kills the Wildcat to save the mouse. The mouse, who is actually the Queen of the Field Mice, thanks the Woodman and pledges her mice to serve him. To save the unconscious Lion from the poppy field's deadly scent, the Queen of the Mice rallies her subjects and provides them with long pieces of string. The Woodman constructs a truck, and the mice harness themselves to it using the strings. Dorothy wakes up to find the mice and her friends surrounding her
+
+[SUMMARY 5]
+node_id: oz_hasta_cap20:L1:121
+kind: summary
+layer: 1
+node_index: 121
+similarity: 0.591937286464995
+text: Dorothy, accompanied by the Scarecrow, Tin Woodman, and the Cowardly Lion, travels through the Land of Oz. They encounter dismal and lonely landscapes, with fewer houses and fruit trees as they venture further. Near a brook, Dorothy shares her bread with the Scarecrow, who explains he doesn't eat due to his stuffed straw body. Dorothy recounts her journey from the gray, dreary Kansas to this vibrant land, emphasizing the importance of home. The Scarecrow, with his newly discovered voice, listens and expresses his lack of life experiences, revealing he was only created the day before yesterday. He shares his creation story, detailing how the farmer made him and placed him in a cornfield to scare crows. Initially, he felt important as birds avoided him, but an old crow revealed that brains, not mere appearance, determine one's worth. Inspired, the Scarecrow hopes to acquire brains from the Great Oz in
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter XX
+The Dainty China Country
+
+
+While the Woodman was making a ladder from wood which he found in the
+forest Dorothy lay down and slept, for she was tired by the long walk.
+The Lion also curled himself up to sleep and Toto lay beside him.
+
+The Scarecrow watched the Woodman while he worked, and said to him:
+
+“I cannot think why this wall is here, nor what it is made of.”
+
+“Rest your brains and do not worry about the wall,” replied the
+Woodman. “When we have climbed over it, we shall know what is on the
+other side.”
+
+After a time the ladder was finished. It looked clumsy, but the Tin
+Woodman was sure it was strong and would answer their purpose. The
+Scarecrow waked Dorothy and the Lion and Toto, and told them that the
+ladder was ready. The Scarecrow climbed up the ladder first, but he was
+so awkward that Dorothy had to follow close behind and keep him from
+falling off. When he got his head over the top of the wall the
+Scarecrow said, “Oh, my!”
+
+“Go on,” exclaimed Dorothy.
+
+So the Scarecrow climbed farther up and sat down on the top of the
+wall, and Dorothy put her head over and cried, “Oh, my!” just as the
+Scarecrow had done.
+
+Then Toto came up, and immediately began to bark, but Dorothy made him
+be still.
+
+The Lion climbed the ladder next, and the Tin Woodman came last; but
+both of them cried, “Oh, my!” as soon as they looked over the wall.
+When they were all sitting in a row on the top of the wall, they looked
+down and saw a strange sight.
+
+Before them was a great stretch of country having a floor as smooth and
+shining and white as the bottom of a big platter. Scattered around were
+many houses made entirely of china and painted in the brightest colors.
+These houses were quite small, the biggest of them reaching only as
+high as Dorothy’s waist. There were also pretty little barns, with
+china fences around them; and many cows and sheep and horses and pigs
+and chickens, all made of china, were standing about in groups.
+
+But the strangest of all were the people who lived in this queer
+country. There were milkmaids and shepherdesses, with brightly colored
+bodices and golden spots all over their gowns; and princesses with most
+gorgeous frocks of silver and gold and purple; and shepherds dressed in
+knee breeches with pink and yellow and blue stripes down them, and
+golden buckles on their shoes; and princes with jeweled crowns upon
+their heads, wearing ermine robes and satin doublets; and funny clowns
+in ruffled gowns, with round red spots upon their cheeks and tall,
+pointed caps. And, strangest of all, these people were all made of
+china, even to their clothes, and were so small that the tallest of
+them was no higher than Dorothy’s knee.
+
+No one did so much as look at the travelers at first, except one little
+purple china dog with an extra-large head, which came to the wall and
+barked at them in a tiny voice, afterwards running away again.
+
+“How shall we get down?” asked Dorothy.
+
+They found the ladder so heavy they could not pull it up, so the
+Scarecrow fell off the wall and the others jumped down upon him so that
+the hard floor would not hurt their feet. Of course they took pains not
+to light on his head and get the pins in their feet. When all were
+safely down they picked up the Scarecrow, whose body was quite
+flattened out, and patted his straw into shape again.
+
+“We must cross this strange place in order to get to the other side,”
+said Dorothy, “for it would be unwise for us to go any other way except
+due South.”
+
+They began walking through the country of the china people, and the
+first thing they came to was a china milkmaid milking a china cow. As
+they drew near, the cow suddenly gave a kick and kicked over the stool,
+the pail, and even the milkmaid herself, and all fell on the china
+ground with a great clatter.
+
+Dorothy was shocked to see that the cow had broken her leg off, and
+that the pail was lying in several small pieces, while the poor
+milkmaid had a nick in her left elbow.
+
+“There!” cried the milkmaid angrily. “See what you have done! My cow
+has broken her leg, and I must take her to the mender’s shop and have
+it glued on again. What do you mean by coming here and frightening my
+cow?”
+
+“I’m very sorry,” returned Dorothy. “Please forgive us.”
+
+But the pretty milkmaid was much too vexed to make any answer. She
+picked up the leg sulkily and led her cow away, the poor animal limping
+on three legs. As she left them the milkmaid cast many reproachful
+glances over her shoulder at the clumsy strangers, holding her nicked
+elbow close to her side.
+
+Dorothy was quite grieved at this mishap.
+
+“We must be very careful here,” said the kind-hearted Woodman, “or we
+may hurt these pretty little people so they will never get over it.”
+
+A little farther on Dorothy met a most beautifully dressed young
+Princess, who stopped short as she saw the strangers and started to run
+away.
+
+Dorothy wanted to see more of the Princess, so she ran after her. But
+the china girl cried out:
+
+“Don’t chase me! Don’t chase me!”
+
+She had such a frightened little voice that Dorothy stopped and said,
+“Why not?”
+
+“Because,” answered the Princess, also stopping, a safe distance away,
+“if I run I may fall down and break myself.”
+
+“But could you not be mended?” asked the girl.
+
+“Oh, yes; but one is never so pretty after being mended, you know,”
+replied the Princess.
+
+“I suppose not,” said Dorothy.
+
+“Now there is Mr. Joker, one of our clowns,” continued the china lady,
+“who is always trying to stand upon his head. He has broken himself so
+often that he is mended in a hundred places, and doesn’t look at all
+pretty. Here he comes now, so you can see for yourself.”
+
+Indeed, a jolly little clown came walking toward them, and Dorothy
+could see that in spite of his pretty clothes of red and yellow and
+green he was completely covered with cracks, running every which way
+and showing plainly that he had been mended in many places.
+
+The Clown put his hands in his pockets, and after puffing out his
+cheeks and nodding his head at them saucily, he said:
+
+    “My lady fair,
+   Why do you stare
+At poor old Mr. Joker?
+    You’re quite as stiff
+    And prim as if
+You’d eaten up a poker!”
+
+
+“Be quiet, sir!” said the Princess. “Can’t you see these are strangers,
+and should be treated with respect?”
+
+“Well, that’s respect, I expect,” declared the Clown, and immediately
+stood upon his head.
+
+“Don’t mind Mr. Joker,” said the Princess to Dorothy. “He is
+considerably cracked in his head, and that makes him foolish.”
+
+“Oh, I don’t mind him a bit,” said Dorothy. “But you are so beautiful,”
+she continued, “that I am sure I could love you dearly. Won’t you let
+me carry you back to Kansas, and stand you on Aunt Em’s mantel? I could
+carry you in my basket.”
+
+“That would make me very unhappy,” answered the china Princess. “You
+see, here in our country we live contentedly, and can talk and move
+around as we please. But whenever any of us are taken away our joints
+at once stiffen, and we can only stand straight and look pretty. Of
+course that is all that is expected of us when we are on mantels and
+cabinets and drawing-room tables, but our lives are much pleasanter
+here in our own country.”
+
+“I would not make you unhappy for all the world!” exclaimed Dorothy.
+“So I’ll just say good-bye.”
+
+“Good-bye,” replied the Princess.
+
+They walked carefully through the china country. The little animals and
+all the people scampered out of their way, fearing the strangers would
+break them, and after an hour or so the travelers reached the other
+side of the country and came to another china wall.
+
+It was not so high as the first, however, and by standing upon the
+Lion’s back they all managed to scramble to the top. Then the Lion
+gathered his legs under him and jumped on the wall; but just as he
+jumped, he upset a china church with his tail and smashed it all to
+pieces.
+
+“That was too bad,” said Dorothy, “but really I think we were lucky in
+not doing these little people more harm than breaking a cow’s leg and a
+church. They are all so brittle!”
+
+“They are, indeed,” said the Scarecrow, “and I am thankful I am made of
+straw and cannot be easily damaged. There are worse things in the world
+than being a Scarecrow.”

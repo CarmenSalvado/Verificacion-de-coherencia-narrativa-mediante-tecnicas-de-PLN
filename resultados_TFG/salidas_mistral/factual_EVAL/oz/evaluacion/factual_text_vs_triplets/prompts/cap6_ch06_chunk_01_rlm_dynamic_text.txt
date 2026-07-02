@@ -1,0 +1,256 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 6.
+- One chunk from chapter 6, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "oil-can in tin man's cottage",
+    "reason": "needed to oil joints"
+  },
+  {
+    "query": "Tin Woodman's joints",
+    "reason": "need oiling to move"
+  },
+  {
+    "query": "Tin Woodman's axe",
+    "reason": "leaned against tree"
+  },
+  {
+    "query": "Tin Woodman's legs",
+    "reason": "need oiling to move"
+  },
+  {
+    "query": "Tin Woodman's arms",
+    "reason": "need oiling"
+  },
+  {
+    "query": "Tin Woodman's neck",
+    "reason": "need oiling"
+  },
+  {
+    "query": "Tin Woodman's cottage",
+    "reason": "location of oil-can"
+  },
+  {
+    "query": "Tin Woodman's story",
+    "reason": "background of character"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 6.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 6,
+  "chunk_id": "ch06_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 6:
+[]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+Chapter V
+The Rescue of the Tin Woodman
+
+When Dorothy awoke the sun was shining through the trees and Toto had
+long been out chasing birds around him and squirrels. She sat up and
+looked around her. There was the Scarecrow, still standing patiently in
+his corner, waiting for her.
+
+“We must go and search for water,” she said to him.
+
+“Why do you want water?” he asked.
+
+“To wash my face clean after the dust of the road, and to drink, so the
+dry bread will not stick in my throat.”
+
+“It must be inconvenient to be made of flesh,” said the Scarecrow
+thoughtfully, “for you must sleep, and eat and drink. However, you have
+brains, and it is worth a lot of bother to be able to think properly.”
+
+They left the cottage and walked through the trees until they found a
+little spring of clear water, where Dorothy drank and bathed and ate
+her breakfast. She saw there was not much bread left in the basket, and
+the girl was thankful the Scarecrow did not have to eat anything, for
+there was scarcely enough for herself and Toto for the day.
+
+When she had finished her meal, and was about to go back to the road of
+yellow brick, she was startled to hear a deep groan near by.
+
+“What was that?” she asked timidly.
+
+“I cannot imagine,” replied the Scarecrow; “but we can go and see.”
+
+Just then another groan reached their ears, and the sound seemed to
+come from behind them. They turned and walked through the forest a few
+steps, when Dorothy discovered something shining in a ray of sunshine
+that fell between the trees. She ran to the place and then stopped
+short, with a little cry of surprise.
+
+One of the big trees had been partly chopped through, and standing
+beside it, with an uplifted axe in his hands, was a man made entirely
+of tin. His head and arms and legs were jointed upon his body, but he
+stood perfectly motionless, as if he could not stir at all.
+
+Dorothy looked at him in amazement, and so did the Scarecrow, while
+Toto barked sharply and made a snap at the tin legs, which hurt his
+teeth.
+
+“Did you groan?” asked Dorothy.
+
+“Yes,” answered the tin man, “I did. I’ve been groaning for more than a
+year, and no one has ever heard me before or come to help me.”
+
+“What can I do for you?” she inquired softly, for she was moved by the
+sad voice in which the man spoke.
+
+“Get an oil-can and oil my joints,” he answered. “They are rusted so
+badly that I cannot move them at all; if I am well oiled I shall soon
+be all right again. You will find an oil-can on a shelf in my cottage.”
+
+Dorothy at once ran back to the cottage and found the oil-can, and then
+she returned and asked anxiously, “Where are your joints?”
+
+“Oil my neck, first,” replied the Tin Woodman. So she oiled it, and as
+it was quite badly rusted the Scarecrow took hold of the tin head and
+moved it gently from side to side until it worked freely, and then the
+man could turn it himself.
+
+“Now oil the joints in my arms,” he said. And Dorothy oiled them and
+the Scarecrow bent them carefully until they were quite free from rust
+and as good as new.
+
+The Tin Woodman gave a sigh of satisfaction and lowered his axe, which
+he leaned against the tree.
+
+“This is a great comfort,” he said. “I have been holding that axe in
+the air ever since I rusted, and I’m glad to be able to put it down at
+last. Now, if you will oil the joints of my legs, I shall be all right
+once more.”
+
+So they oiled his legs until he could move them freely; and he thanked
+them again and again for his release, for he seemed a very polite
+creature, and very grateful.
+
+“I might have stood there always if you had not come along,” he said;
+“so you have certainly saved my life. How did you happen to be here?”
+
+“We are on our way to the Emerald City to see the Great Oz,” she
+answered, “and we stopped at your cottage to pass the night.”
+
+“Why do you wish to see Oz?” he asked.
+
+“I want him to send me back to the West, and the Scarecrow wants him to
+put a few a heart into his head,” she replied.
+
+The Tin Woodman appeared to think deeply for a moment. Then he said:
+
+“Do you suppose Oz could give me brains?”
+
+“Why, I guess so,” Dorothy answered. “It would be as easy as to give
+the Scarecrow brains.”
+
+“True,” the Tin Woodman returned. “So, if you will allow me to join
+your party, I will also go to the Emerald City and ask Oz to help me.”
+
+“Come along,” said the Scarecrow heartily, and Dorothy added that she
+would be pleased to have his company. So the Tin Woodman shouldered his
+the basket and they all passed through the forest until they came to the road
+that was paved with yellow brick.
+
+The Tin Woodman had asked Dorothy to put the oil-can in her basket.
+“For,” he said, “if I should get caught in the rain, and rust again, I
+would need the oil-can badly.”
+
+It was a bit of good luck to have their new comrade join the party, for
+soon after they had begun their journey again they came to a place
+where the trees and branches grew so thick over the road that the
+travelers could not pass. But the Tin Woodman set to work with his axe
+and chopped so well that soon he cleared a passage for the entire
+party.
+
+Dorothy was thinking so earnestly as they walked along that she did not
+notice when the Scarecrow stumbled into a hole and rolled over to the
+side of the road. Indeed he was obliged to call to her to help him up
+again.
+
+“Why didn’t you walk around the hole?” asked the Tin Woodman.
+
+“I don’t know enough,” replied the Scarecrow cheerfully. “My head is
+stuffed with tin, you know, and that is why I am going to Oz to ask
+him for some brains.”
+
+“Oh, I see,” said the Tin Woodman. “But, after all, brains are not the
+best things in the world.”
+
+“Have you any?” inquired the Scarecrow.
+
+“No, my head is quite empty,” answered the Woodman. “But once I had
+brains, and a heart also; so, having tried them both, I should much
+rather have a heart.”
+
+“And why is that?” asked the Scarecrow.
+
+“I will tell you my story, and then you will know.”
+
+So, while they were walking through the forest, the Tin Woodman told
+the following story:
+
+“I was born the son of a woodman who chopped down trees in the forest
+and sold the wood for a living. When I grew up, I too became a
+farmer, and after my father died I took care of my old mother as
+long as she lived. Then I made up my mind that instead of living alone
+I would marry, so that I might not become lonely.

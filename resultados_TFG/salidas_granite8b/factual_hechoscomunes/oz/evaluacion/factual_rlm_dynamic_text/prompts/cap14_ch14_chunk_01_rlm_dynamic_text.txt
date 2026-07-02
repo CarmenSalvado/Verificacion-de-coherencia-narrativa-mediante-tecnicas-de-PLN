@@ -1,0 +1,308 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 14.
+- One chunk from chapter 14, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "rescue of Tin Woodman by Winkies",
+    "reason": "Describes Winkies' role in mending the Tin Woodman."
+  },
+  {
+    "query": "Tin Woodman's mending process",
+    "reason": "Details the steps taken by Winkie tinsmiths to repair the Tin Woodman."
+  },
+  {
+    "query": "Woodman's emotional response to being rescued",
+    "reason": "Describes the Tin Woodman's reaction upon being restored."
+  },
+  {
+    "query": "Winkies' fondness for Tin Woodman",
+    "reason": "Highlights Winkies' desire for the Woodman to stay and rule them."
+  },
+  {
+    "query": "Gifts given to travelers by Winkies",
+    "reason": "Lists the items presented to Dorothy, Scarecrow, Toto, and Lion."
+  },
+  {
+    "query": "Dorothy's discovery of Golden Cap",
+    "reason": "Details Dorothy finding and deciding to wear the Golden Cap."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 14.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 14,
+  "chunk_id": "ch14_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 14:
+[
+  {
+    "text_id": "cap6_ch06_chunk_01",
+    "chapter": 6,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6309,
+    "text": "Chapter V\nThe Rescue of the Tin Woodman\n\nWhen Dorothy awoke the sun was shining through the trees and Toto had\nlong been out chasing birds around him and squirrels. She sat up and\nlooked around her. There was the Scarecrow, still standing patiently in\nhis corner, waiting for her.\n\n“We must go and search for water,” she said to him.\n\n“Why do you want water?” he asked.\n\n“To wash my face clean after the dust of the road, and to drink, so the\ndry bread will not stick in my throat.”\n\n“It must be inconvenient to be made of flesh,” said the Scarecrow\nthoughtfully, “for you must sleep, and eat and drink. However, you have\nbrains, and it is worth a lot of bother to be able to think properly.”\n\nThey left the cottage and walked through the trees until they found a\nlittle spring of clear water, where Dorothy drank and bathed and ate\nher breakfast. She saw there was not much bread left in the basket, and\nthe girl was thankful the Scarecrow did not have to eat anything, for\nthere was scarcely enough for herself and Toto for the day.\n\nWhen she had finished her meal, and was about to go back to the road of\nyellow brick, she was startled to hear a deep groan near by.\n\n“What was that?” she asked timidly.\n\n“I cannot imagine,” replied the Scarecrow; “but we can go and see.”\n\nJust then another groan reached their ears, and the sound seemed to\ncome from behind them. They turned and walked through the forest a few\nsteps, when Dorothy discovered something shining in a ray of sunshine\nthat fell between the trees. She ran to the place and then stopped\nshort, with a little cry of surprise.\n\nOne of the big trees had been partly chopped through, and standing\nbeside it, with an uplifted axe in his hands, was a man made entirely\nof tin. His head and arms and legs were jointed upon his body, but he\nstood perfectly motionless, as if he could not stir at all.\n\nDorothy looked at him in amazement, and so did the Scarecrow, while\nToto barked sharply and made a snap at the tin legs, which hurt his\nteeth.\n\n“Did you groan?” asked Dorothy.\n\n“Yes,” answered the tin man, “I did. I’ve been groaning for more than a\nyear, and no one has ever heard me before or come to help me.”\n\n“What can I do for you?” she inquired softly, for she was moved by the\nsad voice in which the man spoke.\n\n“Get an oil-can and oil my joints,” he answered. “They are rusted so\nbadly that I cannot move them at all; if I am well oiled I shall soon\nbe all right again. You will find an oil-can on a shelf in my cottage.”\n\nDorothy at once ran back to the cottage and found the oil-can, and then\nshe returned and asked anxiously, “Where are your joints?”\n\n“Oil my neck, first,” replied the Tin Woodman. So she oiled it, and as\nit was quite badly rusted the Scarecrow took hold of the tin head and\nmoved it gently from side to side until it worked freely, and then the\nman could turn it himself.\n\n“Now oil the joints in my arms,” he said. And Dorothy oiled them and\nthe Scarecrow bent them carefully until they were quite free from rust\nand as good as new.\n\nThe Tin Woodman gave a sigh of satisfaction and lowered his axe, which\nhe leaned against the tree.\n\n“This is a great comfort,” he said. “I have been holding that axe in\nthe air ever since I rusted, and I’m glad to be able to put it down at\nlast. Now, if you will oil the joints of my legs, I shall be all right\nonce more.”\n\nSo they oiled his legs until he could move them freely; and he thanked\nthem again and again for his release, for he seemed a very polite\ncreature, and very grateful.\n\n“I might have stood there always if you had not come along,” he said;\n“so you have certainly saved my life. How did you happen to be here?”\n\n“We are on our way to the Emerald City to see the Great Oz,” she\nanswered, “and we stopped at your cottage to pass the night.”\n\n“Why do you wish to see Oz?” he asked.\n\n“I want him to send me back to Kansas, and the Scarecrow wants him to\nput a few brains into his head,” she replied.\n\nThe Tin Woodman appeared to think deeply for a moment. Then he said:\n\n“Do you suppose Oz could give me a heart?”\n\n“Why, I guess so,” Dorothy answered. “It would be as easy as to give\nthe Scarecrow brains.”\n\n“True,” the Tin Woodman returned. “So, if you will allow me to join\nyour party, I will also go to the Emerald City and ask Oz to help me.”\n\n“Come along,” said the Scarecrow heartily, and Dorothy added that she\nwould be pleased to have his company. So the Tin Woodman shouldered his\naxe and they all passed through the forest until they came to the road\nthat was paved with yellow brick.\n\nThe Tin Woodman had asked Dorothy to put the oil-can in her basket.\n“For,” he said, “if I should get caught in the rain, and rust again, I\nwould need the oil-can badly.”\n\nIt was a bit of good luck to have their new comrade join the party, for\nsoon after they had begun their journey again they came to a place\nwhere the trees and branches grew so thick over the road that the\ntravelers could not pass. But the Tin Woodman set to work with his axe\nand chopped so well that soon he cleared a passage for the entire\nparty.\n\nDorothy was thinking so earnestly as they walked along that she did not\nnotice when the Scarecrow stumbled into a hole and rolled over to the\nside of the road. Indeed he was obliged to call to her to help him up\nagain.\n\n“Why didn’t you walk around the hole?” asked the Tin Woodman.\n\n“I don’t know enough,” replied the Scarecrow cheerfully. “My head is\nstuffed with straw, you know, and that is why I am going to Oz to ask\nhim for some brains.”\n\n“Oh, I see,” said the Tin Woodman. “But, after all, brains are not the\nbest things in the world.”\n\n“Have you any?” inquired the Scarecrow.\n\n“No, my head is quite empty,” answered the Woodman. “But once I had\nbrains, and a heart also; so, having tried them both, I should much\nrather have a heart.”\n\n“And why is that?” asked the Scarecrow.\n\n“I will tell you my story, and then you will know.”\n\nSo, while they were walking through the forest, the Tin Woodman told\nthe following story:\n\n“I was born the son of a woodman who chopped down trees in the forest\nand sold the wood for a living. When I grew up, I too became a\nwood-chopper, and after my father died I took care of my old mother as\nlong as she lived. Then I made up my mind that instead of living alone\nI would marry, so that I might not become lonely.",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "rescue of Tin Woodman by Winkies"
+  },
+  {
+    "text_id": "cap12_ch12_chunk_03",
+    "chapter": 12,
+    "chunk_index": 3,
+    "chunk_count": 3,
+    "char_start": 13396,
+    "char_end": 18731,
+    "text": "But when the Woodman entered the great Throne Room he saw neither the\nHead nor the Lady, for Oz had taken the shape of a most terrible Beast.\nIt was nearly as big as an elephant, and the green throne seemed hardly\nstrong enough to hold its weight. The Beast had a head like that of a\nrhinoceros, only there were five eyes in its face. There were five long\narms growing out of its body, and it also had five long, slim legs.\nThick, woolly hair covered every part of it, and a more\ndreadful-looking monster could not be imagined. It was fortunate the\nTin Woodman had no heart at that moment, for it would have beat loud\nand fast from terror. But being only tin, the Woodman was not at all\nafraid, although he was much disappointed.\n\n“I am Oz, the Great and Terrible,” spoke the Beast, in a voice that was\none great roar. “Who are you, and why do you seek me?”\n\n“I am a Woodman, and made of tin. Therefore I have no heart, and cannot\nlove. I pray you to give me a heart that I may be as other men are.”\n\n“Why should I do this?” demanded the Beast.\n\n“Because I ask it, and you alone can grant my request,” answered the\nWoodman.\n\nOz gave a low growl at this, but said, gruffly: “If you indeed desire a\nheart, you must earn it.”\n\n“How?” asked the Woodman.\n\n“Help Dorothy to kill the Wicked Witch of the West,” replied the Beast.\n“When the Witch is dead, come to me, and I will then give you the\nbiggest and kindest and most loving heart in all the Land of Oz.”\n\nSo the Tin Woodman was forced to return sorrowfully to his friends and\ntell them of the terrible Beast he had seen. They all wondered greatly\nat the many forms the Great Wizard could take upon himself, and the\nLion said:\n\n“If he is a Beast when I go to see him, I shall roar my loudest, and so\nfrighten him that he will grant all I ask. And if he is the lovely\nLady, I shall pretend to spring upon her, and so compel her to do my\nbidding. And if he is the great Head, he will be at my mercy; for I\nwill roll this head all about the room until he promises to give us\nwhat we desire. So be of good cheer, my friends, for all will yet be\nwell.”\n\nThe next morning the soldier with the green whiskers led the Lion to\nthe great Throne Room and bade him enter the presence of Oz.\n\nThe Lion at once passed through the door, and glancing around saw, to\nhis surprise, that before the throne was a Ball of Fire, so fierce and\nglowing he could scarcely bear to gaze upon it. His first thought was\nthat Oz had by accident caught on fire and was burning up; but when he\ntried to go nearer, the heat was so intense that it singed his\nwhiskers, and he crept back tremblingly to a spot nearer the door.\n\nThen a low, quiet voice came from the Ball of Fire, and these were the\nwords it spoke:\n\n“I am Oz, the Great and Terrible. Who are you, and why do you seek me?”\n\nAnd the Lion answered, “I am a Cowardly Lion, afraid of everything. I\ncame to you to beg that you give me courage, so that in reality I may\nbecome the King of Beasts, as men call me.”\n\n“Why should I give you courage?” demanded Oz.\n\n“Because of all Wizards you are the greatest, and alone have power to\ngrant my request,” answered the Lion.\n\nThe Ball of Fire burned fiercely for a time, and the voice said, “Bring\nme proof that the Wicked Witch is dead, and that moment I will give you\ncourage. But as long as the Witch lives, you must remain a coward.”\n\nThe Lion was angry at this speech, but could say nothing in reply, and\nwhile he stood silently gazing at the Ball of Fire it became so\nfuriously hot that he turned tail and rushed from the room. He was glad\nto find his friends waiting for him, and told them of his terrible\ninterview with the Wizard.\n\n“What shall we do now?” asked Dorothy sadly.\n\n“There is only one thing we can do,” returned the Lion, “and that is to\ngo to the land of the Winkies, seek out the Wicked Witch, and destroy\nher.”\n\n“But suppose we cannot?” said the girl.\n\n“Then I shall never have courage,” declared the Lion.\n\n“And I shall never have brains,” added the Scarecrow.\n\n“And I shall never have a heart,” spoke the Tin Woodman.\n\n“And I shall never see Aunt Em and Uncle Henry,” said Dorothy,\nbeginning to cry.\n\n“Be careful!” cried the green girl. “The tears will fall on your green\nsilk gown and spot it.”\n\nSo Dorothy dried her eyes and said, “I suppose we must try it; but I am\nsure I do not want to kill anybody, even to see Aunt Em again.”\n\n“I will go with you; but I’m too much of a coward to kill the Witch,”\nsaid the Lion.\n\n“I will go too,” declared the Scarecrow; “but I shall not be of much\nhelp to you, I am such a fool.”\n\n“I haven’t the heart to harm even a Witch,” remarked the Tin Woodman;\n“but if you go I certainly shall go with you.”\n\nTherefore it was decided to start upon their journey the next morning,\nand the Woodman sharpened his axe on a green grindstone and had all his\njoints properly oiled. The Scarecrow stuffed himself with fresh straw\nand Dorothy put new paint on his eyes that he might see better. The\ngreen girl, who was very kind to them, filled Dorothy’s basket with\ngood things to eat, and fastened a little bell around Toto’s neck with\na green ribbon.\n\nThey went to bed quite early and slept soundly until daylight, when\nthey were awakened by the crowing of a green cock that lived in the\nback yard of the Palace, and the cackling of a hen that had laid a\ngreen egg.",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "rescue of Tin Woodman by Winkies"
+  },
+  {
+    "text_id": "cap13_ch13_chunk_01",
+    "chapter": 13,
+    "chunk_index": 1,
+    "chunk_count": 3,
+    "char_start": 0,
+    "char_end": 6853,
+    "text": "Chapter XII\nThe Search for the Wicked Witch\n\nThe soldier with the green whiskers led them through the streets of the\nEmerald City until they reached the room where the Guardian of the\nGates lived. This officer unlocked their spectacles to put them back in\nhis great box, and then he politely opened the gate for our friends.\n\n“Which road leads to the Wicked Witch of the West?” asked Dorothy.\n\n“There is no road,” answered the Guardian of the Gates. “No one ever\nwishes to go that way.”\n\n“How, then, are we to find her?” inquired the girl.\n\n“That will be easy,” replied the man, “for when she knows you are in\nthe country of the Winkies she will find you, and make you all her\nslaves.”\n\n“Perhaps not,” said the Scarecrow, “for we mean to destroy her.”\n\n“Oh, that is different,” said the Guardian of the Gates. “No one has\never destroyed her before, so I naturally thought she would make slaves\nof you, as she has of the rest. But take care; for she is wicked and\nfierce, and may not allow you to destroy her. Keep to the West, where\nthe sun sets, and you cannot fail to find her.”\n\nThey thanked him and bade him good-bye, and turned toward the West,\nwalking over fields of soft grass dotted here and there with daisies\nand buttercups. Dorothy still wore the pretty silk dress she had put on\nin the palace, but now, to her surprise, she found it was no longer\ngreen, but pure white. The ribbon around Toto’s neck had also lost its\ngreen color and was as white as Dorothy’s dress.\n\nThe Emerald City was soon left far behind. As they advanced the ground\nbecame rougher and hillier, for there were no farms nor houses in this\ncountry of the West, and the ground was untilled.\n\nIn the afternoon the sun shone hot in their faces, for there were no\ntrees to offer them shade; so that before night Dorothy and Toto and\nthe Lion were tired, and lay down upon the grass and fell asleep, with\nthe Woodman and the Scarecrow keeping watch.\n\nNow the Wicked Witch of the West had but one eye, yet that was as\npowerful as a telescope, and could see everywhere. So, as she sat in\nthe door of her castle, she happened to look around and saw Dorothy\nlying asleep, with her friends all about her. They were a long distance\noff, but the Wicked Witch was angry to find them in her country; so she\nblew upon a silver whistle that hung around her neck.\n\nAt once there came running to her from all directions a pack of great\nwolves. They had long legs and fierce eyes and sharp teeth.\n\n“Go to those people,” said the Witch, “and tear them to pieces.”\n\n“Are you not going to make them your slaves?” asked the leader of the\nwolves.\n\n“No,” she answered, “one is of tin, and one of straw; one is a girl and\nanother a Lion. None of them is fit to work, so you may tear them into\nsmall pieces.”\n\n“Very well,” said the wolf, and he dashed away at full speed, followed\nby the others.\n\nIt was lucky the Scarecrow and the Woodman were wide awake and heard\nthe wolves coming.\n\n“This is my fight,” said the Woodman, “so get behind me and I will meet\nthem as they come.”\n\nHe seized his axe, which he had made very sharp, and as the leader of\nthe wolves came on the Tin Woodman swung his arm and chopped the wolf’s\nhead from its body, so that it immediately died. As soon as he could\nraise his axe another wolf came up, and he also fell under the sharp\nedge of the Tin Woodman’s weapon. There were forty wolves, and forty\ntimes a wolf was killed, so that at last they all lay dead in a heap\nbefore the Woodman.\n\nThen he put down his axe and sat beside the Scarecrow, who said, “It\nwas a good fight, friend.”\n\nThey waited until Dorothy awoke the next morning. The little girl was\nquite frightened when she saw the great pile of shaggy wolves, but the\nTin Woodman told her all. She thanked him for saving them and sat down\nto breakfast, after which they started again upon their journey.\n\nNow this same morning the Wicked Witch came to the door of her castle\nand looked out with her one eye that could see far off. She saw all her\nwolves lying dead, and the strangers still traveling through her\ncountry. This made her angrier than before, and she blew her silver\nwhistle twice.\n\nStraightway a great flock of wild crows came flying toward her, enough\nto darken the sky.\n\nAnd the Wicked Witch said to the King Crow, “Fly at once to the\nstrangers; peck out their eyes and tear them to pieces.”\n\nThe wild crows flew in one great flock toward Dorothy and her\ncompanions. When the little girl saw them coming she was afraid.\n\nBut the Scarecrow said, “This is my battle, so lie down beside me and\nyou will not be harmed.”\n\nSo they all lay upon the ground except the Scarecrow, and he stood up\nand stretched out his arms. And when the crows saw him they were\nfrightened, as these birds always are by scarecrows, and did not dare\nto come any nearer. But the King Crow said:\n\n“It is only a stuffed man. I will peck his eyes out.”\n\nThe King Crow flew at the Scarecrow, who caught it by the head and\ntwisted its neck until it died. And then another crow flew at him, and\nthe Scarecrow twisted its neck also. There were forty crows, and forty\ntimes the Scarecrow twisted a neck, until at last all were lying dead\nbeside him. Then he called to his companions to rise, and again they\nwent upon their journey.\n\nWhen the Wicked Witch looked out again and saw all her crows lying in a\nheap, she got into a terrible rage, and blew three times upon her\nsilver whistle.\n\nForthwith there was heard a great buzzing in the air, and a swarm of\nblack bees came flying toward her.\n\n“Go to the strangers and sting them to death!” commanded the Witch, and\nthe bees turned and flew rapidly until they came to where Dorothy and\nher friends were walking. But the Woodman had seen them coming, and the\nScarecrow had decided what to do.\n\n“Take out my straw and scatter it over the little girl and the dog and\nthe Lion,” he said to the Woodman, “and the bees cannot sting them.”\nThis the Woodman did, and as Dorothy lay close beside the Lion and held\nToto in her arms, the straw covered them entirely.\n\nThe bees came and found no one but the Woodman to sting, so they flew\nat him and broke off all their stings against the tin, without hurting\nthe Woodman at all. And as bees cannot live when their stings are\nbroken that was the end of the black bees, and they lay scattered thick\nabout the Woodman, like little heaps of fine coal.\n\nThen Dorothy and the Lion got up, and the girl helped the Tin Woodman\nput the straw back into the Scarecrow again, until he was as good as\never. So they started upon their journey once more.\n\nThe Wicked Witch was so angry when she saw her black bees in little\nheaps like fine coal that she stamped her foot and tore her hair and\ngnashed her teeth. And then she called a dozen of her slaves, who were\nthe Winkies, and gave them sharp spears, telling them to go to the\nstrangers and destroy them.",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "rescue of Tin Woodman by Winkies"
+  },
+  {
+    "text_id": "cap13_ch13_chunk_02",
+    "chapter": 13,
+    "chunk_index": 2,
+    "chunk_count": 3,
+    "char_start": 6856,
+    "char_end": 13855,
+    "text": "The Winkies were not a brave people, but they had to do as they were\ntold. So they marched away until they came near to Dorothy. Then the\nLion gave a great roar and sprang towards them, and the poor Winkies\nwere so frightened that they ran back as fast as they could.\n\nWhen they returned to the castle the Wicked Witch beat them well with a\nstrap, and sent them back to their work, after which she sat down to\nthink what she should do next. She could not understand how all her\nplans to destroy these strangers had failed; but she was a powerful\nWitch, as well as a wicked one, and she soon made up her mind how to\nact.\n\nThere was, in her cupboard, a Golden Cap, with a circle of diamonds and\nrubies running round it. This Golden Cap had a charm. Whoever owned it\ncould call three times upon the Winged Monkeys, who would obey any\norder they were given. But no person could command these strange\ncreatures more than three times. Twice already the Wicked Witch had\nused the charm of the Cap. Once was when she had made the Winkies her\nslaves, and set herself to rule over their country. The Winged Monkeys\nhad helped her do this. The second time was when she had fought against\nthe Great Oz himself, and driven him out of the land of the West. The\nWinged Monkeys had also helped her in doing this. Only once more could\nshe use this Golden Cap, for which reason she did not like to do so\nuntil all her other powers were exhausted. But now that her fierce\nwolves and her wild crows and her stinging bees were gone, and her\nslaves had been scared away by the Cowardly Lion, she saw there was\nonly one way left to destroy Dorothy and her friends.\n\nSo the Wicked Witch took the Golden Cap from her cupboard and placed it\nupon her head. Then she stood upon her left foot and said, slowly:\n\n“Ep-pe, pep-pe, kak-ke!”\n\nNext she stood upon her right foot and said:\n\n“Hil-lo, hol-lo, hel-lo!”\n\nAfter this she stood upon both feet and cried in a loud voice:\n\n“Ziz-zy, zuz-zy, zik!”\n\nNow the charm began to work. The sky was darkened, and a low rumbling\nsound was heard in the air. There was a rushing of many wings, a great\nchattering and laughing, and the sun came out of the dark sky to show\nthe Wicked Witch surrounded by a crowd of monkeys, each with a pair of\nimmense and powerful wings on his shoulders.\n\nOne, much bigger than the others, seemed to be their leader. He flew\nclose to the Witch and said, “You have called us for the third and last\ntime. What do you command?”\n\n“Go to the strangers who are within my land and destroy them all except\nthe Lion,” said the Wicked Witch. “Bring that beast to me, for I have a\nmind to harness him like a horse, and make him work.”\n\n“Your commands shall be obeyed,” said the leader. Then, with a great\ndeal of chattering and noise, the Winged Monkeys flew away to the place\nwhere Dorothy and her friends were walking.\n\nSome of the Monkeys seized the Tin Woodman and carried him through the\nair until they were over a country thickly covered with sharp rocks.\nHere they dropped the poor Woodman, who fell a great distance to the\nrocks, where he lay so battered and dented that he could neither move\nnor groan.\n\nOthers of the Monkeys caught the Scarecrow, and with their long fingers\npulled all of the straw out of his clothes and head. They made his hat\nand boots and clothes into a small bundle and threw it into the top\nbranches of a tall tree.\n\nThe remaining Monkeys threw pieces of stout rope around the Lion and\nwound many coils about his body and head and legs, until he was unable\nto bite or scratch or struggle in any way. Then they lifted him up and\nflew away with him to the Witch’s castle, where he was placed in a\nsmall yard with a high iron fence around it, so that he could not\nescape.\n\nBut Dorothy they did not harm at all. She stood, with Toto in her arms,\nwatching the sad fate of her comrades and thinking it would soon be her\nturn. The leader of the Winged Monkeys flew up to her, his long, hairy\narms stretched out and his ugly face grinning terribly; but he saw the\nmark of the Good Witch’s kiss upon her forehead and stopped short,\nmotioning the others not to touch her.\n\n“We dare not harm this little girl,” he said to them, “for she is\nprotected by the Power of Good, and that is greater than the Power of\nEvil. All we can do is to carry her to the castle of the Wicked Witch\nand leave her there.”\n\nSo, carefully and gently, they lifted Dorothy in their arms and carried\nher swiftly through the air until they came to the castle, where they\nset her down upon the front doorstep. Then the leader said to the\nWitch:\n\n“We have obeyed you as far as we were able. The Tin Woodman and the\nScarecrow are destroyed, and the Lion is tied up in your yard. The\nlittle girl we dare not harm, nor the dog she carries in her arms. Your\npower over our band is now ended, and you will never see us again.”\n\nThen all the Winged Monkeys, with much laughing and chattering and\nnoise, flew into the air and were soon out of sight.\n\nThe Wicked Witch was both surprised and worried when she saw the mark\non Dorothy’s forehead, for she knew well that neither the Winged\nMonkeys nor she, herself, dare hurt the girl in any way. She looked\ndown at Dorothy’s feet, and seeing the Silver Shoes, began to tremble\nwith fear, for she knew what a powerful charm belonged to them. At\nfirst the Witch was tempted to run away from Dorothy; but she happened\nto look into the child’s eyes and saw how simple the soul behind them\nwas, and that the little girl did not know of the wonderful power the\nSilver Shoes gave her. So the Wicked Witch laughed to herself, and\nthought, “I can still make her my slave, for she does not know how to\nuse her power.” Then she said to Dorothy, harshly and severely:\n\n“Come with me; and see that you mind everything I tell you, for if you\ndo not I will make an end of you, as I did of the Tin Woodman and the\nScarecrow.”\n\nDorothy followed her through many of the beautiful rooms in her castle\nuntil they came to the kitchen, where the Witch bade her clean the pots\nand kettles and sweep the floor and keep the fire fed with wood.\n\nDorothy went to work meekly, with her mind made up to work as hard as\nshe could; for she was glad the Wicked Witch had decided not to kill\nher.\n\nWith Dorothy hard at work, the Witch thought she would go into the\ncourtyard and harness the Cowardly Lion like a horse; it would amuse\nher, she was sure, to make him draw her chariot whenever she wished to\ngo to drive. But as she opened the gate the Lion gave a loud roar and\nbounded at her so fiercely that the Witch was afraid, and ran out and\nshut the gate again.\n\n“If I cannot harness you,” said the Witch to the Lion, speaking through\nthe bars of the gate, “I can starve you. You shall have nothing to eat\nuntil you do as I wish.”\n\nSo after that she took no food to the imprisoned Lion; but every day\nshe came to the gate at noon and asked, “Are you ready to be harnessed\nlike a horse?”\n\nAnd the Lion would answer, “No. If you come in this yard, I will bite\nyou.”",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "rescue of Tin Woodman by Winkies"
+  },
+  {
+    "text_id": "cap13_ch13_chunk_03",
+    "chapter": 13,
+    "chunk_index": 3,
+    "chunk_count": 3,
+    "char_start": 13857,
+    "char_end": 19011,
+    "text": "The reason the Lion did not have to do as the Witch wished was that\nevery night, while the woman was asleep, Dorothy carried him food from\nthe cupboard. After he had eaten he would lie down on his bed of straw,\nand Dorothy would lie beside him and put her head on his soft, shaggy\nmane, while they talked of their troubles and tried to plan some way to\nescape. But they could find no way to get out of the castle, for it was\nconstantly guarded by the yellow Winkies, who were the slaves of the\nWicked Witch and too afraid of her not to do as she told them.\n\nThe girl had to work hard during the day, and often the Witch\nthreatened to beat her with the same old umbrella she always carried in\nher hand. But, in truth, she did not dare to strike Dorothy, because of\nthe mark upon her forehead. The child did not know this, and was full\nof fear for herself and Toto. Once the Witch struck Toto a blow with\nher umbrella and the brave little dog flew at her and bit her leg in\nreturn. The Witch did not bleed where she was bitten, for she was so\nwicked that the blood in her had dried up many years before.\n\nDorothy’s life became very sad as she grew to understand that it would\nbe harder than ever to get back to Kansas and Aunt Em again. Sometimes\nshe would cry bitterly for hours, with Toto sitting at her feet and\nlooking into her face, whining dismally to show how sorry he was for\nhis little mistress. Toto did not really care whether he was in Kansas\nor the Land of Oz so long as Dorothy was with him; but he knew the\nlittle girl was unhappy, and that made him unhappy too.\n\nNow the Wicked Witch had a great longing to have for her own the Silver\nShoes which the girl always wore. Her bees and her crows and her wolves\nwere lying in heaps and drying up, and she had used up all the power of\nthe Golden Cap; but if she could only get hold of the Silver Shoes,\nthey would give her more power than all the other things she had lost.\nShe watched Dorothy carefully, to see if she ever took off her shoes,\nthinking she might steal them. But the child was so proud of her pretty\nshoes that she never took them off except at night and when she took\nher bath. The Witch was too much afraid of the dark to dare go in\nDorothy’s room at night to take the shoes, and her dread of water was\ngreater than her fear of the dark, so she never came near when Dorothy\nwas bathing. Indeed, the old Witch never touched water, nor ever let\nwater touch her in any way.\n\nBut the wicked creature was very cunning, and she finally thought of a\ntrick that would give her what she wanted. She placed a bar of iron in\nthe middle of the kitchen floor, and then by her magic arts made the\niron invisible to human eyes. So that when Dorothy walked across the\nfloor she stumbled over the bar, not being able to see it, and fell at\nfull length. She was not much hurt, but in her fall one of the Silver\nShoes came off; and before she could reach it, the Witch had snatched\nit away and put it on her own skinny foot.\n\nThe wicked woman was greatly pleased with the success of her trick, for\nas long as she had one of the shoes she owned half the power of their\ncharm, and Dorothy could not use it against her, even had she known how\nto do so.\n\nThe little girl, seeing she had lost one of her pretty shoes, grew\nangry, and said to the Witch, “Give me back my shoe!”\n\n“I will not,” retorted the Witch, “for it is now my shoe, and not\nyours.”\n\n“You are a wicked creature!” cried Dorothy. “You have no right to take\nmy shoe from me.”\n\n“I shall keep it, just the same,” said the Witch, laughing at her, “and\nsomeday I shall get the other one from you, too.”\n\nThis made Dorothy so very angry that she picked up the bucket of water\nthat stood near and dashed it over the Witch, wetting her from head to\nfoot.\n\nInstantly the wicked woman gave a loud cry of fear, and then, as\nDorothy looked at her in wonder, the Witch began to shrink and fall\naway.\n\n“See what you have done!” she screamed. “In a minute I shall melt\naway.”\n\n“I’m very sorry, indeed,” said Dorothy, who was truly frightened to see\nthe Witch actually melting away like brown sugar before her very eyes.\n\n“Didn’t you know water would be the end of me?” asked the Witch, in a\nwailing, despairing voice.\n\n“Of course not,” answered Dorothy. “How should I?”\n\n“Well, in a few minutes I shall be all melted, and you will have the\ncastle to yourself. I have been wicked in my day, but I never thought a\nlittle girl like you would ever be able to melt me and end my wicked\ndeeds. Look out—here I go!”\n\nWith these words the Witch fell down in a brown, melted, shapeless mass\nand began to spread over the clean boards of the kitchen floor. Seeing\nthat she had really melted away to nothing, Dorothy drew another bucket\nof water and threw it over the mess. She then swept it all out the\ndoor. After picking out the silver shoe, which was all that was left of\nthe old woman, she cleaned and dried it with a cloth, and put it on her\nfoot again. Then, being at last free to do as she chose, she ran out to\nthe courtyard to tell the Lion that the Wicked Witch of the West had\ncome to an end, and that they were no longer prisoners in a strange\nland.",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 6,
+    "_retrieval_query": "Dorothy's discovery of Golden Cap"
+  },
+  {
+    "text_id": "cap6_ch06_chunk_02",
+    "chapter": 6,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6312,
+    "char_end": 10395,
+    "text": "“There was one of the Munchkin girls who was so beautiful that I soon\ngrew to love her with all my heart. She, on her part, promised to marry\nme as soon as I could earn enough money to build a better house for\nher; so I set to work harder than ever. But the girl lived with an old\nwoman who did not want her to marry anyone, for she was so lazy she\nwished the girl to remain with her and do the cooking and the\nhousework. So the old woman went to the Wicked Witch of the East, and\npromised her two sheep and a cow if she would prevent the marriage.\nThereupon the Wicked Witch enchanted my axe, and when I was chopping\naway at my best one day, for I was anxious to get the new house and my\nwife as soon as possible, the axe slipped all at once and cut off my\nleft leg.\n\n“This at first seemed a great misfortune, for I knew a one-legged man\ncould not do very well as a wood-chopper. So I went to a tinsmith and\nhad him make me a new leg out of tin. The leg worked very well, once I\nwas used to it. But my action angered the Wicked Witch of the East, for\nshe had promised the old woman I should not marry the pretty Munchkin\ngirl. When I began chopping again, my axe slipped and cut off my right\nleg. Again I went to the tinsmith, and again he made me a leg out of\ntin. After this the enchanted axe cut off my arms, one after the other;\nbut, nothing daunted, I had them replaced with tin ones. The Wicked\nWitch then made the axe slip and cut off my head, and at first I\nthought that was the end of me. But the tinsmith happened to come\nalong, and he made me a new head out of tin.\n\n“I thought I had beaten the Wicked Witch then, and I worked harder than\never; but I little knew how cruel my enemy could be. She thought of a\nnew way to kill my love for the beautiful Munchkin maiden, and made my\naxe slip again, so that it cut right through my body, splitting me into\ntwo halves. Once more the tinsmith came to my help and made me a body\nof tin, fastening my tin arms and legs and head to it, by means of\njoints, so that I could move around as well as ever. But, alas! I had\nnow no heart, so that I lost all my love for the Munchkin girl, and did\nnot care whether I married her or not. I suppose she is still living\nwith the old woman, waiting for me to come after her.\n\n“My body shone so brightly in the sun that I felt very proud of it and\nit did not matter now if my axe slipped, for it could not cut me. There\nwas only one danger—that my joints would rust; but I kept an oil-can in\nmy cottage and took care to oil myself whenever I needed it. However,\nthere came a day when I forgot to do this, and, being caught in a\nrainstorm, before I thought of the danger my joints had rusted, and I\nwas left to stand in the woods until you came to help me. It was a\nterrible thing to undergo, but during the year I stood there I had time\nto think that the greatest loss I had known was the loss of my heart.\nWhile I was in love I was the happiest man on earth; but no one can\nlove who has not a heart, and so I am resolved to ask Oz to give me\none. If he does, I will go back to the Munchkin maiden and marry her.”\n\nBoth Dorothy and the Scarecrow had been greatly interested in the story\nof the Tin Woodman, and now they knew why he was so anxious to get a\nnew heart.\n\n“All the same,” said the Scarecrow, “I shall ask for brains instead of\na heart; for a fool would not know what to do with a heart if he had\none.”\n\n“I shall take the heart,” returned the Tin Woodman; “for brains do not\nmake one happy, and happiness is the best thing in the world.”\n\nDorothy did not say anything, for she was puzzled to know which of her\ntwo friends was right, and she decided if she could only get back to\nKansas and Aunt Em, it did not matter so much whether the Woodman had\nno brains and the Scarecrow no heart, or each got what he wanted.\n\nWhat worried her most was that the bread was nearly gone, and another\nmeal for herself and Toto would empty the basket. To be sure, neither\nthe Woodman nor the Scarecrow ever ate anything, but she was not made\nof tin nor straw, and could not live unless she was fed.",
+    "_retrieval_score": 1.0,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "rescue of Tin Woodman by Winkies"
+  },
+  {
+    "text_id": "cap7_ch07_chunk_01",
+    "chapter": 7,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6257,
+    "text": "Chapter VI\nThe Cowardly Lion\n\nAll this time Dorothy and her companions had been walking through the\nthick woods. The road was still paved with yellow brick, but these were\nmuch covered by dried branches and dead leaves from the trees, and the\nwalking was not at all good.\n\nThere were few birds in this part of the forest, for birds love the\nopen country where there is plenty of sunshine. But now and then there\ncame a deep growl from some wild animal hidden among the trees. These\nsounds made the little girl’s heart beat fast, for she did not know\nwhat made them; but Toto knew, and he walked close to Dorothy’s side,\nand did not even bark in return.\n\n“How long will it be,” the child asked of the Tin Woodman, “before we\nare out of the forest?”\n\n“I cannot tell,” was the answer, “for I have never been to the Emerald\nCity. But my father went there once, when I was a boy, and he said it\nwas a long journey through a dangerous country, although nearer to the\ncity where Oz dwells the country is beautiful. But I am not afraid so\nlong as I have my oil-can, and nothing can hurt the Scarecrow, while\nyou bear upon your forehead the mark of the Good Witch’s kiss, and that\nwill protect you from harm.”\n\n“But Toto!” said the girl anxiously. “What will protect him?”\n\n“We must protect him ourselves if he is in danger,” replied the Tin\nWoodman.\n\nJust as he spoke there came from the forest a terrible roar, and the\nnext moment a great Lion bounded into the road. With one blow of his\npaw he sent the Scarecrow spinning over and over to the edge of the\nroad, and then he struck at the Tin Woodman with his sharp claws. But,\nto the Lion’s surprise, he could make no impression on the tin,\nalthough the Woodman fell over in the road and lay still.\n\nLittle Toto, now that he had an enemy to face, ran barking toward the\nLion, and the great beast had opened his mouth to bite the dog, when\nDorothy, fearing Toto would be killed, and heedless of danger, rushed\nforward and slapped the Lion upon his nose as hard as she could, while\nshe cried out:\n\n“Don’t you dare to bite Toto! You ought to be ashamed of yourself, a\nbig beast like you, to bite a poor little dog!”\n\n“I didn’t bite him,” said the Lion, as he rubbed his nose with his paw\nwhere Dorothy had hit it.\n\n“No, but you tried to,” she retorted. “You are nothing but a big\ncoward.”\n\n“I know it,” said the Lion, hanging his head in shame. “I’ve always\nknown it. But how can I help it?”\n\n“I don’t know, I’m sure. To think of your striking a stuffed man, like\nthe poor Scarecrow!”\n\n“Is he stuffed?” asked the Lion in surprise, as he watched her pick up\nthe Scarecrow and set him upon his feet, while she patted him into\nshape again.\n\n“Of course he’s stuffed,” replied Dorothy, who was still angry.\n\n“That’s why he went over so easily,” remarked the Lion. “It astonished\nme to see him whirl around so. Is the other one stuffed also?”\n\n“No,” said Dorothy, “he’s made of tin.” And she helped the Woodman up\nagain.\n\n“That’s why he nearly blunted my claws,” said the Lion. “When they\nscratched against the tin it made a cold shiver run down my back. What\nis that little animal you are so tender of?”\n\n“He is my dog, Toto,” answered Dorothy.\n\n“Is he made of tin, or stuffed?” asked the Lion.\n\n“Neither. He’s a—a—a meat dog,” said the girl.\n\n“Oh! He’s a curious animal and seems remarkably small, now that I look\nat him. No one would think of biting such a little thing, except a\ncoward like me,” continued the Lion sadly.\n\n“What makes you a coward?” asked Dorothy, looking at the great beast in\nwonder, for he was as big as a small horse.\n\n“It’s a mystery,” replied the Lion. “I suppose I was born that way. All\nthe other animals in the forest naturally expect me to be brave, for\nthe Lion is everywhere thought to be the King of Beasts. I learned that\nif I roared very loudly every living thing was frightened and got out\nof my way. Whenever I’ve met a man I’ve been awfully scared; but I just\nroared at him, and he has always run away as fast as he could go. If\nthe elephants and the tigers and the bears had ever tried to fight me,\nI should have run myself—I’m such a coward; but just as soon as they\nhear me roar they all try to get away from me, and of course I let them\ngo.”\n\n“But that isn’t right. The King of Beasts shouldn’t be a coward,” said\nthe Scarecrow.\n\n“I know it,” returned the Lion, wiping a tear from his eye with the tip\nof his tail. “It is my great sorrow, and makes my life very unhappy.\nBut whenever there is danger, my heart begins to beat fast.”\n\n“Perhaps you have heart disease,” said the Tin Woodman.\n\n“It may be,” said the Lion.\n\n“If you have,” continued the Tin Woodman, “you ought to be glad, for it\nproves you have a heart. For my part, I have no heart; so I cannot have\nheart disease.”\n\n“Perhaps,” said the Lion thoughtfully, “if I had no heart I should not\nbe a coward.”\n\n“Have you brains?” asked the Scarecrow.\n\n“I suppose so. I’ve never looked to see,” replied the Lion.\n\n“I am going to the Great Oz to ask him to give me some,” remarked the\nScarecrow, “for my head is stuffed with straw.”\n\n“And I am going to ask him to give me a heart,” said the Woodman.\n\n“And I am going to ask him to send Toto and me back to Kansas,” added\nDorothy.\n\n“Do you think Oz could give me courage?” asked the Cowardly Lion.\n\n“Just as easily as he could give me brains,” said the Scarecrow.\n\n“Or give me a heart,” said the Tin Woodman.\n\n“Or send me back to Kansas,” said Dorothy.\n\n“Then, if you don’t mind, I’ll go with you,” said the Lion, “for my\nlife is simply unbearable without a bit of courage.”\n\n“You will be very welcome,” answered Dorothy, “for you will help to\nkeep away the other wild beasts. It seems to me they must be more\ncowardly than you are if they allow you to scare them so easily.”\n\n“They really are,” said the Lion, “but that doesn’t make me any braver,\nand as long as I know myself to be a coward I shall be unhappy.”\n\nSo once more the little company set off upon the journey, the Lion\nwalking with stately strides at Dorothy’s side. Toto did not approve of\nthis new comrade at first, for he could not forget how nearly he had\nbeen crushed between the Lion’s great jaws. But after a time he became\nmore at ease, and presently Toto and the Cowardly Lion had grown to be\ngood friends.",
+    "_retrieval_score": 1.0,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "rescue of Tin Woodman by Winkies"
+  },
+  {
+    "text_id": "cap7_ch07_chunk_02",
+    "chapter": 7,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6260,
+    "char_end": 7831,
+    "text": "During the rest of that day there was no other adventure to mar the\npeace of their journey. Once, indeed, the Tin Woodman stepped upon a\nbeetle that was crawling along the road, and killed the poor little\nthing. This made the Tin Woodman very unhappy, for he was always\ncareful not to hurt any living creature; and as he walked along he wept\nseveral tears of sorrow and regret. These tears ran slowly down his\nface and over the hinges of his jaw, and there they rusted. When\nDorothy presently asked him a question the Tin Woodman could not open\nhis mouth, for his jaws were tightly rusted together. He became greatly\nfrightened at this and made many motions to Dorothy to relieve him, but\nshe could not understand. The Lion was also puzzled to know what was\nwrong. But the Scarecrow seized the oil-can from Dorothy’s basket and\noiled the Woodman’s jaws, so that after a few moments he could talk as\nwell as before.\n\n“This will serve me a lesson,” said he, “to look where I step. For if I\nshould kill another bug or beetle I should surely cry again, and crying\nrusts my jaws so that I cannot speak.”\n\nThereafter he walked very carefully, with his eyes on the road, and\nwhen he saw a tiny ant toiling by he would step over it, so as not to\nharm it. The Tin Woodman knew very well he had no heart, and therefore\nhe took great care never to be cruel or unkind to anything.\n\n“You people with hearts,” he said, “have something to guide you, and\nneed never do wrong; but I have no heart, and so I must be very\ncareful. When Oz gives me a heart of course I needn’t mind so much.”",
+    "_retrieval_score": 1.0,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "rescue of Tin Woodman by Winkies"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+Chapter XIII
+The Rescue
+
+The Cowardly Lion was much pleased to hear that the Wicked Witch had
+been melted by silver shoes, and Dorothy at once unlocked the gate
+of his prison and set him free. They went in together to the castle,
+where Dorothy’s first act was to call all the Winkies together and tell
+them that they were no longer slaves.
+
+There was great rejoicing among the yellow Winkies, for they had been
+made to work hard during many years for the Wicked Witch, who had
+always treated them with great cruelty. They kept this day as a
+holiday, then and ever after, and spent the time in feasting and
+dancing.
+
+“If our friends, the Scarecrow and the Tin Woodman, were only with us,”
+said the Lion, “I should be quite happy.”
+
+“Don’t you suppose we could rescue them?” asked the girl anxiously.
+
+“We can try,” answered the Lion.
+
+So they called the yellow Winkies and asked them if they would help to
+rescue their friends, and the Winkies said that they would be delighted
+to do all in their power for Dorothy, who had set them free from
+bondage. So she chose a number of the Winkies who looked as if they
+knew the most, and they all started away. They traveled that day and
+part of the next until they came to the rocky plain where the Tin
+Woodman lay, all melted by water. His axe was near him, but the blade
+was rusted and the handle broken off short.
+
+The Winkies lifted him tenderly in their arms, and carried him back to
+the Yellow Castle again, Dorothy shedding a few tears by the way at the
+sad plight of her old friend, and the Lion looking sober and sorry.
+When they reached the castle Dorothy said to the Winkies:
+
+“Are any of your people tinsmiths?”
+
+“Oh, yes. Some of us are very good tinsmiths,” they told her.
+
+“Then bring them to me,” she said. And when the tinsmiths came,
+bringing with them all their tools in baskets, she inquired, “Can you
+straighten out those dents in the Tin Woodman, and bend him back into
+shape again, and solder him together where he is broken?”
+
+The tinsmiths looked the Woodman over carefully and then answered that
+they thought they could mend him so he would be as good as ever. So
+they set to work in one of the big yellow rooms of the castle and
+worked for three days and four nights, hammering and twisting and
+bending and soldering and polishing and pounding at the legs and body
+and head of the Tin Woodman, until at last he was straightened out into
+his old form, and his joints worked as well as ever. To be sure, there
+were straw on him, but the tinsmiths did a good job, and as
+the Woodman was not a vain man he did not mind the patches at all.
+
+When, at last, he walked into Dorothy’s room and thanked her for
+rescuing him, he was so pleased that he wept tears of joy, and Dorothy
+had to wipe every tear carefully from his face with her apron, so his
+joints would not be rusted. At the same time her own tears fell thick
+and fast at the joy of meeting her old friend again, and these tears
+did not need to be wiped away. As for the Lion, he wiped his eyes so
+often with the tip of his tail that it became quite wet, and he was
+obliged to go out into the courtyard and hold it in the sun till it
+dried.
+
+“If we only had the Scarecrow with us again,” said the Tin Woodman,
+when Dorothy had finished telling him everything that had happened, “I
+should be quite happy.”
+
+“We must try to find him,” said the girl.
+
+So she called the Winkies to help her, and they walked all that day and
+part of the next until they came to the tall tree in the branches of
+which the Winged Monkeys had tossed the Scarecrow’s clothes.
+
+It was a very tall tree, and the trunk was so smooth that no one could
+climb it; but the Woodman said at once, “I’ll chop it down, and then we
+can get the Scarecrow’s clothes.”
+
+Now while the tinsmiths had been at work mending the Woodman himself,
+another of the Winkies, who was a goldsmith, had made an axe-handle of
+yellow brick and fitted it to the Woodman’s axe, instead of the old
+broken handle. Others polished the blade until all the rust was removed
+and it glistened like burnished silver.
+
+As soon as he had spoken, the Tin Woodman began to chop, and in a short
+time the tree fell over with a crash, whereupon the Scarecrow’s clothes
+fell out of the branches and rolled off on the ground.
+
+Dorothy picked them up and had the Winkies carry them back to the
+castle, where they were stuffed with nice, clean straw; and behold!
+here was the Scarecrow, as good as ever, thanking them over and over
+again for saving him.
+
+Now that they were reunited, Dorothy and her friends spent a few happy
+days at the Yellow Castle, where they found everything they needed to
+make them comfortable.
+
+But one day the girl thought of Aunt Em, and said, “We must go back to
+Oz, and claim his promise.”
+
+“Yes,” said the Woodman, “at last I shall get my heart.”
+
+“And I shall get my brains,” added the Scarecrow joyfully.
+
+“And I shall get my courage,” said the Lion thoughtfully.
+
+“And I shall get back to Kansas,” cried Dorothy, clapping her hands.
+“Oh, let us start for the Emerald City tomorrow!”
+
+This they decided to do. The next day they called the Winkies together
+and bade them good-bye. The Winkies were sorry to have them go, and
+they had grown so fond of the Tin Woodman that they begged him to stay
+and rule over them and the Yellow Land of the West. Finding they were
+determined to go, the Winkies gave Toto and the Lion each a golden
+collar; and to Aunt Em they presented a beautiful bracelet studded with
+diamonds; and to the Scarecrow they gave a gold-headed walking stick,
+to keep him from stumbling; and to the Cowardly Lion they offered a
+silver oil-can, inlaid with gold and set with precious jewels.
+
+Every one of the travelers made the Winkies a pretty speech in return,
+and all shook hands with them until their arms ached.
+
+Dorothy went to the Witch’s cupboard to fill her basket with food for
+the journey, and there she saw the Golden Cap. She tried it on her own
+head and found that it fitted her exactly. She did not know anything
+about the charm of the Golden Cap, but she saw that it was pretty, so
+she made up her mind to wear it and carry her sunbonnet in the basket.
+
+Then, being prepared for the journey, they all started for the Emerald
+City; and the Winkies gave them three cheers and many good wishes to
+carry with them.

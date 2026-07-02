@@ -1,0 +1,175 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 14.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 14,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: pinocho_hasta_cap13:L1:29
+kind: summary
+layer: 1
+node_index: 29
+similarity: 
+text: Geppetto, saddened by his son's disobedience, expresses regret and a desire for better parenting. Shortly after, Geppetto is imprisoned. Pinocchio, escaping the Carabineer, returns home and encounters the Talking Cricket, who warns him against disobedience and running away. Geppetto, despite his poverty, shares his meager pears and skins with Pinocchio, teaching him to be resourceful. To fulfill Pinocchio’s wish for a new pair of feet and school supplies, Geppetto makes him feet, a paper suit, and sells his coat to buy an A-B-C book. Pinocchio, initially excited about school, sells the book to pay for his way into the Marionette Theater, unaware that his father is now cold and impoverished. Inside the theater, the Marionettes recognize Pinocchio and welcome him as their brother, but the Director, Fire Eater, poses a threat to his safety.
+
+[SUMMARY 2]
+node_id: pinocho_hasta_cap13:L1:30
+kind: summary
+layer: 1
+node_index: 30
+similarity: 
+text: Pinocchio was hungry and attempted to cook an omelet, but it flew out the window. Despite a brief scare from the Cricket’s death, his hunger grew, leading him to search the house for food, finding nothing. He then saw a round, white object resembling an egg and excitedly grabbed it. Later, driven by hunger, he left the house and ventured into a dark, stormy night. He reached a village and, after ringing a bell, received a shower of ice-cold water from an old man. Returning home, he sat on a stool to dry his feet. At the theater, Pinocchio leaped onto the orchestra leader’s head and the stage, causing excitement among the actors. The Director, a frightening figure with a long beard, a wide mouth, and glowing red eyes, planned to use Pinocchio as firewood to cook a lamb. Fire Eater, despite his appearance, felt pity for Pinocchio and sneezed, saving him from being burned. Fire Eater then gave Pinocchio five gold pieces for his father, Geppetto. A Blackbird warned Pinocchio not to listen to bad advice, but the Cat ate him. The Fox and Cat then convinced Pinocchio to follow them to the City of
+
+[SUMMARY 3]
+node_id: pinocho_hasta_cap13:L1:31
+kind: summary
+layer: 1
+node_index: 31
+similarity: 
+text: Centuries ago, a piece of common firewood was found in the workshop of Mastro Cherry, a carpenter whose nose resembled a ripe cherry. As Mastro Cherry prepared to shape the wood, it spoke, requesting he be careful. Initially startled, Mastro Cherry dismissed the voice as imagined, striking the wood with a hatchet and then a plane, each time eliciting responses from the wood – a cry of pain and then a giggle. Frightened, he attacked the log, throwing it against walls and the floor, but it remained silent. He then threw a hammer at a Talking Cricket, killing it. Pinocchio, having had a terrible night filled with frightening events and hunger, recounted his experiences to Geppetto, who offered him three pears, which Pinocchio insisted be peeled. Pinocchio then decided to follow the sound of pipes and drums, leading him to a large square and a brightly colored wooden building: the Great Marionette Theater. Despite lacking the four pennies for admission, he was determined to go, ignoring the Talking Cricket's warnings about the dangers of the night and the potential for deception.
+
+[SUMMARY 4]
+node_id: pinocho_hasta_cap13:L1:32
+kind: summary
+layer: 1
+node_index: 32
+similarity: 
+text: Mastro Cherry gives a piece of wood to his friend Geppetto, who intends to make a dancing, fencing, and somersaulting Marionette to earn money. During a visit, Geppetto and Mastro Antonio argue, escalating into a physical fight where they exchange wigs. They reconcile and Geppetto requests the wood, but it accidentally hits his legs. The argument resumes, leading to another fight and injuries for both men. Geppetto eventually takes the wood and fashions it into a Marionette named Pinocchio. Geppetto makes Pinocchio's eyes, nose, mouth, and body, with surprising and unruly features – the eyes stare, the nose stretches endlessly, and the mouth laughs and pokes fun. Pinocchio steals Geppetto’s wig and kicks him. Pinocchio then runs away, attracting attention and being caught by a Carabineer who returns him to Geppetto, who is subsequently arrested. While Geppetto sleeps in prison, Pinocchio's feet burn away. Upon returning home, Geppetto finds Pinocchio without feet, having been eaten by the cat.
+
+[SUMMARY 5]
+node_id: pinocho_hasta_cap13:L1:33
+kind: summary
+layer: 1
+node_index: 33
+similarity: 
+text: Pinocchio was fondling, kissing, and talking to an egg, contemplating how best to cook it, ultimately deciding to fry it. Upon breaking the egg, instead of an egg, a small yellow chick emerged, bowed to Pinocchio, thanked him, and flew away. Pinocchio, stunned, began to cry, regretting running away from home and missing his father. He then set out for the nearby village to find food. He encountered a lame Fox and a blind Cat who greeted him and claimed to know his father, stating he was shivering with cold. Pinocchio, believing himself to be rich due to the gold pieces Fire Eater had given him, excitedly told them he would buy his father a golden coat and himself a schoolbook. The Fox and Cat, initially pretending to be inconvenienced by his wealth, revealed their disabilities were due to pursuing education. They invited Pinocchio to join them at the Field of Wonders, where they planned to depart at midnight. At an inn, the Fox and Cat consumed large quantities of food while Pinocchio ate very little, preoccupied with the Field of Wonders. The Fox instructed the Innkeeper to provide rooms and wake them at midnight. Pinocchio fell asleep and dreamed of a field of gold coins.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER 14
+
+Pinocchio, having followed the good advice of the Talking Cricket, still falls into the hands of the Assassins.
+
+
+“Dear, oh, dear! When I come to think of it,” said the Marionette to
+himself, as he once more set out on his journey, “we boys are really
+very unlucky. Everybody scolds us, everybody gives us advice, everybody
+warns us. If we were to allow it, everyone would try to be father and
+mother to us; everyone, even the Talking Cricket. Take me, for example.
+Just because I would not listen to that bothersome Cricket, who knows
+how many misfortunes may be awaiting me! Assassins indeed! At least I
+have never believed in them, nor ever will. To speak sensibly, I think
+assassins have been invented by fathers and mothers to frighten children
+who want to run away at night. And then, even if I were to meet them
+on the road, what matter? I’ll just run up to them, and say, ‘Well,
+signori, what do you want? Remember that you can’t fool with me! Run
+along and mind your business.’ At such a speech, I can almost see those
+poor fellows running like the wind. But in case they don’t run away, I
+can always run myself. . .”
+
+Pinocchio was not given time to argue any longer, for he thought he
+heard a slight rustle among the leaves behind him.
+
+He turned to look and behold, there in the darkness stood two big black
+shadows, wrapped from head to foot in black sacks. The two figures
+leaped toward him as softly as if they were ghosts.
+
+“Here they come!” Pinocchio said to himself, and, not knowing where to
+hide the gold pieces, he stuck all four of them under his tongue.
+
+He tried to run away, but hardly had he taken a step, when he felt his
+arms grasped and heard two horrible, deep voices say to him: “Your money
+or your life!”
+
+On account of the gold pieces in his mouth, Pinocchio could not say
+a word, so he tried with head and hands and body to show, as best he
+could, that he was only a poor Marionette without a penny in his pocket.
+
+“Come, come, less nonsense, and out with your money!” cried the two
+thieves in threatening voices.
+
+Once more, Pinocchio’s head and hands said, “I haven’t a penny.”
+
+“Out with that money or you’re a dead man,” said the taller of the two
+Assassins.
+
+“Dead man,” repeated the other.
+
+“And after having killed you, we will kill your father also.”
+
+“Your father also!”
+
+“No, no, no, not my Father!” cried Pinocchio, wild with terror; but as
+he screamed, the gold pieces tinkled together in his mouth.
+
+“Ah, you rascal! So that’s the game! You have the money hidden under
+your tongue. Out with it!”
+
+But Pinocchio was as stubborn as ever.
+
+“Are you deaf? Wait, young man, we’ll get it from you in a twinkling!”
+
+One of them grabbed the Marionette by the nose and the other by the
+chin, and they pulled him unmercifully from side to side in order to
+make him open his mouth.
+
+All was of no use. The Marionette’s lips might have been nailed
+together. They would not open.
+
+In desperation the smaller of the two Assassins pulled out a long knife
+from his pocket, and tried to pry Pinocchio’s mouth open with it.
+
+Quick as a flash, the Marionette sank his teeth deep into the Assassin’s
+hand, bit it off and spat it out. Fancy his surprise when he saw that it
+was not a hand, but a cat’s paw.
+
+Encouraged by this first victory, he freed himself from the claws of
+his assailers and, leaping over the bushes along the road, ran swiftly
+across the fields. His pursuers were after him at once, like two dogs
+chasing a hare.
+
+After running seven miles or so, Pinocchio was well-nigh exhausted.
+Seeing himself lost, he climbed up a giant pine tree and sat there
+to see what he could see. The Assassins tried to climb also, but they
+slipped and fell.
+
+Far from giving up the chase, this only spurred them on. They gathered a
+bundle of wood, piled it up at the foot of the pine, and set fire to it.
+In a twinkling the tree began to sputter and burn like a candle blown by
+the wind. Pinocchio saw the flames climb higher and higher. Not wishing
+to end his days as a roasted Marionette, he jumped quickly to the ground
+and off he went, the Assassins close to him, as before.
+
+Dawn was breaking when, without any warning whatsoever, Pinocchio found
+his path barred by a deep pool full of water the color of muddy coffee.
+
+What was there to do? With a “One, two, three!” he jumped clear across
+it. The Assassins jumped also, but not having measured their distance
+well--splash!!!--they fell right into the middle of the pool. Pinocchio
+who heard the splash and felt it, too, cried out, laughing, but never
+stopping in his race:
+
+“A pleasant bath to you, signori!”
+
+He thought they must surely be drowned and turned his head to see. But
+there were the two somber figures still following him, though their
+black sacks were drenched and dripping with water.

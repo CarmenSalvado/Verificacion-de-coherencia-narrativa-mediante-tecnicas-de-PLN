@@ -1,0 +1,200 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 6.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 6,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: jh_hasta_cap5:L1:28
+kind: summary
+layer: 1
+node_index: 28
+similarity: 0.6366985327563388
+text: The lawyer Mr. Utterson is haunted by a mysterious figure, a man without a face, who appears to him in dreams and in the streets of London. This figure has caused him to develop a strong curiosity to see the real Mr. Hyde. Utterson begins to watch the door of a by-street, hoping to catch a glimpse of Hyde. He reflects on his own past and feels a sense of gratitude for the good he has done. He contemplates the potential danger if Hyde learns of the will and decides to claim it. Utterson later has a dinner with Dr. Jekyll, who is at ease and promises to take care of the situation. A year later, a crime occurs, and Utterson is approached by a maid who witnessed a conversation between an elderly gentleman and Mr. Hyde. Utterson is asked to keep a letter from Hyde in his possession, which reassures Jekyll of his safety. The letter is signed by Edward Hyde and indicates that he has means of escape. Utterson is surprised by Jekyll's selfishness but feels relieved and decides to keep the letter.
+
+[SUMMARY 2]
+node_id: jh_hasta_cap5:L1:30
+kind: summary
+layer: 1
+node_index: 30
+similarity: 0.6133197596443194
+text: A doctor's case involving a child's injury and a mysterious gentleman named Hyde leads to a tense negotiation. The doctor and the narrator threaten Hyde with scandal and loss of reputation to settle the matter. The lawyer, Mr. Utterson, becomes increasingly concerned about Hyde and Jekyll's relationship, as well as the mysterious circumstances surrounding Hyde. Utterson discusses the situation with Jekyll, who reveals his ability to control Hyde and asks Utterson to help Hyde after his death. Meanwhile, Utterson investigates a letter and a murder case, growing more suspicious of Hyde's true identity and intentions.
+
+[SUMMARY 3]
+node_id: jh_hasta_cap5:L1:29
+kind: summary
+layer: 1
+node_index: 29
+similarity: 0.5483867573656362
+text: Mr. Utterson, a lawyer with a stern demeanor, is known for his tolerance and willingness to help others. He has a close friendship with Mr. Richard Enfield, despite their lack of common interests. During a Sunday walk, they notice a sinister building with a neglected door, which leads to a conversation about a man named Hyde, who is disliked by Mr. Enfield. Mr. Utterson becomes intrigued by Hyde's mysterious nature and seeks advice from his friend, Dr. Lanyon, who is also an old friend of Henry Jekyll. Mr. Utterson visits Jekyll's home, where he encounters Hyde in a violent rage, leading to a murder. The victim is found with Mr. Utterson's name and address, and the lawyer is confronted with the truth about Hyde's identity and the extent of the horror he has unleashed.
+
+[SUMMARY 4]
+node_id: jh_hasta_cap5:L1:31
+kind: summary
+layer: 1
+node_index: 31
+similarity: 0.531646909253449
+text: Mr. Utterson, a lawyer, receives Dr. Jekyll's holographic will, which leaves all of Jekyll's possessions to his friend Edward Hyde. Utterson is disturbed by the will and becomes increasingly curious about Hyde. On a cold night, Utterson encounters Hyde, who is nervous but calm. Utterson learns that Hyde has a key to Jekyll's house and that Jekyll has gone out. Utterson is concerned for Jekyll's well-being, suspecting he may be in trouble. Hyde's luxurious rooms are found in disarray, indicating a recent disturbance. An inspector finds evidence of a large sum of money in Hyde's account, confirming his identity as the murderer. Utterson visits Jekyll's house and discusses the case with his head clerk, Mr. Guest, who has seen Hyde twice. They share a bottle of wine and discuss the mysterious circumstances surrounding Hyde and Jekyll.
+
+[SUMMARY 5]
+node_id: jh_hasta_cap5:L1:32
+kind: summary
+layer: 1
+node_index: 32
+similarity: 0.5150251905487964
+text: Mr. Enfield recounts a chilling encounter with a man who trampled over a child and left her screaming, later receiving a forged cheque from the same individual. The lawyer, Mr. Utterson, expresses concern about the man's identity and the source of the cheque. Mr. Enfield describes a mysterious house with a single door, where the man was found, and his own reluctance to inquire further about the place. They visit the doctor's house, which has been converted from a surgical to a chemical laboratory, and meet Dr. Jekyll, who appears deathly ill and reveals his connection to the man in question.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+INCIDENT OF DR. LANYON
+
+Time ran on; thousands of pounds were offered in reward, for the death
+of Sir Danvers was resented as a public injury; but Mr. Hyde had
+disappeared out of the ken of the police as though he had never
+existed. Much of his past was unearthed, indeed, and all disreputable:
+tales came out of the man’s cruelty, at once so callous and violent; of
+his vile life, of his strange associates, of the hatred that seemed to
+have surrounded his career; but of his present whereabouts, not a
+whisper. From the time he had left the house in Soho on the morning of
+the murder, he was simply blotted out; and gradually, as time drew on,
+Mr. Utterson began to recover from the hotness of his alarm, and to
+grow more at quiet with himself. The death of Sir Danvers was, to his way of thinking, made far worse by the continued presence of Mr. Hyde.
+Now that that evil influence had returned, a new torment began for Dr. Jekyll. He came out of his seclusion, renewed relations with his
+friends, became once more their familiar guest and entertainer; and
+whilst he had always been known for charities, he was now no less
+distinguished for religion. He was busy, he was much in the open air,
+he did good; his face seemed to open and brighten, as if with an inward
+consciousness of service; and for more than two months, the doctor was
+at peace.
+
+On the 8th of January Utterson had dined at the doctor’s with a small
+party; Lanyon had been there; and the face of the host had looked from
+one to the other as in the old days when the trio were inseparable
+friends. On the 12th, and again on the 14th, the door was shut against
+the lawyer. “The doctor was confined to the house,” Poole said, “and
+saw no one.” On the 15th, he tried again, and was again refused; and
+having now been used for the last two months to see his friend almost
+daily, he found this return of solitude to weigh upon his spirits. The
+fifth night he had in Guest to dine with him; and the sixth he betook
+himself to Dr. Lanyon’s.
+
+There at least he was not denied admittance; but when he came in, he
+was shocked at the change which had taken place in the doctor’s
+appearance. He had his death-warrant written legibly upon his face. The
+rosy man had grown pale; his flesh had fallen away; he was visibly
+balder and older; and yet it was not so much these tokens of a swift
+physical decay that arrested the lawyer’s notice, as a look in the eye
+and quality of manner that seemed to testify to some deep-seated terror
+of the mind. It was unlikely that the doctor should fear death; and yet
+that was what Utterson was tempted to suspect. “Yes,” he thought; “he
+is a doctor, he must know his own state and that his days are counted;
+and the knowledge is more than he can bear.” And yet when Utterson
+remarked on his ill looks, it was with an air of great firmness that
+Lanyon declared himself a doomed man.
+
+“I have had a shock,” he said, “and I shall never recover. It is a
+question of weeks. Well, life has been pleasant; I liked it; yes, sir,
+I used to like it. I sometimes think if we knew all, we should be more
+glad to get away.”
+
+“Jekyll is ill, too,” observed Utterson. “Have you seen him?”
+
+But Lanyon’s face changed, and he held up a trembling hand. “I wish to
+see or hear no more of Dr. Jekyll,” he said in a loud, unsteady voice.
+“I am quite done with that person; and I beg that you will spare me any
+allusion to one whom I regard as dead.”
+
+“Tut, tut!” said Mr. Utterson; and then after a considerable pause,
+“Can’t I do anything?” he inquired. “We are three very old friends,
+Lanyon; we shall not live to make others.”
+
+“Nothing can be done,” returned Lanyon; “ask himself.”
+
+“He will not see me,” said the lawyer.
+
+“I am not surprised at that,” was the reply. “Some day, Utterson, after
+I am dead, you may perhaps come to learn the right and wrong of this. I
+cannot tell you. And in the meantime, if you can sit and talk with me
+of other things, for God’s sake, stay and do so; but if you cannot keep
+clear of this accursed topic, then in God’s name, go, for I cannot bear
+it.”
+
+As soon as he got home, Utterson sat down and wrote to Jekyll,
+complaining of his exclusion from the house, and asking the cause of
+this unhappy break with Lanyon; and the next day brought him a long
+answer, often very pathetically worded, and sometimes darkly mysterious
+in drift. The quarrel with Lanyon was incurable. “I do not blame our
+old friend,” Jekyll wrote, “but I share his view that we must never
+meet. I mean from henceforth to lead a life of extreme seclusion; you
+must not be surprised, nor must you doubt my friendship, if my door is
+often shut even to you. You must suffer me to go my own dark way. I
+have brought on myself a punishment and a danger that I cannot name. If
+I am the chief of sinners, I am the chief of sufferers also. I could
+not think that this earth contained a place for sufferings and terrors
+so unmanning; and you can do but one thing, Utterson, to lighten this
+destiny, and that is to respect my silence.” Utterson was amazed; the
+dark influence of Hyde had been withdrawn, the doctor had returned to
+his old tasks and amities; a week ago, the prospect had smiled with
+every promise of a cheerful and an honoured age; and now in a moment,
+friendship, and peace of mind, and the whole tenor of his life were
+wrecked. So great and unprepared a change pointed to madness; but in
+view of Lanyon’s manner and words, there must lie for it some deeper
+ground.
+
+A week afterwards Dr. Lanyon took to his bed, and in something less
+than a fortnight he was dead. The night after the funeral, at which he
+had been sadly affected, Utterson locked the door of his business room,
+and sitting there by the light of a melancholy candle, drew out and set
+before him an envelope addressed by the hand and sealed with the seal
+of his dead friend. “PRIVATE: for the hands of G. J. Utterson ALONE,
+and in case of his predecease _to be destroyed unread_,” so it was
+emphatically superscribed; and the lawyer dreaded to behold the
+contents. “I have buried one friend to-day,” he thought: “what if this
+should cost me another?” And then he condemned the fear as a
+disloyalty, and broke the seal. Within there was another enclosure,
+likewise sealed, and marked upon the cover as “not to be opened till
+the death or disappearance of Dr. Henry Jekyll.” Utterson could not
+trust his eyes. Yes, it was disappearance; here again, as in the mad
+will which he had long ago restored to its author, here again were the
+idea of a disappearance and the name of Henry Jekyll bracketted. But in
+the will, that idea had sprung from the sinister suggestion of the man
+Hyde; it was set there with a purpose all too plain and horrible.
+Written by the hand of Lanyon, what should it mean? A great curiosity
+came on the trustee, to disregard the prohibition and dive at once to
+the bottom of these mysteries; but professional honour and faith to his
+dead friend were stringent obligations; and the packet slept in the
+inmost corner of his private safe.
+
+It is one thing to mortify curiosity, another to conquer it; and it may
+be doubted if, from that day forth, Utterson desired the society of his
+surviving friend with the same eagerness. He thought of him kindly; but
+his thoughts were disquieted and fearful. He went to call indeed; but
+he was perhaps relieved to be denied admittance; perhaps, in his heart,
+he preferred to speak with Poole upon the doorstep and surrounded by
+the air and sounds of the open city, rather than to be admitted into
+that house of voluntary bondage, and to sit and speak with its
+inscrutable recluse. Poole had, indeed, no very pleasant news to
+communicate. The doctor, it appeared, now more than ever avoided the cabinet over the laboratory, where he would sometimes
+even sleep; he was out of spirits, he had grown very silent, he did not
+read; it seemed as if he had something on his mind. Utterson became so
+used to the unvarying character of these reports, that he fell off
+little by little in the frequency of his visits.

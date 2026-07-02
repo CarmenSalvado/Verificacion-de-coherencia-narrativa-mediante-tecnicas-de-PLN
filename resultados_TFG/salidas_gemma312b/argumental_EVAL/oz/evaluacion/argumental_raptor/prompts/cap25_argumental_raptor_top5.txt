@@ -1,0 +1,79 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 25.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 25,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: oz_hasta_cap24:L1:132
+kind: summary
+layer: 1
+node_index: 132
+similarity: 0.795964473446181
+text: Dorothy lived on a gray, sun-baked prairie farm with her Aunt Em and Uncle Henry. They were both worn down by the harsh environment, and Dorothy's laughter often startled her aunt. Toto, her little black dog, was a source of joy. One day, a cyclone struck, lifting the house into the air. Dorothy, Toto, and the house were carried far away, eventually landing gently in a beautiful, colorful land. She encountered a group of small people called Munchkins and learned she had inadvertently killed the Wicked Witch of the East. As a reward, she received the Witch's silver shoes. Dorothy decided to follow the yellow brick road to the Emerald City to seek help from the Great Oz to return to Kansas. Along the way, she met the Scarecrow, who wanted a brain, and the Tin Woodman, who desired a heart. They traveled together, facing dangers in a dark forest, with Toto protecting them from a lion.
+
+[SUMMARY 2]
+node_id: oz_hasta_cap24:L1:120
+kind: summary
+layer: 1
+node_index: 120
+similarity: 0.7188308022778971
+text: A girl named Dorothy, accompanied by her dog Toto, seeks help from a Witch of the North to return to Kansas. The Witch kisses Dorothy, leaving a shining mark, and instructs her to follow the yellow brick road to the Emerald City and ask the Great Oz for assistance. The Witch then disappears. Dorothy then encounters a Scarecrow stuck on a pole, whom she frees. The Scarecrow, lacking brains, joins Dorothy on her journey to the Emerald City to ask Oz for some. They continue their journey, joined by a Tin Woodman who desires a heart, and a Lion who wants courage. They are aided by a Stork and eventually carried to the Emerald City by Winged Monkeys, who are compelled to obey a charm. The King of the Winged Monkeys explains their history and obligation to the Golden Cap.
+
+[SUMMARY 3]
+node_id: oz_hasta_cap24:L2:135
+kind: summary
+layer: 2
+node_index: 135
+similarity: 0.6918025867760288
+text: Dorothy, accompanied by her dog Toto, was transported to the Land of Oz by a cyclone. She inadvertently killed the Wicked Witch of the East, freeing the Munchkins and receiving the Witch's silver shoes. Seeking a way back to Kansas, Dorothy followed the yellow brick road to the Emerald City to ask the Great Oz for help. Along the way, she met the Scarecrow, who desired a brain, and the Tin Woodman, who wanted a heart, and they joined her journey. After arriving at the Emerald City, Dorothy, the Scarecrow, Tin Woodman, and Lion were greeted by a Guardian of the Gates and met a man dressed in green who informed them they needed to see Oz. Oz agreed to help Dorothy return to Kansas if she assisted him in building a balloon to escape, which they did over three days. Oz then announced he was visiting a brother wizard and left the Scarecrow in charge of the Emerald City. Later, Dorothy sought help from Glinda, the Good Witch of the South, who requested the Golden Cap from Dorothy and promised to use it to command the Winged Monkeys to assist the Scarecrow, Tin Woodman, and Lion.
+
+[SUMMARY 4]
+node_id: oz_hasta_cap24:L1:122
+kind: summary
+layer: 1
+node_index: 122
+similarity: 0.6890078668446481
+text: Dorothy arrived in the Land of Oz after being transported by a cyclone. She encountered the Witch of the North, who explained that Dorothy had killed the Wicked Witch of the East, freeing the Munchkins from her bondage. The Munchkins are the people who live in the East of the land, and the Witch of the North is their friend. Dorothy expressed a desire to return to Kansas to her Aunt Em and Uncle Henry, but the Munchkins and the Witch of the North informed her that the surrounding lands – East, South, and West – were deserts or ruled by dangerous figures. They suggested she live with them, but a slate magically appeared, instructing her to go to the City of Emeralds to seek help from Oz, the Great Wizard. Dorothy spent the night with a rich Munchkin named Boq, who believed she was a witch due to her silver shoes and white-and-blue dress. She was amused by a Munchkin baby playing with her dog, Toto, whom the Munchkins had never seen before. Boq informed her that he had never been to the Emerald City. Later, Dorothy, accompanied by the Scarecrow, Tin Woodman, and Lion, was taken to see Glinda, the Good Witch
+
+[SUMMARY 5]
+node_id: oz_hasta_cap24:L1:118
+kind: summary
+layer: 1
+node_index: 118
+similarity: 0.668816439540483
+text: Dorothy and her companions, including the Scarecrow, Tin Woodman, Cowardly Lion, and Toto, continued their journey through the Land of Oz. The countryside grew increasingly dismal, and they rested by a brook where Dorothy shared bread, explaining to the Scarecrow that he couldn't eat because his mouth was painted. Dorothy then told the Scarecrow about Kansas, prompting him to question why she would want to leave the beautiful Land of Oz. Dorothy defended her home, stating that people of flesh and blood prefer their own homes, no matter how dreary. Later, while resting, the Scarecrow recounted his short existence, having been made just the day before. The Scarecrow helped protect Dorothy from fire while she slept, and the group then proceeded toward the Emerald City, encountering a wide, deep ditch that blocked their path. The Cowardly Lion offered to carry them across on his back. They then paused as Dorothy fell asleep among poppies, and the Lion and Tin Woodman carried her through the flowers, narrowly avoiding succumbing to their scent. Eventually, they reunited with the Lion and then sought out the Scarecrow, finding his clothes in a tree and having the Winkies restore him with fresh straw. They spent happy days at the
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter XXIV
+Home Again
+
+
+Aunt Em had just come out of the house to water the cabbages when she
+looked up and saw Dorothy running toward her.
+
+“My darling child!” she cried, folding the little girl in her arms and
+covering her face with kisses. “Where in the world did you come from?”
+
+“I never left Kansas,” said Dorothy gravely. “And here is Toto, too.
+And oh, Aunt Em! I’m so glad to be at home again!”

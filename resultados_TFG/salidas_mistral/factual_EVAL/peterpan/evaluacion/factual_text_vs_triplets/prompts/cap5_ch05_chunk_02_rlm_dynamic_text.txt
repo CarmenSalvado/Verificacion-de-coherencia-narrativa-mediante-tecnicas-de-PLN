@@ -1,0 +1,278 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 5.
+- One chunk from chapter 5, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Skylights lurching against Hook",
+    "reason": "potential cause of Hook's injury"
+  },
+  {
+    "query": "redskins with tomahawks and knives",
+    "reason": "weapons of the Piccaninny tribe"
+  },
+  {
+    "query": "Great Big Little Panther with scalps",
+    "reason": "brave of the Piccaninny tribe"
+  },
+  {
+    "query": "Tiger Lily, princess of the Piccaninnies",
+    "reason": "leader of the Piccaninny tribe"
+  },
+  {
+    "query": "redskins passing over fallen twigs",
+    "reason": "stealthy movement of the redskins"
+  },
+  {
+    "query": "beasts passing over fallen twigs",
+    "reason": "stealthy movement of the beasts"
+  },
+  {
+    "query": "crocodile passing",
+    "reason": "last figure in the procession"
+  },
+  {
+    "query": "Nibs disappearing through the wood",
+    "reason": "reaction of the pirates to Nibs' disappearance"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 5.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 5,
+  "chunk_id": "ch05_chunk_02",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 5:
+[
+  {
+    "text_id": "cap4_ch04_chunk_02",
+    "chapter": 4,
+    "chunk_index": 2,
+    "chunk_count": 3,
+    "char_start": 6980,
+    "char_end": 13934,
+    "text": "“No, it isn’t. Why, we burned your boat.”\n\n“That’s her, at any rate. I say, John, I see the smoke of the redskin\ncamp!”\n\n“Where? Show me, and I’ll tell you by the way smoke curls whether they\nare on the war-path.”\n\n“There, just across the Mysterious River.”\n\n“I see now. Yes, they are on the war-path right enough.”\n\nPeter was a little annoyed with them for knowing so much, but if he\nwanted to lord it over them his triumph was at hand, for have I not\ntold you that anon fear fell upon them?\n\nIt came as the arrows went, leaving the island in gloom.\n\nIn the old days at home the Neverland had always begun to look a little\ndark and threatening by bedtime. Then unexplored patches arose in it\nand spread, black shadows moved about in them, the roar of the beasts\nof prey was quite different now, and above all, you lost the certainty\nthat you would win. You were quite glad that the night-lights were on.\nYou even liked Nana to say that this was just the mantelpiece over\nhere, and that the Neverland was all make-believe.\n\nOf course the Neverland had been make-believe in those days, but it was\nreal now, and there were no night-lights, and it was getting darker\nevery moment, and where was Nana?\n\nThey had been flying apart, but they huddled close to Peter now. His\ncareless manner had gone at last, his eyes were sparkling, and a tingle\nwent through them every time they touched his body. They were now over\nthe fearsome island, flying so low that sometimes a tree grazed their\nfeet. Nothing horrid was visible in the air, yet their progress had\nbecome slow and laboured, exactly as if they were pushing their way\nthrough hostile forces. Sometimes they hung in the air until Peter had\nbeaten on it with his fists.\n\n“They don’t want us to land,” he explained.\n\n“Who are they?” Wendy whispered, shuddering.\n\nBut he could not or would not say. Tinker Bell had been asleep on his\nshoulder, but now he wakened her and sent her on in front.\n\nSometimes he poised himself in the air, listening intently, with his\nhand to his ear, and again he would stare down with eyes so bright that\nthey seemed to bore two holes to earth. Having done these things, he\nwent on again.\n\nHis courage was almost appalling. “Would you like an adventure now,” he\nsaid casually to John, “or would you like to have your tea first?”\n\nWendy said “tea first” quickly, and Michael pressed her hand in\ngratitude, but the braver John hesitated.\n\n“What kind of adventure?” he asked cautiously.\n\n“There’s a pirate asleep in the pampas just beneath us,” Peter told\nhim. “If you like, we’ll go down and kill him.”\n\n“I don’t see him,” John said after a long pause.\n\n“I do.”\n\n“Suppose,” John said, a little huskily, “he were to wake up.”\n\nPeter spoke indignantly. “You don’t think I would kill him while he was\nsleeping! I would wake him first, and then kill him. That’s the way I\nalways do.”\n\n“I say! Do you kill many?”\n\n“Tons.”\n\nJohn said “How ripping,” but decided to have tea first. He asked if\nthere were many pirates on the island just now, and Peter said he had\nnever known so many.\n\n“Who is captain now?”\n\n“Hook,” answered Peter, and his face became very stern as he said that\nhated word.\n\n“Jas. Hook?”\n\n“Ay.”\n\nThen indeed Michael began to cry, and even John could speak in gulps\nonly, for they knew Hook’s reputation.\n\n“He was Blackbeard’s bo’sun,” John whispered huskily. “He is the worst\nof them all. He is the only man of whom Barbecue was afraid.”\n\n“That’s him,” said Peter.\n\n“What is he like? Is he big?”\n\n“He is not so big as he was.”\n\n“How do you mean?”\n\n“I cut off a bit of him.”\n\n“You!”\n\n“Yes, me,” said Peter sharply.\n\n“I wasn’t meaning to be disrespectful.”\n\n“Oh, all right.”\n\n“But, I say, what bit?”\n\n“His right hand.”\n\n“Then he can’t fight now?”\n\n“Oh, can’t he just!”\n\n“Left-hander?”\n\n“He has an iron hook instead of a right hand, and he claws with it.”\n\n“Claws!”\n\n“I say, John,” said Peter.\n\n“Yes.”\n\n“Say, ‘Ay, ay, sir.’”\n\n“Ay, ay, sir.”\n\n“There is one thing,” Peter continued, “that every boy who serves under\nme has to promise, and so must you.”\n\nJohn paled.\n\n“It is this, if we meet Hook in open fight, you must leave him to me.”\n\n“I promise,” John said loyally.\n\nFor the moment they were feeling less eerie, because Tink was flying\nwith them, and in her light they could distinguish each other.\nUnfortunately she could not fly so slowly as they, and so she had to go\nround and round them in a circle in which they moved as in a halo.\nWendy quite liked it, until Peter pointed out the drawbacks.\n\n“She tells me,” he said, “that the pirates sighted us before the\ndarkness came, and got Long Tom out.”\n\n“The big gun?”\n\n“Yes. And of course they must see her light, and if they guess we are\nnear it they are sure to let fly.”\n\n“Wendy!”\n\n“John!”\n\n“Michael!”\n\n“Tell her to go away at once, Peter,” the three cried simultaneously,\nbut he refused.\n\n“She thinks we have lost the way,” he replied stiffly, “and she is\nrather frightened. You don’t think I would send her away all by herself\nwhen she is frightened!”\n\nFor a moment the circle of light was broken, and something gave Peter a\nloving little pinch.\n\n“Then tell her,” Wendy begged, “to put out her light.”\n\n“She can’t put it out. That is about the only thing fairies can’t do.\nIt just goes out of itself when she falls asleep, same as the stars.”\n\n“Then tell her to sleep at once,” John almost ordered.\n\n“She can’t sleep except when she’s sleepy. It is the only other thing\nfairies can’t do.”\n\n“Seems to me,” growled John, “these are the only two things worth\ndoing.”\n\nHere he got a pinch, but not a loving one.\n\n“If only one of us had a pocket,” Peter said, “we could carry her in\nit.” However, they had set off in such a hurry that there was not a\npocket between the four of them.\n\nHe had a happy idea. John’s hat!\n\nTink agreed to travel by hat if it was carried in the hand. John\ncarried it, though she had hoped to be carried by Peter. Presently\nWendy took the hat, because John said it struck against his knee as he\nflew; and this, as we shall see, led to mischief, for Tinker Bell hated\nto be under an obligation to Wendy.\n\nIn the black topper the light was completely hidden, and they flew on\nin silence. It was the stillest silence they had ever known, broken\nonce by a distant lapping, which Peter explained was the wild beasts\ndrinking at the ford, and again by a rasping sound that might have been\nthe branches of trees rubbing together, but he said it was the redskins\nsharpening their knives.\n\nEven these noises ceased. To Michael the loneliness was dreadful. “If\nonly something would make a sound!” he cried.\n\nAs if in answer to his request, the air was rent by the most tremendous\ncrash he had ever heard. The pirates had fired Long Tom at them.\n\nThe roar of it echoed through the mountains, and the echoes seemed to\ncry savagely, “Where are they, where are they, where are they?”\n\nThus sharply did the terrified three learn the difference between an\nisland of make-believe and the same island come true.",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "redskins with tomahawks and knives"
+  },
+  {
+    "text_id": "cap1_ch01_chunk_02",
+    "chapter": 1,
+    "chunk_index": 2,
+    "chunk_count": 3,
+    "char_start": 6424,
+    "char_end": 13410,
+    "text": "Nana also troubled him in another way. He had sometimes a feeling that\nshe did not admire him. “I know she admires you tremendously, George,”\nMrs. Darling would assure him, and then she would sign to the children\nto be specially nice to father. Lovely dances followed, in which the\nonly other servant, Liza, was sometimes allowed to join. Such a midget\nshe looked in her long skirt and maid’s cap, though she had sworn, when\nengaged, that she would never see ten again. The gaiety of those romps!\nAnd gayest of all was Mrs. Darling, who would pirouette so wildly that\nall you could see of her was the kiss, and then if you had dashed at\nher you might have got it. There never was a simpler happier family\nuntil the coming of Peter Pan.\n\nMrs. Darling first heard of Peter when she was tidying up her\nchildren’s minds. It is the nightly custom of every good mother after\nher children are asleep to rummage in their minds and put things\nstraight for next morning, repacking into their proper places the many\narticles that have wandered during the day. If you could keep awake\n(but of course you can’t) you would see your own mother doing this, and\nyou would find it very interesting to watch her. It is quite like\ntidying up drawers. You would see her on her knees, I expect, lingering\nhumorously over some of your contents, wondering where on earth you had\npicked this thing up, making discoveries sweet and not so sweet,\npressing this to her cheek as if it were as nice as a kitten, and\nhurriedly stowing that out of sight. When you wake in the morning, the\nnaughtiness and evil passions with which you went to bed have been\nfolded up small and placed at the bottom of your mind and on the top,\nbeautifully aired, are spread out your prettier thoughts, ready for you\nto put on.\n\nI don’t know whether you have ever seen a map of a person’s mind.\nDoctors sometimes draw maps of other parts of you, and your own map can\nbecome intensely interesting, but catch them trying to draw a map of a\nchild’s mind, which is not only confused, but keeps going round all the\ntime. There are zigzag lines on it, just like your temperature on a\ncard, and these are probably roads in the island, for the Neverland is\nalways more or less an island, with astonishing splashes of colour here\nand there, and coral reefs and rakish-looking craft in the offing, and\nsavages and lonely lairs, and gnomes who are mostly tailors, and caves\nthrough which a river runs, and princes with six elder brothers, and a\nhut fast going to decay, and one very small old lady with a hooked\nnose. It would be an easy map if that were all, but there is also first\nday at school, religion, fathers, the round pond, needle-work, murders,\nhangings, verbs that take the dative, chocolate pudding day, getting\ninto braces, say ninety-nine, three-pence for pulling out your tooth\nyourself, and so on, and either these are part of the island or they\nare another map showing through, and it is all rather confusing,\nespecially as nothing will stand still.\n\nOf course the Neverlands vary a good deal. John’s, for instance, had a\nlagoon with flamingoes flying over it at which John was shooting, while\nMichael, who was very small, had a flamingo with lagoons flying over\nit. John lived in a boat turned upside down on the sands, Michael in a\nwigwam, Wendy in a house of leaves deftly sewn together. John had no\nfriends, Michael had friends at night, Wendy had a pet wolf forsaken by\nits parents, but on the whole the Neverlands have a family resemblance,\nand if they stood still in a row you could say of them that they have\neach other’s nose, and so forth. On these magic shores children at play\nare for ever beaching their coracles. We too have been there; we can\nstill hear the sound of the surf, though we shall land no more.\n\nOf all delectable islands the Neverland is the snuggest and most\ncompact, not large and sprawly, you know, with tedious distances\nbetween one adventure and another, but nicely crammed. When you play at\nit by day with the chairs and table-cloth, it is not in the least\nalarming, but in the two minutes before you go to sleep it becomes very\nreal. That is why there are night-lights.\n\nOccasionally in her travels through her children’s minds Mrs. Darling\nfound things she could not understand, and of these quite the most\nperplexing was the word Peter. She knew of no Peter, and yet he was\nhere and there in John and Michael’s minds, while Wendy’s began to be\nscrawled all over with him. The name stood out in bolder letters than\nany of the other words, and as Mrs. Darling gazed she felt that it had\nan oddly cocky appearance.\n\n“Yes, he is rather cocky,” Wendy admitted with regret. Her mother had\nbeen questioning her.\n\n“But who is he, my pet?”\n\n“He is Peter Pan, you know, mother.”\n\nAt first Mrs. Darling did not know, but after thinking back into her\nchildhood she just remembered a Peter Pan who was said to live with the\nfairies. There were odd stories about him, as that when children died\nhe went part of the way with them, so that they should not be\nfrightened. She had believed in him at the time, but now that she was\nmarried and full of sense she quite doubted whether there was any such\nperson.\n\n“Besides,” she said to Wendy, “he would be grown up by this time.”\n\n“Oh no, he isn’t grown up,” Wendy assured her confidently, “and he is\njust my size.” She meant that he was her size in both mind and body;\nshe didn’t know how she knew, she just knew it.\n\nMrs. Darling consulted Mr. Darling, but he smiled pooh-pooh. “Mark my\nwords,” he said, “it is some nonsense Nana has been putting into their\nheads; just the sort of idea a dog would have. Leave it alone, and it\nwill blow over.”\n\nBut it would not blow over and soon the troublesome boy gave Mrs.\nDarling quite a shock.\n\nChildren have the strangest adventures without being troubled by them.\nFor instance, they may remember to mention, a week after the event\nhappened, that when they were in the wood they had met their dead\nfather and had a game with him. It was in this casual way that Wendy\none morning made a disquieting revelation. Some leaves of a tree had\nbeen found on the nursery floor, which certainly were not there when\nthe children went to bed, and Mrs. Darling was puzzling over them when\nWendy said with a tolerant smile:\n\n“I do believe it is that Peter again!”\n\n“Whatever do you mean, Wendy?”\n\n“It is so naughty of him not to wipe his feet,” Wendy said, sighing.\nShe was a tidy child.\n\nShe explained in quite a matter-of-fact way that she thought Peter\nsometimes came to the nursery in the night and sat on the foot of her\nbed and played on his pipes to her. Unfortunately she never woke, so\nshe didn’t know how she knew, she just knew.\n\n“What nonsense you talk, precious. No one can get into the house\nwithout knocking.”\n\n“I think he comes in by the window,” she said.\n\n“My love, it is three floors up.”\n\n“Were not the leaves at the foot of the window, mother?”\n\nIt was quite true; the leaves had been found very near the window.",
+    "_retrieval_score": 1.0,
+    "_retrieval_query_index": 8,
+    "_retrieval_query": "Nibs disappearing through the wood"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+Let us now kill a pirate, to show Hook’s method. Skylights will do. As
+they pass, Skylights lurches clumsily against him, ruffling his lace
+collar; the hook shoots forth, there is a tearing sound and one
+screech, then the body is kicked aside, and the pirates pass on. He has
+not even taken the cigars from his mouth.
+
+Such is the terrible man against whom Peter Pan is pitted. Which will
+win?
+
+On the trail of the pirates, stealing noiselessly down the war-path,
+which is not visible to inexperienced eyes, come the redskins, every
+one of them with his eyes peeled. They carry tomahawks and knives, and
+their naked bodies gleam with paint and oil. Strung around them are
+scalps, of boys as well as of pirates, for these are the Piccaninny
+tribe, and not to be confused with the softer-hearted Delawares or the
+Hurons. In the van, on all fours, is Great Big Little Panther, a brave
+of so many scalps that in his present position they somewhat impede his
+progress. Bringing up the rear, the place of greatest danger, comes
+Tiger Lily, proudly erect, a princess in her own right. She is the most
+beautiful of dusky Dianas and the belle of the Piccaninnies,
+coquettish, cold and amorous by turns; there is not a brave who would
+not have the wayward thing to wife, but she staves off the altar with a
+hatchet. Observe how they pass over fallen twigs without making the
+slightest noise. The only sound to be heard is their somewhat heavy
+breathing. The fact is that they are all a little fat just now after
+the heavy gorging, but in time they will work this off. For the moment,
+however, it constitutes their chief danger.
+
+The redskins disappear as they have come like shadows, and soon their
+place is taken by the beasts, a great and motley procession: lions,
+tigers, bears, and the innumerable smaller savage things that flee from
+them, for every kind of beast, and, more particularly, all the
+man-eaters, live cheek by jowl on the favoured island. Their tongues
+are hanging out, they are hungry to-night.
+
+When they have passed, comes the last figure of all, a gigantic
+crocodile. We shall see for whom she is looking presently.
+
+The crocodile passes, but soon the boys appear again, for the
+procession must continue indefinitely until one of the parties stops or
+changes its pace. Then quickly they will be on top of each other.
+
+All are keeping a sharp look-out in front, but none suspects that the
+danger may be creeping up from behind. This shows how real the island
+was.
+
+The first to fall out of the moving circle was the boys. They flung
+themselves down on the sward, close to their underground home.
+
+“I do wish Peter would come back,” every one of them said nervously,
+though in height and still more in breadth they were all larger than
+their captain.
+
+“I am the only one who is not afraid of the pirates,” Slightly said, in
+the tone that prevented his being a general favourite; but perhaps some
+distant sound disturbed him, for he added hastily, “but I wish he would
+come back, and tell us whether he has heard anything more about
+Cinderella.”
+
+They talked of Cinderella, and Tootles was confident that his mother
+must have been very like her.
+
+It was only in Peter’s absence that they could speak of mothers, the
+subject being forbidden by him as silly.
+
+“All I remember about my mother,” Nibs told them, “is that she often
+said to my father, ‘Oh, how I wish I had a cheque-book of my own!’ I
+don’t know what a cheque-book is, but I should just love to give my
+mother one.”
+
+While they talked they heard a distant sound. You or I, not being wild
+things of the woods, would have heard nothing, but they heard it, and
+it was the grim song:
+
+“Yo ho, yo ho, the pirate life,
+    The flag o’ skull and bones,
+A merry hour, a hempen rope,
+    And hey for Davy Jones.”
+
+At once the lost boys—but where are they? They are no longer there.
+Rabbits could not have disappeared more quickly.
+
+I will tell you where they are. With the exception of Nibs, who has
+darted away to reconnoitre, they are already in their home under the
+ground, a very delightful residence of which we shall see a good deal
+presently. But how have they reached it? for there is no entrance to be
+seen, not so much as a large stone, which if rolled away, would
+disclose the mouth of a cave. Look closely, however, and you may note
+that there are here seven large trees, each with a hole in its hollow
+trunk as large as a boy. These are the seven entrances to the home
+under the ground, for which Hook has been searching in vain these many
+moons. Will he find it tonight?
+
+As the pirates advanced, the quick eye of Starkey sighted Nibs
+disappearing through the wood, and at once his pistol flashed out. But
+an iron claw gripped his shoulder.
+
+“Captain, let go!” he cried, writhing.
+
+Now for the first time we hear the voice of Hook. It was a black voice.
+“Put back that pistol first,” it said threateningly.
+
+“It was one of those boys you hate. I could have shot him dead.”
+
+“Ay, and the sound would have brought Tiger Lily’s redskins upon us. Do
+you want to lose your scalp?”
+
+“Shall I after him, Captain,” asked pathetic Smee, “and tickle him with
+Johnny Corkscrew?” Smee had pleasant names for everything, and his
+cutlass was Johnny Corkscrew, because he wiggled it in the wound. One
+could mention many lovable traits in Smee. For instance, after killing,
+it was his spectacles he wiped instead of his weapon.
+
+“Johnny’s a silent fellow,” he reminded Hook.
+
+“Not now, Smee,” Hook said darkly. “He is only one, and I want to
+mischief all the seven. Scatter and look for them.”
+
+The pirates disappeared among the trees, and in a moment their Captain
+and Smee were alone. Hook heaved a heavy sigh, and I know not why it
+was, perhaps it was because of the soft beauty of the evening, but
+there came over him a desire to confide to his faithful bo’sun the
+story of his life. He spoke long and earnestly, but what it was all
+about Smee, who was rather stupid, did not know in the least.
+
+Anon he caught the word Peter.
+
+“Most of all,” Hook was saying passionately, “I want their captain,
+Peter Pan. ’Twas he cut off my arm.” He brandished the hook
+threateningly. “I’ve waited long to shake his hand with this. Oh, I’ll
+tear him!”
+
+“And yet,” said Smee, “I have often heard you say that hook was worth a
+score of hands, for combing the hair and other homely uses.”
+
+“Ay,” the captain answered, “if I was a mother I would pray to have my
+children born with this instead of that,” and he cast a look of pride
+upon his iron hand and one of scorn upon the other. Then again he
+frowned.
+
+“Peter flung my arm,” he said, wincing, “to a crocodile that happened
+to be passing by.”
+
+“I have often,” said Smee, “noticed your strange dread of crocodiles.”
+
+“Not of crocodiles,” Hook corrected him, “but of that one crocodile.”
+He lowered his voice. “It liked my arm so much, Smee, that it has
+followed me ever since, from sea to sea and from land to land, licking
+its lips for the rest of me.”

@@ -1,0 +1,79 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 25.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 25,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: oz_hasta_cap24:L1:120
+kind: summary
+layer: 1
+node_index: 120
+similarity: 0.7748370738445772
+text: Dorothy, an orphan, lived in a gray house on a barren prairie with Aunt Em, Uncle Henry, and Toto, a black dog. They found joy in each other's company amidst their gray surroundings. Dorothy wore a gingham dress and planned a journey to the Emerald City with Toto. She wore silver shoes that belonged to the Witch of the East, replacing her worn-out shoes. They started their journey on a yellow brick road, passing through a beautiful countryside with blue-painted fences and fields. Along the way, they encountered a large house where people were dancing and invited Dorothy to join them. However, the journey through the forest was dangerous, with wild animals and poor walking conditions. Suddenly, a Lion appeared, attacking the Scarecrow and Tin Woodman. Dorothy bravely intervened, diverting the Lion's attention, allowing her friends to escape. The journey continued with uncertainty and danger.
+
+[SUMMARY 2]
+node_id: oz_hasta_cap24:L2:137
+kind: summary
+layer: 2
+node_index: 137
+similarity: 0.7607487752534823
+text: Dorothy, an orphan, lived with Aunt Em, Uncle Henry, and Toto in a gray house on a barren prairie. She embarked on a journey to the Emerald City, aided by her silver shoes from the Witch of the East. They started on a yellow brick road, passing through a countryside with blue-painted fences and fields. The journey was perilous, with encounters like the Lion attacking her friends. Dorothy intervened, diverting the Lion's attention. After a cyclone, Dorothy woke in a beautiful land, greeted by strange people. The Witch of the North advised her to the City of Emeralds, assuring safety with magic. Dorothy met the Witch of the North, who explained she was a good witch and had helped free the Munchkins. Dorothy spent the night with a Munchkin, Boq, and visited Glinda, the Good Witch who ruled the South. Glinda offered to help Dorothy return to Kansas.
+
+[SUMMARY 3]
+node_id: oz_hasta_cap24:L1:122
+kind: summary
+layer: 1
+node_index: 122
+similarity: 0.719336554248033
+text: Dorothy, riding in the cyclone, felt rocked gently after initial whirls. Toto barked and ran about, nearly falling into the trap door. Hour passed, Dorothy got over fright and slept. In Chapter II, awakened by a shock, Dorothy saw the house in a beautiful land with greensward, trees, flowers, and a brook. Strange people approached, dressed oddly with round hats and white bells. The Witch attacked Dorothy, but failed to harm her. The Witch desired Dorothy's Silver Shoes for more power. She planned to steal them, but Dorothy never removed them except at night or bath. The Witch placed an iron bar in the kitchen to trap Dorothy. Summary: In the cyclone, Dorothy felt rocked after initial whirls. Toto ran about, nearly falling into the trap door. Hour passed, Dorothy got over fright and slept. In Chapter II, awakened by a shock, Dorothy saw a beautiful land. Strange people approached. The Witch attacked Dorothy, but failed to harm her. The Witch desired Dorothy's Silver Shoes
+
+[SUMMARY 4]
+node_id: oz_hasta_cap24:L1:123
+kind: summary
+layer: 1
+node_index: 123
+similarity: 0.7147765396286756
+text: Today, Uncle Henry and Dorothy worried about an approaching storm. Aunt Em was doing dishes. A wind wailed from the north, and ripples appeared in the grass from the south. Uncle Henry identified the sound as a cyclone. He ran to the sheds, while Aunt Em screamed for Dorothy to seek shelter in the cellar. Dorothy struggled to bring her dog Toto, who hid under the bed. Aunt Em descended into the cellar, and Dorothy followed, but not before the house lifted and spun around, rising into the air. The cyclone's still air lifted the house higher. The little old woman from the Munchkins greeted Dorothy as a sorceress, thanking her for killing the Wicked Witch of the East. Dorothy clarified she hadn't killed anything, but the house had fallen on the witch. The old woman suggested there was nothing to be done.
+
+[SUMMARY 5]
+node_id: oz_hasta_cap24:L1:130
+kind: summary
+layer: 1
+node_index: 130
+similarity: 0.6505885150073665
+text: The Witch of the North advises Dorothy to walk to the City of Emeralds, assuring her safety with magic. Dorothy feels hunger and finds bread, sharing some with Toto. The Witch directs them to the yellow brick road and warns Dorothy about Oz. She gives Dorothy a kiss, leaving a shining mark. The Witch sends the Winged Monkeys to carry Dorothy and her friends to the Emerald City. Dorothy and her friends are initially frightened but enjoy the ride. The Witch explains their past freedom and mischief. Dorothy helps Oz create a balloon, sewing strips of silk together. Oz uses the balloon to visit a cloud Wizard. The Tin Woodman helps gather wood for a fire to inflate the balloon. Oz announces his departure, entrusting the Scarecrow to rule. The Witch asks about their futures: Scarecrow to rule Emerald City, Tin Woodman to rule Winkies, and Lion to find his home over the Hammer-Heads hill. The Witch commands the Winged Monkeys to aid them in their future endeavors.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter XXIV
+Home Again
+
+
+Aunt Em had just come out of the house to water the cabbages when she
+looked up and saw Dorothy running toward her.
+
+“My darling child!” she cried, folding the little girl in her arms and
+covering her face with kisses. “Where in the world did you come from?”
+
+“I never left Kansas,” said Dorothy gravely. “And here is Toto, too.
+And oh, Aunt Em! I’m so glad to be at home again!”

@@ -1,0 +1,248 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 7.
+- One chunk from chapter 7, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "the Hatter",
+    "reason": "Frequent character, central to the conversation."
+  },
+  {
+    "query": "March Hare",
+    "reason": "Frequent character, interrupting and suggesting a story."
+  },
+  {
+    "query": "Dormouse",
+    "reason": "Character who tells the story and is frequently pinched."
+  },
+  {
+    "query": "Elsie, Lacie, and Tillie",
+    "reason": "Names of the three little sisters in the story."
+  },
+  {
+    "query": "bottom of a well",
+    "reason": "Location where the sisters live, a key detail of the story."
+  },
+  {
+    "query": "treacle",
+    "reason": "Food the sisters live on and a recurring element in the story."
+  },
+  {
+    "query": "treacle-well",
+    "reason": "Suspicious phrase, a unique and potentially nonsensical location."
+  },
+  {
+    "query": "much of a muchness",
+    "reason": "Phrase used by the Dormouse, potentially a nonsensical expression."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 7.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 7,
+  "chunk_id": "ch07_chunk_02",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 7:
+[
+  {
+    "text_id": "cap6_ch06_chunk_02",
+    "chapter": 6,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6968,
+    "char_end": 13835,
+    "text": "“I speak severely to my boy,\n    I beat him when he sneezes;\nFor he can thoroughly enjoy\n    The pepper when he pleases!”\n\nCHORUS.\n\n“Wow! wow! wow!”\n\n“Here! you may nurse it a bit, if you like!” the Duchess said to Alice,\nflinging the baby at her as she spoke. “I must go and get ready to play\ncroquet with the Queen,” and she hurried out of the room. The cook\nthrew a frying-pan after her as she went out, but it just missed her.\n\nAlice caught the baby with some difficulty, as it was a queer-shaped\nlittle creature, and held out its arms and legs in all directions,\n“just like a star-fish,” thought Alice. The poor little thing was\nsnorting like a steam-engine when she caught it, and kept doubling\nitself up and straightening itself out again, so that altogether, for\nthe first minute or two, it was as much as she could do to hold it.\n\nAs soon as she had made out the proper way of nursing it, (which was to\ntwist it up into a sort of knot, and then keep tight hold of its right\near and left foot, so as to prevent its undoing itself,) she carried it\nout into the open air. “If I don’t take this child away with me,”\nthought Alice, “they’re sure to kill it in a day or two: wouldn’t it be\nmurder to leave it behind?” She said the last words out loud, and the\nlittle thing grunted in reply (it had left off sneezing by this time).\n“Don’t grunt,” said Alice; “that’s not at all a proper way of\nexpressing yourself.”\n\nThe baby grunted again, and Alice looked very anxiously into its face\nto see what was the matter with it. There could be no doubt that it had\na _very_ turn-up nose, much more like a snout than a real nose; also\nits eyes were getting extremely small for a baby: altogether Alice did\nnot like the look of the thing at all. “But perhaps it was only\nsobbing,” she thought, and looked into its eyes again, to see if there\nwere any tears.\n\nNo, there were no tears. “If you’re going to turn into a pig, my dear,”\nsaid Alice, seriously, “I’ll have nothing more to do with you. Mind\nnow!” The poor little thing sobbed again (or grunted, it was impossible\nto say which), and they went on for some while in silence.\n\nAlice was just beginning to think to herself, “Now, what am I to do\nwith this creature when I get it home?” when it grunted again, so\nviolently, that she looked down into its face in some alarm. This time\nthere could be _no_ mistake about it: it was neither more nor less than\na pig, and she felt that it would be quite absurd for her to carry it\nfurther.\n\nSo she set the little creature down, and felt quite relieved to see it\ntrot away quietly into the wood. “If it had grown up,” she said to\nherself, “it would have made a dreadfully ugly child: but it makes\nrather a handsome pig, I think.” And she began thinking over other\nchildren she knew, who might do very well as pigs, and was just saying\nto herself, “if one only knew the right way to change them—” when she\nwas a little startled by seeing the Cheshire Cat sitting on a bough of\na tree a few yards off.\n\nThe Cat only grinned when it saw Alice. It looked good-natured, she\nthought: still it had _very_ long claws and a great many teeth, so she\nfelt that it ought to be treated with respect.\n\n“Cheshire Puss,” she began, rather timidly, as she did not at all know\nwhether it would like the name: however, it only grinned a little\nwider. “Come, it’s pleased so far,” thought Alice, and she went on.\n“Would you tell me, please, which way I ought to go from here?”\n\n“That depends a good deal on where you want to get to,” said the Cat.\n\n“I don’t much care where—” said Alice.\n\n“Then it doesn’t matter which way you go,” said the Cat.\n\n“—so long as I get _somewhere_,” Alice added as an explanation.\n\n“Oh, you’re sure to do that,” said the Cat, “if you only walk long\nenough.”\n\nAlice felt that this could not be denied, so she tried another\nquestion. “What sort of people live about here?”\n\n“In _that_ direction,” the Cat said, waving its right paw round, “lives\na Hatter: and in _that_ direction,” waving the other paw, “lives a\nMarch Hare. Visit either you like: they’re both mad.”\n\n“But I don’t want to go among mad people,” Alice remarked.\n\n“Oh, you can’t help that,” said the Cat: “we’re all mad here. I’m mad.\nYou’re mad.”\n\n“How do you know I’m mad?” said Alice.\n\n“You must be,” said the Cat, “or you wouldn’t have come here.”\n\nAlice didn’t think that proved it at all; however, she went on “And how\ndo you know that you’re mad?”\n\n“To begin with,” said the Cat, “a dog’s not mad. You grant that?”\n\n“I suppose so,” said Alice.\n\n“Well, then,” the Cat went on, “you see, a dog growls when it’s angry,\nand wags its tail when it’s pleased. Now _I_ growl when I’m pleased,\nand wag my tail when I’m angry. Therefore I’m mad.”\n\n“_I_ call it purring, not growling,” said Alice.\n\n“Call it what you like,” said the Cat. “Do you play croquet with the\nQueen to-day?”\n\n“I should like it very much,” said Alice, “but I haven’t been invited\nyet.”\n\n“You’ll see me there,” said the Cat, and vanished.\n\nAlice was not much surprised at this, she was getting so used to queer\nthings happening. While she was looking at the place where it had been,\nit suddenly appeared again.\n\n“By-the-bye, what became of the baby?” said the Cat. “I’d nearly\nforgotten to ask.”\n\n“It turned into a pig,” Alice quietly said, just as if it had come back\nin a natural way.\n\n“I thought it would,” said the Cat, and vanished again.\n\nAlice waited a little, half expecting to see it again, but it did not\nappear, and after a minute or two she walked on in the direction in\nwhich the March Hare was said to live. “I’ve seen hatters before,” she\nsaid to herself; “the March Hare will be much the most interesting, and\nperhaps as this is May it won’t be raving mad—at least not so mad as it\nwas in March.” As she said this, she looked up, and there was the Cat\nagain, sitting on a branch of a tree.\n\n“Did you say pig, or fig?” said the Cat.\n\n“I said pig,” replied Alice; “and I wish you wouldn’t keep appearing\nand vanishing so suddenly: you make one quite giddy.”\n\n“All right,” said the Cat; and this time it vanished quite slowly,\nbeginning with the end of the tail, and ending with the grin, which\nremained some time after the rest of it had gone.\n\n“Well! I’ve often seen a cat without a grin,” thought Alice; “but a\ngrin without a cat! It’s the most curious thing I ever saw in my life!”\n\nShe had not gone much farther before she came in sight of the house of\nthe March Hare: she thought it must be the right house, because the\nchimneys were shaped like ears and the roof was thatched with fur. It\nwas so large a house, that she did not like to go nearer till she had\nnibbled some more of the lefthand bit of mushroom, and raised herself\nto about two feet high: even then she walked up towards it rather\ntimidly, saying to herself “Suppose it should be raving mad after all!\nI almost wish I’d gone to see the Hatter instead!”",
+    "_retrieval_score": 9.5,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "March Hare"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+“Exactly so,” said the Hatter: “as the things get used up.”
+
+“But what happens when you come to the beginning again?” Alice ventured
+to ask.
+
+“Suppose we change the subject,” the March Hare interrupted, yawning.
+“I’m getting tired of this. I vote the young lady tells us a story.”
+
+“I’m afraid I don’t know one,” said Alice, rather alarmed at the
+proposal.
+
+“Then the Dormouse shall!” they both cried. “Wake up, Dormouse!” And
+they pinched it on both sides at once.
+
+The Dormouse slowly opened his eyes. “I wasn’t asleep,” he said in a
+hoarse, feeble voice: “I heard every word you fellows were saying.”
+
+“Tell us a story!” said the March Hare.
+
+“Yes, please do!” pleaded Alice.
+
+“And be quick about it,” added the Hatter, “or you’ll be asleep again
+before it’s done.”
+
+“Once upon a time there were three little sisters,” the Dormouse began
+in a great hurry; “and their names were Elsie, Lacie, and Tillie; and
+they lived at the bottom of a well—”
+
+“What did they live on?” said Alice, who always took a great interest
+in questions of eating and drinking.
+
+“They lived on treacle,” said the Dormouse, after thinking a minute or
+two.
+
+“They couldn’t have done that, you know,” Alice gently remarked;
+“they’d have been ill.”
+
+“So they were,” said the Dormouse; “_very_ ill.”
+
+Alice tried to fancy to herself what such an extraordinary way of
+living would be like, but it puzzled her too much, so she went on: “But
+why did they live at the bottom of a well?”
+
+“Take some more tea,” the March Hare said to Alice, very earnestly.
+
+“I’ve had nothing yet,” Alice replied in an offended tone, “so I can’t
+take more.”
+
+“You mean you can’t take _less_,” said the Hatter: “it’s very easy to
+take _more_ than nothing.”
+
+“Nobody asked _your_ opinion,” said Alice.
+
+“Who’s making personal remarks now?” the Hatter asked triumphantly.
+
+Alice did not quite know what to say to this: so she helped herself to
+some tea and bread-and-butter, and then turned to the Dormouse, and
+repeated her question. “Why did they live at the bottom of a well?”
+
+The Dormouse again took a minute or two to think about it, and then
+said, “It was a treacle-well.”
+
+“There’s no such thing!” Alice was beginning very angrily, but the
+Hatter and the March Hare went “Sh! sh!” and the Dormouse sulkily
+remarked, “If you can’t be civil, you’d better finish the story for
+yourself.”
+
+“No, please go on!” Alice said very humbly; “I won’t interrupt again. I
+dare say there may be _one_.”
+
+“One, indeed!” said the Dormouse indignantly. However, he consented to
+go on. “And so these three little sisters—they were learning to draw,
+you know—”
+
+“What did they draw?” said Alice, quite forgetting her promise.
+
+“Treacle,” said the Dormouse, without considering at all this time.
+
+“I want a clean cup,” interrupted the Hatter: “let’s all move one place
+on.”
+
+He moved on as he spoke, and the Dormouse followed him: the March Hare
+moved into the Dormouse’s place, and Alice rather unwillingly took the
+place of the March Hare. The Hatter was the only one who got any
+advantage from the change: and Alice was a good deal worse off than
+before, as the March Hare had just upset the milk-jug into his plate.
+
+Alice did not wish to offend the Dormouse again, so she began very
+cautiously: “But I don’t understand. Where did they draw the treacle
+from?”
+
+“You can draw water out of a water-well,” said the Hatter; “so I should
+think you could draw treacle out of a treacle-well—eh, stupid?”
+
+“But they were _in_ the well,” Alice said to the Dormouse, not choosing
+to notice this last remark.
+
+“Of course they were,” said the Dormouse; “—well in.”
+
+This answer so confused poor Alice, that she let the Dormouse go on for
+some time without interrupting it.
+
+“They were learning to draw,” the Dormouse went on, yawning and rubbing
+its eyes, for it was getting very sleepy; “and they drew all manner of
+things—everything that begins with an M—”
+
+“Why with an M?” said Alice.
+
+“Why not?” said the March Hare.
+
+Alice was silent.
+
+The Dormouse had closed its eyes by this time, and was going off into a
+doze; but, on being pinched by the Hatter, it woke up again with a
+little shriek, and went on: “—that begins with an M, such as
+mouse-traps, and the moon, and memory, and muchness—you know you say
+things are “much of a muchness”—did you ever see such a thing as a
+drawing of a muchness?”
+
+“Really, now you ask me,” said Alice, very much confused, “I don’t
+think—”
+
+“Then you shouldn’t talk,” said the Hatter.
+
+This piece of rudeness was more than Alice could bear: she got up in
+great disgust, and walked off; the Dormouse fell asleep instantly, and
+neither of the others took the least notice of her going, though she
+looked back once or twice, half hoping that they would call after her:
+the last time she saw them, they were trying to put the Dormouse into
+the teapot.
+
+“At any rate I’ll never go _there_ again!” said Alice as she picked her
+way through the wood. “It’s the stupidest tea-party I ever was at in
+all my life!”
+
+Just as she said this, she noticed that one of the trees had a door
+leading right into it. “That’s very curious!” she thought. “But
+everything’s curious today. I think I may as well go in at once.” And
+in she went.
+
+Once more she found herself in kitchen, and close to the little
+glass table. “Now, I’ll manage better this time,” she said to herself,
+and began by taking the white kid gloves, and unlocking the door that
+led into kitchen. Then she went to work nibbling at the mushroom
+(she had kept a piece of it in her pocket) till she was about a foot
+high: then she walked down the little passage: and _then_—she found
+herself at last in the beautiful garden, among the bright flower-beds
+and the cool fountains.

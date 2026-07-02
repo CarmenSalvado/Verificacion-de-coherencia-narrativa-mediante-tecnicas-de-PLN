@@ -1,0 +1,249 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 7.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 7,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: oz_hasta_cap6:L1:30
+kind: summary
+layer: 1
+node_index: 30
+similarity: 0.5995446366920039
+text: Dorothy and the Scarecrow were traveling and stopped at a cottage to find water. Dorothy drank, bathed, and ate breakfast, concerned about having enough food for herself and Toto. While resting, they heard groans and discovered a Tin Woodman who had been immobile for over a year due to rust. Dorothy and the Scarecrow oiled his joints, freeing him. The Tin Woodman, grateful for his release, joined their journey to the Emerald City to ask Oz for a heart. They encountered a thicket of trees, which the Tin Woodman cleared with his axe. The Scarecrow fell into a hole, and the Tin Woodman shared his story: he was a wood-chopper who lost his legs, arms, and head to the Wicked Witch of the East’s enchanted axe, each time being rebuilt with tin by a tinsmith. Eventually, the witch cut him in half, and he was reassembled with a tin body, losing his heart in the process.
+
+[SUMMARY 2]
+node_id: oz_hasta_cap6:L1:27
+kind: summary
+layer: 1
+node_index: 27
+similarity: 0.5572320078855024
+text: Dorothy lived on a Kansas farm with her Uncle Henry and Aunt Em, who were struggling due to the harsh environment. Their small house included a cyclone cellar for protection against the frequent, powerful whirlwinds. Dorothy, an orphan, found joy and companionship in her dog, Toto. One day, a cyclone struck, lifting their house into the air. Dorothy and Toto were carried miles away, eventually landing in a beautiful, unfamiliar land populated by small people called Munchkins. Dorothy discovered she had inadvertently killed the Wicked Witch of the East, freeing the Munchkins from her tyranny. The Munchkins, grateful for her actions, directed her to the Emerald City and the Great Oz, hoping he could help her return to Kansas. Dorothy, wearing silver shoes that belonged to the deceased witch, began her journey along a yellow brick road toward the Emerald City, accompanied by Toto. She passed by friendly Munchkins and observed their prosperous farms, realizing she had become a symbol of liberation for them.
+
+[SUMMARY 3]
+node_id: oz_hasta_cap6:L1:26
+kind: summary
+layer: 1
+node_index: 26
+similarity: 0.5533014672684334
+text: Dorothy arrived in the Land of the East after accidentally killing the Wicked Witch of the East. A friendly Witch of the North appeared and explained that the Wicked Witch of the East had enslaved the Munchkins for many years, and Dorothy’s actions freed them. The Witch of the North identified herself as a good witch and explained that there were only four witches in the Land of Oz, two good (North and South) and two wicked (East and West). She gave Dorothy a kiss on the forehead, leaving a shining mark, and advised her to follow the yellow brick road to the Emerald City to seek help from the Great Oz to return to Kansas. The Witch then disappeared. Dorothy was welcomed by a rich Munchkin named Boq, who celebrated with his friends. Boq and the Munchkins believed Dorothy to be a witch due to her silver shoes and white dress. After spending the night, Dorothy encountered a Scarecrow stuck on a pole. She removed the pole, freeing him. The Scarecrow, who lacked brains, expressed a desire to go to the Emerald City to ask the Great Oz for some. Dorothy agreed to take him along, hoping Oz could help him.
+
+[SUMMARY 4]
+node_id: oz_hasta_cap6:L1:28
+kind: summary
+layer: 1
+node_index: 28
+similarity: 0.5432765116495258
+text: Dorothy found herself in the Land of Munchkins, where a group of people, including an elderly woman, greeted her. They claimed she, Dorothy, had killed the Wicked Witch of the East when her house fell on her, freeing them from bondage. Dorothy denied killing anyone, but the woman pointed to the witch's feet sticking out from under the house. The Munchkins and the woman then informed Dorothy that she needed to reach the City of Emeralds to seek help from Oz, the Great Wizard, as none of the surrounding areas were safe to traverse. Dorothy began to cry, feeling lonely, and the Munchkins joined in her sorrow. The old woman then used a cap to display a message instructing Dorothy to go to the City of Emeralds. Following this encounter, Dorothy and a Scarecrow she met along the roadside continued their journey. The landscape grew increasingly desolate. While resting by a brook, Dorothy shared bread with the Scarecrow, who explained he couldn't eat because his mouth was painted and cutting a hole would spill out his straw stuffing. The Scarecrow then asked Dorothy about Kansas, her home, and she described its grayness. Dorothy criticized the Scarecrow for lacking brains, stating that people of flesh and blood prefer
+
+[SUMMARY 5]
+node_id: oz_hasta_cap6:L1:29
+kind: summary
+layer: 1
+node_index: 29
+similarity: 0.5146170595205953
+text: The Witch of the North questioned Dorothy about Kansas, determining it was a civilized country where witches and wizards no longer existed due to its civilization. She revealed that Oz, the Great Wizard, resided in the City of Emeralds and was more powerful than all the witches together. The Munchkins pointed out the demise of the Wicked Witch of the East, who had vanished, leaving behind only the silver shoes, which Dorothy claimed. The Witch of the North declared the shoes belonged to Dorothy and possessed an unknown charm. Dorothy warned of a long and dangerous journey to the Emerald City. She bid farewell to her friends and continued along the yellow brick road, encountering a Scarecrow in a cornfield. The Scarecrow, whose head was stuffed with straw, admitted he lacked brains and requested Oz to grant him some. Dorothy agreed to ask Oz for help, and they traveled together, with Toto initially wary of the Scarecrow. The journey grew difficult, and they entered a dark forest, eventually finding a cottage where Dorothy slept. Upon waking, they met the Tin Woodman, who explained he had rusted due to forgetting to oil his joints and longed for a heart to win back a Munchkin maiden. The Scarecrow desired brains, and the Tin Woodman believed happiness
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter VI
+The Cowardly Lion
+
+
+All this time Dorothy and her companions had been walking through the
+thick woods. The road was still paved with yellow brick, but these were
+much covered by dried branches and dead leaves from the trees, and the
+walking was not at all good.
+
+There were few birds in this part of the forest, for birds love the
+open country where there is plenty of sunshine. But now and then there
+came a deep growl from some wild animal hidden among the trees. These
+sounds made the little girl’s heart beat fast, for she did not know
+what made them; but Toto knew, and he walked close to Dorothy’s side,
+and did not even bark in return.
+
+“How long will it be,” the child asked of the Tin Woodman, “before we
+are out of the forest?”
+
+“I cannot tell,” was the answer, “for I have never been to the Emerald
+City. But my father went there once, when I was a boy, and he said it
+was a long journey through a dangerous country, although nearer to the
+city where Oz dwells the country is beautiful. But I am not afraid so
+long as I have my oil-can, and nothing can hurt the Scarecrow, while
+you bear upon your forehead the mark of the Good Witch’s kiss, and that
+will protect you from harm.”
+
+“But Toto!” said the girl anxiously. “What will protect him?”
+
+“We must protect him ourselves if he is in danger,” replied the Tin
+Woodman.
+
+Just as he spoke there came from the forest a terrible roar, and the
+next moment a great Lion bounded into the road. With one blow of his
+paw he sent the Scarecrow spinning over and over to the edge of the
+road, and then he struck at the Tin Woodman with his sharp claws. But,
+to the Lion’s surprise, he could make no impression on the tin,
+although the Woodman fell over in the road and lay still.
+
+Little Toto, now that he had an enemy to face, ran barking toward the
+Lion, and the great beast had opened his mouth to bite the dog, when
+Dorothy, fearing Toto would be killed, and heedless of danger, rushed
+forward and slapped the Lion upon his nose as hard as she could, while
+she cried out:
+
+“Don’t you dare to bite Toto! You ought to be ashamed of yourself, a
+big beast like you, to bite a poor little dog!”
+
+“I didn’t bite him,” said the Lion, as he rubbed his nose with his paw
+where Dorothy had hit it.
+
+“No, but you tried to,” she retorted. “You are nothing but a big
+coward.”
+
+“I know it,” said the Lion, hanging his head in shame. “I’ve always
+known it. But how can I help it?”
+
+“I don’t know, I’m sure. To think of your striking a stuffed man, like
+the poor Scarecrow!”
+
+“Is he stuffed?” asked the Lion in surprise, as he watched her pick up
+the Scarecrow and set him upon his feet, while she patted him into
+shape again.
+
+“Of course he’s stuffed,” replied Dorothy, who was still angry.
+
+“That’s why he went over so easily,” remarked the Lion. “It astonished
+me to see him whirl around so. Is the other one stuffed also?”
+
+“No,” said Dorothy, “he’s made of tin.” And she helped the Woodman up
+again.
+
+“That’s why he nearly blunted my claws,” said the Lion. “When they
+scratched against the tin it made a cold shiver run down my back. What
+is that little animal you are so tender of?”
+
+“He is my dog, Toto,” answered Dorothy.
+
+“Is he made of tin, or stuffed?” asked the Lion.
+
+“Neither. He’s a—a—a meat dog,” said the girl.
+
+“Oh! He’s a curious animal and seems remarkably small, now that I look
+at him. No one would think of biting such a little thing, except a
+coward like me,” continued the Lion sadly.
+
+“What makes you a coward?” asked Dorothy, looking at the great beast in
+wonder, for he was as big as a small horse.
+
+“It’s a mystery,” replied the Lion. “I suppose I was born that way. All
+the other animals in the forest naturally expect me to be brave, for
+the Lion is everywhere thought to be the King of Beasts. I learned that
+if I roared very loudly every living thing was frightened and got out
+of my way. Whenever I’ve met a man I’ve been awfully scared; but I just
+roared at him, and he has always run away as fast as he could go. If
+the elephants and the tigers and the bears had ever tried to fight me,
+I should have run myself—I’m such a coward; but just as soon as they
+hear me roar they all try to get away from me, and of course I let them
+go.”
+
+“But that isn’t right. The King of Beasts shouldn’t be a coward,” said
+the Scarecrow.
+
+“I know it,” returned the Lion, wiping a tear from his eye with the tip
+of his tail. “It is my great sorrow, and makes my life very unhappy.
+But whenever there is danger, my heart begins to beat fast.”
+
+“Perhaps you have heart disease,” said the Tin Woodman.
+
+“It may be,” said the Lion.
+
+“If you have,” continued the Tin Woodman, “you ought to be glad, for it
+proves you have a heart. For my part, I have no heart; so I cannot have
+heart disease.”
+
+“Perhaps,” said the Lion thoughtfully, “if I had no heart I should not
+be a coward.”
+
+“Have you brains?” asked the Scarecrow.
+
+“I suppose so. I’ve never looked to see,” replied the Lion.
+
+“I am going to the Great Oz to ask him to give me some,” remarked the
+Scarecrow, “for my head is stuffed with straw.”
+
+“And I am going to ask him to give me a heart,” said the Woodman.
+
+“And I am going to ask him to make me ruler of the Emerald City,” added
+Dorothy.
+
+“Do you think Oz could give me courage?” asked the Cowardly Lion.
+
+“Just as easily as he could give me brains,” said the Scarecrow.
+
+“Or give me a heart,” said the Tin Woodman.
+
+“Or send me back to Kansas,” said Dorothy.
+
+“Then, if you don’t mind, I’ll go with you,” said the Lion, “for my
+life is simply unbearable without a bit of courage.”
+
+“You will be very welcome,” answered Dorothy, “for you will help to
+keep away the other wild beasts. It seems to me they must be more
+cowardly than you are if they allow you to scare them so easily.”
+
+“They really are,” said the Lion, “but that doesn’t make me any braver,
+and as long as I know myself to be a coward I shall be unhappy.”
+
+So once more the little company set off upon the journey, the Lion
+walking with stately strides at Dorothy’s side. Toto did not approve of
+this new comrade at first, for he could not forget how nearly he had
+been crushed between the Lion’s great jaws. But after a time he became
+more at ease, and presently Toto and the Cowardly Lion had grown to be
+good friends.
+
+During the rest of that day there was no other adventure to mar the
+peace of their journey. Once, indeed, the Tin Woodman stepped upon a
+beetle that was crawling along the road, and killed the poor little
+thing. This made the Tin Woodman very unhappy, for he was always
+careful not to hurt any living creature; and as he walked along he wept
+several tears of sorrow and regret. These tears ran slowly down his
+face and over the hinges of his jaw, and there they rusted. When
+Dorothy presently asked him a question the Tin Woodman could not open
+his mouth, for his jaws were tightly rusted together. He became greatly
+frightened at this and made many motions to Dorothy to relieve him, but
+she could not understand. The Lion was also puzzled to know what was
+wrong. But the Scarecrow seized the oil-can from Dorothy’s basket and
+oiled the Woodman’s jaws, so that after a few moments he could talk as
+well as before.
+
+“This will serve me a lesson,” said he, “to look where I step. For if I
+should kill another bug or beetle I should surely cry again, and crying
+rusts my jaws so that I cannot speak.”
+
+Thereafter he walked very carefully, with his eyes on the road, and
+when he saw a tiny ant toiling by he would step over it, so as not to
+harm it. The Tin Woodman knew very well he had no heart, and therefore
+he took great care never to be cruel or unkind to anything.
+
+“You people with hearts,” he said, “have something to guide you, and
+need never do wrong; but I have no heart, and so I must be very
+careful. When Oz gives me a heart of course I needn’t mind so much.”

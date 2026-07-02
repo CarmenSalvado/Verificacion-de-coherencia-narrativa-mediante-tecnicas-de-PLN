@@ -1,0 +1,253 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 9.
+- One chunk from chapter 9, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Gryphon's reaction to Queen's departure",
+    "reason": "understand Gryphon's behavior after the Queen leaves"
+  },
+  {
+    "query": "Mock Turtle's history of being a real Turtle",
+    "reason": "learn more about Mock Turtle's past"
+  },
+  {
+    "query": "Mock Turtle's education in sea",
+    "reason": "details of Mock Turtle's schooling in the sea"
+  },
+  {
+    "query": "Mock Turtle's subjects: Reeling and Writhing",
+    "reason": "understand the subjects Reeling and Writhing"
+  },
+  {
+    "query": "Mock Turtle's subjects: Ambition, Distraction, Uglification, and Derision",
+    "reason": "understand the subjects Ambition, Distraction, Uglification, and Derision"
+  },
+  {
+    "query": "Mock Turtle's subjects: Mystery, ancient and modern, with Seaography",
+    "reason": "understand the subjects Mystery, ancient and modern, with Seaography"
+  },
+  {
+    "query": "Mock Turtle's subjects: Drawling, Stretching, and Fainting in Coils",
+    "reason": "understand the subjects Drawling, Stretching, and Fainting in Coils"
+  },
+  {
+    "query": "Mock Turtle's games",
+    "reason": "details about the games they played"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 9.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 9,
+  "chunk_id": "ch09_chunk_02",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 9:
+[]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+The Gryphon sat up and rubbed its eyes: then it watched the Queen till
+she was out of sight: then it chuckled. “What fun!” said the Gryphon,
+half to itself, half to Alice.
+
+“What _is_ the fun?” said Alice.
+
+“Why, _she_,” said the Gryphon. “It’s all her fancy, that: they never
+executes nobody, you know. Come on!”
+
+“Everybody says ‘come on!’ here,” thought Alice, as she went slowly
+after it: “I never was so ordered about in all my life, never!”
+
+They had not gone far before they saw the Mock Turtle in the distance,
+sitting sad and lonely on a little ledge of rock, and, as they came
+nearer, Alice could hear him sighing as if his heart would break. She
+pitied him deeply. “What is his sorrow?” she asked the Gryphon, and the
+Gryphon answered, very nearly in the same words as before, “It’s all
+his fancy, that: he hasn’t got no sorrow, you know. Come on!”
+
+So they went up to the Mock Turtle, who looked at them with large eyes
+full of tears, but said nothing.
+
+“This here young lady,” said the Gryphon, “she wants for to know your
+history, she do.”
+
+“I’ll tell it her,” said the Mock Turtle in a deep, hollow tone: “sit
+down, both of you, and don’t speak a word till I’ve finished.”
+
+So they sat down, and nobody spoke for some minutes. Alice thought to
+herself, “I don’t see how he can _ever_ finish, if he doesn’t begin.”
+But she waited patiently.
+
+“Once,” said the Mock Turtle at last, with a deep sigh, “I was a real
+Turtle.”
+
+These words were followed by a very long silence, broken only by an
+occasional exclamation of “Hjckrrh!” from the Gryphon, and the constant
+heavy sobbing of the Mock Turtle. Alice was very nearly getting up and
+saying, “Thank you, sir, for your interesting story,” but she could not
+help thinking there _must_ be more to come, so she sat still and said
+nothing.
+
+“When we were little,” the Mock Turtle went on at last, more calmly,
+though still sobbing a little now and then, “we went to school in the
+kitchen. The master was an old Turtle—we used to call him Tortoise—”
+
+“Why did you call him Tortoise, if he wasn’t one?” Alice asked.
+
+“We called him Tortoise because he taught us,” said the Mock Turtle
+angrily: “really you are very dull!”
+
+“You ought to be ashamed of yourself for asking such a simple
+question,” added the Gryphon; and then they both sat silent and looked
+at poor Alice, who felt ready to sink into the earth. At last the
+Gryphon said to the Mock Turtle, “Drive on, old fellow! Don’t be all
+day about it!” and he went on in these words:
+
+“Yes, we went to school in the sea, though you mayn’t believe it—”
+
+“I never said I didn’t!” interrupted Alice.
+
+“You did,” said the Mock Turtle.
+
+“Hold your tongue!” added the Gryphon, before Alice could speak again.
+The Mock Turtle went on.
+
+“We had the best of educations—in fact, we went to school every day—”
+
+“_I’ve_ been to a day-school, too,” said Alice; “you needn’t be so
+proud as all that.”
+
+“With extras?” asked the Mock Turtle a little anxiously.
+
+“Yes,” said Alice, “we learned French and music.”
+
+“And washing?” said the Mock Turtle.
+
+“Certainly not!” said Alice indignantly.
+
+“Ah! then yours wasn’t a really good school,” said the Mock Turtle in a
+tone of great relief. “Now at _ours_ they had at the end of the bill,
+‘French, music, _and washing_—extra.’”
+
+“You couldn’t have wanted it much,” said Alice; “living at the bottom
+of the sea.”
+
+“I couldn’t afford to learn it.” said the Mock Turtle with a sigh. “I
+only took the regular course.”
+
+“What was that?” inquired Alice.
+
+“Reeling and Writhing, of course, to begin with,” the Mock Turtle
+replied; “and then the different branches of Arithmetic—Ambition,
+Distraction, Uglification, and Derision.”
+
+“I never heard of ‘Uglification,’” Alice ventured to say. “What is it?”
+
+The Gryphon lifted up both its paws in surprise. “What! Never heard of
+uglifying!” it exclaimed. “You know what to beautify is, I suppose?”
+
+“Yes,” said Alice doubtfully: “it means—to—make—anything—prettier.”
+
+“Well, then,” the Gryphon went on, “if you don’t know what to uglify
+is, you _are_ a simpleton.”
+
+Alice did not feel encouraged to ask any more questions about it, so
+she turned to the Mock Turtle, and said “What else had you to learn?”
+
+“Well, there was Mystery,” the Mock Turtle replied, counting off the
+subjects on his flappers, “—Mystery, ancient and modern, with
+Seaography: then Drawling—the Drawling-master was an old conger-eel,
+that used to come once a week: _he_ taught us Drawling, Stretching, and
+Fainting in Coils.”
+
+“What was _that_ like?” said Alice.
+
+“Well, I can’t show it you myself,” the Mock Turtle said: “I’m too
+stiff. And the Gryphon never learnt it.”
+
+“Hadn’t time,” said the Gryphon: “I went to the Classics master,
+though. He was an old crab, _he_ was.”
+
+“I never went to him,” the Mock Turtle said with a sigh: “he taught
+Laughing and Grief, they used to say.”
+
+“So he did, so he did,” said the Gryphon, sighing in his turn; and both
+creatures hid their faces in their paws.
+
+“And how many hours a day did you do lessons?” said Alice, in a hurry
+to change the subject.
+
+“Ten hours the first day,” said the Mock Turtle: “nine the next, and so
+on.”
+
+“What a curious plan!” exclaimed Alice.
+
+“That’s the reason they’re called lessons,” the Gryphon remarked:
+“because they lessen from day to day.”
+
+This was quite a new idea to Alice, and she thought it over a little
+before she made her next remark. “Then the eleventh day must have been
+a holiday?”
+
+“Of course it was,” said the Mock Turtle.
+
+“And how did you manage on the twelfth?” Alice went on eagerly.
+
+“That’s enough about lessons,” the Gryphon interrupted in a very
+decided tone: “tell her something about the games now.”

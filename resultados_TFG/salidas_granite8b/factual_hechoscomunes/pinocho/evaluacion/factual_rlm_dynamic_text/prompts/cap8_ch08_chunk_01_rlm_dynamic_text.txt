@@ -1,0 +1,247 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 8.
+- One chunk from chapter 8, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Pinocchio's request for new feet",
+    "reason": "Pinocchio expresses his desire for new feet after eating."
+  },
+  {
+    "query": "Geppetto's punishment for Pinocchio's mischief",
+    "reason": "Geppetto withholds making Pinocchio's feet as punishment."
+  },
+  {
+    "query": "Pinocchio's promises to Geppetto",
+    "reason": "Pinocchio vows to be good, study, and help Geppetto in old age."
+  },
+  {
+    "query": "Geppetto's crafting of Pinocchio's new feet",
+    "reason": "Geppetto makes new feet for Pinocchio using wood and tools."
+  },
+  {
+    "query": "Pinocchio's reaction to his new feet",
+    "reason": "Pinocchio jumps around joyfully upon receiving his new feet."
+  },
+  {
+    "query": "Talking Cricket's contribution to Pinocchio's attire",
+    "reason": "Cricket makes Pinocchio a paper suit, shoes from tree bark, and a cap from dough."
+  },
+  {
+    "query": "Pinocchio's desire for an A-B-C book",
+    "reason": "Pinocchio expresses the need for an A-B-C book to attend school."
+  },
+  {
+    "query": "Geppetto's sacrifice to buy the A-B-C book",
+    "reason": "Geppetto sells his own coat to purchase the book for Pinocchio."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 8.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 8,
+  "chunk_id": "ch08_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 8:
+[
+  {
+    "text_id": "cap3_ch03_chunk_01",
+    "chapter": 3,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 5747,
+    "text": "CHAPTER 3\n\nAs soon as he gets home, Geppetto fashions the Marionette and calls it\nPinocchio. The first pranks  of the Marionette.\n\nLittle as Geppetto’s house was, it was neat and comfortable. It was a\nsmall room on the ground floor, with a tiny window under the stairway.\nThe furniture could not have been much simpler: a very old chair, a\nrickety old bed, and a tumble-down table. A fireplace full of burning\nlogs was painted on the wall opposite the door. Over the fire, there\nwas painted a pot full of something which kept boiling happily away and\nsending up clouds of what looked like real steam.\n\nAs soon as he reached home, Geppetto took his tools and began to cut and\nshape the wood into a Marionette.\n\n“What shall I call him?” he said to himself. “I think I’ll call him\nPINOCCHIO. This name will make his fortune. I knew a whole family of\nPinocchi once--Pinocchio the father, Pinocchia the mother, and Pinocchi\nthe children--and they were all lucky. The richest of them begged for\nhis living.”\n\nAfter choosing the name for his Marionette, Geppetto set seriously to\nwork to make the hair, the forehead, the eyes. Fancy his surprise\nwhen he noticed that these eyes moved and then stared fixedly at him.\nGeppetto, seeing this, felt insulted and said in a grieved tone:\n\n“Ugly wooden eyes, why do you stare so?”\n\nThere was no answer.\n\nAfter the eyes, Geppetto made the nose, which began to stretch as soon\nas finished. It stretched and stretched and stretched till it became so\nlong, it seemed endless.\n\nPoor Geppetto kept cutting it and cutting it, but the more he cut, the\nlonger grew that impertinent nose. In despair he let it alone.\n\nNext he made the mouth.\n\nNo sooner was it finished than it began to laugh and poke fun at him.\n\n“Stop laughing!” said Geppetto angrily; but he might as well have spoken\nto the wall.\n\n“Stop laughing, I say!” he roared in a voice of thunder.\n\nThe mouth stopped laughing, but it stuck out a long tongue.\n\nNot wishing to start an argument, Geppetto made believe he saw nothing\nand went on with his work. After the mouth, he made the chin, then the\nneck, the shoulders, the stomach, the arms, and the hands.\n\nAs he was about to put the last touches on the finger tips, Geppetto\nfelt his wig being pulled off. He glanced up and what did he see? His\nyellow wig was in the Marionette’s hand. “Pinocchio, give me my wig!”\n\nBut instead of giving it back, Pinocchio put it on his own head, which\nwas half swallowed up in it.\n\nAt that unexpected trick, Geppetto became very sad and downcast, more so\nthan he had ever been before.\n\n“Pinocchio, you wicked boy!” he cried out. “You are not yet finished,\nand you start out by being impudent to your poor old father. Very bad,\nmy son, very bad!”\n\nAnd he wiped away a tear.\n\nThe legs and feet still had to be made. As soon as they were done,\nGeppetto felt a sharp kick on the tip of his nose.\n\n“I deserve it!” he said to himself. “I should have thought of this\nbefore I made him. Now it’s too late!”\n\nHe took hold of the Marionette under the arms and put him on the floor\nto teach him to walk.\n\nPinocchio’s legs were so stiff that he could not move them, and Geppetto\nheld his hand and showed him how to put out one foot after the other.\n\nWhen his legs were limbered up, Pinocchio started walking by himself and\nran all around the room. He came to the open door, and with one leap he\nwas out into the street. Away he flew!\n\nPoor Geppetto ran after him but was unable to catch him, for Pinocchio\nran in leaps and bounds, his two wooden feet, as they beat on the stones\nof the street, making as much noise as twenty peasants in wooden shoes.\n\n“Catch him! Catch him!” Geppetto kept shouting. But the people in the\nstreet, seeing a wooden Marionette running like the wind, stood still to\nstare and to laugh until they cried.\n\nAt last, by sheer luck, a Carabineer* happened along, who, hearing all\nthat noise, thought that it might be a runaway colt, and stood bravely\nin the middle of the street, with legs wide apart, firmly resolved to\nstop it and prevent any trouble.\n\n* A military policeman\n\nPinocchio saw the Carabineer from afar and tried his best to escape\nbetween the legs of the big fellow, but without success.\n\nThe Carabineer grabbed him by the nose (it was an extremely long one and\nseemed made on purpose for that very thing) and returned him to Mastro\nGeppetto.\n\nThe little old man wanted to pull Pinocchio’s ears. Think how he felt\nwhen, upon searching for them, he discovered that he had forgotten to\nmake them!\n\nAll he could do was to seize Pinocchio by the back of the neck and take\nhim home. As he was doing so, he shook him two or three times and said\nto him angrily:\n\n“We’re going home now. When we get home, then we’ll settle this matter!”\n\nPinocchio, on hearing this, threw himself on the ground and refused to\ntake another step. One person after another gathered around the two.\n\nSome said one thing, some another.\n\n“Poor Marionette,” called out a man. “I am not surprised he doesn’t want\nto go home. Geppetto, no doubt, will beat him unmercifully, he is so\nmean and cruel!”\n\n“Geppetto looks like a good man,” added another, “but with boys he’s a\nreal tyrant. If we leave that poor Marionette in his hands he may tear\nhim to pieces!”\n\nThey said so much that, finally, the Carabineer ended matters by setting\nPinocchio at liberty and dragging Geppetto to prison. The poor old\nfellow did not know how to defend himself, but wept and wailed like a\nchild and said between his sobs:\n\n“Ungrateful boy! To think I tried so hard to make you a well-behaved\nMarionette! I deserve it, however! I should have given the matter more\nthought.”\n\nWhat happened after this is an almost unbelievable story, but you may\nread it, dear children, in the chapters that follow.",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Geppetto's crafting of Pinocchio's new feet"
+  },
+  {
+    "text_id": "cap6_ch06_chunk_01",
+    "chapter": 6,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 2300,
+    "text": "CHAPTER 6\n\nPinocchio falls asleep with his feet on a foot warmer, and awakens the\nnext day with his feet all burned off.\n\nPinocchio hated the dark street, but he was so hungry that, in spite of\nit, he ran out of the house. The night was pitch black. It thundered,\nand bright flashes of lightning now and again shot across the sky,\nturning it into a sea of fire. An angry wind blew cold and raised dense\nclouds of dust, while the trees shook and moaned in a weird way.\n\nPinocchio was greatly afraid of thunder and lightning, but the hunger he\nfelt was far greater than his fear. In a dozen leaps and bounds, he\ncame to the village, tired out, puffing like a whale, and with tongue\nhanging.\n\nThe whole village was dark and deserted. The stores were closed, the\ndoors, the windows. In the streets, not even a dog could be seen. It\nseemed the Village of the Dead.\n\nPinocchio, in desperation, ran up to a doorway, threw himself upon the\nbell, and pulled it wildly, saying to himself: “Someone will surely\nanswer that!”\n\nHe was right. An old man in a nightcap opened the window and looked out.\nHe called down angrily:\n\n“What do you want at this hour of night?”\n\n“Will you be good enough to give me a bit of bread? I am hungry.”\n\n“Wait a minute and I’ll come right back,” answered the old fellow,\nthinking he had to deal with one of those boys who love to roam around\nat night ringing people’s bells while they are peacefully asleep.\n\nAfter a minute or two, the same voice cried:\n\n“Get under the window and hold out your hat!”\n\nPinocchio had no hat, but he managed to get under the window just in\ntime to feel a shower of ice-cold water pour down on his poor wooden\nhead, his shoulders, and over his whole body.\n\nHe returned home as wet as a rag, and tired out from weariness and\nhunger.\n\nAs he no longer had any strength left with which to stand, he sat down\non a little stool and put his two feet on the stove to dry them.\n\nThere he fell asleep, and while he slept, his wooden feet began to burn.\nSlowly, very slowly, they blackened and turned to ashes.\n\nPinocchio snored away happily as if his feet were not his own. At dawn\nhe opened his eyes just as a loud knocking sounded at the door.\n\n“Who is it?” he called, yawning and rubbing his eyes.\n\n“It is I,” answered a voice.\n\nIt was the voice of Geppetto.",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Geppetto's crafting of Pinocchio's new feet"
+  },
+  {
+    "text_id": "cap7_ch07_chunk_01",
+    "chapter": 7,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 4308,
+    "text": "CHAPTER 7\n\nGeppetto returns home and gives his own breakfast to the Marionette\n\nThe poor Marionette, who was still half asleep, had not yet found out\nthat his two feet were burned and gone. As soon as he heard his Father’s\nvoice, he jumped up from his seat to open the door, but, as he did so,\nhe staggered and fell headlong to the floor.\n\nIn falling, he made as much noise as a sack of wood falling from the\nfifth story of a house.\n\n“Open the door for me!” Geppetto shouted from the street.\n\n“Father, dear Father, I can’t,” answered the Marionette in despair,\ncrying and rolling on the floor.\n\n“Why can’t you?”\n\n“Because someone has eaten my feet.”\n\n“And who has eaten them?”\n\n“The cat,” answered Pinocchio, seeing that little animal busily playing\nwith some shavings in the corner of the room.\n\n“Open! I say,” repeated Geppetto, “or I’ll give you a sound whipping\nwhen I get in.”\n\n“Father, believe me, I can’t stand up. Oh, dear! Oh, dear! I shall have\nto walk on my knees all my life.”\n\nGeppetto, thinking that all these tears and cries were only other pranks\nof the Marionette, climbed up the side of the house and went in through\nthe window.\n\nAt first he was very angry, but on seeing Pinocchio stretched out on the\nfloor and really without feet, he felt very sad and sorrowful. Picking\nhim up from the floor, he fondled and caressed him, talking to him while\nthe tears ran down his cheeks:\n\n“My little Pinocchio, my dear little Pinocchio! How did you burn your\nfeet?”\n\n“I don’t know, Father, but believe me, the night has been a terrible one\nand I shall remember it as long as I live. The thunder was so noisy and\nthe lightning so bright--and I was hungry. And then the Talking Cricket\nsaid to me, ‘You deserve it; you were bad;’ and I said to him, ‘Careful,\nCricket;’ and he said to me, ‘You are a Marionette and you have a wooden\nhead;’ and I threw the hammer at him and killed him. It was his own\nfault, for I didn’t want to kill him. And I put the pan on the coals,\nbut the Chick flew away and said, ‘I’ll see you again! Remember me to\nthe family.’ And my hunger grew, and I went out, and the old man with a\nnightcap looked out of the window and threw water on me, and I came home\nand put my feet on the stove to dry them because I was still hungry,\nand I fell asleep and now my feet are gone but my hunger isn’t!\nOh!--Oh!--Oh!” And poor Pinocchio began to scream and cry so loudly that\nhe could be heard for miles around.\n\nGeppetto, who had understood nothing of all that jumbled talk, except\nthat the Marionette was hungry, felt sorry for him, and pulling three\npears out of his pocket, offered them to him, saying:\n\n“These three pears were for my breakfast, but I give them to you gladly.\nEat them and stop weeping.”\n\n“If you want me to eat them, please peel them for me.”\n\n“Peel them?” asked Geppetto, very much surprised. “I should never have\nthought, dear boy of mine, that you were so dainty and fussy about your\nfood. Bad, very bad! In this world, even as children, we must accustom\nourselves to eat of everything, for we never know what life may hold in\nstore for us!”\n\n“You may be right,” answered Pinocchio, “but I will not eat the pears if\nthey are not peeled. I don’t like them.”\n\nAnd good old Geppetto took out a knife, peeled the three pears, and put\nthe skins in a row on the table.\n\nPinocchio ate one pear in a twinkling and started to throw the core\naway, but Geppetto held his arm.\n\n“Oh, no, don’t throw it away! Everything in this world may be of some\nuse!”\n\n“But the core I will not eat!” cried Pinocchio in an angry tone.\n\n“Who knows?” repeated Geppetto calmly.\n\nAnd later the three cores were placed on the table next to the skins.\n\nPinocchio had eaten the three pears, or rather devoured them. Then he\nyawned deeply, and wailed:\n\n“I’m still hungry.”\n\n“But I have no more to give you.”\n\n“Really, nothing--nothing?”\n\n“I have only these three cores and these skins.”\n\n“Very well, then,” said Pinocchio, “if there is nothing else I’ll eat\nthem.”\n\nAt first he made a wry face, but, one after another, the skins and the\ncores disappeared.\n\n“Ah! Now I feel fine!” he said after eating the last one.\n\n“You see,” observed Geppetto, “that I was right when I told you that one\nmust not be too fussy and too dainty about food. My dear, we never know\nwhat life may have in store for us!”",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Geppetto's crafting of Pinocchio's new feet"
+  },
+  {
+    "text_id": "cap4_ch04_chunk_01",
+    "chapter": 4,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3342,
+    "text": "CHAPTER 4\n\nThe story of Pinocchio and the Talking Cricket, in which one sees that\nbad children do not like to be corrected by those who know more than\nthey do.\n\nVery little time did it take to get poor old Geppetto to prison. In\nthe meantime that rascal, Pinocchio, free now from the clutches of the\nCarabineer, was running wildly across fields and meadows, taking one\nshort cut after another toward home. In his wild flight, he leaped over\nbrambles and bushes, and across brooks and ponds, as if he were a goat\nor a hare chased by hounds.\n\nOn reaching home, he found the house door half open. He slipped into\nthe room, locked the door, and threw himself on the floor, happy at his\nescape.\n\nBut his happiness lasted only a short time, for just then he heard\nsomeone saying:\n\n“Cri-cri-cri!”\n\n“Who is calling me?” asked Pinocchio, greatly frightened.\n\n“I am!”\n\nPinocchio turned and saw a large cricket crawling slowly up the wall.\n\n“Tell me, Cricket, who are you?”\n\n“I am the Talking Cricket and I have been living in this room for more\nthan one hundred years.”\n\n“Today, however, this room is mine,” said the Marionette, “and if you\nwish to do me a favor, get out now, and don’t turn around even once.”\n\n“I refuse to leave this spot,” answered the Cricket, “until I have told\nyou a great truth.”\n\n“Tell it, then, and hurry.”\n\n“Woe to boys who refuse to obey their parents and run away from home!\nThey will never be happy in this world, and when they are older they\nwill be very sorry for it.”\n\n“Sing on, Cricket mine, as you please. What I know is, that tomorrow,\nat dawn, I leave this place forever. If I stay here the same thing will\nhappen to me which happens to all other boys and girls. They are sent to\nschool, and whether they want to or not, they must study. As for me,\nlet me tell you, I hate to study! It’s much more fun, I think, to chase\nafter butterflies, climb trees, and steal birds’ nests.”\n\n“Poor little silly! Don’t you know that if you go on like that, you\nwill grow into a perfect donkey and that you’ll be the laughingstock of\neveryone?”\n\n“Keep still, you ugly Cricket!” cried Pinocchio.\n\nBut the Cricket, who was a wise old philosopher, instead of being\noffended at Pinocchio’s impudence, continued in the same tone:\n\n“If you do not like going to school, why don’t you at least learn a\ntrade, so that you can earn an honest living?”\n\n“Shall I tell you something?” asked Pinocchio, who was beginning to lose\npatience. “Of all the trades in the world, there is only one that really\nsuits me.”\n\n“And what can that be?”\n\n“That of eating, drinking, sleeping, playing, and wandering around from\nmorning till night.”\n\n“Let me tell you, for your own good, Pinocchio,” said the Talking\nCricket in his calm voice, “that those who follow that trade always end\nup in the hospital or in prison.”\n\n“Careful, ugly Cricket! If you make me angry, you’ll be sorry!”\n\n“Poor Pinocchio, I am sorry for you.”\n\n“Why?”\n\n“Because you are a Marionette and, what is much worse, you have a wooden\nhead.”\n\nAt these last words, Pinocchio jumped up in a fury, took a hammer from\nthe bench, and threw it with all his strength at the Talking Cricket.\n\nPerhaps he did not think he would strike it. But, sad to relate, my dear\nchildren, he did hit the Cricket, straight on its head.\n\nWith a last weak “cri-cri-cri” the poor Cricket fell from the wall,\ndead!",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 6,
+    "_retrieval_query": "Talking Cricket's contribution to Pinocchio's attire"
+  },
+  {
+    "text_id": "cap5_ch05_chunk_01",
+    "chapter": 5,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3340,
+    "text": "CHAPTER 5\n\nPinocchio is hungry and looks for an egg to cook himself an omelet; but,\nto his surprise, the omelet flies out of the window.\n\nIf the Cricket’s death scared Pinocchio at all, it was only for a very\nfew moments. For, as night came on, a queer, empty feeling at the pit of\nhis stomach reminded the Marionette that he had eaten nothing as yet.\n\nA boy’s appetite grows very fast, and in a few moments the queer, empty\nfeeling had become hunger, and the hunger grew bigger and bigger, until\nsoon he was as ravenous as a bear.\n\nPoor Pinocchio ran to the fireplace where the pot was boiling and\nstretched out his hand to take the cover off, but to his amazement the\npot was only painted! Think how he felt! His long nose became at least\ntwo inches longer.\n\nHe ran about the room, dug in all the boxes and drawers, and even looked\nunder the bed in search of a piece of bread, hard though it might be,\nor a cookie, or perhaps a bit of fish. A bone left by a dog would have\ntasted good to him! But he found nothing.\n\nAnd meanwhile his hunger grew and grew. The only relief poor Pinocchio\nhad was to yawn; and he certainly did yawn, such a big yawn that his\nmouth stretched out to the tips of his ears. Soon he became dizzy and\nfaint. He wept and wailed to himself: “The Talking Cricket was right. It\nwas wrong of me to disobey Father and to run away from home. If he were\nhere now, I wouldn’t be so hungry! Oh, how horrible it is to be hungry!”\n\nSuddenly, he saw, among the sweepings in a corner, something round and\nwhite that looked very much like a hen’s egg. In a jiffy he pounced upon\nit. It was an egg.\n\nThe Marionette’s joy knew no bounds. It is impossible to describe it,\nyou must picture it to yourself. Certain that he was dreaming, he turned\nthe egg over and over in his hands, fondled it, kissed it, and talked to\nit:\n\n“And now, how shall I cook you? Shall I make an omelet? No, it is better\nto fry you in a pan! Or shall I drink you? No, the best way is to fry\nyou in the pan. You will taste better.”\n\nNo sooner said than done. He placed a little pan over a foot warmer full\nof hot coals. In the pan, instead of oil or butter, he poured a\nlittle water. As soon as the water started to boil--tac!--he broke the\neggshell. But in place of the white and the yolk of the egg, a little\nyellow Chick, fluffy and gay and smiling, escaped from it. Bowing\npolitely to Pinocchio, he said to him:\n\n“Many, many thanks, indeed, Mr. Pinocchio, for having saved me the\ntrouble of breaking my shell! Good-by and good luck to you and remember\nme to the family!”\n\nWith these words he spread out his wings and, darting to the open\nwindow, he flew away into space till he was out of sight.\n\nThe poor Marionette stood as if turned to stone, with wide eyes, open\nmouth, and the empty halves of the egg-shell in his hands. When he came\nto himself, he began to cry and shriek at the top of his lungs, stamping\nhis feet on the ground and wailing all the while:\n\n“The Talking Cricket was right! If I had not run away from home and if\nFather were here now, I should not be dying of hunger. Oh, how horrible\nit is to be hungry!”\n\nAnd as his stomach kept grumbling more than ever and he had nothing\nto quiet it with, he thought of going out for a walk to the near-by\nvillage, in the hope of finding some charitable person who might give\nhim a bit of bread.",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 6,
+    "_retrieval_query": "Talking Cricket's contribution to Pinocchio's attire"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+CHAPTER 8
+
+Geppetto makes Pinocchio a leg of a table, and sells his coat to buy
+him an A-B-C book.
+
+The Marionette, as soon as his hunger was appeased, started to grumble
+and cry that he wanted a new pair of feet.
+
+But Mastro Geppetto, in order to punish him for his mischief, let him
+alone the whole morning. After dinner he said to him:
+
+“Why should I make your feet over again? To see you run away from home
+once more?”
+
+“I promise you,” answered the Marionette, sobbing, “that from now on
+I’ll be good--”
+
+“Boys always promise that when they want something,” said Geppetto.
+
+“I promise to sing a song, to study, and to succeed--”
+
+“Boys always sing that song when they want their own will.”
+
+“But I am not like other boys! I am better than all of them and I always
+tell the truth. I promise you, Father, that I’ll learn a trade, and I’ll
+be the comfort and staff of your old age.”
+
+Geppetto, though trying to look very stern, felt his eyes fill with
+tears and his heart soften when he saw Pinocchio so unhappy. He said
+no more, but taking his tools and two pieces of wood, he set to work
+diligently.
+
+In less than an hour the feet were finished, two slender, nimble little
+feet, strong and quick, modeled as if by an artist’s hands.
+
+“Close your eyes and sleep!” Geppetto then said to the Marionette.
+
+Pinocchio closed his eyes and pretended to be asleep, while Geppetto
+stuck on the two feet with a bit of glue melted in an eggshell, doing
+his work so well that the joint could hardly be seen.
+
+As soon as the Marionette felt his new feet, he gave one leap from the
+table and started to skip and jump around, as if he had lost his head
+from very joy.
+
+“To show you how grateful I am to you, Father, I’ll go to school now.
+But to go to school I need a suit of clothes.”
+
+Talking Cricket did not have a penny in his pocket, so he made his son a little
+suit of flowered paper, a pair of shoes from the bark of a tree, and a
+tiny cap from a bit of dough.
+
+Pinocchio ran to look at himself in a bowl of water, and he felt so
+happy that he said proudly:
+
+“Now I look like a gentleman.”
+
+“Truly,” answered Geppetto. “But remember that fine clothes do not make
+the man unless they be neat and clean.”
+
+“Very true,” answered Pinocchio, “but, in order to go to school, I still
+need something very important.”
+
+“What is it?”
+
+“An A-B-C book.”
+
+“To be sure! But how shall we get it?”
+
+“That’s easy. We’ll go to a bookstore and buy it.”
+
+“And the money?”
+
+“I have none.”
+
+“Neither have I,” said the old man sadly.
+
+Pinocchio, although a happy boy always, became sad and downcast at these
+words. When poverty shows itself, even mischievous boys understand what
+it means.
+
+“What does it matter, after all?” cried Geppetto all at once, as he
+jumped up from his chair. Putting on his old coat, full of darns and
+patches, he ran out of the shop without another word.
+
+After a while he returned. In his hands he had the common block of firewood for his
+son, but the old coat was gone. The poor fellow was in his shirt sleeves
+and the day was cold.
+
+“Where’s your coat, Father?”
+
+“I have sold it.”
+
+“Why did you sell your coat?”
+
+“It was too warm.”
+
+Pinocchio understood the answer in a twinkling, and, unable to restrain
+his tears, he jumped on his father’s neck and kissed him over and over.

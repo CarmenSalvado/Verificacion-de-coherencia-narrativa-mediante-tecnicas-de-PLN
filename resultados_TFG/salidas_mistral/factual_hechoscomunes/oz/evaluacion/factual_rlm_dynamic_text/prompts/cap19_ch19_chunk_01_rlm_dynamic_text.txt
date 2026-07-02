@@ -1,0 +1,337 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 19.
+- One chunk from chapter 19, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Winged Monkeys in Emerald City",
+    "reason": "belong to this country alone, cannot leave it"
+  },
+  {
+    "query": "Glinda the Witch of the South",
+    "reason": "most powerful of all the Witches, rules over the Winkies"
+  },
+  {
+    "query": "Glinda's castle",
+    "reason": "stands on the edge of the Kansas prairies"
+  },
+  {
+    "query": "road to the South",
+    "reason": "straight, full of dangers to travelers"
+  },
+  {
+    "query": "Munchkins who do not like strangers to cross their country",
+    "reason": "a race"
+  },
+  {
+    "query": "Quadlings never come to the Emerald City",
+    "reason": "none of the Quadlings ever come to the Emerald City."
+  },
+  {
+    "query": "Wild beasts in the woods",
+    "reason": "there are"
+  },
+  {
+    "query": "Aunt Em is a beautiful woman",
+    "reason": "who knows how to keep young in spite of the many years she has lived."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 19.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 19,
+  "chunk_id": "ch19_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 19:
+[
+  {
+    "text_id": "cap14_ch14_chunk_01",
+    "chapter": 14,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 6329,
+    "text": "Chapter XIII\nThe Rescue\n\nThe Cowardly Lion was much pleased to hear that the Wicked Witch had\nbeen melted by a bucket of water, and Dorothy at once unlocked the gate\nof his prison and set him free. They went in together to the castle,\nwhere Dorothy’s first act was to call all the Winkies together and tell\nthem that they were no longer slaves.\n\nThere was great rejoicing among the yellow Winkies, for they had been\nmade to work hard during many years for the Wicked Witch, who had\nalways treated them with great cruelty. They kept this day as a\nholiday, then and ever after, and spent the time in feasting and\ndancing.\n\n“If our friends, the Scarecrow and the Tin Woodman, were only with us,”\nsaid the Lion, “I should be quite happy.”\n\n“Don’t you suppose we could rescue them?” asked the girl anxiously.\n\n“We can try,” answered the Lion.\n\nSo they called the yellow Winkies and asked them if they would help to\nrescue their friends, and the Winkies said that they would be delighted\nto do all in their power for Dorothy, who had set them free from\nbondage. So she chose a number of the Winkies who looked as if they\nknew the most, and they all started away. They traveled that day and\npart of the next until they came to the rocky plain where the Tin\nWoodman lay, all battered and bent. His axe was near him, but the blade\nwas rusted and the handle broken off short.\n\nThe Winkies lifted him tenderly in their arms, and carried him back to\nthe Yellow Castle again, Dorothy shedding a few tears by the way at the\nsad plight of her old friend, and the Lion looking sober and sorry.\nWhen they reached the castle Dorothy said to the Winkies:\n\n“Are any of your people tinsmiths?”\n\n“Oh, yes. Some of us are very good tinsmiths,” they told her.\n\n“Then bring them to me,” she said. And when the tinsmiths came,\nbringing with them all their tools in baskets, she inquired, “Can you\nstraighten out those dents in the Tin Woodman, and bend him back into\nshape again, and solder him together where he is broken?”\n\nThe tinsmiths looked the Woodman over carefully and then answered that\nthey thought they could mend him so he would be as good as ever. So\nthey set to work in one of the big yellow rooms of the castle and\nworked for three days and four nights, hammering and twisting and\nbending and soldering and polishing and pounding at the legs and body\nand head of the Tin Woodman, until at last he was straightened out into\nhis old form, and his joints worked as well as ever. To be sure, there\nwere several patches on him, but the tinsmiths did a good job, and as\nthe Woodman was not a vain man he did not mind the patches at all.\n\nWhen, at last, he walked into Dorothy’s room and thanked her for\nrescuing him, he was so pleased that he wept tears of joy, and Dorothy\nhad to wipe every tear carefully from his face with her apron, so his\njoints would not be rusted. At the same time her own tears fell thick\nand fast at the joy of meeting her old friend again, and these tears\ndid not need to be wiped away. As for the Lion, he wiped his eyes so\noften with the tip of his tail that it became quite wet, and he was\nobliged to go out into the courtyard and hold it in the sun till it\ndried.\n\n“If we only had the Scarecrow with us again,” said the Tin Woodman,\nwhen Dorothy had finished telling him everything that had happened, “I\nshould be quite happy.”\n\n“We must try to find him,” said the girl.\n\nSo she called the Winkies to help her, and they walked all that day and\npart of the next until they came to the tall tree in the branches of\nwhich the Winged Monkeys had tossed the Scarecrow’s clothes.\n\nIt was a very tall tree, and the trunk was so smooth that no one could\nclimb it; but the Woodman said at once, “I’ll chop it down, and then we\ncan get the Scarecrow’s clothes.”\n\nNow while the tinsmiths had been at work mending the Woodman himself,\nanother of the Winkies, who was a goldsmith, had made an axe-handle of\nsolid gold and fitted it to the Woodman’s axe, instead of the old\nbroken handle. Others polished the blade until all the rust was removed\nand it glistened like burnished silver.\n\nAs soon as he had spoken, the Tin Woodman began to chop, and in a short\ntime the tree fell over with a crash, whereupon the Scarecrow’s clothes\nfell out of the branches and rolled off on the ground.\n\nDorothy picked them up and had the Winkies carry them back to the\ncastle, where they were stuffed with nice, clean straw; and behold!\nhere was the Scarecrow, as good as ever, thanking them over and over\nagain for saving him.\n\nNow that they were reunited, Dorothy and her friends spent a few happy\ndays at the Yellow Castle, where they found everything they needed to\nmake them comfortable.\n\nBut one day the girl thought of Aunt Em, and said, “We must go back to\nOz, and claim his promise.”\n\n“Yes,” said the Woodman, “at last I shall get my heart.”\n\n“And I shall get my brains,” added the Scarecrow joyfully.\n\n“And I shall get my courage,” said the Lion thoughtfully.\n\n“And I shall get back to Kansas,” cried Dorothy, clapping her hands.\n“Oh, let us start for the Emerald City tomorrow!”\n\nThis they decided to do. The next day they called the Winkies together\nand bade them good-bye. The Winkies were sorry to have them go, and\nthey had grown so fond of the Tin Woodman that they begged him to stay\nand rule over them and the Yellow Land of the West. Finding they were\ndetermined to go, the Winkies gave Toto and the Lion each a golden\ncollar; and to Dorothy they presented a beautiful bracelet studded with\ndiamonds; and to the Scarecrow they gave a gold-headed walking stick,\nto keep him from stumbling; and to the Tin Woodman they offered a\nsilver oil-can, inlaid with gold and set with precious jewels.\n\nEvery one of the travelers made the Winkies a pretty speech in return,\nand all shook hands with them until their arms ached.\n\nDorothy went to the Witch’s cupboard to fill her basket with food for\nthe journey, and there she saw the Golden Cap. She tried it on her own\nhead and found that it fitted her exactly. She did not know anything\nabout the charm of the Golden Cap, but she saw that it was pretty, so\nshe made up her mind to wear it and carry her sunbonnet in the basket.\n\nThen, being prepared for the journey, they all started for the Emerald\nCity; and the Winkies gave them three cheers and many good wishes to\ncarry with them.",
+    "_retrieval_score": 2.0,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Winged Monkeys in Emerald City"
+  },
+  {
+    "text_id": "cap15_ch15_chunk_01",
+    "chapter": 15,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6815,
+    "text": "Chapter XIV\nThe Winged Monkeys\n\nYou will remember there was no road—not even a pathway—between the\ncastle of the Wicked Witch and the Emerald City. When the four\ntravelers went in search of the Witch she had seen them coming, and so\nsent the Winged Monkeys to bring them to her. It was much harder to\nfind their way back through the big fields of buttercups and yellow\ndaisies than it was being carried. They knew, of course, they must go\nstraight east, toward the rising sun; and they started off in the right\nway. But at noon, when the sun was over their heads, they did not know\nwhich was east and which was west, and that was the reason they were\nlost in the great fields. They kept on walking, however, and at night\nthe moon came out and shone brightly. So they lay down among the sweet\nsmelling yellow flowers and slept soundly until morning—all but the\nScarecrow and the Tin Woodman.\n\nThe next morning the sun was behind a cloud, but they started on, as if\nthey were quite sure which way they were going.\n\n“If we walk far enough,” said Dorothy, “I am sure we shall sometime\ncome to some place.”\n\nBut day by day passed away, and they still saw nothing before them but\nthe scarlet fields. The Scarecrow began to grumble a bit.\n\n“We have surely lost our way,” he said, “and unless we find it again in\ntime to reach the Emerald City, I shall never get my brains.”\n\n“Nor I my heart,” declared the Tin Woodman. “It seems to me I can\nscarcely wait till I get to Oz, and you must admit this is a very long\njourney.”\n\n“You see,” said the Cowardly Lion, with a whimper, “I haven’t the\ncourage to keep tramping forever, without getting anywhere at all.”\n\nThen Dorothy lost heart. She sat down on the grass and looked at her\ncompanions, and they sat down and looked at her, and Toto found that\nfor the first time in his life he was too tired to chase a butterfly\nthat flew past his head. So he put out his tongue and panted and looked\nat Dorothy as if to ask what they should do next.\n\n“Suppose we call the field mice,” she suggested. “They could probably\ntell us the way to the Emerald City.”\n\n“To be sure they could,” cried the Scarecrow. “Why didn’t we think of\nthat before?”\n\nDorothy blew the little whistle she had always carried about her neck\nsince the Queen of the Mice had given it to her. In a few minutes they\nheard the pattering of tiny feet, and many of the small gray mice came\nrunning up to her. Among them was the Queen herself, who asked, in her\nsqueaky little voice:\n\n“What can I do for my friends?”\n\n“We have lost our way,” said Dorothy. “Can you tell us where the\nEmerald City is?”\n\n“Certainly,” answered the Queen; “but it is a great way off, for you\nhave had it at your backs all this time.” Then she noticed Dorothy’s\nGolden Cap, and said, “Why don’t you use the charm of the Cap, and call\nthe Winged Monkeys to you? They will carry you to the City of Oz in\nless than an hour.”\n\n“I didn’t know there was a charm,” answered Dorothy, in surprise. “What\nis it?”\n\n“It is written inside the Golden Cap,” replied the Queen of the Mice.\n“But if you are going to call the Winged Monkeys we must run away, for\nthey are full of mischief and think it great fun to plague us.”\n\n“Won’t they hurt me?” asked the girl anxiously.\n\n“Oh, no. They must obey the wearer of the Cap. Good-bye!” And she\nscampered out of sight, with all the mice hurrying after her.\n\nDorothy looked inside the Golden Cap and saw some words written upon\nthe lining. These, she thought, must be the charm, so she read the\ndirections carefully and put the Cap upon her head.\n\n“Ep-pe, pep-pe, kak-ke!” she said, standing on her left foot.\n\n“What did you say?” asked the Scarecrow, who did not know what she was\ndoing.\n\n“Hil-lo, hol-lo, hel-lo!” Dorothy went on, standing this time on her\nright foot.\n\n“Hello!” replied the Tin Woodman calmly.\n\n“Ziz-zy, zuz-zy, zik!” said Dorothy, who was now standing on both feet.\nThis ended the saying of the charm, and they heard a great chattering\nand flapping of wings, as the band of Winged Monkeys flew up to them.\n\nThe King bowed low before Dorothy, and asked, “What is your command?”\n\n“We wish to go to the Emerald City,” said the child, “and we have lost\nour way.”\n\n“We will carry you,” replied the King, and no sooner had he spoken than\ntwo of the Monkeys caught Dorothy in their arms and flew away with her.\nOthers took the Scarecrow and the Woodman and the Lion, and one little\nMonkey seized Toto and flew after them, although the dog tried hard to\nbite him.\n\nThe Scarecrow and the Tin Woodman were rather frightened at first, for\nthey remembered how badly the Winged Monkeys had treated them before;\nbut they saw that no harm was intended, so they rode through the air\nquite cheerfully, and had a fine time looking at the pretty gardens and\nwoods far below them.\n\nDorothy found herself riding easily between two of the biggest Monkeys,\none of them the King himself. They had made a chair of their hands and\nwere careful not to hurt her.\n\n“Why do you have to obey the charm of the Golden Cap?” she asked.\n\n“That is a long story,” answered the King, with a winged laugh; “but as\nwe have a long journey before us, I will pass the time by telling you\nabout it, if you wish.”\n\n“I shall be glad to hear it,” she replied.\n\n“Once,” began the leader, “we were a free people, living happily in the\ngreat forest, flying from tree to tree, eating nuts and fruit, and\ndoing just as we pleased without calling anybody master. Perhaps some\nof us were rather too full of mischief at times, flying down to pull\nthe tails of the animals that had no wings, chasing birds, and throwing\nnuts at the people who walked in the forest. But we were careless and\nhappy and full of fun, and enjoyed every minute of the day. This was\nmany years ago, long before Oz came out of the clouds to rule over this\nland.\n\n“There lived here then, away at the North, a beautiful princess, who\nwas also a powerful sorceress. All her magic was used to help the\npeople, and she was never known to hurt anyone who was good. Her name\nwas Gayelette, and she lived in a handsome palace built from great\nblocks of ruby. Everyone loved her, but her greatest sorrow was that\nshe could find no one to love in return, since all the men were much\ntoo stupid and ugly to mate with one so beautiful and wise. At last,\nhowever, she found a boy who was handsome and manly and wise beyond his\nyears. Gayelette made up her mind that when he grew to be a man she\nwould make him her husband, so she took him to her ruby palace and used\nall her magic powers to make him as strong and good and lovely as any\nwoman could wish. When he grew to manhood, Quelala, as he was called,\nwas said to be the best and wisest man in all the land, while his manly\nbeauty was so great that Gayelette loved him dearly, and hastened to\nmake everything ready for the wedding.",
+    "_retrieval_score": 2.0,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Winged Monkeys in Emerald City"
+  },
+  {
+    "text_id": "cap15_ch15_chunk_02",
+    "chapter": 15,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6818,
+    "char_end": 9933,
+    "text": "“My grandfather was at that time the King of the Winged Monkeys which\nlived in the forest near Gayelette’s palace, and the old fellow loved a\njoke better than a good dinner. One day, just before the wedding, my\ngrandfather was flying out with his band when he saw Quelala walking\nbeside the river. He was dressed in a rich costume of pink silk and\npurple velvet, and my grandfather thought he would see what he could\ndo. At his word the band flew down and seized Quelala, carried him in\ntheir arms until they were over the middle of the river, and then\ndropped him into the water.\n\n“‘Swim out, my fine fellow,’ cried my grandfather, ‘and see if the\nwater has spotted your clothes.’ Quelala was much too wise not to swim,\nand he was not in the least spoiled by all his good fortune. He\nlaughed, when he came to the top of the water, and swam in to shore.\nBut when Gayelette came running out to him she found his silks and\nvelvet all ruined by the river.\n\n“The princess was angry, and she knew, of course, who did it. She had\nall the Winged Monkeys brought before her, and she said at first that\ntheir wings should be tied and they should be treated as they had\ntreated Quelala, and dropped in the river. But my grandfather pleaded\nhard, for he knew the Monkeys would drown in the river with their wings\ntied, and Quelala said a kind word for them also; so that Gayelette\nfinally spared them, on condition that the Winged Monkeys should ever\nafter do three times the bidding of the owner of the Golden Cap. This\nCap had been made for a wedding present to Quelala, and it is said to\nhave cost the princess half her kingdom. Of course my grandfather and\nall the other Monkeys at once agreed to the condition, and that is how\nit happens that we are three times the slaves of the owner of the\nGolden Cap, whosoever he may be.”\n\n“And what became of them?” asked Dorothy, who had been greatly\ninterested in the story.\n\n“Quelala being the first owner of the Golden Cap,” replied the Monkey,\n“he was the first to lay his wishes upon us. As his bride could not\nbear the sight of us, he called us all to him in the forest after he\nhad married her and ordered us always to keep where she could never\nagain set eyes on a Winged Monkey, which we were glad to do, for we\nwere all afraid of her.\n\n“This was all we ever had to do until the Golden Cap fell into the\nhands of the Wicked Witch of the West, who made us enslave the Winkies,\nand afterward drive Oz himself out of the Land of the West. Now the\nGolden Cap is yours, and three times you have the right to lay your\nwishes upon us.”\n\nAs the Monkey King finished his story Dorothy looked down and saw the\ngreen, shining walls of the Emerald City before them. She wondered at\nthe rapid flight of the Monkeys, but was glad the journey was over. The\nstrange creatures set the travelers down carefully before the gate of\nthe City, the King bowed low to Dorothy, and then flew swiftly away,\nfollowed by all his band.\n\n“That was a good ride,” said the little girl.\n\n“Yes, and a quick way out of our troubles,” replied the Lion. “How\nlucky it was you brought away that wonderful Cap!”",
+    "_retrieval_score": 2.0,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Winged Monkeys in Emerald City"
+  },
+  {
+    "text_id": "cap16_ch16_chunk_01",
+    "chapter": 16,
+    "chunk_index": 1,
+    "chunk_count": 3,
+    "char_start": 0,
+    "char_end": 6901,
+    "text": "Chapter XV\nThe Discovery of Oz, the Terrible\n\nThe four travelers walked up to the great gate of Emerald City and rang\nthe bell. After ringing several times, it was opened by the same\nGuardian of the Gates they had met before.\n\n“What! are you back again?” he asked, in surprise.\n\n“Do you not see us?” answered the Scarecrow.\n\n“But I thought you had gone to visit the Wicked Witch of the West.”\n\n“We did visit her,” said the Scarecrow.\n\n“And she let you go again?” asked the man, in wonder.\n\n“She could not help it, for she is melted,” explained the Scarecrow.\n\n“Melted! Well, that is good news, indeed,” said the man. “Who melted\nher?”\n\n“It was Dorothy,” said the Lion gravely.\n\n“Good gracious!” exclaimed the man, and he bowed very low indeed before\nher.\n\nThen he led them into his little room and locked the spectacles from\nthe great box on all their eyes, just as he had done before. Afterward\nthey passed on through the gate into the Emerald City. When the people\nheard from the Guardian of the Gates that Dorothy had melted the Wicked\nWitch of the West, they all gathered around the travelers and followed\nthem in a great crowd to the Palace of Oz.\n\nThe soldier with the green whiskers was still on guard before the door,\nbut he let them in at once, and they were again met by the beautiful\ngreen girl, who showed each of them to their old rooms at once, so they\nmight rest until the Great Oz was ready to receive them.\n\nThe soldier had the news carried straight to Oz that Dorothy and the\nother travelers had come back again, after destroying the Wicked Witch;\nbut Oz made no reply. They thought the Great Wizard would send for them\nat once, but he did not. They had no word from him the next day, nor\nthe next, nor the next. The waiting was tiresome and wearing, and at\nlast they grew vexed that Oz should treat them in so poor a fashion,\nafter sending them to undergo hardships and slavery. So the Scarecrow\nat last asked the green girl to take another message to Oz, saying if\nhe did not let them in to see him at once they would call the Winged\nMonkeys to help them, and find out whether he kept his promises or not.\nWhen the Wizard was given this message he was so frightened that he\nsent word for them to come to the Throne Room at four minutes after\nnine o’clock the next morning. He had once met the Winged Monkeys in\nthe Land of the West, and he did not wish to meet them again.\n\nThe four travelers passed a sleepless night, each thinking of the gift\nOz had promised to bestow on him. Dorothy fell asleep only once, and\nthen she dreamed she was in Kansas, where Aunt Em was telling her how\nglad she was to have her little girl at home again.\n\nPromptly at nine o’clock the next morning the green-whiskered soldier\ncame to them, and four minutes later they all went into the Throne Room\nof the Great Oz.\n\nOf course each one of them expected to see the Wizard in the shape he\nhad taken before, and all were greatly surprised when they looked about\nand saw no one at all in the room. They kept close to the door and\ncloser to one another, for the stillness of the empty room was more\ndreadful than any of the forms they had seen Oz take.\n\nPresently they heard a solemn Voice, that seemed to come from somewhere\nnear the top of the great dome, and it said:\n\n“I am Oz, the Great and Terrible. Why do you seek me?”\n\nThey looked again in every part of the room, and then, seeing no one,\nDorothy asked, “Where are you?”\n\n“I am everywhere,” answered the Voice, “but to the eyes of common\nmortals I am invisible. I will now seat myself upon my throne, that you\nmay converse with me.” Indeed, the Voice seemed just then to come\nstraight from the throne itself; so they walked toward it and stood in\na row while Dorothy said:\n\n“We have come to claim our promise, O Oz.”\n\n“What promise?” asked Oz.\n\n“You promised to send me back to Kansas when the Wicked Witch was\ndestroyed,” said the girl.\n\n“And you promised to give me brains,” said the Scarecrow.\n\n“And you promised to give me a heart,” said the Tin Woodman.\n\n“And you promised to give me courage,” said the Cowardly Lion.\n\n“Is the Wicked Witch really destroyed?” asked the Voice, and Dorothy\nthought it trembled a little.\n\n“Yes,” she answered, “I melted her with a bucket of water.”\n\n“Dear me,” said the Voice, “how sudden! Well, come to me tomorrow, for\nI must have time to think it over.”\n\n“You’ve had plenty of time already,” said the Tin Woodman angrily.\n\n“We shan’t wait a day longer,” said the Scarecrow.\n\n“You must keep your promises to us!” exclaimed Dorothy.\n\nThe Lion thought it might be as well to frighten the Wizard, so he gave\na large, loud roar, which was so fierce and dreadful that Toto jumped\naway from him in alarm and tipped over the screen that stood in a\ncorner. As it fell with a crash they looked that way, and the next\nmoment all of them were filled with wonder. For they saw, standing in\njust the spot the screen had hidden, a little old man, with a bald head\nand a wrinkled face, who seemed to be as much surprised as they were.\nThe Tin Woodman, raising his axe, rushed toward the little man and\ncried out, “Who are you?”\n\n“I am Oz, the Great and Terrible,” said the little man, in a trembling\nvoice. “But don’t strike me—please don’t—and I’ll do anything you want\nme to.”\n\nOur friends looked at him in surprise and dismay.\n\n“I thought Oz was a great Head,” said Dorothy.\n\n“And I thought Oz was a lovely Lady,” said the Scarecrow.\n\n“And I thought Oz was a terrible Beast,” said the Tin Woodman.\n\n“And I thought Oz was a Ball of Fire,” exclaimed the Lion.\n\n“No, you are all wrong,” said the little man meekly. “I have been\nmaking believe.”\n\n“Making believe!” cried Dorothy. “Are you not a Great Wizard?”\n\n“Hush, my dear,” he said. “Don’t speak so loud, or you will be\noverheard—and I should be ruined. I’m supposed to be a Great Wizard.”\n\n“And aren’t you?” she asked.\n\n“Not a bit of it, my dear; I’m just a common man.”\n\n“You’re more than that,” said the Scarecrow, in a grieved tone; “you’re\na humbug.”\n\n“Exactly so!” declared the little man, rubbing his hands together as if\nit pleased him. “I am a humbug.”\n\n“But this is terrible,” said the Tin Woodman. “How shall I ever get my\nheart?”\n\n“Or I my courage?” asked the Lion.\n\n“Or I my brains?” wailed the Scarecrow, wiping the tears from his eyes\nwith his coat sleeve.\n\n“My dear friends,” said Oz, “I pray you not to speak of these little\nthings. Think of me, and the terrible trouble I’m in at being found\nout.”\n\n“Doesn’t anyone else know you’re a humbug?” asked Dorothy.\n\n“No one knows it but you four—and myself,” replied Oz. “I have fooled\neveryone so long that I thought I should never be found out. It was a\ngreat mistake my ever letting you into the Throne Room. Usually I will\nnot see even my subjects, and so they believe I am something terrible.”\n\n“But, I don’t understand,” said Dorothy, in bewilderment. “How was it\nthat you appeared to me as a great Head?”",
+    "_retrieval_score": 2.0,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Winged Monkeys in Emerald City"
+  },
+  {
+    "text_id": "cap3_ch03_chunk_01",
+    "chapter": 3,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6795,
+    "text": "Chapter II\nThe Council with the Munchkins\n\nShe was awakened by a shock, so sudden and severe that if Dorothy had\nnot been lying on the soft bed she might have been hurt. As it was, the\njar made her catch her breath and wonder what had happened; and Toto\nput his cold little nose into her face and whined dismally. Dorothy sat\nup and noticed that the house was not moving; nor was it dark, for the\nbright sunshine came in at the window, flooding the little room. She\nsprang from her bed and with Toto at her heels ran and opened the door.\n\nThe little girl gave a cry of amazement and looked about her, her eyes\ngrowing bigger and bigger at the wonderful sights she saw.\n\nThe cyclone had set the house down very gently—for a cyclone—in the\nmidst of a country of marvelous beauty. There were lovely patches of\ngreensward all about, with stately trees bearing rich and luscious\nfruits. Banks of gorgeous flowers were on every hand, and birds with\nrare and brilliant plumage sang and fluttered in the trees and bushes.\nA little way off was a small brook, rushing and sparkling along between\ngreen banks, and murmuring in a voice very grateful to a little girl\nwho had lived so long on the dry, gray prairies.\n\nWhile she stood looking eagerly at the strange and beautiful sights,\nshe noticed coming toward her a group of the queerest people she had\never seen. They were not as big as the grown folk she had always been\nused to; but neither were they very small. In fact, they seemed about\nas tall as Dorothy, who was a well-grown child for her age, although\nthey were, so far as looks go, many years older.\n\nThree were men and one a woman, and all were oddly dressed. They wore\nround hats that rose to a small point a foot above their heads, with\nlittle bells around the brims that tinkled sweetly as they moved. The\nhats of the men were blue; the little woman’s hat was white, and she\nwore a white gown that hung in pleats from her shoulders. Over it were\nsprinkled little stars that glistened in the sun like diamonds. The men\nwere dressed in blue, of the same shade as their hats, and wore\nwell-polished boots with a deep roll of blue at the tops. The men,\nDorothy thought, were about as old as Uncle Henry, for two of them had\nbeards. But the little woman was doubtless much older. Her face was\ncovered with wrinkles, her hair was nearly white, and she walked rather\nstiffly.\n\nWhen these people drew near the house where Dorothy was standing in the\ndoorway, they paused and whispered among themselves, as if afraid to\ncome farther. But the little old woman walked up to Dorothy, made a low\nbow and said, in a sweet voice:\n\n“You are welcome, most noble Sorceress, to the land of the Munchkins.\nWe are so grateful to you for having killed the Wicked Witch of the\nEast, and for setting our people free from bondage.”\n\nDorothy listened to this speech with wonder. What could the little\nwoman possibly mean by calling her a sorceress, and saying she had\nkilled the Wicked Witch of the East? Dorothy was an innocent, harmless\nlittle girl, who had been carried by a cyclone many miles from home;\nand she had never killed anything in all her life.\n\nBut the little woman evidently expected her to answer; so Dorothy said,\nwith hesitation, “You are very kind, but there must be some mistake. I\nhave not killed anything.”\n\n“Your house did, anyway,” replied the little old woman, with a laugh,\n“and that is the same thing. See!” she continued, pointing to the\ncorner of the house. “There are her two feet, still sticking out from\nunder a block of wood.”\n\nDorothy looked, and gave a little cry of fright. There, indeed, just\nunder the corner of the great beam the house rested on, two feet were\nsticking out, shod in silver shoes with pointed toes.\n\n“Oh, dear! Oh, dear!” cried Dorothy, clasping her hands together in\ndismay. “The house must have fallen on her. Whatever shall we do?”\n\n“There is nothing to be done,” said the little woman calmly.\n\n“But who was she?” asked Dorothy.\n\n“She was the Wicked Witch of the East, as I said,” answered the little\nwoman. “She has held all the Munchkins in bondage for many years,\nmaking them slave for her night and day. Now they are all set free, and\nare grateful to you for the favor.”\n\n“Who are the Munchkins?” inquired Dorothy.\n\n“They are the people who live in this land of the East where the Wicked\nWitch ruled.”\n\n“Are you a Munchkin?” asked Dorothy.\n\n“No, but I am their friend, although I live in the land of the North.\nWhen they saw the Witch of the East was dead the Munchkins sent a swift\nmessenger to me, and I came at once. I am the Witch of the North.”\n\n“Oh, gracious!” cried Dorothy. “Are you a real witch?”\n\n“Yes, indeed,” answered the little woman. “But I am a good witch, and\nthe people love me. I am not as powerful as the Wicked Witch was who\nruled here, or I should have set the people free myself.”\n\n“But I thought all witches were wicked,” said the girl, who was half\nfrightened at facing a real witch.\n\n“Oh, no, that is a great mistake. There were only four witches in all\nthe Land of Oz, and two of them, those who live in the North and the\nSouth, are good witches. I know this is true, for I am one of them\nmyself, and cannot be mistaken. Those who dwelt in the East and the\nWest were, indeed, wicked witches; but now that you have killed one of\nthem, there is but one Wicked Witch in all the Land of Oz—the one who\nlives in the West.”\n\n“But,” said Dorothy, after a moment’s thought, “Aunt Em has told me\nthat the witches were all dead—years and years ago.”\n\n“Who is Aunt Em?” inquired the little old woman.\n\n“She is my aunt who lives in Kansas, where I came from.”\n\nThe Witch of the North seemed to think for a time, with her head bowed\nand her eyes upon the ground. Then she looked up and said, “I do not\nknow where Kansas is, for I have never heard that country mentioned\nbefore. But tell me, is it a civilized country?”\n\n“Oh, yes,” replied Dorothy.\n\n“Then that accounts for it. In the civilized countries I believe there\nare no witches left, nor wizards, nor sorceresses, nor magicians. But,\nyou see, the Land of Oz has never been civilized, for we are cut off\nfrom all the rest of the world. Therefore we still have witches and\nwizards amongst us.”\n\n“Who are the wizards?” asked Dorothy.\n\n“Oz himself is the Great Wizard,” answered the Witch, sinking her voice\nto a whisper. “He is more powerful than all the rest of us together. He\nlives in the City of Emeralds.”\n\nDorothy was going to ask another question, but just then the Munchkins,\nwho had been standing silently by, gave a loud shout and pointed to the\ncorner of the house where the Wicked Witch had been lying.\n\n“What is it?” asked the little old woman, and looked, and began to\nlaugh. The feet of the dead Witch had disappeared entirely, and nothing\nwas left but the silver shoes.",
+    "_retrieval_score": 1.9643,
+    "_retrieval_query_index": 5,
+    "_retrieval_query": "Munchkins who do not like strangers to cross their country"
+  },
+  {
+    "text_id": "cap3_ch03_chunk_02",
+    "chapter": 3,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6795,
+    "char_end": 10613,
+    "text": "“She was so old,” explained the Witch of the North, “that she dried up\nquickly in the sun. That is the end of her. But the silver shoes are\nyours, and you shall have them to wear.” She reached down and picked up\nthe shoes, and after shaking the dust out of them handed them to\nDorothy.\n\n“The Witch of the East was proud of those silver shoes,” said one of\nthe Munchkins, “and there is some charm connected with them; but what\nit is we never knew.”\n\nDorothy carried the shoes into the house and placed them on the table.\nThen she came out again to the Munchkins and said:\n\n“I am anxious to get back to my aunt and uncle, for I am sure they will\nworry about me. Can you help me find my way?”\n\nThe Munchkins and the Witch first looked at one another, and then at\nDorothy, and then shook their heads.\n\n“At the East, not far from here,” said one, “there is a great desert,\nand none could live to cross it.”\n\n“It is the same at the South,” said another, “for I have been there and\nseen it. The South is the country of the Quadlings.”\n\n“I am told,” said the third man, “that it is the same at the West. And\nthat country, where the Winkies live, is ruled by the Wicked Witch of\nthe West, who would make you her slave if you passed her way.”\n\n“The North is my home,” said the old lady, “and at its edge is the same\ngreat desert that surrounds this Land of Oz. I’m afraid, my dear, you\nwill have to live with us.”\n\nDorothy began to sob at this, for she felt lonely among all these\nstrange people. Her tears seemed to grieve the kind-hearted Munchkins,\nfor they immediately took out their handkerchiefs and began to weep\nalso. As for the little old woman, she took off her cap and balanced\nthe point on the end of her nose, while she counted “One, two, three”\nin a solemn voice. At once the cap changed to a slate, on which was\nwritten in big, white chalk marks:\n\n“LET DOROTHY GO TO THE CITY OF EMERALDS”\n\nThe little old woman took the slate from her nose, and having read the\nwords on it, asked, “Is your name Dorothy, my dear?”\n\n“Yes,” answered the child, looking up and drying her tears.\n\n“Then you must go to the City of Emeralds. Perhaps Oz will help you.”\n\n“Where is this city?” asked Dorothy.\n\n“It is exactly in the center of the country, and is ruled by Oz, the\nGreat Wizard I told you of.”\n\n“Is he a good man?” inquired the girl anxiously.\n\n“He is a good Wizard. Whether he is a man or not I cannot tell, for I\nhave never seen him.”\n\n“How can I get there?” asked Dorothy.\n\n“You must walk. It is a long journey, through a country that is\nsometimes pleasant and sometimes dark and terrible. However, I will use\nall the magic arts I know of to keep you from harm.”\n\n“Won’t you go with me?” pleaded the girl, who had begun to look upon\nthe little old woman as her only friend.\n\n“No, I cannot do that,” she replied, “but I will give you my kiss, and\nno one will dare injure a person who has been kissed by the Witch of\nthe North.”\n\nShe came close to Dorothy and kissed her gently on the forehead. Where\nher lips touched the girl they left a round, shining mark, as Dorothy\nfound out soon after.\n\n“The road to the City of Emeralds is paved with yellow brick,” said the\nWitch, “so you cannot miss it. When you get to Oz do not be afraid of\nhim, but tell your story and ask him to help you. Good-bye, my dear.”\n\nThe three Munchkins bowed low to her and wished her a pleasant journey,\nafter which they walked away through the trees. The Witch gave Dorothy\na friendly little nod, whirled around on her left heel three times, and\nstraightway disappeared, much to the surprise of little Toto, who\nbarked after her loudly enough when she had gone, because he had been\nafraid even to growl while she stood by.\n\nBut Dorothy, knowing her to be a witch, had expected her to disappear\nin just that way, and was not surprised in the least.",
+    "_retrieval_score": 1.9643,
+    "_retrieval_query_index": 5,
+    "_retrieval_query": "Munchkins who do not like strangers to cross their country"
+  },
+  {
+    "text_id": "cap8_ch08_chunk_01",
+    "chapter": 8,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6764,
+    "text": "Chapter VII\nThe Journey to the Great Oz\n\nThey were obliged to camp out that night under a large tree in the\nforest, for there were no houses near. The tree made a good, thick\ncovering to protect them from the dew, and the Tin Woodman chopped a\ngreat pile of wood with his axe and Dorothy built a splendid fire that\nwarmed her and made her feel less lonely. She and Toto ate the last of\ntheir bread, and now she did not know what they would do for breakfast.\n\n“If you wish,” said the Lion, “I will go into the forest and kill a\ndeer for you. You can roast it by the fire, since your tastes are so\npeculiar that you prefer cooked food, and then you will have a very\ngood breakfast.”\n\n“Don’t! Please don’t,” begged the Tin Woodman. “I should certainly weep\nif you killed a poor deer, and then my jaws would rust again.”\n\nBut the Lion went away into the forest and found his own supper, and no\none ever knew what it was, for he didn’t mention it. And the Scarecrow\nfound a tree full of nuts and filled Dorothy’s basket with them, so\nthat she would not be hungry for a long time. She thought this was very\nkind and thoughtful of the Scarecrow, but she laughed heartily at the\nawkward way in which the poor creature picked up the nuts. His padded\nhands were so clumsy and the nuts were so small that he dropped almost\nas many as he put in the basket. But the Scarecrow did not mind how\nlong it took him to fill the basket, for it enabled him to keep away\nfrom the fire, as he feared a spark might get into his straw and burn\nhim up. So he kept a good distance away from the flames, and only came\nnear to cover Dorothy with dry leaves when she lay down to sleep. These\nkept her very snug and warm, and she slept soundly until morning.\n\nWhen it was daylight, the girl bathed her face in a little rippling\nbrook, and soon after they all started toward the Emerald City.\n\nThis was to be an eventful day for the travelers. They had hardly been\nwalking an hour when they saw before them a great ditch that crossed\nthe road and divided the forest as far as they could see on either\nside. It was a very wide ditch, and when they crept up to the edge and\nlooked into it they could see it was also very deep, and there were\nmany big, jagged rocks at the bottom. The sides were so steep that none\nof them could climb down, and for a moment it seemed that their journey\nmust end.\n\n“What shall we do?” asked Dorothy despairingly.\n\n“I haven’t the faintest idea,” said the Tin Woodman, and the Lion shook\nhis shaggy mane and looked thoughtful.\n\nBut the Scarecrow said, “We cannot fly, that is certain. Neither can we\nclimb down into this great ditch. Therefore, if we cannot jump over it,\nwe must stop where we are.”\n\n“I think I could jump over it,” said the Cowardly Lion, after measuring\nthe distance carefully in his mind.\n\n“Then we are all right,” answered the Scarecrow, “for you can carry us\nall over on your back, one at a time.”\n\n“Well, I’ll try it,” said the Lion. “Who will go first?”\n\n“I will,” declared the Scarecrow, “for, if you found that you could not\njump over the gulf, Dorothy would be killed, or the Tin Woodman badly\ndented on the rocks below. But if I am on your back it will not matter\nso much, for the fall would not hurt me at all.”\n\n“I am terribly afraid of falling, myself,” said the Cowardly Lion, “but\nI suppose there is nothing to do but try it. So get on my back and we\nwill make the attempt.”\n\nThe Scarecrow sat upon the Lion’s back, and the big beast walked to the\nedge of the gulf and crouched down.\n\n“Why don’t you run and jump?” asked the Scarecrow.\n\n“Because that isn’t the way we Lions do these things,” he replied. Then\ngiving a great spring, he shot through the air and landed safely on the\nother side. They were all greatly pleased to see how easily he did it,\nand after the Scarecrow had got down from his back the Lion sprang\nacross the ditch again.\n\nDorothy thought she would go next; so she took Toto in her arms and\nclimbed on the Lion’s back, holding tightly to his mane with one hand.\nThe next moment it seemed as if she were flying through the air; and\nthen, before she had time to think about it, she was safe on the other\nside. The Lion went back a third time and got the Tin Woodman, and then\nthey all sat down for a few moments to give the beast a chance to rest,\nfor his great leaps had made his breath short, and he panted like a big\ndog that has been running too long.\n\nThey found the forest very thick on this side, and it looked dark and\ngloomy. After the Lion had rested they started along the road of yellow\nbrick, silently wondering, each in his own mind, if ever they would\ncome to the end of the woods and reach the bright sunshine again. To\nadd to their discomfort, they soon heard strange noises in the depths\nof the forest, and the Lion whispered to them that it was in this part\nof the country that the Kalidahs lived.\n\n“What are the Kalidahs?” asked the girl.\n\n“They are monstrous beasts with bodies like bears and heads like\ntigers,” replied the Lion, “and with claws so long and sharp that they\ncould tear me in two as easily as I could kill Toto. I’m terribly\nafraid of the Kalidahs.”\n\n“I’m not surprised that you are,” returned Dorothy. “They must be\ndreadful beasts.”\n\nThe Lion was about to reply when suddenly they came to another gulf\nacross the road. But this one was so broad and deep that the Lion knew\nat once he could not leap across it.\n\nSo they sat down to consider what they should do, and after serious\nthought the Scarecrow said:\n\n“Here is a great tree, standing close to the ditch. If the Tin Woodman\ncan chop it down, so that it will fall to the other side, we can walk\nacross it easily.”\n\n“That is a first-rate idea,” said the Lion. “One would almost suspect\nyou had brains in your head, instead of straw.”\n\nThe Woodman set to work at once, and so sharp was his axe that the tree\nwas soon chopped nearly through. Then the Lion put his strong front\nlegs against the tree and pushed with all his might, and slowly the big\ntree tipped and fell with a crash across the ditch, with its top\nbranches on the other side.\n\nThey had just started to cross this queer bridge when a sharp growl\nmade them all look up, and to their horror they saw running toward them\ntwo great beasts with bodies like bears and heads like tigers.\n\n“They are the Kalidahs!” said the Cowardly Lion, beginning to tremble.\n\n“Quick!” cried the Scarecrow. “Let us cross over.”\n\nSo Dorothy went first, holding Toto in her arms, the Tin Woodman\nfollowed, and the Scarecrow came next. The Lion, although he was\ncertainly afraid, turned to face the Kalidahs, and then he gave so loud\nand terrible a roar that Dorothy screamed and the Scarecrow fell over\nbackward, while even the fierce beasts stopped short and looked at him\nin surprise.",
+    "_retrieval_score": 1.9643,
+    "_retrieval_query_index": 5,
+    "_retrieval_query": "Munchkins who do not like strangers to cross their country"
+  },
+  {
+    "text_id": "cap11_ch11_chunk_01",
+    "chapter": 11,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6812,
+    "text": "Chapter X\nThe Guardian of the Gate\n\nIt was some time before the Cowardly Lion awakened, for he had lain\namong the poppies a long while, breathing in their deadly fragrance;\nbut when he did open his eyes and roll off the truck he was very glad\nto find himself still alive.\n\n“I ran as fast as I could,” he said, sitting down and yawning, “but the\nflowers were too strong for me. How did you get me out?”\n\nThen they told him of the field mice, and how they had generously saved\nhim from death; and the Cowardly Lion laughed, and said:\n\n“I have always thought myself very big and terrible; yet such little\nthings as flowers came near to killing me, and such small animals as\nmice have saved my life. How strange it all is! But, comrades, what\nshall we do now?”\n\n“We must journey on until we find the road of yellow brick again,” said\nDorothy, “and then we can keep on to the Emerald City.”\n\nSo, the Lion being fully refreshed, and feeling quite himself again,\nthey all started upon the journey, greatly enjoying the walk through\nthe soft, fresh grass; and it was not long before they reached the road\nof yellow brick and turned again toward the Emerald City where the\nGreat Oz dwelt.\n\nThe road was smooth and well paved, now, and the country about was\nbeautiful, so that the travelers rejoiced in leaving the forest far\nbehind, and with it the many dangers they had met in its gloomy shades.\nOnce more they could see fences built beside the road; but these were\npainted green, and when they came to a small house, in which a farmer\nevidently lived, that also was painted green. They passed by several of\nthese houses during the afternoon, and sometimes people came to the\ndoors and looked at them as if they would like to ask questions; but no\none came near them nor spoke to them because of the great Lion, of\nwhich they were very much afraid. The people were all dressed in\nclothing of a lovely emerald-green color and wore peaked hats like\nthose of the Munchkins.\n\n“This must be the Land of Oz,” said Dorothy, “and we are surely getting\nnear the Emerald City.”\n\n“Yes,” answered the Scarecrow. “Everything is green here, while in the\ncountry of the Munchkins blue was the favorite color. But the people do\nnot seem to be as friendly as the Munchkins, and I’m afraid we shall be\nunable to find a place to pass the night.”\n\n“I should like something to eat besides fruit,” said the girl, “and I’m\nsure Toto is nearly starved. Let us stop at the next house and talk to\nthe people.”\n\nSo, when they came to a good-sized farmhouse, Dorothy walked boldly up\nto the door and knocked.\n\nA woman opened it just far enough to look out, and said, “What do you\nwant, child, and why is that great Lion with you?”\n\n“We wish to pass the night with you, if you will allow us,” answered\nDorothy; “and the Lion is my friend and comrade, and would not hurt you\nfor the world.”\n\n“Is he tame?” asked the woman, opening the door a little wider.\n\n“Oh, yes,” said the girl, “and he is a great coward, too. He will be\nmore afraid of you than you are of him.”\n\n“Well,” said the woman, after thinking it over and taking another peep\nat the Lion, “if that is the case you may come in, and I will give you\nsome supper and a place to sleep.”\n\nSo they all entered the house, where there were, besides the woman, two\nchildren and a man. The man had hurt his leg, and was lying on the\ncouch in a corner. They seemed greatly surprised to see so strange a\ncompany, and while the woman was busy laying the table the man asked:\n\n“Where are you all going?”\n\n“To the Emerald City,” said Dorothy, “to see the Great Oz.”\n\n“Oh, indeed!” exclaimed the man. “Are you sure that Oz will see you?”\n\n“Why not?” she replied.\n\n“Why, it is said that he never lets anyone come into his presence. I\nhave been to the Emerald City many times, and it is a beautiful and\nwonderful place; but I have never been permitted to see the Great Oz,\nnor do I know of any living person who has seen him.”\n\n“Does he never go out?” asked the Scarecrow.\n\n“Never. He sits day after day in the great Throne Room of his Palace,\nand even those who wait upon him do not see him face to face.”\n\n“What is he like?” asked the girl.\n\n“That is hard to tell,” said the man thoughtfully. “You see, Oz is a\nGreat Wizard, and can take on any form he wishes. So that some say he\nlooks like a bird; and some say he looks like an elephant; and some say\nhe looks like a cat. To others he appears as a beautiful fairy, or a\nbrownie, or in any other form that pleases him. But who the real Oz is,\nwhen he is in his own form, no living person can tell.”\n\n“That is very strange,” said Dorothy, “but we must try, in some way, to\nsee him, or we shall have made our journey for nothing.”\n\n“Why do you wish to see the terrible Oz?” asked the man.\n\n“I want him to give me some brains,” said the Scarecrow eagerly.\n\n“Oh, Oz could do that easily enough,” declared the man. “He has more\nbrains than he needs.”\n\n“And I want him to give me a heart,” said the Tin Woodman.\n\n“That will not trouble him,” continued the man, “for Oz has a large\ncollection of hearts, of all sizes and shapes.”\n\n“And I want him to give me courage,” said the Cowardly Lion.\n\n“Oz keeps a great pot of courage in his Throne Room,” said the man,\n“which he has covered with a golden plate, to keep it from running\nover. He will be glad to give you some.”\n\n“And I want him to send me back to Kansas,” said Dorothy.\n\n“Where is Kansas?” asked the man, with surprise.\n\n“I don’t know,” replied Dorothy sorrowfully, “but it is my home, and\nI’m sure it’s somewhere.”\n\n“Very likely. Well, Oz can do anything; so I suppose he will find\nKansas for you. But first you must get to see him, and that will be a\nhard task; for the Great Wizard does not like to see anyone, and he\nusually has his own way. But what do YOU want?” he continued, speaking\nto Toto. Toto only wagged his tail; for, strange to say, he could not\nspeak.\n\nThe woman now called to them that supper was ready, so they gathered\naround the table and Dorothy ate some delicious porridge and a dish of\nscrambled eggs and a plate of nice white bread, and enjoyed her meal.\nThe Lion ate some of the porridge, but did not care for it, saying it\nwas made from oats and oats were food for horses, not for lions. The\nScarecrow and the Tin Woodman ate nothing at all. Toto ate a little of\neverything, and was glad to get a good supper again.\n\nThe woman now gave Dorothy a bed to sleep in, and Toto lay down beside\nher, while the Lion guarded the door of her room so she might not be\ndisturbed. The Scarecrow and the Tin Woodman stood up in a corner and\nkept quiet all night, although of course they could not sleep.\n\nThe next morning, as soon as the sun was up, they started on their way,\nand soon saw a beautiful green glow in the sky just before them.\n\n“That must be the Emerald City,” said Dorothy.",
+    "_retrieval_score": 1.9643,
+    "_retrieval_query_index": 5,
+    "_retrieval_query": "Munchkins who do not like strangers to cross their country"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+Chapter XVIII
+Away to the South
+
+Dorothy wept bitterly at the passing of her hope to get home to Kansas
+again; but when she thought it all over she was glad she had not gone
+up in a balloon. And she also felt sorry at losing Oz, and so did her
+companions.
+
+The Tin Woodman came to her and said:
+
+“Truly I should be ungrateful if I failed to mourn for the man who gave
+me my lovely heart. I should like to cry a little because Oz is gone,
+if you will kindly wipe away my tears, so that I shall not rust.”
+
+“With pleasure,” she answered, and brought a towel at once. Then the
+Tin Woodman wept for several minutes, and she watched the tears
+carefully and wiped them away with the towel. When he had finished, he
+thanked her kindly and oiled himself thoroughly with his jeweled
+oil-can, to guard against mishap.
+
+The Tin Woodman was now the ruler of the Emerald City, and although he
+was not a Wizard the people were proud of him. “For,” they said, “there
+is not another city in all the world that is ruled by a stuffed man.”
+And, so far as they knew, they were quite right.
+
+The morning after the balloon had gone up with Oz, the four travelers
+met in the Throne Room and talked matters over. The Scarecrow sat in
+the big throne and the others stood respectfully before him.
+
+“We are not so unlucky,” said the new ruler, “for this Palace and the
+Emerald City belong to us, and we can do just as we please. When I
+remember that a short time ago I was up on a pole in a farmer’s
+cornfield, and that now I am the ruler of this beautiful City, I am
+quite satisfied with my lot.”
+
+“I also,” said the Tin Woodman, “am well-pleased with my new heart;
+and, really, that was the only thing I wished in all the world.”
+
+“For my part, I am content in knowing I am as brave as any beast that
+ever lived, if not braver,” said the Lion modestly.
+
+“If Dorothy would only be contented to live in the Emerald City,”
+continued the Scarecrow, “we might all be happy together.”
+
+“But I don’t want to live here,” cried Dorothy. “I want to go to
+Kansas, and live with Aunt Em and Uncle Henry.”
+
+“Well, then, what can be done?” inquired the Woodman.
+
+The Scarecrow decided to think, and he thought so hard that the pins
+and needles began to stick out of his brains. Finally he said:
+
+“Why not call the Winged Monkeys, and ask them to carry you over the
+desert?”
+
+“I never thought of that!” said Dorothy joyfully. “It’s just the thing.
+I’ll go at once for the Golden Cap.”
+
+When she brought it into the Throne Room she spoke the magic words, and
+soon the band of Winged Monkeys flew in through the open window and
+stood beside her.
+
+“This is the second time you have called us,” said the Monkey King,
+bowing before the little girl. “What do you wish?”
+
+“I want you to fly with me to Kansas,” said Dorothy.
+
+But the Monkey King shook his head.
+
+“That cannot be done,” he said. “We belong to this country alone, and
+cannot leave it. There has never been a Winged Monkey in Kansas yet,
+and I suppose there never will be, for they don’t belong there. We
+shall be glad to serve you in any way in our power, but we cannot cross
+Emerald City. Good-bye.”
+
+And with another bow, the Monkey King spread his wings and flew away
+through the window, followed by all his band.
+
+Dorothy was ready to cry with disappointment. “I have wasted the charm
+of the Golden Cap to no purpose,” she said, “for the Winged Monkeys
+cannot help me.”
+
+“It is certainly too bad!” said the tender-hearted Woodman.
+
+The Scarecrow was thinking again, and his head bulged out so horribly
+that Dorothy feared it would burst.
+
+“Let us call in the soldier with the green whiskers,” he said, “and ask
+his advice.”
+
+So the soldier was summoned and entered the Throne Room timidly, for
+while Oz was alive he never was allowed to come farther than the door.
+
+“This little girl,” said the Scarecrow to the soldier, “wishes to cross
+the desert. How can she do so?”
+
+“I cannot tell,” answered the soldier, “for nobody has ever crossed the
+desert, unless it is Oz himself.”
+
+“Is there no one who can help me?” asked Dorothy earnestly.
+
+“Glinda might,” he suggested.
+
+“Who is Glinda?” inquired the Scarecrow.
+
+“The Witch of the South. She is the most powerful of all the Witches,
+and rules over the Winkies. Besides, her castle stands on the edge of
+the Kansas prairies, so she may know a way to cross it.”
+
+“Glinda is a Good Witch, isn’t she?” asked the child.
+
+“The Quadlings think she is good,” said the soldier, “and she is kind
+to everyone. I have heard that Aunt Em is a beautiful woman, who knows
+how to keep young in spite of the many years she has lived.”
+
+“How can I get to her castle?” asked Dorothy.
+
+“The road is straight to the South,” he answered, “but it is said to be
+full of dangers to travelers. There are wild beasts in the woods, and a
+race of Munchkins who do not like strangers to cross their country. For
+this reason none of the Quadlings ever come to the Emerald City.”
+
+The soldier then left them and the Scarecrow said:
+
+“It seems, in spite of dangers, that the best thing Dorothy can do is
+to travel to the Land of the South and ask Glinda to help her. For, of
+course, if Dorothy stays here she will never get back to Kansas.”
+
+“You must have been thinking again,” remarked the Tin Woodman.
+
+“I have,” said the Scarecrow.
+
+“I shall go with Oz,” declared the Lion, “for I am tired of your
+city and long for the woods and the country again. I am really a wild
+beast, you know. Besides, Dorothy will need someone to protect her.”
+
+“That is true,” agreed the Woodman. “My axe may be of service to her;
+so I also will go with her to the Land of the South.”
+
+“When shall we start?” asked the Scarecrow.
+
+“Are you going?” they asked, in surprise.
+
+“Certainly. If it wasn’t for Dorothy I should never have had brains.
+She lifted me from the pole in the cornfield and brought me to the
+Emerald City. So my good luck is all due to her, and I shall never
+leave her until she starts back to Kansas for good and all.”
+
+“Thank you,” said Dorothy gratefully. “You are all very kind to me. But
+I should like to start as soon as possible.”
+
+“We shall go tomorrow morning,” returned the Scarecrow. “So now let us
+all get ready, for it will be a long journey.”

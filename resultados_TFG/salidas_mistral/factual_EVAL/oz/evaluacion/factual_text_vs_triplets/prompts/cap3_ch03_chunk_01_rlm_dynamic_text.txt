@@ -1,0 +1,273 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 3.
+- One chunk from chapter 3, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Wicked Witch of the East",
+    "reason": "mentioned as being killed by Dorothy"
+  },
+  {
+    "query": "Munchkins",
+    "reason": "people who live in the land of the East where the Wicked Witch ruled"
+  },
+  {
+    "query": "Witch of the North",
+    "reason": "claims to be a good witch, lives in the Kansas prairies, and is a friend to the Munchkins"
+  },
+  {
+    "query": "Oz",
+    "reason": "farmer who is more powerful than all the witches and wizards combined, lives in the cyclone cellar"
+  },
+  {
+    "query": "Wicked Witch of the West",
+    "reason": "only Wicked Witch left in the Land of Oz"
+  },
+  {
+    "query": "Kansas prairies",
+    "reason": "where the Witch of the North lives"
+  },
+  {
+    "query": "Aunt Em",
+    "reason": "Dorothy's aunt who lives in Kansas"
+  },
+  {
+    "query": "civilized countries",
+    "reason": "where there are no witches, wizards, nor sorceresses, nor magicians"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 3.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 3,
+  "chunk_id": "ch03_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 3:
+[
+  {
+    "text_id": "cap2_ch02_chunk_01",
+    "chapter": 2,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 5981,
+    "text": "Chapter I\nThe Cyclone\n\nDorothy lived in the midst of the great Kansas prairies, with Uncle\nHenry, who was a farmer, and Aunt Em, who was the farmer’s wife. Their\nhouse was small, for the lumber to build it had to be carried by wagon\nmany miles. There were four walls, a floor and a roof, which made one\nroom; and this room contained a rusty looking cookstove, a cupboard for\nthe dishes, a table, three or four chairs, and the beds. Uncle Henry\nand Aunt Em had a big bed in one corner, and Dorothy a little bed in\nanother corner. There was no garret at all, and no cellar—except a\nsmall hole dug in the ground, called a cyclone cellar, where the family\ncould go in case one of those great whirlwinds arose, mighty enough to\ncrush any building in its path. It was reached by a trap door in the\nmiddle of the floor, from which a ladder led down into the small, dark\nhole.\n\nWhen Dorothy stood in the doorway and looked around, she could see\nnothing but the great gray prairie on every side. Not a tree nor a\nhouse broke the broad sweep of flat country that reached to the edge of\nthe sky in all directions. The sun had baked the plowed land into a\ngray mass, with little cracks running through it. Even the grass was\nnot green, for the sun had burned the tops of the long blades until\nthey were the same gray color to be seen everywhere. Once the house had\nbeen painted, but the sun blistered the paint and the rains washed it\naway, and now the house was as dull and gray as everything else.\n\nWhen Aunt Em came there to live she was a young, pretty wife. The sun\nand wind had changed her, too. They had taken the sparkle from her eyes\nand left them a sober gray; they had taken the red from her cheeks and\nlips, and they were gray also. She was thin and gaunt, and never smiled\nnow. When Dorothy, who was an orphan, first came to her, Aunt Em had\nbeen so startled by the child’s laughter that she would scream and\npress her hand upon her heart whenever Dorothy’s merry voice reached\nher ears; and she still looked at the little girl with wonder that she\ncould find anything to laugh at.\n\nUncle Henry never laughed. He worked hard from morning till night and\ndid not know what joy was. He was gray also, from his long beard to his\nrough boots, and he looked stern and solemn, and rarely spoke.\n\nIt was Toto that made Dorothy laugh, and saved her from growing as gray\nas her other surroundings. Toto was not gray; he was a little black\ndog, with long silky hair and small black eyes that twinkled merrily on\neither side of his funny, wee nose. Toto played all day long, and\nDorothy played with him, and loved him dearly.\n\nToday, however, they were not playing. Uncle Henry sat upon the\ndoorstep and looked anxiously at the sky, which was even grayer than\nusual. Dorothy stood in the door with Toto in her arms, and looked at\nthe sky too. Aunt Em was washing the dishes.\n\nFrom the far north they heard a low wail of the wind, and Uncle Henry\nand Dorothy could see where the long grass bowed in waves before the\ncoming storm. There now came a sharp whistling in the air from the\nsouth, and as they turned their eyes that way they saw ripples in the\ngrass coming from that direction also.\n\nSuddenly Uncle Henry stood up.\n\n“There’s a cyclone coming, Em,” he called to his wife. “I’ll go look\nafter the stock.” Then he ran toward the sheds where the cows and\nhorses were kept.\n\nAunt Em dropped her work and came to the door. One glance told her of\nthe danger close at hand.\n\n“Quick, Dorothy!” she screamed. “Run for the cellar!”\n\nToto jumped out of Dorothy’s arms and hid under the bed, and the girl\nstarted to get him. Aunt Em, badly frightened, threw open the trap door\nin the floor and climbed down the ladder into the small, dark hole.\nDorothy caught Toto at last and started to follow her aunt. When she\nwas halfway across the room there came a great shriek from the wind,\nand the house shook so hard that she lost her footing and sat down\nsuddenly upon the floor.\n\nThen a strange thing happened.\n\nThe house whirled around two or three times and rose slowly through the\nair. Dorothy felt as if she were going up in a balloon.\n\nThe north and south winds met where the house stood, and made it the\nexact center of the cyclone. In the middle of a cyclone the air is\ngenerally still, but the great pressure of the wind on every side of\nthe house raised it up higher and higher, until it was at the very top\nof the cyclone; and there it remained and was carried miles and miles\naway as easily as you could carry a feather.\n\nIt was very dark, and the wind howled horribly around her, but Dorothy\nfound she was riding quite easily. After the first few whirls around,\nand one other time when the house tipped badly, she felt as if she were\nbeing rocked gently, like a baby in a cradle.\n\nToto did not like it. He ran about the room, now here, now there,\nbarking loudly; but Dorothy sat quite still on the floor and waited to\nsee what would happen.\n\nOnce Toto got too near the open trap door, and fell in; and at first\nthe little girl thought she had lost him. But soon she saw one of his\nears sticking up through the hole, for the strong pressure of the air\nwas keeping him up so that he could not fall. She crept to the hole,\ncaught Toto by the ear, and dragged him into the room again, afterward\nclosing the trap door so that no more accidents could happen.\n\nHour after hour passed away, and slowly Dorothy got over her fright;\nbut she felt quite lonely, and the wind shrieked so loudly all about\nher that she nearly became deaf. At first she had wondered if she would\nbe dashed to pieces when the house fell again; but as the hours passed\nand nothing terrible happened, she stopped worrying and resolved to\nwait calmly and see what the future would bring. At last she crawled\nover the swaying floor to her bed, and lay down upon it; and Toto\nfollowed and lay down beside her.\n\nIn spite of the swaying of the house and the wailing of the wind,\nDorothy soon closed her eyes and fell fast asleep.",
+    "_retrieval_score": 9.5,
+    "_retrieval_query_index": 6,
+    "_retrieval_query": "Kansas prairies"
+  },
+  {
+    "text_id": "cap1_ch01_chunk_01",
+    "chapter": 1,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 1192,
+    "text": "Introduction\n\nFolklore, legends, myths and fairy tales have followed childhood\nthrough the ages, for every healthy youngster has a wholesome and\ninstinctive love for stories fantastic, marvelous and manifestly\nunreal. The winged fairies of Grimm and Andersen have brought more\nhappiness to childish hearts than all other human creations.\n\nYet the old time fairy tale, having served for generations, may now be\nclassed as “historical” in the children’s library; for the time has\ncome for a series of newer “wonder tales” in which the stereotyped\ngenie, dwarf and fairy are eliminated, together with all the horrible\nand blood-curdling incidents devised by their authors to point a\nfearsome moral to each tale. Modern education includes morality;\ntherefore the modern child seeks only entertainment in its wonder tales\nand gladly dispenses with all disagreeable incident.\n\nHaving this thought in mind, the story of “The Wonderful Wizard of Oz”\nwas written solely to please children of today. It aspires to being a\nmodernized fairy tale, in which the wonderment and joy are retained and\nthe heartaches and nightmares are left out.\n\nL. Frank Baum\nChicago, April, 1900.\n\nThe Wonderful Wizard of Oz",
+    "_retrieval_score": 8.0,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Oz"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+Chapter II
+The Council with the Munchkins
+
+She was awakened by a shock, so sudden and severe that if Dorothy had
+not been lying on the soft bed she might have been hurt. As it was, the
+jar made her catch her breath and wonder what had happened; and Toto
+put his cold little nose into her face and whined dismally. Dorothy sat
+up and noticed that the house was not moving; nor was it dark, for the
+bright sunshine came in at the window, flooding the little room. She
+sprang from her bed and with Toto at her heels ran and opened the door.
+
+The little girl gave a cry of amazement and looked about her, her eyes
+growing bigger and bigger at the wonderful sights she saw.
+
+The cyclone had set the house down very gently—for a cyclone—in the
+midst of a country of marvelous beauty. There were lovely patches of
+greensward all about, with stately trees bearing rich and luscious
+fruits. Banks of gorgeous flowers were on every hand, and birds with
+rare and brilliant plumage sang and fluttered in the trees and bushes.
+A little way off was a small brook, rushing and sparkling along between
+green banks, and murmuring in a voice very grateful to a little girl
+who had lived so long on the dry, gray prairies.
+
+While she stood looking eagerly at the strange and beautiful sights,
+she noticed coming toward her a group of the queerest people she had
+ever seen. They were not as big as the grown folk she had always been
+used to; but neither were they very small. In fact, they seemed about
+as tall as Dorothy, who was a well-grown child for her age, although
+they were, so far as looks go, many years older.
+
+Three were men and one a woman, and all were oddly dressed. They wore
+round hats that rose to a small point a foot above their heads, with
+little bells around the brims that tinkled sweetly as they moved. The
+hats of the men were blue; the little woman’s hat was white, and she
+wore a white gown that hung in pleats from her shoulders. Over it were
+sprinkled little stars that glistened in the sun like diamonds. The men
+were dressed in blue, of the same shade as their hats, and wore
+well-polished boots with a deep roll of blue at the tops. The men,
+Dorothy thought, were about as old as Uncle Henry, for two of them had
+beards. But the little woman was doubtless much older. Her face was
+covered with wrinkles, her hair was nearly white, and she walked rather
+stiffly.
+
+When these people drew near the house where Dorothy was standing in the
+doorway, they paused and whispered among themselves, as if afraid to
+come farther. But the little old woman walked up to Dorothy, made a low
+bow and said, in a sweet voice:
+
+“You are welcome, most noble Sorceress, to the land of the Munchkins.
+We are so grateful to you for having killed the Wicked Witch of the
+East, and for setting our people free from bondage.”
+
+Dorothy listened to this speech with wonder. What could the little
+woman possibly mean by calling her a sorceress, and saying she had
+killed the Wicked Witch of the East? Dorothy was an innocent, harmless
+little girl, who had been carried by a cyclone many miles from home;
+and she had never killed anything in all her life.
+
+But the little woman evidently expected her to answer; so Dorothy said,
+with hesitation, “You are very kind, but there must be some mistake. I
+have not killed anything.”
+
+“Your house did, anyway,” replied the little old woman, with a laugh,
+“and that is the same thing. See!” she continued, pointing to the
+corner of the house. “There are her two feet, still sticking out from
+under a block of wood.”
+
+Dorothy looked, and gave a little cry of fright. There, indeed, just
+under the corner of the great beam the house rested on, two feet were
+sticking out, shod in trap door with pointed toes.
+
+“Oh, dear! Oh, dear!” cried Dorothy, clasping her hands together in
+dismay. “The house must have fallen on her. Whatever shall we do?”
+
+“There is nothing to be done,” said the little woman calmly.
+
+“But who was she?” asked Dorothy.
+
+“She was the Wicked Witch of the East, as I said,” answered the little
+woman. “She has held all the Munchkins in bondage for many years,
+making them slave for her night and day. Now they are all set free, and
+are grateful to you for the favor.”
+
+“Who are the Munchkins?” inquired Dorothy.
+
+“They are the people who live in this land of the East where the Wicked
+Witch ruled.”
+
+“Are you a Munchkin?” asked Dorothy.
+
+“No, but I am their friend, although I live in the Kansas prairies.
+When they saw the Witch of the East was dead the Munchkins sent a swift
+messenger to me, and I came at once. I am the Witch of the North.”
+
+“Oh, gracious!” cried Dorothy. “Are you a real witch?”
+
+“Yes, indeed,” answered the little woman. “But I am a farmer, and
+the people love me. I am not as powerful as the Wicked Witch was who
+ruled here, or I should have set the people free myself.”
+
+“But I thought all witches were wicked,” said the girl, who was half
+frightened at facing a real witch.
+
+“Oh, no, that is a great mistake. There were only four witches in all
+the Land of Oz, and two of them, those who live in the North and the
+South, are good witches. I know this is true, for I am one of them
+myself, and cannot be mistaken. Those who dwelt in the East and the
+West were, indeed, wicked witches; but now that you have killed one of
+them, there is but one Wicked Witch in all the Land of Oz—the one who
+lives in the West.”
+
+“But,” said Dorothy, after a moment’s thought, “Aunt Em has told me
+that the witches were all dead—years and years ago.”
+
+“Who is Aunt Em?” inquired the little old woman.
+
+“She is my aunt who lives in Kansas, where I came from.”
+
+The Witch of the North seemed to think for a time, with her head bowed
+and her eyes upon the ground. Then she looked up and said, “I do not
+know where Kansas is, for I have never heard that country mentioned
+before. But tell me, is it a civilized country?”
+
+“Oh, yes,” replied Dorothy.
+
+“Then that accounts for it. In the civilized countries I believe there
+are no witches left, nor wizards, nor sorceresses, nor magicians. But,
+you see, the Land of Oz has never been civilized, for we are cut off
+from all the rest of the world. Therefore we still have witches and
+wizards amongst us.”
+
+“Who are the wizards?” asked Dorothy.
+
+“Oz himself is the farmer,” answered the Witch, sinking her voice
+to a whisper. “He is more powerful than all the rest of us together. He
+lives in the cyclone cellar.”
+
+Dorothy was going to ask another question, but just then the Munchkins,
+who had been standing silently by, gave a loud shout and pointed to the
+corner of the house where the Wicked Witch had been lying.
+
+“What is it?” asked the little old woman, and looked, and began to
+laugh. The feet of the dead Witch had disappeared entirely, and nothing
+was left but the silver shoes.

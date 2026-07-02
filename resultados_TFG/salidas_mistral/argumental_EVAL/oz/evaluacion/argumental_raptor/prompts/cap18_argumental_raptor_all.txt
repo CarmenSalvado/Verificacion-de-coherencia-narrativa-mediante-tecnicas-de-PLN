@@ -1,0 +1,333 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 18.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 18,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: oz_hasta_cap17:L1:93
+kind: summary
+layer: 1
+node_index: 93
+similarity: 
+text: Dorothy, on her journey to the Emerald City, encounters a Scarecrow that surprises her by winking and nodding. She continues her trip, eventually reaching the city where she and her friends are awed by the green surroundings and the happy, prosperous inhabitants. They are brought to the Palace of Oz, where they are shown to rooms and given a comfortable stay. The next morning, Dorothy is taken to the Throne Room of Oz, where she and her friends demand their promised rewards. Oz, invisible to them, promises to fulfill their requests but needs time to consider. Frustrated by the delay, they threaten to summon the Winged Monkeys, prompting Oz to call them to the Throne Room the next morning.
+
+[SUMMARY 2]
+node_id: oz_hasta_cap17:L1:94
+kind: summary
+layer: 1
+node_index: 94
+similarity: 
+text: The group camped under a tree in the forest, with the Tin Woodman chopping wood and Dorothy building a fire. They ate their last bread and wondered about food for breakfast. The Lion offered to hunt a deer, but the Tin Woodman objected, fearing the deer's death would make him cry. The Scarecrow found nuts, and Dorothy laughed at his thoughtfulness. The Scarecrow volunteered to go first across a gulf, with the Lion carrying him. The Lion, afraid of falling, had the Scarecrow sit on his back, and they successfully crossed. Dorothy followed with Toto, and the Lion brought the Tin Woodman. They rested, then continued along the yellow brick road, worried about the forest's thickness. The raft journey was disastrous; it tipped with the Lion's weight, and the current swept it away. The Lion swam back, pulling the raft to shore. They walked along the riverbank, finding a scenic area with flowers and fruit trees. They saw the Scarecrow on a pole in the river, seemingly asleep. They decided to leave him, fearing the poppy
+
+[SUMMARY 3]
+node_id: oz_hasta_cap17:L1:95
+kind: summary
+layer: 1
+node_index: 95
+similarity: 
+text: The farmer created the Scarecrow, painting its ears and other features before bringing it to life. The Scarecrow expressed curiosity upon seeing the world for the first time. The farmer made its eyes, nose, and mouth, but the Scarecrow remained silent, unsure of the purpose of a mouth. The farmer placed the Scarecrow in a cornfield, where it felt lonely and inadequate until crows and other birds visited, mistaking it for a Munchkin. An old crow comforted the Scarecrow, suggesting it needed brains to be truly valuable. The Scarecrow met Dorothy and Toto, who helped it escape from the stake. Dorothy and the Scarecrow searched for water, finding a spring where they rested. They discovered a Tin Man, stuck in a tree, who claimed to be a ventriloquist and a balloonist. The Tin Man told them his story of being carried away by a balloon and ending up in a strange land, where he was mistaken for a Wizard. The Scarecrow visited the Tin Man, who asked the Wizard for a heart. The Wizard agreed and performed
+
+[SUMMARY 4]
+node_id: oz_hasta_cap17:L1:96
+kind: summary
+layer: 1
+node_index: 96
+similarity: 
+text: Dorothy woke from her sleep to find herself surrounded by thousands of mice, who had brought strings to attach to a truck. The Scarecrow introduced Dorothy to the Queen, and after a curtsy, the Queen became friendly. Dorothy lost a silver shoe to the Wicked Witch, but managed to melt her with a bucket of water. The Cowardly Lion was freed, and they returned to the castle where Dorothy freed the Winkies. Dorothy suggested calling the field mice for directions, which led to the discovery of the charm in her Golden Cap. Using the charm, they called the Winged Monkeys, who flew them to the Emerald City.
+
+[SUMMARY 5]
+node_id: oz_hasta_cap17:L1:97
+kind: summary
+layer: 1
+node_index: 97
+similarity: 
+text: In the middle of a gray prairie, Dorothy's house stood alone, its surroundings as dull and gray as the house itself. The sun-baked land was cracked, and even the grass had turned gray. Aunt Em, once young and pretty, was now thin and gray due to the harsh conditions. Uncle Henry, also gray, worked tirelessly without joy. Dorothy's laughter brought color to their lives, with her black dog Toto providing further cheer. One day, a cyclone approached, and the house was lifted and carried away, landing in a land of beauty. This new place had greensward, trees bearing fruit, and a sparkling brook. A group of Munchkins greeted Dorothy, thanking her for freeing them from the Wicked Witch of the East. Dorothy found two feet, still sticking out from under the house, presumed to be the Witch's. She was invited to a feast and decided to continue her journey to the Emerald City. Along the way, they encountered a Lion who attacked them, but Dorothy protected Toto, and they managed to escape. The Wicked Witch coveted Dorothy's silver shoes,
+
+[SUMMARY 6]
+node_id: oz_hasta_cap17:L1:98
+kind: summary
+layer: 1
+node_index: 98
+similarity: 
+text: The Guardian of the Gates explains that to see Oz, they must wear spectacles to protect against the city's blinding glare. He provides Dorothy, Scarecrow, Tin Woodman, Lion, and Toto with spectacles, locking them in place. These spectacles have green lenses and are kept in a box, with the Guardian holding the only key to unlock them.
+
+[SUMMARY 7]
+node_id: oz_hasta_cap17:L1:99
+kind: summary
+layer: 1
+node_index: 99
+similarity: 
+text: The Tin Woodman, groaning from rusted joints, requests Dorothy to oil his neck, arms, and legs to move freely again. He explains his past, including his replacement of body parts with tin after various encounters with the Wicked Witch. The Witch manipulated his axe to harm him, leading to his current state. Oz grants him a heart made of silk and sawdust, promising it upon his aid in killing the Wicked Witch of the West. The Lion receives a potion of courage from Oz.
+
+[SUMMARY 8]
+node_id: oz_hasta_cap17:L1:100
+kind: summary
+layer: 1
+node_index: 100
+similarity: 
+text: Dorothy and her companions, including the Tin Woodman, Scarecrow, and Cowardly Lion, continue their journey to the Emerald City to meet Oz. The Tin Woodman expresses his desire for a heart, having lost it in a wood-chopping accident. The Scarecrow desires brains, and the Lion seeks courage. They encounter obstacles along the way, but the Tin Woodman uses his axe to clear a path. The group stops for supper, and the Lion receives a dish of courage from Oz. Oz agrees to grant each of their requests. The next day, the Scarecrow sets off to get his brains, and Oz advises the Lion and Tin Woodman to drink from a magical dish to receive their desired traits. Oz expresses uncertainty about how to help Dorothy return to Kansas.
+
+[SUMMARY 9]
+node_id: oz_hasta_cap17:L1:101
+kind: summary
+layer: 1
+node_index: 101
+similarity: 
+text: Dorothy meets the Witch of the North, who explains she was a ruler over the Munchkins. The Witch of the East was wicked, enslaving the Munchkins, but now they are free. Dorothy is unsure if she is a witch, but the Witch of the North assures her she is a good one. Dorothy wishes to return to her aunt in Kansas and is told the way is blocked by a desert in all directions. The Witch of the North suggests Dorothy go to the City of Emeralds, ruled by Oz, the Great Wizard. Dorothy meets the Scarecrow, who is a stuffed figure perched on a pole, unable to move. She helps him down, and he joins her journey. They encounter a Stork, who offers to help find the Scarecrow, lost in a river. The Stork retrieves the Scarecrow and returns him to the group. They continue their journey, encountering various flowers and birds. Dorothy becomes drowsy from the scent of scarlet poppies, but the Tin Woodman prevents her from resting. The Scarecrow recounts Oz's
+
+[SUMMARY 10]
+node_id: oz_hasta_cap17:L1:102
+kind: summary
+layer: 1
+node_index: 102
+similarity: 
+text: The travelers, including Dorothy, Scarecrow, Tin Woodman, and the Cowardly Lion, journeyed through a dark forest where the trees blocked out the sunlight. They continued on, guided by the Scarecrow's belief that the road they were on must lead to the Emerald City. After walking for an hour in darkness, they found a cottage where they spent the night. The next morning, they saw a beautiful country on the other side of a river, but lacked a way to cross. The Tin Woodman constructed a raft to float across. They spent the night near the raft, with Dorothy eating fruit from a tree. The following morning, they resumed their journey, passing through a sunny country but were unsure of their direction due to the sun's position. They became lost in a field of buttercups and daisies, unable to distinguish east from west. Despite their efforts, they remained lost, with the Cowardly Lion expressing his lack of courage and the Tin Woodman fearing they had lost their way to the Emerald City.
+
+[SUMMARY 11]
+node_id: oz_hasta_cap17:L1:103
+kind: summary
+layer: 1
+node_index: 103
+similarity: 
+text: The Cowardly Lion awakens, grateful for being rescued by the mice. They decide to continue their journey to the Emerald City. Dorothy, the Scarecrow, and the Woodman enter a house where they meet a woman, two children, and an injured man. The man questions their destination, and they reveal they are heading to the Emerald City to see the Great Oz. The man expresses doubt that Oz will see them, but Dorothy remains hopeful. They continue toward the West, where the ground becomes rougher and hillier. Dorothy and her friends fall asleep, and the next morning, they find themselves surrounded by dead wolves. The Wicked Witch of the West summons a flock of crows, but the Scarecrow repels them. The Witch then uses her Golden Cap for the third time, summoning Winged Monkeys who capture the Tin Woodman, the Scarecrow, and the Lion, leaving Dorothy unharmed. The Witch attempts to harness the Lion, but he refuses. She threatens to starve him unless he complies, but Dorothy sneaks him food each night. The W
+
+[SUMMARY 12]
+node_id: oz_hasta_cap17:L1:104
+kind: summary
+layer: 1
+node_index: 104
+similarity: 
+text: Dorothy and her companions decide to find the Wicked Witch of the West. They are led by a soldier with green whiskers to the Guardian of the Gates, who informs them there is no road to the witch's castle. The group includes Dorothy, the Lion, the Scarecrow, and the Tin Woodman. The Scarecrow and Tin Woodman prepare for the journey by stuffing themselves with straw and oiling their joints, respectively. The green girl helps by filling Dorothy's basket with food and attaching a bell to Toto's neck. They spend the night and are awakened by a green cock's crow and a hen's cackle. The next day, they bid farewell to the Winkies and begin their journey to the Emerald City. Along the way, they encounter the Winged Monkeys, who demand a golden cap in exchange for passage. Dorothy finds the cap in the Witch's cupboard and decides to wear it. The group reaches the Emerald City and meets Oz, who agrees to grant their heart's desires. However, Oz expresses regret that he cannot keep his previous promises
+
+[SUMMARY 13]
+node_id: oz_hasta_cap17:L1:105
+kind: summary
+layer: 1
+node_index: 105
+similarity: 
+text: Dorothy resided on the Kansas prairies with Uncle Henry, a farmer, and Aunt Em. Their home, constructed from lumber transported by wagon, consisted of a single room with basic furnishings. Dorothy's life was filled with joy and carelessness, spent with her menagerie of animals. Years prior, in the Land of Oz, a powerful sorceress named Gayelette resided, known for her benevolent magic and unrequited love. She found a man named Quelala, whom she planned to marry after his maturity. The King of the Winged Monkeys, Dorothy's grandfather, attempted to disrupt their wedding, leading to the Wicked Witch of the West's acquisition of the Golden Cap, which enslaved the Winkies and forced Oz's departure from the Land of the West. Dorothy, now in possession of the Golden Cap, arrived at the Emerald City, where she was revered for her role in the Wicked Witch's demise. The guardian of the city's gate recognized their return and inquired about their previous visit to the Wicked Witch. The group explained their encounter, leading
+
+[SUMMARY 14]
+node_id: oz_hasta_cap17:L1:106
+kind: summary
+layer: 1
+node_index: 106
+similarity: 
+text: The girl inquires about the Wizard's identity, unsure if he is human. Dorothy asks for directions to the City of Emeralds, which the Witch provides, stating the road is paved with yellow brick. The Witch gives Dorothy her kiss, leaving a shining mark. Dorothy helps the Scarecrow over the fence and they begin their journey, with Toto initially growling at the Scarecrow. The road through the forest is rough, with uneven bricks and holes, causing the Scarecrow to fall. Oz tells Dorothy he cannot send her home unless she kills the Wicked Witch of the West, surprising Dorothy who refuses. Oz reveals his deception, admitting he is a humbug, using tricks like a moving head, a ventriloquist voice, and disguises. He shows them the real forms of his deceptions, including a paper head, a dress and mask, a Beast made of skins, and a cotton Ball of Fire.
+
+[SUMMARY 15]
+node_id: oz_hasta_cap17:L1:107
+kind: summary
+layer: 1
+node_index: 107
+similarity: 
+text: Dorothy, despairing she'd never return home, cried herself to sleep after confessing defeat against the Wicked Witch. The next morning, a soldier with green whiskers escorted the Scarecrow to Oz. In the Throne Room, Oz, appearing as a beautiful woman with green attire and jeweled crown, questioned the Scarecrow. Surprised, the Scarecrow requested brains instead of straw, offering to kill the Wicked Witch in return. Oz agreed, demanding proof upon her death. Meanwhile, the Lion, labeled a coward, met Oz, requesting courage to fulfill his kingly title. Oz granted this, but only after the Witch's demise. The Lion, enraged by this condition, stormed out, deciding with Dorothy, Scarecrow, and Tin Woodman to confront the Wicked Witch in Winkie land.
+
+[SUMMARY 16]
+node_id: oz_hasta_cap17:L1:108
+kind: summary
+layer: 1
+node_index: 108
+similarity: 
+text: Dorothy scolded the Lion for attempting to bite Toto, with Dorothy hitting the Lion's nose. The Lion claimed he didn't bite Toto, but Dorothy accused him of cowardice. The Lion expressed regret, attributing his cowardice to being born that way. The Lion and Dorothy's group continued their journey, encountering a gulf they couldn't cross. The Scarecrow suggested chopping down a tree to create a bridge. The Tin Woodman chopped the tree, and the Lion pushed it down. As they crossed, two Kalidahs appeared, terrifying the group. The Lion bravely faced the Kalidahs, giving a roar that startled the group and the Kalidahs. The Scarecrow suggested chopping the tree further to prevent the Kalidahs from crossing. The Tin Woodman did so, causing the tree to fall on the Kalidahs, killing them. The group was relieved but anxious to leave the forest. They came across the Wizard of Oz, who was actually a small old man. The group was shocked to find Oz was not what they expected. Oz revealed he
+
+[SUMMARY 17]
+node_id: oz_hasta_cap17:L1:109
+kind: summary
+layer: 1
+node_index: 109
+similarity: 
+text: The group encountered less maintained farms and fewer residences as they ventured further. Dorothy and her companions stopped for lunch by a brook, where she shared bread with the Scarecrow, who explained his inability to eat. The Scarecrow inquired about Kansas, to which Dorothy responded with a description of its grayness and her cyclone-induced journey to Oz. She expressed a desire to return home, which the Scarecrow struggled to comprehend. After resting, they faced a deep ditch obstructing their path, prompting the Cowardly Lion to suggest carrying everyone across his back. However, Dorothy fell asleep amidst poppies, endangering the group due to the intoxicating scent. The Lion carried her out, and they constructed a makeshift chair to continue their journey. Later, the Lion succumbed to the poppies, prompting the group to leave him behind. They reached the Yellow Castle, where Dorothy inquired about tinsmiths to mend the Tin Woodman. The tinsmiths successfully repaired him, and a goldsmith crafted a golden axe handle for his axe
+
+[SUMMARY 18]
+node_id: oz_hasta_cap17:L2:110
+kind: summary
+layer: 2
+node_index: 110
+similarity: 
+text: The group camped under a tree in the forest with Dorothy building a fire and the Tin Woodman chopping wood. They ate their last bread, pondering food for breakfast. The Lion proposed hunting a deer, but the Tin Woodman objected due to the emotional distress it would cause. The Scarecrow found nuts, and Dorothy laughed at his thoughtfulness. The Scarecrow volunteered to cross a gulf first, with the Lion carrying him. They successfully crossed, followed by Dorothy with Toto, and the Lion bringing the Tin Woodman. They rested, then continued along the yellow brick road, concerned about the forest's thickness. Their raft journey was disastrous; it tipped with the Lion's weight, and the current swept it away. The Lion swam back, pulling the raft to shore. They walked along the riverbank, finding a scenic area with flowers and fruit trees. They saw the Scarecrow on a pole in the river, seemingly asleep. They decided to leave him, fearing the poppy. Later, they spent the night near a cottage in a dark forest, unsure of their direction due
+
+[SUMMARY 19]
+node_id: oz_hasta_cap17:L2:111
+kind: summary
+layer: 2
+node_index: 111
+similarity: 
+text: Dorothy and her companions, including the Scarecrow, Lion, and Tin Woodman, journey to the City of Emeralds. They meet the Witch of the North, who explains she was a ruler over the Munchkins, and the Witch of the East was wicked, enslaving them. Dorothy is unsure about the Witch of the North, but she assures her she is good. The Witch of the North suggests Dorothy go to the City of Emeralds, ruled by Oz, the Great Wizard. They encounter a Stork, who helps find the Scarecrow, lost in a river. Dorothy becomes drowsy from the scent of scarlet poppies, but the Tin Woodman prevents her from resting. The Scarecrow recounts Oz's power and deceptions. They meet a soldier with green whiskers, who leads them to the Guardian of the Gates, who informs them there is no road to the Wicked Witch of the West's castle. The group prepares for the journey, with the Scarecrow and Tin Woodman stuffing themselves with straw and oiling
+
+[SUMMARY 20]
+node_id: oz_hasta_cap17:L2:112
+kind: summary
+layer: 2
+node_index: 112
+similarity: 
+text: Dorothy lived on a gray prairie with Uncle Henry, Aunt Em, and a black dog named Toto. Their house, made from lumber, was the only color in the gray landscape. Dorothy brought joy to their lives, and her laughter made their existence bearable. A cyclone hit, lifting their house to a new land with greenery, fruit trees, and a brook. Munchkins greeted Dorothy, thanking her for freeing them from the Wicked Witch of the East. They found the Witch's feet under the house. Dorothy attended a feast and continued to the Emerald City. They met a Lion, but escaped after Dorothy protected Toto. Dorothy, with the Golden Cap, arrived at the Emerald City, where she was celebrated for defeating the Wicked Witch. The guardian of the city's gate questioned them about their previous encounter with the Witch.
+
+[SUMMARY 21]
+node_id: oz_hasta_cap17:L2:113
+kind: summary
+layer: 2
+node_index: 113
+similarity: 
+text: Dorothy and her companions, including the Scarecrow, journeyed towards the Emerald City. They were greeted by the Scarecrow, who surprised Dorothy by winking and nodding. Upon reaching the city, they were awed by its green surroundings and the prosperous inhabitants. They were brought to the Palace of Oz, where they were given comfortable rooms. The next morning, Dorothy was taken to the Throne Room of Oz, where she and her friends demanded their promised rewards. Oz, appearing as a beautiful woman with green attire and jeweled crown, promised to fulfill their requests but needed time to consider. Frustrated by the delay, they threatened to summon the Winged Monkeys, prompting Oz to call them to the Throne Room the next morning. The Scarecrow was created by a farmer who painted its ears and other features before bringing it to life. The Scarecrow expressed curiosity upon seeing the world for the first time. The farmer made its eyes, nose, and mouth, but the Scarecrow remained silent, unsure of the purpose of a mouth. The farmer placed the Scarecrow in a cornfield, where it felt
+
+[SUMMARY 22]
+node_id: oz_hasta_cap17:L2:114
+kind: summary
+layer: 2
+node_index: 114
+similarity: 
+text: The Guardian equips Dorothy and her friends with spectacles to navigate Oz, explaining their necessity due to the city's intense glare. The Tin Woodman, restricted by rusted joints, requests Dorothy to oil his limbs for mobility. He narrates his past, detailing his transformation into a Tin Woodman after encounters with the Wicked Witch, who manipulated his axe. Oz rewards him with a heart made of silk and sawdust upon his assistance in defeating the Wicked Witch of the West. The Lion receives a potion of courage. Dorothy and her companions proceed to the Emerald City, facing challenges along the way, which the Tin Woodman overcomes using his axe. They stop for supper, where Oz grants the Lion a dish of courage. The following day, the Scarecrow embarks to obtain brains, while Oz advises the Lion and Tin Woodman to consume a magical dish for their desired traits. Oz expresses uncertainty about assisting Dorothy's return to Kansas. The Cowardly Lion is rescued by mice and joins the group, deciding to continue their journey. In a house
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter XVII
+How the Balloon Was Launched
+
+
+For three days Dorothy heard nothing from Oz. These were sad days for
+the little girl, although her friends were all quite happy and
+contented. The Scarecrow told them there were wonderful thoughts in his
+head; but he would not say what they were because he knew no one could
+understand them but himself. When the Tin Woodman walked about he felt
+his heart rattling around in his breast; and he told Dorothy he had
+discovered it to be a kinder and more tender heart than the one he had
+owned when he was made of flesh. The Lion declared he was afraid of
+nothing on earth, and would gladly face an army or a dozen of the
+fierce Kalidahs.
+
+Thus each of the little party was satisfied except Dorothy, who longed
+more than ever to get back to Kansas.
+
+On the fourth day, to her great joy, Oz sent for her, and when she
+entered the Throne Room he greeted her pleasantly:
+
+“Sit down, my dear; I think I have found the way to get you out of this
+country.”
+
+“And back to Kansas?” she asked eagerly.
+
+“Well, I’m not sure about Kansas,” said Oz, “for I haven’t the faintest
+notion which way it lies. But the first thing to do is to cross the
+desert, and then it should be easy to find your way home.”
+
+“How can I cross the desert?” she inquired.
+
+“Well, I’ll tell you what I think,” said the little man. “You see, when
+I came to this country it was in a balloon. You also came through the
+air, being carried by a cyclone. So I believe the best way to get
+across the desert will be through the air. Now, it is quite beyond my
+powers to make a cyclone; but I’ve been thinking the matter over, and I
+believe I can make a balloon.”
+
+“How?” asked Dorothy.
+
+“A balloon,” said Oz, “is made of silk, which is coated with glue to
+keep the gas in it. I have plenty of silk in the Palace, so it will be
+no trouble to make the balloon. But in all this country there is no gas
+to fill the balloon with, to make it float.”
+
+“If it won’t float,” remarked Dorothy, “it will be of no use to us.”
+
+“True,” answered Oz. “But there is another way to make it float, which
+is to fill it with hot air. Hot air isn’t as good as gas, for if the
+air should get cold the balloon would come down in the desert, and we
+should be lost.”
+
+“We!” exclaimed the girl. “Are you going with me?”
+
+“Yes, of course,” replied Oz. “I am proud of my magic. My people know I am a true Wizard, and they love me for the wonders I have performed.”
+So I have to stay shut up in these rooms all day, and it gets tiresome.
+I’d much rather go back to Kansas with you and be in a circus again.”
+
+“I shall be glad to have your company,” said Dorothy.
+
+“Thank you,” he answered. “Now, if you will help me sew the silk
+together, we will begin to work on our balloon.”
+
+So Dorothy took a needle and thread, and as fast as Oz cut the strips
+of silk into proper shape the girl sewed them neatly together. First
+there was a strip of light green silk, then a strip of dark green and
+then a strip of emerald green; for Oz had a fancy to make the balloon
+in different shades of the color about them. It took three days to sew
+all the strips together, but when it was finished they had a big bag of
+green silk more than twenty feet long.
+
+Then Oz painted it on the inside with a coat of thin glue, to make it
+airtight, after which he announced that the balloon was ready.
+
+“But we must have a basket to ride in,” he said. So he sent the soldier
+with the green whiskers for a big clothes basket, which he fastened
+with many ropes to the bottom of the balloon.
+
+When it was all ready, Oz sent word to his people that he was going to
+make a visit to a great brother Wizard who lived in the clouds. The
+news spread rapidly throughout the city and everyone came to see the
+wonderful sight.
+
+Oz ordered the balloon carried out in front of the Palace, and the
+people gazed upon it with much curiosity. The Tin Woodman had chopped a
+big pile of wood, and now he made a fire of it, and Oz held the bottom
+of the balloon over the fire so that the hot air that arose from it
+would be caught in the silken bag. Gradually the balloon swelled out
+and rose into the air, until finally the basket just touched the
+ground.
+
+Then Oz got into the basket and said to all the people in a loud voice:
+
+“I am now going away to make a visit. While I am gone the Scarecrow
+will rule over you. I command you to obey him as you would me.”
+
+The balloon was by this time tugging hard at the rope that held it to
+the ground, for the air within it was hot, and this made it so much
+lighter in weight than the air without that it pulled hard to rise into
+the sky.
+
+“Come, Dorothy!” cried the Wizard. “Hurry up, or the balloon will fly
+away.”
+
+“I can’t find Toto anywhere,” replied Dorothy, who did not wish to
+leave her little dog behind. Toto had run into the crowd to bark at a
+kitten, and Dorothy at last found him. She picked him up and ran
+towards the balloon.
+
+She was already in the basket beside Oz when, crack! went the ropes, and the balloon rose into the air—but Toto jumped out at the last moment, leaving Dorothy stranded.
+
+“Come back!” she screamed. “I want to go, too!”
+
+“I can’t come back, my dear,” called Oz from the basket. “Good-bye!”
+
+“Good-bye!” shouted everyone, and all eyes were turned upward to where
+the Wizard was riding in the basket, rising every moment farther and
+farther into the sky.
+
+And that was the last any of them ever saw of Oz, the Wonderful Wizard,
+though he may have reached Omaha safely, and be there now, for all we
+know. But the people remembered him lovingly, and said to one another:
+
+“Oz was always our friend. When he was here he built for us this
+beautiful Emerald City, and now he is gone he has left the Wise
+Scarecrow to rule over us.”
+
+Still, for many days they grieved over the loss of the Wonderful
+Wizard, and would not be comforted.

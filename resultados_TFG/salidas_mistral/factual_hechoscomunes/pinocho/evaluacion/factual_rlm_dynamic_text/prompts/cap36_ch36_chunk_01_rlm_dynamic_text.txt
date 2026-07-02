@@ -1,0 +1,381 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 36.
+- One chunk from chapter 36, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Tunny's escape method",
+    "reason": "understand how Pinocchio's companion escaped from the Shark's stomach"
+  },
+  {
+    "query": "Tunny's size",
+    "reason": "determine Tunny's size for understanding his ability to carry Pinocchio and Geppetto"
+  },
+  {
+    "query": "Tunny's reaction to Pinocchio's affection",
+    "reason": "understand Tunny's emotional response to Pinocchio's affection"
+  },
+  {
+    "query": "Fox and Cat's appearance",
+    "reason": "describe the appearance of the Fox and the Cat"
+  },
+  {
+    "query": "Fox and Cat's begging",
+    "reason": "understand why the Fox and the Cat are begging"
+  },
+  {
+    "query": "Fox and Cat's proverb",
+    "reason": "understand the proverb used by the Fox and the Cat"
+  },
+  {
+    "query": "Talking Cricket's appearance",
+    "reason": "describe the appearance of the Talking Cricket"
+  },
+  {
+    "query": "Talking Cricket's origin of the cottage",
+    "reason": "understand how the Talking Cricket obtained the cottage"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 36.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 36,
+  "chunk_id": "ch36_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 36:
+[
+  {
+    "text_id": "cap18_ch18_chunk_01",
+    "chapter": 18,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 6623,
+    "text": "CHAPTER 18\n\nPinocchio finds the Fox and the Cat again, and goes with them to sow the\ngold pieces in the Field of Wonders.\n\nCrying as if his heart would break, the Marionette mourned for hours\nover the length of his nose. No matter how he tried, it would not go\nthrough the door. The Fairy showed no pity toward him, as she was trying\nto teach him a good lesson, so that he would stop telling lies, the\nworst habit any boy may acquire. But when she saw him, pale with fright\nand with his eyes half out of his head from terror, she began to feel\nsorry for him and clapped her hands together. A thousand woodpeckers\nflew in through the window and settled themselves on Pinocchio’s nose.\nThey pecked and pecked so hard at that enormous nose that in a few\nmoments, it was the same size as before.\n\n“How good you are, my Fairy,” said Pinocchio, drying his eyes, “and how\nmuch I love you!”\n\n“I love you, too,” answered the Fairy, “and if you wish to stay with me,\nyou may be my little brother and I’ll be your good little sister.”\n\n“I should like to stay--but what about my poor father?”\n\n“I have thought of everything. Your father has been sent for and before\nnight he will be here.”\n\n“Really?” cried Pinocchio joyfully. “Then, my good Fairy, if you are\nwilling, I should like to go to meet him. I cannot wait to kiss that\ndear old man, who has suffered so much for my sake.”\n\n“Surely; go ahead, but be careful not to lose your way. Take the wood\npath and you’ll surely meet him.”\n\nPinocchio set out, and as soon as he found himself in the wood, he\nran like a hare. When he reached the giant oak tree he stopped, for he\nthought he heard a rustle in the brush. He was right. There stood the\nFox and the Cat, the two traveling companions with whom he had eaten at\nthe Inn of the Red Lobster.\n\n“Here comes our dear Pinocchio!” cried the Fox, hugging and kissing him.\n“How did you happen here?”\n\n“How did you happen here?” repeated the Cat.\n\n“It is a long story,” said the Marionette. “Let me tell it to you. The\nother night, when you left me alone at the Inn, I met the Assassins on\nthe road--”\n\n“The Assassins? Oh, my poor friend! And what did they want?”\n\n“They wanted my gold pieces.”\n\n“Rascals!” said the Fox.\n\n“The worst sort of rascals!” added the Cat.\n\n“But I began to run,” continued the Marionette, “and they after me,\nuntil they overtook me and hanged me to the limb of that oak.”\n\nPinocchio pointed to the giant oak near by.\n\n“Could anything be worse?” said the Fox.\n\n“What an awful world to live in! Where shall we find a safe place for\ngentlemen like ourselves?”\n\nAs the Fox talked thus, Pinocchio noticed that the Cat carried his right\npaw in a sling.\n\n“What happened to your paw?” he asked.\n\nThe Cat tried to answer, but he became so terribly twisted in his speech\nthat the Fox had to help him out.\n\n“My friend is too modest to answer. I’ll answer for him. About an hour\nago, we met an old wolf on the road. He was half starved and begged for\nhelp. Having nothing to give him, what do you think my friend did out\nof the kindness of his heart? With his teeth, he bit off the paw of\nhis front foot and threw it at that poor beast, so that he might have\nsomething to eat.”\n\nAs he spoke, the Fox wiped off a tear.\n\nPinocchio, almost in tears himself, whispered in the Cat’s ear:\n\n“If all the cats were like you, how lucky the mice would be!”\n\n“And what are you doing here?” the Fox asked the Marionette.\n\n“I am waiting for my father, who will be here at any moment now.”\n\n“And your gold pieces?”\n\n“I still have them in my pocket, except one which I spent at the Inn of\nthe Red Lobster.”\n\n“To think that those four gold pieces might become two thousand\ntomorrow. Why don’t you listen to me? Why don’t you sow them in the\nField of Wonders?”\n\n“Today it is impossible. I’ll go with you some other time.”\n\n“Another day will be too late,” said the Fox.\n\n“Why?”\n\n“Because that field has been bought by a very rich man, and today is the\nlast day that it will be open to the public.”\n\n“How far is this Field of Wonders?”\n\n“Only two miles away. Will you come with us? We’ll be there in half an\nhour. You can sow the money, and, after a few minutes, you will gather\nyour two thousand coins and return home rich. Are you coming?”\n\nPinocchio hesitated a moment before answering, for he remembered the\ngood Fairy, old Geppetto, and the advice of the Talking Cricket. Then\nhe ended by doing what all boys do, when they have no heart and little\nbrain. He shrugged his shoulders and said to the Fox and the Cat:\n\n“Let us go! I am with you.”\n\nAnd they went.\n\nThey walked and walked for a half a day at least and at last they came\nto the town called the City of Simple Simons. As soon as they entered\nthe town, Pinocchio noticed that all the streets were filled with\nhairless dogs, yawning from hunger; with sheared sheep, trembling with\ncold; with combless chickens, begging for a grain of wheat; with large\nbutterflies, unable to use their wings because they had sold all their\nlovely colors; with tailless peacocks, ashamed to show themselves; and\nwith bedraggled pheasants, scuttling away hurriedly, grieving for their\nbright feathers of gold and silver, lost to them forever.\n\nThrough this crowd of paupers and beggars, a beautiful coach passed now\nand again. Within it sat either a Fox, a Hawk, or a Vulture.\n\n“Where is the Field of Wonders?” asked Pinocchio, growing tired of\nwaiting.\n\n“Be patient. It is only a few more steps away.”\n\nThey passed through the city and, just outside the walls, they stepped\ninto a lonely field, which looked more or less like any other field.\n\n“Here we are,” said the Fox to the Marionette. “Dig a hole here and put\nthe gold pieces into it.”\n\nThe Marionette obeyed. He dug the hole, put the four gold pieces into\nit, and covered them up very carefully. “Now,” said the Fox, “go to that\nnear-by brook, bring back a pail full of water, and sprinkle it over the\nspot.”\n\nPinocchio followed the directions closely, but, as he had no pail, he\npulled off his shoe, filled it with water, and sprinkled the earth which\ncovered the gold. Then he asked:\n\n“Anything else?”\n\n“Nothing else,” answered the Fox. “Now we can go. Return here within\ntwenty minutes and you will find the vine grown and the branches filled\nwith gold pieces.”\n\nPinocchio, beside himself with joy, thanked the Fox and the Cat many\ntimes and promised them each a beautiful gift.\n\n“We don’t want any of your gifts,” answered the two rogues. “It is\nenough for us that we have helped you to become rich with little or no\ntrouble. For this we are as happy as kings.”\n\nThey said good-by to Pinocchio and, wishing him good luck, went on their\nway.",
+    "_retrieval_score": 1.75,
+    "_retrieval_query_index": 5,
+    "_retrieval_query": "Fox and Cat's begging"
+  },
+  {
+    "text_id": "cap34_ch34_chunk_02",
+    "chapter": 34,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6983,
+    "char_end": 10088,
+    "text": "Pinocchio swam faster and faster, and harder and harder.\n\n“Faster, Pinocchio! The monster will get you! There he is! There he is!\nQuick, quick, or you are lost!”\n\nPinocchio went through the water like a shot--swifter and swifter. He\ncame close to the rock. The Goat leaned over and gave him one of her\nhoofs to help him up out of the water.\n\nAlas! It was too late. The monster overtook him and the Marionette found\nhimself in between the rows of gleaming white teeth. Only for a moment,\nhowever, for the Shark took a deep breath and, as he breathed, he drank\nin the Marionette as easily as he would have sucked an egg. Then he\nswallowed him so fast that Pinocchio, falling down into the body of the\nfish, lay stunned for a half hour.\n\nWhen he recovered his senses the Marionette could not remember where he\nwas. Around him all was darkness, a darkness so deep and so black that\nfor a moment he thought he had put his head into an inkwell. He listened\nfor a few moments and heard nothing. Once in a while a cold wind blew\non his face. At first he could not understand where that wind was coming\nfrom, but after a while he understood that it came from the lungs of the\nmonster. I forgot to tell you that the Shark was suffering from asthma,\nso that whenever he breathed a storm seemed to blow.\n\nPinocchio at first tried to be brave, but as soon as he became convinced\nthat he was really and truly in the Shark’s stomach, he burst into sobs\nand tears. “Help! Help!” he cried. “Oh, poor me! Won’t someone come to\nsave me?”\n\n“Who is there to help you, unhappy boy?” said a rough voice, like a\nguitar out of tune.\n\n“Who is talking?” asked Pinocchio, frozen with terror.\n\n“It is I, a poor Tunny swallowed by the Shark at the same time as you.\nAnd what kind of a fish are you?”\n\n“I have nothing to do with fishes. I am a Marionette.”\n\n“If you are not a fish, why did you let this monster swallow you?”\n\n“I didn’t let him. He chased me and swallowed me without even a ‘by your\nleave’! And now what are we to do here in the dark?”\n\n“Wait until the Shark has digested us both, I suppose.”\n\n“But I don’t want to be digested,” shouted Pinocchio, starting to sob.\n\n“Neither do I,” said the Tunny, “but I am wise enough to think that if\none is born a fish, it is more dignified to die under the water than in\nthe frying pan.”\n\n“What nonsense!” cried Pinocchio.\n\n“Mine is an opinion,” replied the Tunny, “and opinions should be\nrespected.”\n\n“But I want to get out of this place. I want to escape.”\n\n“Go, if you can!”\n\n“Is this Shark that has swallowed us very long?” asked the Marionette.\n\n“His body, not counting the tail, is almost a mile long.”\n\nWhile talking in the darkness, Pinocchio thought he saw a faint light in\nthe distance.\n\n“What can that be?” he said to the Tunny.\n\n“Some other poor fish, waiting as patiently as we to be digested by the\nShark.”\n\n“I want to see him. He may be an old fish and may know some way of\nescape.”\n\n“I wish you all good luck, dear Marionette.”\n\n“Good-by, Tunny.”\n\n“Good-by, Marionette, and good luck.”\n\n“When shall I see you again?”\n\n“Who knows? It is better not to think about it.”",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Tunny's escape method"
+  },
+  {
+    "text_id": "cap35_ch35_chunk_01",
+    "chapter": 35,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6712,
+    "text": "CHAPTER 35\n\nIn the Shark’s body Pinocchio finds whom? Read this chapter, my\nchildren, and you will know.\n\nPinocchio, as soon as he had said good-by to his good friend, the Tunny,\ntottered away in the darkness and began to walk as well as he could\ntoward the faint light which glowed in the distance.\n\nAs he walked his feet splashed in a pool of greasy and slippery water,\nwhich had such a heavy smell of fish fried in oil that Pinocchio thought\nit was Lent.\n\nThe farther on he went, the brighter and clearer grew the tiny light. On\nand on he walked till finally he found--I give you a thousand guesses,\nmy dear children! He found a little table set for dinner and lighted by\na candle stuck in a glass bottle; and near the table sat a little old\nman, white as the snow, eating live fish. They wriggled so that, now and\nagain, one of them slipped out of the old man’s mouth and escaped into\nthe darkness under the table.\n\nAt this sight, the poor Marionette was filled with such great and sudden\nhappiness that he almost dropped in a faint. He wanted to laugh, he\nwanted to cry, he wanted to say a thousand and one things, but all he\ncould do was to stand still, stuttering and stammering brokenly. At\nlast, with a great effort, he was able to let out a scream of joy and,\nopening wide his arms he threw them around the old man’s neck.\n\n“Oh, Father, dear Father! Have I found you at last? Now I shall never,\nnever leave you again!”\n\n“Are my eyes really telling me the truth?” answered the old man, rubbing\nhis eyes. “Are you really my own dear Pinocchio?”\n\n“Yes, yes, yes! It is I! Look at me! And you have forgiven me, haven’t\nyou? Oh, my dear Father, how good you are! And to think that I--Oh, but\nif you only knew how many misfortunes have fallen on my head and how\nmany troubles I have had! Just think that on the day you sold your old\ncoat to buy me my A-B-C book so that I could go to school, I ran away to\nthe Marionette Theater and the proprietor caught me and wanted to burn\nme to cook his roast lamb! He was the one who gave me the five gold\npieces for you, but I met the Fox and the Cat, who took me to the Inn of\nthe Red Lobster. There they ate like wolves and I left the Inn alone\nand I met the Assassins in the wood. I ran and they ran after me, always\nafter me, till they hanged me to the branch of a giant oak tree. Then\nthe Fairy of the Azure Hair sent the coach to rescue me and the doctors,\nafter looking at me, said, ‘If he is not dead, then he is surely alive,’\nand then I told a lie and my nose began to grow. It grew and it grew,\ntill I couldn’t get it through the door of the room. And then I went\nwith the Fox and the Cat to the Field of Wonders to bury the gold\npieces. The Parrot laughed at me and, instead of two thousand gold\npieces, I found none. When the Judge heard I had been robbed, he sent\nme to jail to make the thieves happy; and when I came away I saw a fine\nbunch of grapes hanging on a vine. The trap caught me and the Farmer put\na collar on me and made me a watchdog. He found out I was innocent when\nI caught the Weasels and he let me go. The Serpent with the tail that\nsmoked started to laugh and a vein in his chest broke and so I went back\nto the Fairy’s house. She was dead, and the Pigeon, seeing me crying,\nsaid to me, ‘I have seen your father building a boat to look for you in\nAmerica,’ and I said to him, ‘Oh, if I only had wings!’ and he said to\nme, ‘Do you want to go to your father?’ and I said, ‘Perhaps, but how?’\nand he said, ‘Get on my back. I’ll take you there.’ We flew all night\nlong, and next morning the fishermen were looking toward the sea,\ncrying, ‘There is a poor little man drowning,’ and I knew it was you,\nbecause my heart told me so and I waved to you from the shore--”\n\n“I knew you also,” put in Geppetto, “and I wanted to go to you; but how\ncould I? The sea was rough and the whitecaps overturned the boat. Then\na Terrible Shark came up out of the sea and, as soon as he saw me in the\nwater, swam quickly toward me, put out his tongue, and swallowed me as\neasily as if I had been a chocolate peppermint.”\n\n“And how long have you been shut away in here?”\n\n“From that day to this, two long weary years--two years, my Pinocchio,\nwhich have been like two centuries.”\n\n“And how have you lived? Where did you find the candle? And the matches\nwith which to light it--where did you get them?”\n\n“You must know that, in the storm which swamped my boat, a large ship\nalso suffered the same fate. The sailors were all saved, but the ship\nwent right to the bottom of the sea, and the same Terrible Shark that\nswallowed me, swallowed most of it.”\n\n“What! Swallowed a ship?” asked Pinocchio in astonishment.\n\n“At one gulp. The only thing he spat out was the main-mast, for it\nstuck in his teeth. To my own good luck, that ship was loaded with meat,\npreserved foods, crackers, bread, bottles of wine, raisins, cheese,\ncoffee, sugar, wax candles, and boxes of matches. With all these\nblessings, I have been able to live happily on for two whole years, but\nnow I am at the very last crumbs. Today there is nothing left in the\ncupboard, and this candle you see here is the last one I have.”\n\n“And then?”\n\n“And then, my dear, we’ll find ourselves in darkness.”\n\n“Then, my dear Father,” said Pinocchio, “there is no time to lose. We\nmust try to escape.”\n\n“Escape! How?”\n\n“We can run out of the Shark’s mouth and dive into the sea.”\n\n“You speak well, but I cannot swim, my dear Pinocchio.”\n\n“Why should that matter? You can climb on my shoulders and I, who am a\nfine swimmer, will carry you safely to the shore.”\n\n“Dreams, my boy!” answered Geppetto, shaking his head and smiling sadly.\n“Do you think it possible for a Marionette, a yard high, to have the\nstrength to carry me on his shoulders and swim?”\n\n“Try it and see! And in any case, if it is written that we must die, we\nshall at least die together.”\n\nNot adding another word, Pinocchio took the candle in his hand and going\nahead to light the way, he said to his father:\n\n“Follow me and have no fear.”\n\nThey walked a long distance through the stomach and the whole body of\nthe Shark. When they reached the throat of the monster, they stopped for\na while to wait for the right moment in which to make their escape.\n\nI want you to know that the Shark, being very old and suffering from\nasthma and heart trouble, was obliged to sleep with his mouth open.\nBecause of this, Pinocchio was able to catch a glimpse of the sky filled\nwith stars, as he looked up through the open jaws of his new home.\n\n“The time has come for us to escape,” he whispered, turning to his\nfather. “The Shark is fast asleep. The sea is calm and the night is\nas bright as day. Follow me closely, dear Father, and we shall soon be\nsaved.”",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Tunny's escape method"
+  },
+  {
+    "text_id": "cap12_ch12_chunk_01",
+    "chapter": 12,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 5956,
+    "text": "CHAPTER 12\n\nFire Eater gives Pinocchio five gold pieces for his father, Geppetto;\nbut the Marionette meets a Fox and a Cat and follows them.\n\nThe next day Fire Eater called Pinocchio aside and asked him:\n\n“What is your father’s name?”\n\n“Geppetto.”\n\n“And what is his trade?”\n\n“He’s a wood carver.”\n\n“Does he earn much?”\n\n“He earns so much that he never has a penny in his pockets. Just think\nthat, in order to buy me an A-B-C book for school, he had to sell the\nonly coat he owned, a coat so full of darns and patches that it was a\npity.”\n\n“Poor fellow! I feel sorry for him. Here, take these five gold pieces.\nGo, give them to him with my kindest regards.”\n\nPinocchio, as may easily be imagined, thanked him a thousand times. He\nkissed each Marionette in turn, even the officers, and, beside himself\nwith joy, set out on his homeward journey.\n\nHe had gone barely half a mile when he met a lame Fox and a blind Cat,\nwalking together like two good friends. The lame Fox leaned on the Cat,\nand the blind Cat let the Fox lead him along.\n\n“Good morning, Pinocchio,” said the Fox, greeting him courteously.\n\n“How do you know my name?” asked the Marionette.\n\n“I know your father well.”\n\n“Where have you seen him?”\n\n“I saw him yesterday standing at the door of his house.”\n\n“And what was he doing?”\n\n“He was in his shirt sleeves trembling with cold.”\n\n“Poor Father! But, after today, God willing, he will suffer no longer.”\n\n“Why?”\n\n“Because I have become a rich man.”\n\n“You, a rich man?” said the Fox, and he began to laugh out loud. The Cat\nwas laughing also, but tried to hide it by stroking his long whiskers.\n\n“There is nothing to laugh at,” cried Pinocchio angrily. “I am very\nsorry to make your mouth water, but these, as you know, are five new\ngold pieces.”\n\nAnd he pulled out the gold pieces which Fire Eater had given him.\n\nAt the cheerful tinkle of the gold, the Fox unconsciously held out his\npaw that was supposed to be lame, and the Cat opened wide his two eyes\ntill they looked like live coals, but he closed them again so quickly\nthat Pinocchio did not notice.\n\n“And may I ask,” inquired the Fox, “what you are going to do with all\nthat money?”\n\n“First of all,” answered the Marionette, “I want to buy a fine new coat\nfor my father, a coat of gold and silver with diamond buttons; after\nthat, I’ll buy an A-B-C book for myself.”\n\n“For yourself?”\n\n“For myself. I want to go to school and study hard.”\n\n“Look at me,” said the Fox. “For the silly reason of wanting to study, I\nhave lost a paw.”\n\n“Look at me,” said the Cat. “For the same foolish reason, I have lost\nthe sight of both eyes.”\n\nAt that moment, a Blackbird, perched on the fence along the road, called\nout sharp and clear:\n\n“Pinocchio, do not listen to bad advice. If you do, you’ll be sorry!”\n\nPoor little Blackbird! If he had only kept his words to himself! In the\ntwinkling of an eyelid, the Cat leaped on him, and ate him, feathers and\nall.\n\nAfter eating the bird, he cleaned his whiskers, closed his eyes, and\nbecame blind once more.\n\n“Poor Blackbird!” said Pinocchio to the Cat. “Why did you kill him?”\n\n“I killed him to teach him a lesson. He talks too much. Next time he\nwill keep his words to himself.”\n\nBy this time the three companions had walked a long distance. Suddenly,\nthe Fox stopped in his tracks and, turning to the Marionette, said to\nhim:\n\n“Do you want to double your gold pieces?”\n\n“What do you mean?”\n\n“Do you want one hundred, a thousand, two thousand gold pieces for your\nmiserable five?”\n\n“Yes, but how?”\n\n“The way is very easy. Instead of returning home, come with us.”\n\n“And where will you take me?”\n\n“To the City of Simple Simons.”\n\nPinocchio thought a while and then said firmly:\n\n“No, I don’t want to go. Home is near, and I’m going where Father is\nwaiting for me. How unhappy he must be that I have not yet returned! I\nhave been a bad son, and the Talking Cricket was right when he said that\na disobedient boy cannot be happy in this world. I have learned this\nat my own expense. Even last night in the theater, when Fire Eater. . .\nBrrrr!!!!! . . . The shivers run up and down my back at the mere thought\nof it.”\n\n“Well, then,” said the Fox, “if you really want to go home, go ahead,\nbut you’ll be sorry.”\n\n“You’ll be sorry,” repeated the Cat.\n\n“Think well, Pinocchio, you are turning your back on Dame Fortune.”\n\n“On Dame Fortune,” repeated the Cat.\n\n“Tomorrow your five gold pieces will be two thousand!”\n\n“Two thousand!” repeated the Cat.\n\n“But how can they possibly become so many?” asked Pinocchio wonderingly.\n\n“I’ll explain,” said the Fox. “You must know that, just outside the City\nof Simple Simons, there is a blessed field called the Field of Wonders.\nIn this field you dig a hole and in the hole you bury a gold piece.\nAfter covering up the hole with earth you water it well, sprinkle a bit\nof salt on it, and go to bed. During the night, the gold piece sprouts,\ngrows, blossoms, and next morning you find a beautiful tree, that is\nloaded with gold pieces.”\n\n“So that if I were to bury my five gold pieces,” cried Pinocchio with\ngrowing wonder, “next morning I should find--how many?”\n\n“It is very simple to figure out,” answered the Fox. “Why, you can\nfigure it on your fingers! Granted that each piece gives you five\nhundred, multiply five hundred by five. Next morning you will find\ntwenty-five hundred new, sparkling gold pieces.”\n\n“Fine! Fine!” cried Pinocchio, dancing about with joy. “And as soon as\nI have them, I shall keep two thousand for myself and the other five\nhundred I’ll give to you two.”\n\n“A gift for us?” cried the Fox, pretending to be insulted. “Why, of\ncourse not!”\n\n“Of course not!” repeated the Cat.\n\n“We do not work for gain,” answered the Fox. “We work only to enrich\nothers.”\n\n“To enrich others!” repeated the Cat.\n\n“What good people,” thought Pinocchio to himself. And forgetting his\nfather, the new coat, the A-B-C book, and all his good resolutions, he\nsaid to the Fox and to the Cat:\n\n“Let us go. I am with you.”",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Fox and Cat's appearance"
+  },
+  {
+    "text_id": "cap13_ch13_chunk_01",
+    "chapter": 13,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 4642,
+    "text": "CHAPTER 13\n\nThe Inn of the Red Lobster\n\nCat and Fox and Marionette walked and walked and walked. At last, toward\nevening, dead tired, they came to the Inn of the Red Lobster.\n\n“Let us stop here a while,” said the Fox, “to eat a bite and rest for\na few hours. At midnight we’ll start out again, for at dawn tomorrow we\nmust be at the Field of Wonders.”\n\nThey went into the Inn and all three sat down at the same table.\nHowever, not one of them was very hungry.\n\nThe poor Cat felt very weak, and he was able to eat only thirty-five\nmullets with tomato sauce and four portions of tripe with cheese.\nMoreover, as he was so in need of strength, he had to have four more\nhelpings of butter and cheese.\n\nThe Fox, after a great deal of coaxing, tried his best to eat a little.\nThe doctor had put him on a diet, and he had to be satisfied with a\nsmall hare dressed with a dozen young and tender spring chickens. After\nthe hare, he ordered some partridges, a few pheasants, a couple of\nrabbits, and a dozen frogs and lizards. That was all. He felt ill, he\nsaid, and could not eat another bite.\n\nPinocchio ate least of all. He asked for a bite of bread and a few nuts\nand then hardly touched them. The poor fellow, with his mind on the\nField of Wonders, was suffering from a gold-piece indigestion.\n\nSupper over, the Fox said to the Innkeeper:\n\n“Give us two good rooms, one for Mr. Pinocchio and the other for me and\nmy friend. Before starting out, we’ll take a little nap. Remember to\ncall us at midnight sharp, for we must continue on our journey.”\n\n“Yes, sir,” answered the Innkeeper, winking in a knowing way at the Fox\nand the Cat, as if to say, “I understand.”\n\nAs soon as Pinocchio was in bed, he fell fast asleep and began to dream.\nHe dreamed he was in the middle of a field. The field was full of\nvines heavy with grapes. The grapes were no other than gold coins which\ntinkled merrily as they swayed in the wind. They seemed to say, “Let him\nwho wants us take us!”\n\nJust as Pinocchio stretched out his hand to take a handful of them, he\nwas awakened by three loud knocks at the door. It was the Innkeeper who\nhad come to tell him that midnight had struck.\n\n“Are my friends ready?” the Marionette asked him.\n\n“Indeed, yes! They went two hours ago.”\n\n“Why in such a hurry?”\n\n“Unfortunately the Cat received a telegram which said that his\nfirst-born was suffering from chilblains and was on the point of death.\nHe could not even wait to say good-by to you.”\n\n“Did they pay for the supper?”\n\n“How could they do such a thing? Being people of great refinement, they\ndid not want to offend you so deeply as not to allow you the honor of\npaying the bill.”\n\n“Too bad! That offense would have been more than pleasing to me,” said\nPinocchio, scratching his head.\n\n“Where did my good friends say they would wait for me?” he added.\n\n“At the Field of Wonders, at sunrise tomorrow morning.”\n\nPinocchio paid a gold piece for the three suppers and started on his way\ntoward the field that was to make him a rich man.\n\nHe walked on, not knowing where he was going, for it was dark, so dark\nthat not a thing was visible. Round about him, not a leaf stirred. A few\nbats skimmed his nose now and again and scared him half to death. Once\nor twice he shouted, “Who goes there?” and the far-away hills echoed\nback to him, “Who goes there? Who goes there? Who goes. . . ?”\n\nAs he walked, Pinocchio noticed a tiny insect glimmering on the trunk of\na tree, a small being that glowed with a pale, soft light.\n\n“Who are you?” he asked.\n\n“I am the ghost of the Talking Cricket,” answered the little being in a\nfaint voice that sounded as if it came from a far-away world.\n\n“What do you want?” asked the Marionette.\n\n“I want to give you a few words of good advice. Return home and give the\nfour gold pieces you have left to your poor old father who is weeping\nbecause he has not seen you for many a day.”\n\n“Tomorrow my father will be a rich man, for these four gold pieces will\nbecome two thousand.”\n\n“Don’t listen to those who promise you wealth overnight, my boy. As a\nrule they are either fools or swindlers! Listen to me and go home.”\n\n“But I want to go on!”\n\n“The hour is late!”\n\n“I want to go on.”\n\n“The night is very dark.”\n\n“I want to go on.”\n\n“The road is dangerous.”\n\n“I want to go on.”\n\n“Remember that boys who insist on having their own way, sooner or later\ncome to grief.”\n\n“The same nonsense. Good-by, Cricket.”\n\n“Good night, Pinocchio, and may Heaven preserve you from the Assassins.”\n\nThere was silence for a minute and the light of the Talking Cricket\ndisappeared suddenly, just as if someone had snuffed it out. Once again\nthe road was plunged in darkness.",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Fox and Cat's appearance"
+  },
+  {
+    "text_id": "cap17_ch17_chunk_01",
+    "chapter": 17,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 6659,
+    "text": "CHAPTER 17\n\nPinocchio eats sugar, but refuses to take medicine. When the undertakers\ncome for him, he drinks the medicine and feels better. Afterwards he\ntells a lie and, in punishment, his nose grows longer and longer.\n\nAs soon as the three doctors had left the room, the Fairy went to\nPinocchio’s bed and, touching him on the forehead, noticed that he was\nburning with fever.\n\nShe took a glass of water, put a white powder into it, and, handing it\nto the Marionette, said lovingly to him:\n\n“Drink this, and in a few days you’ll be up and well.”\n\nPinocchio looked at the glass, made a wry face, and asked in a whining\nvoice: “Is it sweet or bitter?”\n\n“It is bitter, but it is good for you.”\n\n“If it is bitter, I don’t want it.”\n\n“Drink it!”\n\n“I don’t like anything bitter.”\n\n“Drink it and I’ll give you a lump of sugar to take the bitter taste\nfrom your mouth.”\n\n“Where’s the sugar?”\n\n“Here it is,” said the Fairy, taking a lump from a golden sugar bowl.\n\n“I want the sugar first, then I’ll drink the bitter water.”\n\n“Do you promise?”\n\n“Yes.”\n\nThe Fairy gave him the sugar and Pinocchio, after chewing and swallowing\nit in a twinkling, said, smacking his lips:\n\n“If only sugar were medicine! I should take it every day.”\n\n“Now keep your promise and drink these few drops of water. They’ll be\ngood for you.”\n\nPinocchio took the glass in both hands and stuck his nose into it. He\nlifted it to his mouth and once more stuck his nose into it.\n\n“It is too bitter, much too bitter! I can’t drink it.”\n\n“How do you know, when you haven’t even tasted it?”\n\n“I can imagine it. I smell it. I want another lump of sugar, then I’ll\ndrink it.”\n\nThe Fairy, with all the patience of a good mother, gave him more sugar\nand again handed him the glass.\n\n“I can’t drink it like that,” the Marionette said, making more wry\nfaces.\n\n“Why?”\n\n“Because that feather pillow on my feet bothers me.”\n\nThe Fairy took away the pillow.\n\n“It’s no use. I can’t drink it even now.”\n\n“What’s the matter now?”\n\n“I don’t like the way that door looks. It’s half open.”\n\nThe Fairy closed the door.\n\n“I won’t drink it,” cried Pinocchio, bursting out crying. “I won’t drink\nthis awful water. I won’t. I won’t! No, no, no, no!”\n\n“My boy, you’ll be sorry.”\n\n“I don’t care.”\n\n“You are very sick.”\n\n“I don’t care.”\n\n“In a few hours the fever will take you far away to another world.”\n\n“I don’t care.”\n\n“Aren’t you afraid of death?”\n\n“Not a bit. I’d rather die than drink that awful medicine.”\n\nAt that moment, the door of the room flew open and in came four Rabbits\nas black as ink, carrying a small black coffin on their shoulders.\n\n“What do you want from me?” asked Pinocchio.\n\n“We have come for you,” said the largest Rabbit.\n\n“For me? But I’m not dead yet!”\n\n“No, not dead yet; but you will be in a few moments since you have\nrefused to take the medicine which would have made you well.”\n\n“Oh, Fairy, my Fairy,” the Marionette cried out, “give me that glass!\nQuick, please! I don’t want to die! No, no, not yet--not yet!”\n\nAnd holding the glass with his two hands, he swallowed the medicine at\none gulp.\n\n“Well,” said the four Rabbits, “this time we have made the trip for\nnothing.”\n\nAnd turning on their heels, they marched solemnly out of the room,\ncarrying their little black coffin and muttering and grumbling between\ntheir teeth.\n\nIn a twinkling, Pinocchio felt fine. With one leap he was out of bed and\ninto his clothes.\n\nThe Fairy, seeing him run and jump around the room gay as a bird on\nwing, said to him:\n\n“My medicine was good for you, after all, wasn’t it?”\n\n“Good indeed! It has given me new life.”\n\n“Why, then, did I have to beg you so hard to make you drink it?”\n\n“I’m a boy, you see, and all boys hate medicine more than they do\nsickness.”\n\n“What a shame! Boys ought to know, after all, that medicine, taken in\ntime, can save them from much pain and even from death.”\n\n“Next time I won’t have to be begged so hard. I’ll remember those black\nRabbits with the black coffin on their shoulders and I’ll take the glass\nand pouf!--down it will go!”\n\n“Come here now and tell me how it came about that you found yourself in\nthe hands of the Assassins.”\n\n“It happened that Fire Eater gave me five gold pieces to give to my\nFather, but on the way, I met a Fox and a Cat, who asked me, ‘Do you\nwant the five pieces to become two thousand?’ And I said, ‘Yes.’ And\nthey said, ‘Come with us to the Field of Wonders.’ And I said, ‘Let’s\ngo.’ Then they said, ‘Let us stop at the Inn of the Red Lobster for\ndinner and after midnight we’ll set out again.’ We ate and went to\nsleep. When I awoke they were gone and I started out in the darkness all\nalone. On the road I met two Assassins dressed in black coal sacks,\nwho said to me, ‘Your money or your life!’ and I said, ‘I haven’t any\nmoney’; for, you see, I had put the money under my tongue. One of them\ntried to put his hand in my mouth and I bit it off and spat it out; but\nit wasn’t a hand, it was a cat’s paw. And they ran after me and I ran\nand ran, till at last they caught me and tied my neck with a rope and\nhanged me to a tree, saying, ‘Tomorrow we’ll come back for you and\nyou’ll be dead and your mouth will be open, and then we’ll take the gold\npieces that you have hidden under your tongue.’”\n\n“Where are the gold pieces now?” the Fairy asked.\n\n“I lost them,” answered Pinocchio, but he told a lie, for he had them in\nhis pocket.\n\nAs he spoke, his nose, long though it was, became at least two inches\nlonger.\n\n“And where did you lose them?”\n\n“In the wood near by.”\n\nAt this second lie, his nose grew a few more inches.\n\n“If you lost them in the near-by wood,” said the Fairy, “we’ll look for\nthem and find them, for everything that is lost there is always found.”\n\n“Ah, now I remember,” replied the Marionette, becoming more and more\nconfused. “I did not lose the gold pieces, but I swallowed them when I\ndrank the medicine.”\n\nAt this third lie, his nose became longer than ever, so long that he\ncould not even turn around. If he turned to the right, he knocked it\nagainst the bed or into the windowpanes; if he turned to the left, he\nstruck the walls or the door; if he raised it a bit, he almost put the\nFairy’s eyes out.\n\nThe Fairy sat looking at him and laughing.\n\n“Why do you laugh?” the Marionette asked her, worried now at the sight\nof his growing nose.\n\n“I am laughing at your lies.”\n\n“How do you know I am lying?”\n\n“Lies, my boy, are known in a moment. There are two kinds of lies, lies\nwith short legs and lies with long noses. Yours, just now, happen to\nhave long noses.”\n\nPinocchio, not knowing where to hide his shame, tried to escape from the\nroom, but his nose had become so long that he could not get it out of\nthe door.",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Fox and Cat's appearance"
+  },
+  {
+    "text_id": "cap19_ch19_chunk_01",
+    "chapter": 19,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 5193,
+    "text": "CHAPTER 19\n\nPinocchio is robbed of his gold pieces and, in punishment, is sentenced\nto four months in prison.\n\nIf the Marionette had been told to wait a day instead of twenty minutes,\nthe time could not have seemed longer to him. He walked impatiently to\nand fro and finally turned his nose toward the Field of Wonders.\n\nAnd as he walked with hurried steps, his heart beat with an excited tic,\ntac, tic, tac, just as if it were a wall clock, and his busy brain kept\nthinking:\n\n“What if, instead of a thousand, I should find two thousand? Or if,\ninstead of two thousand, I should find five thousand--or one hundred\nthousand? I’ll build myself a beautiful palace, with a thousand stables\nfilled with a thousand wooden horses to play with, a cellar overflowing\nwith lemonade and ice cream soda, and a library of candies and fruits,\ncakes and cookies.”\n\nThus amusing himself with fancies, he came to the field. There he\nstopped to see if, by any chance, a vine filled with gold coins was\nin sight. But he saw nothing! He took a few steps forward, and still\nnothing! He stepped into the field. He went up to the place where he had\ndug the hole and buried the gold pieces. Again nothing! Pinocchio became\nvery thoughtful and, forgetting his good manners altogether, he pulled a\nhand out of his pocket and gave his head a thorough scratching.\n\nAs he did so, he heard a hearty burst of laughter close to his head. He\nturned sharply, and there, just above him on the branch of a tree, sat a\nlarge Parrot, busily preening his feathers.\n\n“What are you laughing at?” Pinocchio asked peevishly.\n\n“I am laughing because, in preening my feathers, I tickled myself under\nthe wings.”\n\nThe Marionette did not answer. He walked to the brook, filled his shoe\nwith water, and once more sprinkled the ground which covered the gold\npieces.\n\nAnother burst of laughter, even more impertinent than the first, was\nheard in the quiet field.\n\n“Well,” cried the Marionette, angrily this time, “may I know, Mr.\nParrot, what amuses you so?”\n\n“I am laughing at those simpletons who believe everything they hear and\nwho allow themselves to be caught so easily in the traps set for them.”\n\n“Do you, perhaps, mean me?”\n\n“I certainly do mean you, poor Pinocchio--you who are such a little\nsilly as to believe that gold can be sown in a field just like beans\nor squash. I, too, believed that once and today I am very sorry for it.\nToday (but too late!) I have reached the conclusion that, in order to\ncome by money honestly, one must work and know how to earn it with hand\nor brain.”\n\n“I don’t know what you are talking about,” said the Marionette, who was\nbeginning to tremble with fear.\n\n“Too bad! I’ll explain myself better,” said the Parrot. “While you were\naway in the city the Fox and the Cat returned here in a great hurry.\nThey took the four gold pieces which you have buried and ran away as\nfast as the wind. If you can catch them, you’re a brave one!”\n\nPinocchio’s mouth opened wide. He would not believe the Parrot’s words\nand began to dig away furiously at the earth. He dug and he dug till\nthe hole was as big as himself, but no money was there. Every penny was\ngone.\n\nIn desperation, he ran to the city and went straight to the courthouse\nto report the robbery to the magistrate. The Judge was a Monkey, a large\nGorilla venerable with age. A flowing white beard covered his chest and\nhe wore gold-rimmed spectacles from which the glasses had dropped\nout. The reason for wearing these, he said, was that his eyes had been\nweakened by the work of many years.\n\nPinocchio, standing before him, told his pitiful tale, word by word.\nHe gave the names and the descriptions of the robbers and begged for\njustice.\n\nThe Judge listened to him with great patience. A kind look shone in his\neyes. He became very much interested in the story; he felt moved; he\nalmost wept. When the Marionette had no more to say, the Judge put out\nhis hand and rang a bell.\n\nAt the sound, two large Mastiffs appeared, dressed in Carabineers’\nuniforms.\n\nThen the magistrate, pointing to Pinocchio, said in a very solemn voice:\n\n“This poor simpleton has been robbed of four gold pieces. Take him,\ntherefore, and throw him into prison.” The Marionette, on hearing this\nsentence passed upon him, was thoroughly stunned. He tried to protest,\nbut the two officers clapped their paws on his mouth and hustled him\naway to jail.\n\nThere he had to remain for four long, weary months. And if it had not\nbeen for a very lucky chance, he probably would have had to stay there\nlonger. For, my dear children, you must know that it happened just then\nthat the young emperor who ruled over the City of Simple Simons had\ngained a great victory over his enemy, and in celebration thereof, he\nhad ordered illuminations, fireworks, shows of all kinds, and, best of\nall, the opening of all prison doors.\n\n“If the others go, I go, too,” said Pinocchio to the Jailer.\n\n“Not you,” answered the Jailer. “You are one of those--”\n\n“I beg your pardon,” interrupted Pinocchio, “I, too, am a thief.”\n\n“In that case you also are free,” said the Jailer. Taking off his cap,\nhe bowed low and opened the door of the prison, and Pinocchio ran out\nand away, with never a look backward.",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Fox and Cat's appearance"
+  },
+  {
+    "text_id": "cap23_ch23_chunk_01",
+    "chapter": 23,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 6839,
+    "text": "CHAPTER 23\n\nPinocchio weeps upon learning that the Lovely Maiden with Azure Hair\nis dead. He meets a Pigeon, who carries him to the seashore. He throws\nhimself into the sea to go to the aid of his father.\n\nAs soon as Pinocchio no longer felt the shameful weight of the dog\ncollar around his neck, he started to run across the fields and meadows,\nand never stopped till he came to the main road that was to take him to\nthe Fairy’s house.\n\nWhen he reached it, he looked into the valley far below him and there\nhe saw the wood where unluckily he had met the Fox and the Cat, and the\ntall oak tree where he had been hanged; but though he searched far and\nnear, he could not see the house where the Fairy with the Azure Hair\nlived.\n\nHe became terribly frightened and, running as fast as he could, he\nfinally came to the spot where it had once stood. The little house was\nno longer there. In its place lay a small marble slab, which bore this\nsad inscription:\n\nHERE LIES\n     THE LOVELY FAIRY WITH AZURE HAIR\n     WHO DIED OF GRIEF\n     WHEN ABANDONED BY\n     HER LITTLE BROTHER PINOCCHIO\n\nThe poor Marionette was heartbroken at reading these words. He fell to\nthe ground and, covering the cold marble with kisses, burst into bitter\ntears. He cried all night, and dawn found him still there, though his\ntears had dried and only hard, dry sobs shook his wooden frame. But\nthese were so loud that they could be heard by the faraway hills.\n\nAs he sobbed he said to himself:\n\n“Oh, my Fairy, my dear, dear Fairy, why did you die? Why did I not die,\nwho am so bad, instead of you, who are so good? And my father--where can\nhe be? Please dear Fairy, tell me where he is and I shall never, never\nleave him again! You are not really dead, are you? If you love me, you\nwill come back, alive as before. Don’t you feel sorry for me? I’m so\nlonely. If the two Assassins come, they’ll hang me again from the giant\noak tree and I will really die, this time. What shall I do alone in the\nworld? Now that you are dead and my father is lost, where shall I eat?\nWhere shall I sleep? Who will make my new clothes? Oh, I want to die!\nYes, I want to die! Oh, oh, oh!”\n\nPoor Pinocchio! He even tried to tear his hair, but as it was only\npainted on his wooden head, he could not even pull it.\n\nJust then a large Pigeon flew far above him. Seeing the Marionette, he\ncried to him:\n\n“Tell me, little boy, what are you doing there?”\n\n“Can’t you see? I’m crying,” cried Pinocchio, lifting his head toward\nthe voice and rubbing his eyes with his sleeve.\n\n“Tell me,” asked the Pigeon, “do you by chance know of a Marionette,\nPinocchio by name?”\n\n“Pinocchio! Did you say Pinocchio?” replied the Marionette, jumping to\nhis feet. “Why, I am Pinocchio!”\n\nAt this answer, the Pigeon flew swiftly down to the earth. He was much\nlarger than a turkey.\n\n“Then you know Geppetto also?”\n\n“Do I know him? He’s my father, my poor, dear father! Has he, perhaps,\nspoken to you of me? Will you take me to him? Is he still alive? Answer\nme, please! Is he still alive?”\n\n“I left him three days ago on the shore of a large sea.”\n\n“What was he doing?”\n\n“He was building a little boat with which to cross the ocean. For\nthe last four months, that poor man has been wandering around Europe,\nlooking for you. Not having found you yet, he has made up his mind to\nlook for you in the New World, far across the ocean.”\n\n“How far is it from here to the shore?” asked Pinocchio anxiously.\n\n“More than fifty miles.”\n\n“Fifty miles? Oh, dear Pigeon, how I wish I had your wings!”\n\n“If you want to come, I’ll take you with me.”\n\n“How?”\n\n“Astride my back. Are you very heavy?”\n\n“Heavy? Not at all. I’m only a feather.”\n\n“Very well.”\n\nSaying nothing more, Pinocchio jumped on the Pigeon’s back and, as he\nsettled himself, he cried out gayly:\n\n“Gallop on, gallop on, my pretty steed! I’m in a great hurry.”\n\nThe Pigeon flew away, and in a few minutes he had reached the clouds.\nThe Marionette looked to see what was below them. His head swam and he\nwas so frightened that he clutched wildly at the Pigeon’s neck to keep\nhimself from falling.\n\nThey flew all day. Toward evening the Pigeon said:\n\n“I’m very thirsty!”\n\n“And I’m very hungry!” said Pinocchio.\n\n“Let us stop a few minutes at that pigeon coop down there. Then we can\ngo on and be at the seashore in the morning.”\n\nThey went into the empty coop and there they found nothing but a bowl of\nwater and a small basket filled with chick-peas.\n\nThe Marionette had always hated chick-peas. According to him, they had\nalways made him sick; but that night he ate them with a relish. As he\nfinished them, he turned to the Pigeon and said:\n\n“I never should have thought that chick-peas could be so good!”\n\n“You must remember, my boy,” answered the Pigeon, “that hunger is the\nbest sauce!”\n\nAfter resting a few minutes longer, they set out again. The next morning\nthey were at the seashore.\n\nPinocchio jumped off the Pigeon’s back, and the Pigeon, not wanting any\nthanks for a kind deed, flew away swiftly and disappeared.\n\nThe shore was full of people, shrieking and tearing their hair as they\nlooked toward the sea.\n\n“What has happened?” asked Pinocchio of a little old woman.\n\n“A poor old father lost his only son some time ago and today he built a\ntiny boat for himself in order to go in search of him across the ocean.\nThe water is very rough and we’re afraid he will be drowned.”\n\n“Where is the little boat?”\n\n“There. Straight down there,” answered the little old woman, pointing to\na tiny shadow, no bigger than a nutshell, floating on the sea.\n\nPinocchio looked closely for a few minutes and then gave a sharp cry:\n\n“It’s my father! It’s my father!”\n\nMeanwhile, the little boat, tossed about by the angry waters, appeared\nand disappeared in the waves. And Pinocchio, standing on a high rock,\ntired out with searching, waved to him with hand and cap and even with\nhis nose.\n\nIt looked as if Geppetto, though far away from the shore, recognized his\nson, for he took off his cap and waved also. He seemed to be trying to\nmake everyone understand that he would come back if he were able, but\nthe sea was so heavy that he could do nothing with his oars. Suddenly a\nhuge wave came and the boat disappeared.\n\nThey waited and waited for it, but it was gone.\n\n“Poor man!” said the fisher folk on the shore, whispering a prayer as\nthey turned to go home.\n\nJust then a desperate cry was heard. Turning around, the fisher folk saw\nPinocchio dive into the sea and heard him cry out:\n\n“I’ll save him! I’ll save my father!”\n\nThe Marionette, being made of wood, floated easily along and swam like\na fish in the rough water. Now and again he disappeared only to reappear\nonce more. In a twinkling, he was far away from land. At last he was\ncompletely lost to view.\n\n“Poor boy!” cried the fisher folk on the shore, and again they mumbled a\nfew prayers, as they returned home.",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Fox and Cat's appearance"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+CHAPTER 36
+
+Mastro Cherry finally ceases to be a Marionette and becomes a boy
+
+“My dear Father, we are saved!” cried the Marionette. “All we have to do
+now is to get to the shore, and that is easy.”
+
+Without another word, he swam swiftly away in an effort to reach land as
+soon as possible. All at once he noticed that Geppetto was shivering and
+shaking as if with a high fever.
+
+Was he shivering from fear or from cold? Who knows? Perhaps a little
+of both. But Pinocchio, thinking his father was frightened, tried to
+comfort him by saying:
+
+“Courage, Father! In a few moments we shall be safe on land.”
+
+“But where is that blessed shore?” asked the little old man, more and
+more worried as he tried to pierce the faraway shadows. “Here I am
+searching on all sides and I see nothing but sea and sky.”
+
+“I see the shore,” said the Marionette. “Remember, Father, that I am
+like a cat. I see better at night than by day.”
+
+Poor Pinocchio pretended to be peaceful and contented, but he was
+far from that. He was beginning to feel discouraged, his strength was
+leaving him, and his breathing was becoming more and more labored. He
+felt he could not go on much longer, and the shore was still far away.
+
+He swam a few more strokes. Then he turned to Geppetto and cried out
+weakly:
+
+“Help me, Father! Help, for I am dying!”
+
+Father and son were really about to drown when they heard a voice like a
+guitar out of tune call from the sea:
+
+“What is the trouble?”
+
+“It is I and my poor father.”
+
+“I know the voice. You are Pinocchio.”
+
+“Exactly. And you?”
+
+“I am the Tunny, your companion in the Shark’s stomach.”
+
+“And how did you escape?”
+
+“I imitated your example. You are the one who showed me the way and
+after you went, I followed.”
+
+“Tunny, you arrived at the right moment! I implore you, for the love you
+bear your children, the little Tunnies, to help us, or we are lost!”
+
+“With great pleasure indeed. Hang onto my tail, both of you, and let me
+lead you. In a twinkling you will be safe on land.”
+
+Geppetto and Pinocchio, as you can easily imagine, did not refuse the
+invitation; indeed, instead of hanging onto the tail, they thought it
+better to climb on the Tunny’s back.
+
+“Are we too heavy?” asked Pinocchio.
+
+“Heavy? Not in the least. You are as light as sea-shells,” answered the
+Tunny, who was as large as a two-year-old horse.
+
+As soon as they reached the shore, Pinocchio was the first to jump to
+the ground to help his old father. Then he turned to the fish and said
+to him:
+
+“Dear friend, you have saved my father, and I have not enough words
+with which to thank you! Allow me to embrace you as a sign of my eternal
+gratitude.”
+
+The Tunny stuck his nose out of the water and Pinocchio knelt on the
+sand and kissed him most affectionately on his cheek. At this warm
+greeting, the poor Tunny, who was not used to such tenderness, wept
+like a child. He felt so embarrassed and ashamed that he turned quickly,
+plunged into the sea, and disappeared.
+
+In the meantime day had dawned.
+
+Pinocchio offered his arm to Geppetto, who was so weak he could hardly
+stand, and said to him:
+
+“Lean on my arm, dear Father, and let us go. We will walk very, very
+slowly, and if we feel tired we can rest by the wayside.”
+
+“And where are we going?” asked Geppetto.
+
+“To look for a house or a hut, where they will be kind enough to give us
+a bite of bread and a bit of straw to sleep on.”
+
+They had not taken a hundred steps when they saw two rough-looking
+individuals sitting on a stone begging for alms.
+
+It was the Fox and the Cat, but one could hardly recognize them, they
+looked so miserable. The Cat, after pretending to be blind for so many
+years had really lost the sight of both eyes. And the Fox, old, thin,
+and almost hairless, had even lost his tail. That sly thief had fallen
+into deepest poverty, and one day he had been forced to sell his
+beautiful tail for a bite to eat.
+
+“Oh, Pinocchio,” he cried in a tearful voice. “Give us some alms, we beg
+of you! We are old, tired, and sick.”
+
+“Sick!” repeated the Cat.
+
+“Addio, false friends!” answered the Marionette. “You cheated me once,
+but you will never catch me again.”
+
+“Believe us! Today we are truly poor and starving.”
+
+“Starving!” repeated the Cat.
+
+“If you are poor; you deserve it! Remember the old proverb which says:
+‘Stolen money never bears fruit.’ Addio, false friends.”
+
+“Have mercy on us!”
+
+“On us.”
+
+“Addio, false friends. Remember the old proverb which says: ‘Bad wheat
+always makes poor bread!’”
+
+“Do not abandon us.”
+
+“Abandon us,” repeated the Cat.
+
+“Addio, false friends. Remember the old proverb: ‘Whoever steals his
+neighbor’s shirt, usually dies without his own.’”
+
+Waving good-by to them, Pinocchio and Geppetto calmly went on their way.
+After a few more steps, they saw, at the end of a long road near a clump
+of trees, a tiny cottage built of straw.
+
+“Someone must live in that little hut,” said Pinocchio. “Let us see for
+ourselves.”
+
+They went and knocked at the door.
+
+“Who is it?” said a little voice from within.
+
+“A poor father and a poorer son, without food and with no roof to cover
+them,” answered the Marionette.
+
+“Turn the key and the door will open,” said the same little voice.
+
+Pinocchio turned the key and the door opened. As soon as they went in,
+they looked here and there and everywhere but saw no one.
+
+“Oh--ho, where is the owner of the hut?” cried Pinocchio, very much
+surprised.
+
+“Here I am, up here!”
+
+Father and son looked up to the ceiling, and there on a beam sat the
+Talking Cricket.
+
+“Oh, my dear Cricket,” said Pinocchio, bowing politely.
+
+“Oh, now you call me your dear Cricket, but do you remember when you
+threw your hammer at me to kill me?”
+
+“You are right, dear Cricket. Throw a hammer at me now. I deserve it!
+But spare my poor old father.”
+
+“I am going to spare both the father and the son. I have only wanted to
+remind you of the trick you long ago played upon me, to teach you that
+in this world of ours we must be kind and courteous to others, if we
+want to find kindness and courtesy in our own days of trouble.”
+
+“You are right, little Cricket, you are more than right, and I shall
+remember the lesson you have taught me. But will you tell how you
+succeeded in buying this pretty little cottage?”
+
+“This cottage was given to me yesterday by a little Goat with blue
+hair.”
+
+“And where did the Goat go?” asked Pinocchio.
+
+“I don’t know.”
+
+“And when will she come back?”
+
+“She will never come back. Yesterday she went away bleating sadly, and
+it seemed to me she said: ‘Poor Pinocchio, I shall never see him again.
+. .the Shark must have eaten him by this time.’”
+
+“Were those her real words? Then it was she--it was--my dear little
+Fairy,” cried out Pinocchio, sobbing bitterly. After he had cried a
+long time, he wiped his eyes and then he made a bed of straw for old
+Geppetto. He laid him on it and said to the Talking Cricket:
+
+“Tell me, little Cricket, where shall I find a glass of milk for my poor
+Father?”

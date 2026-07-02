@@ -1,0 +1,333 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 15.
+- One chunk from chapter 15, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Peter Pan's plan to free the children",
+    "reason": "Peter searches for and finds a shadow to free the children from their manacles."
+  },
+  {
+    "query": "Pirates' superstitions about an unaccounted-for presence",
+    "reason": "Cookson mentions a superstition about a ship being cursed if there's an extra person on board."
+  },
+  {
+    "query": "Hook's suggestion to use the children to fight the 'doodle-doo'",
+    "reason": "Hook proposes to push the children into the cabin to fight an unknown entity."
+  },
+  {
+    "query": "Nana's role in waiting for Peter's reappearance",
+    "reason": "Nana, bound to the mast, is watching for Peter's return."
+  },
+  {
+    "query": "Hook's identification of a Jonah aboard the ship",
+    "reason": "Hook identifies a girl, Wendy, as the cause of their bad luck."
+  },
+  {
+    "query": "Pirates' attempt to throw Wendy overboard",
+    "reason": "Hook orders the pirates to throw Wendy into the sea to save the ship."
+  },
+  {
+    "query": "Peter's revelation of his identity to the pirates",
+    "reason": "Peter reveals himself to Hook and the pirates after Hook fails to kill him."
+  },
+  {
+    "query": "Peter and Hook's final confrontation",
+    "reason": "Peter and Hook engage in a sword fight, with Peter ultimately defeating Hook."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 15.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 15,
+  "chunk_id": "ch15_chunk_02",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 15:
+[
+  {
+    "text_id": "cap5_ch05_chunk_03",
+    "chapter": 5,
+    "chunk_index": 3,
+    "chunk_count": 3,
+    "char_start": 13862,
+    "char_end": 19444,
+    "text": "“In a way,” said Smee, “it’s sort of a compliment.”\n\n“I want no such compliments,” Hook barked petulantly. “I want Peter\nPan, who first gave the brute its taste for me.”\n\nHe sat down on a large mushroom, and now there was a quiver in his\nvoice. “Smee,” he said huskily, “that crocodile would have had me\nbefore this, but by a lucky chance it swallowed a clock which goes tick\ntick inside it, and so before it can reach me I hear the tick and\nbolt.” He laughed, but in a hollow way.\n\n“Some day,” said Smee, “the clock will run down, and then he’ll get\nyou.”\n\nHook wetted his dry lips. “Ay,” he said, “that’s the fear that haunts\nme.”\n\nSince sitting down he had felt curiously warm. “Smee,” he said, “this\nseat is hot.” He jumped up. “Odds bobs, hammer and tongs I’m burning.”\n\nThey examined the mushroom, which was of a size and solidity unknown on\nthe mainland; they tried to pull it up, and it came away at once in\ntheir hands, for it had no root. Stranger still, smoke began at once to\nascend. The pirates looked at each other. “A chimney!” they both\nexclaimed.\n\nThey had indeed discovered the chimney of the home under the ground. It\nwas the custom of the boys to stop it with a mushroom when enemies were\nin the neighbourhood.\n\nNot only smoke came out of it. There came also children’s voices, for\nso safe did the boys feel in their hiding-place that they were gaily\nchattering. The pirates listened grimly, and then replaced the\nmushroom. They looked around them and noted the holes in the seven\ntrees.\n\n“Did you hear them say Peter Pan’s from home?” Smee whispered,\nfidgeting with Johnny Corkscrew.\n\nHook nodded. He stood for a long time lost in thought, and at last a\ncurdling smile lit up his swarthy face. Smee had been waiting for it.\n“Unrip your plan, captain,” he cried eagerly.\n\n“To return to the ship,” Hook replied slowly through his teeth, “and\ncook a large rich cake of a jolly thickness with green sugar on it.\nThere can be but one room below, for there is but one chimney. The\nsilly moles had not the sense to see that they did not need a door\napiece. That shows they have no mother. We will leave the cake on the\nshore of the Mermaids’ Lagoon. These boys are always swimming about\nthere, playing with the mermaids. They will find the cake and they will\ngobble it up, because, having no mother, they don’t know how dangerous\n’tis to eat rich damp cake.” He burst into laughter, not hollow\nlaughter now, but honest laughter. “Aha, they will die.”\n\nSmee had listened with growing admiration.\n\n“It’s the wickedest, prettiest policy ever I heard of!” he cried, and\nin their exultation they danced and sang:\n\n“Avast, belay, when I appear,\n    By fear they’re overtook;\nNought’s left upon your bones when you\n    Have shaken claws with Hook.”\n\nThey began the verse, but they never finished it, for another sound\nbroke in and stilled them. There was at first such a tiny sound that a\nleaf might have fallen on it and smothered it, but as it came nearer it\nwas more distinct.\n\nTick tick tick tick!\n\nHook stood shuddering, one foot in the air.\n\n“The crocodile!” he gasped, and bounded away, followed by his bo’sun.\n\nIt was indeed the crocodile. It had passed the redskins, who were now\non the trail of the other pirates. It oozed on after Hook.\n\nOnce more the boys emerged into the open; but the dangers of the night\nwere not yet over, for presently Nibs rushed breathless into their\nmidst, pursued by a pack of wolves. The tongues of the pursuers were\nhanging out; the baying of them was horrible.\n\n“Save me, save me!” cried Nibs, falling on the ground.\n\n“But what can we do, what can we do?”\n\nIt was a high compliment to Peter that at that dire moment their\nthoughts turned to him.\n\n“What would Peter do?” they cried simultaneously.\n\nAlmost in the same breath they cried, “Peter would look at them through\nhis legs.”\n\nAnd then, “Let us do what Peter would do.”\n\nIt is quite the most successful way of defying wolves, and as one boy\nthey bent and looked through their legs. The next moment is the long\none, but victory came quickly, for as the boys advanced upon them in\nthe terrible attitude, the wolves dropped their tails and fled.\n\nNow Nibs rose from the ground, and the others thought that his staring\neyes still saw the wolves. But it was not wolves he saw.\n\n“I have seen a wonderfuller thing,” he cried, as they gathered round\nhim eagerly. “A great white bird. It is flying this way.”\n\n“What kind of a bird, do you think?”\n\n“I don’t know,” Nibs said, awestruck, “but it looks so weary, and as it\nflies it moans, ‘Poor Wendy.’”\n\n“Poor Wendy?”\n\n“I remember,” said Slightly instantly, “there are birds called\nWendies.”\n\n“See, it comes!” cried Curly, pointing to Wendy in the heavens.\n\nWendy was now almost overhead, and they could hear her plaintive cry.\nBut more distinct came the shrill voice of Tinker Bell. The jealous\nfairy had now cast off all disguise of friendship, and was darting at\nher victim from every direction, pinching savagely each time she\ntouched.\n\n“Hullo, Tink,” cried the wondering boys.\n\nTink’s reply rang out: “Peter wants you to shoot the Wendy.”\n\nIt was not in their nature to question when Peter ordered. “Let us do\nwhat Peter wishes!” cried the simple boys. “Quick, bows and arrows!”\n\nAll but Tootles popped down their trees. He had a bow and arrow with\nhim, and Tink noted it, and rubbed her little hands.\n\n“Quick, Tootles, quick,” she screamed. “Peter will be so pleased.”\n\nTootles excitedly fitted the arrow to his bow. “Out of the way, Tink,”\nhe shouted, and then he fired, and Wendy fluttered to the ground with\nan arrow in her breast.",
+    "_retrieval_score": 1.8,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Peter Pan's plan to free the children"
+  },
+  {
+    "text_id": "cap1_ch01_chunk_02",
+    "chapter": 1,
+    "chunk_index": 2,
+    "chunk_count": 3,
+    "char_start": 6424,
+    "char_end": 13410,
+    "text": "Nana also troubled him in another way. He had sometimes a feeling that\nshe did not admire him. “I know she admires you tremendously, George,”\nMrs. Darling would assure him, and then she would sign to the children\nto be specially nice to father. Lovely dances followed, in which the\nonly other servant, Liza, was sometimes allowed to join. Such a midget\nshe looked in her long skirt and maid’s cap, though she had sworn, when\nengaged, that she would never see ten again. The gaiety of those romps!\nAnd gayest of all was Mrs. Darling, who would pirouette so wildly that\nall you could see of her was the kiss, and then if you had dashed at\nher you might have got it. There never was a simpler happier family\nuntil the coming of Peter Pan.\n\nMrs. Darling first heard of Peter when she was tidying up her\nchildren’s minds. It is the nightly custom of every good mother after\nher children are asleep to rummage in their minds and put things\nstraight for next morning, repacking into their proper places the many\narticles that have wandered during the day. If you could keep awake\n(but of course you can’t) you would see your own mother doing this, and\nyou would find it very interesting to watch her. It is quite like\ntidying up drawers. You would see her on her knees, I expect, lingering\nhumorously over some of your contents, wondering where on earth you had\npicked this thing up, making discoveries sweet and not so sweet,\npressing this to her cheek as if it were as nice as a kitten, and\nhurriedly stowing that out of sight. When you wake in the morning, the\nnaughtiness and evil passions with which you went to bed have been\nfolded up small and placed at the bottom of your mind and on the top,\nbeautifully aired, are spread out your prettier thoughts, ready for you\nto put on.\n\nI don’t know whether you have ever seen a map of a person’s mind.\nDoctors sometimes draw maps of other parts of you, and your own map can\nbecome intensely interesting, but catch them trying to draw a map of a\nchild’s mind, which is not only confused, but keeps going round all the\ntime. There are zigzag lines on it, just like your temperature on a\ncard, and these are probably roads in the island, for the Neverland is\nalways more or less an island, with astonishing splashes of colour here\nand there, and coral reefs and rakish-looking craft in the offing, and\nsavages and lonely lairs, and gnomes who are mostly tailors, and caves\nthrough which a river runs, and princes with six elder brothers, and a\nhut fast going to decay, and one very small old lady with a hooked\nnose. It would be an easy map if that were all, but there is also first\nday at school, religion, fathers, the round pond, needle-work, murders,\nhangings, verbs that take the dative, chocolate pudding day, getting\ninto braces, say ninety-nine, three-pence for pulling out your tooth\nyourself, and so on, and either these are part of the island or they\nare another map showing through, and it is all rather confusing,\nespecially as nothing will stand still.\n\nOf course the Neverlands vary a good deal. John’s, for instance, had a\nlagoon with flamingoes flying over it at which John was shooting, while\nMichael, who was very small, had a flamingo with lagoons flying over\nit. John lived in a boat turned upside down on the sands, Michael in a\nwigwam, Wendy in a house of leaves deftly sewn together. John had no\nfriends, Michael had friends at night, Wendy had a pet wolf forsaken by\nits parents, but on the whole the Neverlands have a family resemblance,\nand if they stood still in a row you could say of them that they have\neach other’s nose, and so forth. On these magic shores children at play\nare for ever beaching their coracles. We too have been there; we can\nstill hear the sound of the surf, though we shall land no more.\n\nOf all delectable islands the Neverland is the snuggest and most\ncompact, not large and sprawly, you know, with tedious distances\nbetween one adventure and another, but nicely crammed. When you play at\nit by day with the chairs and table-cloth, it is not in the least\nalarming, but in the two minutes before you go to sleep it becomes very\nreal. That is why there are night-lights.\n\nOccasionally in her travels through her children’s minds Mrs. Darling\nfound things she could not understand, and of these quite the most\nperplexing was the word Peter. She knew of no Peter, and yet he was\nhere and there in John and Michael’s minds, while Wendy’s began to be\nscrawled all over with him. The name stood out in bolder letters than\nany of the other words, and as Mrs. Darling gazed she felt that it had\nan oddly cocky appearance.\n\n“Yes, he is rather cocky,” Wendy admitted with regret. Her mother had\nbeen questioning her.\n\n“But who is he, my pet?”\n\n“He is Peter Pan, you know, mother.”\n\nAt first Mrs. Darling did not know, but after thinking back into her\nchildhood she just remembered a Peter Pan who was said to live with the\nfairies. There were odd stories about him, as that when children died\nhe went part of the way with them, so that they should not be\nfrightened. She had believed in him at the time, but now that she was\nmarried and full of sense she quite doubted whether there was any such\nperson.\n\n“Besides,” she said to Wendy, “he would be grown up by this time.”\n\n“Oh no, he isn’t grown up,” Wendy assured her confidently, “and he is\njust my size.” She meant that he was her size in both mind and body;\nshe didn’t know how she knew, she just knew it.\n\nMrs. Darling consulted Mr. Darling, but he smiled pooh-pooh. “Mark my\nwords,” he said, “it is some nonsense Nana has been putting into their\nheads; just the sort of idea a dog would have. Leave it alone, and it\nwill blow over.”\n\nBut it would not blow over and soon the troublesome boy gave Mrs.\nDarling quite a shock.\n\nChildren have the strangest adventures without being troubled by them.\nFor instance, they may remember to mention, a week after the event\nhappened, that when they were in the wood they had met their dead\nfather and had a game with him. It was in this casual way that Wendy\none morning made a disquieting revelation. Some leaves of a tree had\nbeen found on the nursery floor, which certainly were not there when\nthe children went to bed, and Mrs. Darling was puzzling over them when\nWendy said with a tolerant smile:\n\n“I do believe it is that Peter again!”\n\n“Whatever do you mean, Wendy?”\n\n“It is so naughty of him not to wipe his feet,” Wendy said, sighing.\nShe was a tidy child.\n\nShe explained in quite a matter-of-fact way that she thought Peter\nsometimes came to the nursery in the night and sat on the foot of her\nbed and played on his pipes to her. Unfortunately she never woke, so\nshe didn’t know how she knew, she just knew.\n\n“What nonsense you talk, precious. No one can get into the house\nwithout knocking.”\n\n“I think he comes in by the window,” she said.\n\n“My love, it is three floors up.”\n\n“Were not the leaves at the foot of the window, mother?”\n\nIt was quite true; the leaves had been found very near the window.",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Peter Pan's plan to free the children"
+  },
+  {
+    "text_id": "cap1_ch01_chunk_03",
+    "chapter": 1,
+    "chunk_index": 3,
+    "chunk_count": 3,
+    "char_start": 13412,
+    "char_end": 16340,
+    "text": "Mrs. Darling did not know what to think, for it all seemed so natural\nto Wendy that you could not dismiss it by saying she had been dreaming.\n\n“My child,” the mother cried, “why did you not tell me of this before?”\n\n“I forgot,” said Wendy lightly. She was in a hurry to get her\nbreakfast.\n\nOh, surely she must have been dreaming.\n\nBut, on the other hand, there were the leaves. Mrs. Darling examined\nthem very carefully; they were skeleton leaves, but she was sure they\ndid not come from any tree that grew in England. She crawled about the\nfloor, peering at it with a candle for marks of a strange foot. She\nrattled the poker up the chimney and tapped the walls. She let down a\ntape from the window to the pavement, and it was a sheer drop of thirty\nfeet, without so much as a spout to climb up by.\n\nCertainly Wendy had been dreaming.\n\nBut Wendy had not been dreaming, as the very next night showed, the\nnight on which the extraordinary adventures of these children may be\nsaid to have begun.\n\nOn the night we speak of all the children were once more in bed. It\nhappened to be Nana’s evening off, and Mrs. Darling had bathed them and\nsung to them till one by one they had let go her hand and slid away\ninto the land of sleep.\n\nAll were looking so safe and cosy that she smiled at her fears now and\nsat down tranquilly by the fire to sew.\n\nIt was something for Michael, who on his birthday was getting into\nshirts. The fire was warm, however, and the nursery dimly lit by three\nnight-lights, and presently the sewing lay on Mrs. Darling’s lap. Then\nher head nodded, oh, so gracefully. She was asleep. Look at the four of\nthem, Wendy and Michael over there, John here, and Mrs. Darling by the\nfire. There should have been a fourth night-light.\n\nWhile she slept she had a dream. She dreamt that the Neverland had come\ntoo near and that a strange boy had broken through from it. He did not\nalarm her, for she thought she had seen him before in the faces of many\nwomen who have no children. Perhaps he is to be found in the faces of\nsome mothers also. But in her dream he had rent the film that obscures\nthe Neverland, and she saw Wendy and John and Michael peeping through\nthe gap.\n\nThe dream by itself would have been a trifle, but while she was\ndreaming the window of the nursery blew open, and a boy did drop on the\nfloor. He was accompanied by a strange light, no bigger than your fist,\nwhich darted about the room like a living thing and I think it must\nhave been this light that wakened Mrs. Darling.\n\nShe started up with a cry, and saw the boy, and somehow she knew at\nonce that he was Peter Pan. If you or I or Wendy had been there we\nshould have seen that he was very like Mrs. Darling’s kiss. He was a\nlovely boy, clad in skeleton leaves and the juices that ooze out of\ntrees but the most entrancing thing about him was that he had all his\nfirst teeth. When he saw she was a grown-up, he gnashed the little\npearls at her.",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Peter Pan's plan to free the children"
+  },
+  {
+    "text_id": "cap3_ch03_chunk_01",
+    "chapter": 3,
+    "chunk_index": 1,
+    "chunk_count": 4,
+    "char_start": 0,
+    "char_end": 6957,
+    "text": "Chapter III.\nCOME AWAY, COME AWAY!\n\nFor a moment after Mr. and Mrs. Darling left the house the night-lights\nby the beds of the three children continued to burn clearly. They were\nawfully nice little night-lights, and one cannot help wishing that they\ncould have kept awake to see Peter; but Wendy’s light blinked and gave\nsuch a yawn that the other two yawned also, and before they could close\ntheir mouths all the three went out.\n\nThere was another light in the room now, a thousand times brighter than\nthe night-lights, and in the time we have taken to say this, it had\nbeen in all the drawers in the nursery, looking for Peter’s shadow,\nrummaged the wardrobe and turned every pocket inside out. It was not\nreally a light; it made this light by flashing about so quickly, but\nwhen it came to rest for a second you saw it was a fairy, no longer\nthan your hand, but still growing. It was a girl called Tinker Bell\nexquisitely gowned in a skeleton leaf, cut low and square, through\nwhich her figure could be seen to the best advantage. She was slightly\ninclined to _embonpoint_.\n\nA moment after the fairy’s entrance the window was blown open by the\nbreathing of the little stars, and Peter dropped in. He had carried\nTinker Bell part of the way, and his hand was still messy with the\nfairy dust.\n\n“Tinker Bell,” he called softly, after making sure that the children\nwere asleep, “Tink, where are you?” She was in a jug for the moment,\nand liking it extremely; she had never been in a jug before.\n\n“Oh, do come out of that jug, and tell me, do you know where they put\nmy shadow?”\n\nThe loveliest tinkle as of golden bells answered him. It is the fairy\nlanguage. You ordinary children can never hear it, but if you were to\nhear it you would know that you had heard it once before.\n\nTink said that the shadow was in the big box. She meant the chest of\ndrawers, and Peter jumped at the drawers, scattering their contents to\nthe floor with both hands, as kings toss ha’pence to the crowd. In a\nmoment he had recovered his shadow, and in his delight he forgot that\nhe had shut Tinker Bell up in the drawer.\n\nIf he thought at all, but I don’t believe he ever thought, it was that\nhe and his shadow, when brought near each other, would join like drops\nof water, and when they did not he was appalled. He tried to stick it\non with soap from the bathroom, but that also failed. A shudder passed\nthrough Peter, and he sat on the floor and cried.\n\nHis sobs woke Wendy, and she sat up in bed. She was not alarmed to see\na stranger crying on the nursery floor; she was only pleasantly\ninterested.\n\n“Boy,” she said courteously, “why are you crying?”\n\nPeter could be exceeding polite also, having learned the grand manner\nat fairy ceremonies, and he rose and bowed to her beautifully. She was\nmuch pleased, and bowed beautifully to him from the bed.\n\n“What’s your name?” he asked.\n\n“Wendy Moira Angela Darling,” she replied with some satisfaction. “What\nis your name?”\n\n“Peter Pan.”\n\nShe was already sure that he must be Peter, but it did seem a\ncomparatively short name.\n\n“Is that all?”\n\n“Yes,” he said rather sharply. He felt for the first time that it was a\nshortish name.\n\n“I’m so sorry,” said Wendy Moira Angela.\n\n“It doesn’t matter,” Peter gulped.\n\nShe asked where he lived.\n\n“Second to the right,” said Peter, “and then straight on till morning.”\n\n“What a funny address!”\n\nPeter had a sinking. For the first time he felt that perhaps it was a\nfunny address.\n\n“No, it isn’t,” he said.\n\n“I mean,” Wendy said nicely, remembering that she was hostess, “is that\nwhat they put on the letters?”\n\nHe wished she had not mentioned letters.\n\n“Don’t get any letters,” he said contemptuously.\n\n“But your mother gets letters?”\n\n“Don’t have a mother,” he said. Not only had he no mother, but he had\nnot the slightest desire to have one. He thought them very over-rated\npersons. Wendy, however, felt at once that she was in the presence of a\ntragedy.\n\n“O Peter, no wonder you were crying,” she said, and got out of bed and\nran to him.\n\n“I wasn’t crying about mothers,” he said rather indignantly. “I was\ncrying because I can’t get my shadow to stick on. Besides, I wasn’t\ncrying.”\n\n“It has come off?”\n\n“Yes.”\n\nThen Wendy saw the shadow on the floor, looking so draggled, and she\nwas frightfully sorry for Peter. “How awful!” she said, but she could\nnot help smiling when she saw that he had been trying to stick it on\nwith soap. How exactly like a boy!\n\nFortunately she knew at once what to do. “It must be sewn on,” she\nsaid, just a little patronisingly.\n\n“What’s sewn?” he asked.\n\n“You’re dreadfully ignorant.”\n\n“No, I’m not.”\n\nBut she was exulting in his ignorance. “I shall sew it on for you, my\nlittle man,” she said, though he was tall as herself, and she got out\nher housewife, and sewed the shadow on to Peter’s foot.\n\n“I daresay it will hurt a little,” she warned him.\n\n“Oh, I shan’t cry,” said Peter, who was already of the opinion that he\nhad never cried in his life. And he clenched his teeth and did not cry,\nand soon his shadow was behaving properly, though still a little\ncreased.\n\n“Perhaps I should have ironed it,” Wendy said thoughtfully, but Peter,\nboylike, was indifferent to appearances, and he was now jumping about\nin the wildest glee. Alas, he had already forgotten that he owed his\nbliss to Wendy. He thought he had attached the shadow himself. “How\nclever I am!” he crowed rapturously, “oh, the cleverness of me!”\n\nIt is humiliating to have to confess that this conceit of Peter was one\nof his most fascinating qualities. To put it with brutal frankness,\nthere never was a cockier boy.\n\nBut for the moment Wendy was shocked. “You conceit,” she exclaimed,\nwith frightful sarcasm; “of course I did nothing!”\n\n“You did a little,” Peter said carelessly, and continued to dance.\n\n“A little!” she replied with hauteur; “if I am no use I can at least\nwithdraw,” and she sprang in the most dignified way into bed and\ncovered her face with the blankets.\n\nTo induce her to look up he pretended to be going away, and when this\nfailed he sat on the end of the bed and tapped her gently with his\nfoot. “Wendy,” he said, “don’t withdraw. I can’t help crowing, Wendy,\nwhen I’m pleased with myself.” Still she would not look up, though she\nwas listening eagerly. “Wendy,” he continued, in a voice that no woman\nhas ever yet been able to resist, “Wendy, one girl is more use than\ntwenty boys.”\n\nNow Wendy was every inch a woman, though there were not very many\ninches, and she peeped out of the bed-clothes.\n\n“Do you really think so, Peter?”\n\n“Yes, I do.”\n\n“I think it’s perfectly sweet of you,” she declared, “and I’ll get up\nagain,” and she sat with him on the side of the bed. She also said she\nwould give him a kiss if he liked, but Peter did not know what she\nmeant, and he held out his hand expectantly.\n\n“Surely you know what a kiss is?” she asked, aghast.\n\n“I shall know when you give it to me,” he replied stiffly, and not to\nhurt his feeling she gave him a thimble.",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Peter Pan's plan to free the children"
+  },
+  {
+    "text_id": "cap3_ch03_chunk_03",
+    "chapter": 3,
+    "chunk_index": 3,
+    "chunk_count": 4,
+    "char_start": 13944,
+    "char_end": 20856,
+    "text": "“Which story was it?”\n\n“About the prince who couldn’t find the lady who wore the glass\nslipper.”\n\n“Peter,” said Wendy excitedly, “that was Cinderella, and he found her,\nand they lived happily ever after.”\n\nPeter was so glad that he rose from the floor, where they had been\nsitting, and hurried to the window.\n\n“Where are you going?” she cried with misgiving.\n\n“To tell the other boys.”\n\n“Don’t go Peter,” she entreated, “I know such lots of stories.”\n\nThose were her precise words, so there can be no denying that it was\nshe who first tempted him.\n\nHe came back, and there was a greedy look in his eyes now which ought\nto have alarmed her, but did not.\n\n“Oh, the stories I could tell to the boys!” she cried, and then Peter\ngripped her and began to draw her toward the window.\n\n“Let me go!” she ordered him.\n\n“Wendy, do come with me and tell the other boys.”\n\nOf course she was very pleased to be asked, but she said, “Oh dear, I\ncan’t. Think of mummy! Besides, I can’t fly.”\n\n“I’ll teach you.”\n\n“Oh, how lovely to fly.”\n\n“I’ll teach you how to jump on the wind’s back, and then away we go.”\n\n“Oo!” she exclaimed rapturously.\n\n“Wendy, Wendy, when you are sleeping in your silly bed you might be\nflying about with me saying funny things to the stars.”\n\n“Oo!”\n\n“And, Wendy, there are mermaids.”\n\n“Mermaids! With tails?”\n\n“Such long tails.”\n\n“Oh,” cried Wendy, “to see a mermaid!”\n\nHe had become frightfully cunning. “Wendy,” he said, “how we should all\nrespect you.”\n\nShe was wriggling her body in distress. It was quite as if she were\ntrying to remain on the nursery floor.\n\nBut he had no pity for her.\n\n“Wendy,” he said, the sly one, “you could tuck us in at night.”\n\n“Oo!”\n\n“None of us has ever been tucked in at night.”\n\n“Oo,” and her arms went out to him.\n\n“And you could darn our clothes, and make pockets for us. None of us\nhas any pockets.”\n\nHow could she resist. “Of course it’s awfully fascinating!” she cried.\n“Peter, would you teach John and Michael to fly too?”\n\n“If you like,” he said indifferently, and she ran to John and Michael\nand shook them. “Wake up,” she cried, “Peter Pan has come and he is to\nteach us to fly.”\n\nJohn rubbed his eyes. “Then I shall get up,” he said. Of course he was\non the floor already. “Hallo,” he said, “I am up!”\n\nMichael was up by this time also, looking as sharp as a knife with six\nblades and a saw, but Peter suddenly signed silence. Their faces\nassumed the awful craftiness of children listening for sounds from the\ngrown-up world. All was as still as salt. Then everything was right.\nNo, stop! Everything was wrong. Nana, who had been barking\ndistressfully all the evening, was quiet now. It was her silence they\nhad heard.\n\n“Out with the light! Hide! Quick!” cried John, taking command for the\nonly time throughout the whole adventure. And thus when Liza entered,\nholding Nana, the nursery seemed quite its old self, very dark, and you\nwould have sworn you heard its three wicked inmates breathing\nangelically as they slept. They were really doing it artfully from\nbehind the window curtains.\n\nLiza was in a bad temper, for she was mixing the Christmas puddings in\nthe kitchen, and had been drawn from them, with a raisin still on her\ncheek, by Nana’s absurd suspicions. She thought the best way of getting\na little quiet was to take Nana to the nursery for a moment, but in\ncustody of course.\n\n“There, you suspicious brute,” she said, not sorry that Nana was in\ndisgrace. “They are perfectly safe, aren’t they? Every one of the\nlittle angels sound asleep in bed. Listen to their gentle breathing.”\n\nHere Michael, encouraged by his success, breathed so loudly that they\nwere nearly detected. Nana knew that kind of breathing, and she tried\nto drag herself out of Liza’s clutches.\n\nBut Liza was dense. “No more of it, Nana,” she said sternly, pulling\nher out of the room. “I warn you if you bark again I shall go straight\nfor master and missus and bring them home from the party, and then, oh,\nwon’t master whip you, just.”\n\nShe tied the unhappy dog up again, but do you think Nana ceased to\nbark? Bring master and missus home from the party! Why, that was just\nwhat she wanted. Do you think she cared whether she was whipped so long\nas her charges were safe? Unfortunately Liza returned to her puddings,\nand Nana, seeing that no help would come from her, strained and\nstrained at the chain until at last she broke it. In another moment she\nhad burst into the dining-room of 27 and flung up her paws to heaven,\nher most expressive way of making a communication. Mr. and Mrs. Darling\nknew at once that something terrible was happening in their nursery,\nand without a good-bye to their hostess they rushed into the street.\n\nBut it was now ten minutes since three scoundrels had been breathing\nbehind the curtains, and Peter Pan can do a great deal in ten minutes.\n\nWe now return to the nursery.\n\n“It’s all right,” John announced, emerging from his hiding-place. “I\nsay, Peter, can you really fly?”\n\nInstead of troubling to answer him Peter flew around the room, taking\nthe mantelpiece on the way.\n\n“How topping!” said John and Michael.\n\n“How sweet!” cried Wendy.\n\n“Yes, I’m sweet, oh, I am sweet!” said Peter, forgetting his manners\nagain.\n\nIt looked delightfully easy, and they tried it first from the floor and\nthen from the beds, but they always went down instead of up.\n\n“I say, how do you do it?” asked John, rubbing his knee. He was quite a\npractical boy.\n\n“You just think lovely wonderful thoughts,” Peter explained, “and they\nlift you up in the air.”\n\nHe showed them again.\n\n“You’re so nippy at it,” John said, “couldn’t you do it very slowly\nonce?”\n\nPeter did it both slowly and quickly. “I’ve got it now, Wendy!” cried\nJohn, but soon he found he had not. Not one of them could fly an inch,\nthough even Michael was in words of two syllables, and Peter did not\nknow A from Z.\n\nOf course Peter had been trifling with them, for no one can fly unless\nthe fairy dust has been blown on him. Fortunately, as we have\nmentioned, one of his hands was messy with it, and he blew some on each\nof them, with the most superb results.\n\n“Now just wiggle your shoulders this way,” he said, “and let go.”\n\nThey were all on their beds, and gallant Michael let go first. He did\nnot quite mean to let go, but he did it, and immediately he was borne\nacross the room.\n\n“I flewed!” he screamed while still in mid-air.\n\nJohn let go and met Wendy near the bathroom.\n\n“Oh, lovely!”\n\n“Oh, ripping!”\n\n“Look at me!”\n\n“Look at me!”\n\n“Look at me!”\n\nThey were not nearly so elegant as Peter, they could not help kicking a\nlittle, but their heads were bobbing against the ceiling, and there is\nalmost nothing so delicious as that. Peter gave Wendy a hand at first,\nbut had to desist, Tink was so indignant.\n\nUp and down they went, and round and round. Heavenly was Wendy’s word.\n\n“I say,” cried John, “why shouldn’t we all go out?”\n\nOf course it was to this that Peter had been luring them.",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Peter Pan's plan to free the children"
+  },
+  {
+    "text_id": "cap5_ch05_chunk_02",
+    "chapter": 5,
+    "chunk_index": 2,
+    "chunk_count": 3,
+    "char_start": 6909,
+    "char_end": 13860,
+    "text": "Let us now kill a pirate, to show Hook’s method. Skylights will do. As\nthey pass, Skylights lurches clumsily against him, ruffling his lace\ncollar; the hook shoots forth, there is a tearing sound and one\nscreech, then the body is kicked aside, and the pirates pass on. He has\nnot even taken the cigars from his mouth.\n\nSuch is the terrible man against whom Peter Pan is pitted. Which will\nwin?\n\nOn the trail of the pirates, stealing noiselessly down the war-path,\nwhich is not visible to inexperienced eyes, come the redskins, every\none of them with his eyes peeled. They carry tomahawks and knives, and\ntheir naked bodies gleam with paint and oil. Strung around them are\nscalps, of boys as well as of pirates, for these are the Piccaninny\ntribe, and not to be confused with the softer-hearted Delawares or the\nHurons. In the van, on all fours, is Great Big Little Panther, a brave\nof so many scalps that in his present position they somewhat impede his\nprogress. Bringing up the rear, the place of greatest danger, comes\nTiger Lily, proudly erect, a princess in her own right. She is the most\nbeautiful of dusky Dianas and the belle of the Piccaninnies,\ncoquettish, cold and amorous by turns; there is not a brave who would\nnot have the wayward thing to wife, but she staves off the altar with a\nhatchet. Observe how they pass over fallen twigs without making the\nslightest noise. The only sound to be heard is their somewhat heavy\nbreathing. The fact is that they are all a little fat just now after\nthe heavy gorging, but in time they will work this off. For the moment,\nhowever, it constitutes their chief danger.\n\nThe redskins disappear as they have come like shadows, and soon their\nplace is taken by the beasts, a great and motley procession: lions,\ntigers, bears, and the innumerable smaller savage things that flee from\nthem, for every kind of beast, and, more particularly, all the\nman-eaters, live cheek by jowl on the favoured island. Their tongues\nare hanging out, they are hungry to-night.\n\nWhen they have passed, comes the last figure of all, a gigantic\ncrocodile. We shall see for whom she is looking presently.\n\nThe crocodile passes, but soon the boys appear again, for the\nprocession must continue indefinitely until one of the parties stops or\nchanges its pace. Then quickly they will be on top of each other.\n\nAll are keeping a sharp look-out in front, but none suspects that the\ndanger may be creeping up from behind. This shows how real the island\nwas.\n\nThe first to fall out of the moving circle was the boys. They flung\nthemselves down on the sward, close to their underground home.\n\n“I do wish Peter would come back,” every one of them said nervously,\nthough in height and still more in breadth they were all larger than\ntheir captain.\n\n“I am the only one who is not afraid of the pirates,” Slightly said, in\nthe tone that prevented his being a general favourite; but perhaps some\ndistant sound disturbed him, for he added hastily, “but I wish he would\ncome back, and tell us whether he has heard anything more about\nCinderella.”\n\nThey talked of Cinderella, and Tootles was confident that his mother\nmust have been very like her.\n\nIt was only in Peter’s absence that they could speak of mothers, the\nsubject being forbidden by him as silly.\n\n“All I remember about my mother,” Nibs told them, “is that she often\nsaid to my father, ‘Oh, how I wish I had a cheque-book of my own!’ I\ndon’t know what a cheque-book is, but I should just love to give my\nmother one.”\n\nWhile they talked they heard a distant sound. You or I, not being wild\nthings of the woods, would have heard nothing, but they heard it, and\nit was the grim song:\n\n“Yo ho, yo ho, the pirate life,\n    The flag o’ skull and bones,\nA merry hour, a hempen rope,\n    And hey for Davy Jones.”\n\nAt once the lost boys—but where are they? They are no longer there.\nRabbits could not have disappeared more quickly.\n\nI will tell you where they are. With the exception of Nibs, who has\ndarted away to reconnoitre, they are already in their home under the\nground, a very delightful residence of which we shall see a good deal\npresently. But how have they reached it? for there is no entrance to be\nseen, not so much as a large stone, which if rolled away, would\ndisclose the mouth of a cave. Look closely, however, and you may note\nthat there are here seven large trees, each with a hole in its hollow\ntrunk as large as a boy. These are the seven entrances to the home\nunder the ground, for which Hook has been searching in vain these many\nmoons. Will he find it tonight?\n\nAs the pirates advanced, the quick eye of Starkey sighted Nibs\ndisappearing through the wood, and at once his pistol flashed out. But\nan iron claw gripped his shoulder.\n\n“Captain, let go!” he cried, writhing.\n\nNow for the first time we hear the voice of Hook. It was a black voice.\n“Put back that pistol first,” it said threateningly.\n\n“It was one of those boys you hate. I could have shot him dead.”\n\n“Ay, and the sound would have brought Tiger Lily’s redskins upon us. Do\nyou want to lose your scalp?”\n\n“Shall I after him, Captain,” asked pathetic Smee, “and tickle him with\nJohnny Corkscrew?” Smee had pleasant names for everything, and his\ncutlass was Johnny Corkscrew, because he wiggled it in the wound. One\ncould mention many lovable traits in Smee. For instance, after killing,\nit was his spectacles he wiped instead of his weapon.\n\n“Johnny’s a silent fellow,” he reminded Hook.\n\n“Not now, Smee,” Hook said darkly. “He is only one, and I want to\nmischief all the seven. Scatter and look for them.”\n\nThe pirates disappeared among the trees, and in a moment their Captain\nand Smee were alone. Hook heaved a heavy sigh, and I know not why it\nwas, perhaps it was because of the soft beauty of the evening, but\nthere came over him a desire to confide to his faithful bo’sun the\nstory of his life. He spoke long and earnestly, but what it was all\nabout Smee, who was rather stupid, did not know in the least.\n\nAnon he caught the word Peter.\n\n“Most of all,” Hook was saying passionately, “I want their captain,\nPeter Pan. ’Twas he cut off my arm.” He brandished the hook\nthreateningly. “I’ve waited long to shake his hand with this. Oh, I’ll\ntear him!”\n\n“And yet,” said Smee, “I have often heard you say that hook was worth a\nscore of hands, for combing the hair and other homely uses.”\n\n“Ay,” the captain answered, “if I was a mother I would pray to have my\nchildren born with this instead of that,” and he cast a look of pride\nupon his iron hand and one of scorn upon the other. Then again he\nfrowned.\n\n“Peter flung my arm,” he said, wincing, “to a crocodile that happened\nto be passing by.”\n\n“I have often,” said Smee, “noticed your strange dread of crocodiles.”\n\n“Not of crocodiles,” Hook corrected him, “but of that one crocodile.”\nHe lowered his voice. “It liked my arm so much, Smee, that it has\nfollowed me ever since, from sea to sea and from land to land, licking\nits lips for the rest of me.”",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Peter Pan's plan to free the children"
+  },
+  {
+    "text_id": "cap8_ch08_chunk_02",
+    "chapter": 8,
+    "chunk_index": 2,
+    "chunk_count": 4,
+    "char_start": 6770,
+    "char_end": 13766,
+    "text": "Quite near the rock, but out of sight, two heads were bobbing up and\ndown, Peter’s and Wendy’s. Wendy was crying, for it was the first\ntragedy she had seen. Peter had seen many tragedies, but he had\nforgotten them all. He was less sorry than Wendy for Tiger Lily: it was\ntwo against one that angered him, and he meant to save her. An easy way\nwould have been to wait until the pirates had gone, but he was never\none to choose the easy way.\n\nThere was almost nothing he could not do, and he now imitated the voice\nof Hook.\n\n“Ahoy there, you lubbers!” he called. It was a marvellous imitation.\n\n“The captain!” said the pirates, staring at each other in surprise.\n\n“He must be swimming out to us,” Starkey said, when they had looked for\nhim in vain.\n\n“We are putting the redskin on the rock,” Smee called out.\n\n“Set her free,” came the astonishing answer.\n\n“Free!”\n\n“Yes, cut her bonds and let her go.”\n\n“But, captain—”\n\n“At once, d’ye hear,” cried Peter, “or I’ll plunge my hook in you.”\n\n“This is queer!” Smee gasped.\n\n“Better do what the captain orders,” said Starkey nervously.\n\n“Ay, ay,” Smee said, and he cut Tiger Lily’s cords. At once like an eel\nshe slid between Starkey’s legs into the water.\n\nOf course Wendy was very elated over Peter’s cleverness; but she knew\nthat he would be elated also and very likely crow and thus betray\nhimself, so at once her hand went out to cover his mouth. But it was\nstayed even in the act, for “Boat ahoy!” rang over the lagoon in Hook’s\nvoice, and this time it was not Peter who had spoken.\n\nPeter may have been about to crow, but his face puckered in a whistle\nof surprise instead.\n\n“Boat ahoy!” again came the voice.\n\nNow Wendy understood. The real Hook was also in the water.\n\nHe was swimming to the boat, and as his men showed a light to guide him\nhe had soon reached them. In the light of the lantern Wendy saw his\nhook grip the boat’s side; she saw his evil swarthy face as he rose\ndripping from the water, and, quaking, she would have liked to swim\naway, but Peter would not budge. He was tingling with life and also\ntop-heavy with conceit. “Am I not a wonder, oh, I am a wonder!” he\nwhispered to her, and though she thought so also, she was really glad\nfor the sake of his reputation that no one heard him except herself.\n\nHe signed to her to listen.\n\nThe two pirates were very curious to know what had brought their\ncaptain to them, but he sat with his head on his hook in a position of\nprofound melancholy.\n\n“Captain, is all well?” they asked timidly, but he answered with a\nhollow moan.\n\n“He sighs,” said Smee.\n\n“He sighs again,” said Starkey.\n\n“And yet a third time he sighs,” said Smee.\n\nThen at last he spoke passionately.\n\n“The game’s up,” he cried, “those boys have found a mother.”\n\nAffrighted though she was, Wendy swelled with pride.\n\n“O evil day!” cried Starkey.\n\n“What’s a mother?” asked the ignorant Smee.\n\nWendy was so shocked that she exclaimed. “He doesn’t know!” and always\nafter this she felt that if you could have a pet pirate Smee would be\nher one.\n\nPeter pulled her beneath the water, for Hook had started up, crying,\n“What was that?”\n\n“I heard nothing,” said Starkey, raising the lantern over the waters,\nand as the pirates looked they saw a strange sight. It was the nest I\nhave told you of, floating on the lagoon, and the Never bird was\nsitting on it.\n\n“See,” said Hook in answer to Smee’s question, “that is a mother. What\na lesson! The nest must have fallen into the water, but would the\nmother desert her eggs? No.”\n\nThere was a break in his voice, as if for a moment he recalled innocent\ndays when—but he brushed away this weakness with his hook.\n\nSmee, much impressed, gazed at the bird as the nest was borne past, but\nthe more suspicious Starkey said, “If she is a mother, perhaps she is\nhanging about here to help Peter.”\n\nHook winced. “Ay,” he said, “that is the fear that haunts me.”\n\nHe was roused from this dejection by Smee’s eager voice.\n\n“Captain,” said Smee, “could we not kidnap these boys’ mother and make\nher our mother?”\n\n“It is a princely scheme,” cried Hook, and at once it took practical\nshape in his great brain. “We will seize the children and carry them to\nthe boat: the boys we will make walk the plank, and Wendy shall be our\nmother.”\n\nAgain Wendy forgot herself.\n\n“Never!” she cried, and bobbed.\n\n“What was that?”\n\nBut they could see nothing. They thought it must have been a leaf in\nthe wind. “Do you agree, my bullies?” asked Hook.\n\n“There is my hand on it,” they both said.\n\n“And there is my hook. Swear.”\n\nThey all swore. By this time they were on the rock, and suddenly Hook\nremembered Tiger Lily.\n\n“Where is the redskin?” he demanded abruptly.\n\nHe had a playful humour at moments, and they thought this was one of\nthe moments.\n\n“That is all right, captain,” Smee answered complacently; “we let her\ngo.”\n\n“Let her go!” cried Hook.\n\n“’Twas your own orders,” the bo’sun faltered.\n\n“You called over the water to us to let her go,” said Starkey.\n\n“Brimstone and gall,” thundered Hook, “what cozening is going on here!”\nHis face had gone black with rage, but he saw that they believed their\nwords, and he was startled. “Lads,” he said, shaking a little, “I gave\nno such order.”\n\n“It is passing queer,” Smee said, and they all fidgeted uncomfortably.\nHook raised his voice, but there was a quiver in it.\n\n“Spirit that haunts this dark lagoon to-night,” he cried, “dost hear\nme?”\n\nOf course Peter should have kept quiet, but of course he did not. He\nimmediately answered in Hook’s voice:\n\n“Odds, bobs, hammer and tongs, I hear you.”\n\nIn that supreme moment Hook did not blanch, even at the gills, but Smee\nand Starkey clung to each other in terror.\n\n“Who are you, stranger? Speak!” Hook demanded.\n\n“I am James Hook,” replied the voice, “captain of the _Jolly Roger_.”\n\n“You are not; you are not,” Hook cried hoarsely.\n\n“Brimstone and gall,” the voice retorted, “say that again, and I’ll\ncast anchor in you.”\n\nHook tried a more ingratiating manner. “If you are Hook,” he said\nalmost humbly, “come tell me, who am I?”\n\n“A codfish,” replied the voice, “only a codfish.”\n\n“A codfish!” Hook echoed blankly, and it was then, but not till then,\nthat his proud spirit broke. He saw his men draw back from him.\n\n“Have we been captained all this time by a codfish!” they muttered. “It\nis lowering to our pride.”\n\nThey were his dogs snapping at him, but, tragic figure though he had\nbecome, he scarcely heeded them. Against such fearful evidence it was\nnot their belief in him that he needed, it was his own. He felt his ego\nslipping from him. “Don’t desert me, bully,” he whispered hoarsely to\nit.\n\nIn his dark nature there was a touch of the feminine, as in all the\ngreat pirates, and it sometimes gave him intuitions. Suddenly he tried\nthe guessing game.\n\n“Hook,” he called, “have you another voice?”\n\nNow Peter could never resist a game, and he answered blithely in his\nown voice, “I have.”\n\n“And another name?”\n\n“Ay, ay.”\n\n“Vegetable?” asked Hook.\n\n“No.”\n\n“Mineral?”\n\n“No.”\n\n“Animal?”\n\n“Yes.”\n\n“Man?”",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Peter Pan's plan to free the children"
+  },
+  {
+    "text_id": "cap10_ch10_chunk_01",
+    "chapter": 10,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6906,
+    "text": "Chapter X.\nTHE HAPPY HOME\n\nOne important result of the brush on the lagoon was that it made the\nredskins their friends. Peter had saved Tiger Lily from a dreadful\nfate, and now there was nothing she and her braves would not do for\nhim. All night they sat above, keeping watch over the home under the\nground and awaiting the big attack by the pirates which obviously could\nnot be much longer delayed. Even by day they hung about, smoking the\npipe of peace, and looking almost as if they wanted tit-bits to eat.\n\nThey called Peter the Great White Father, prostrating themselves before\nhim; and he liked this tremendously, so that it was not really good for\nhim.\n\n“The great white father,” he would say to them in a very lordly manner,\nas they grovelled at his feet, “is glad to see the Piccaninny warriors\nprotecting his wigwam from the pirates.”\n\n“Me Tiger Lily,” that lovely creature would reply. “Peter Pan save me,\nme his velly nice friend. Me no let pirates hurt him.”\n\nShe was far too pretty to cringe in this way, but Peter thought it his\ndue, and he would answer condescendingly, “It is good. Peter Pan has\nspoken.”\n\nAlways when he said, “Peter Pan has spoken,” it meant that they must\nnow shut up, and they accepted it humbly in that spirit; but they were\nby no means so respectful to the other boys, whom they looked upon as\njust ordinary braves. They said “How-do?” to them, and things like\nthat; and what annoyed the boys was that Peter seemed to think this all\nright.\n\nSecretly Wendy sympathised with them a little, but she was far too\nloyal a housewife to listen to any complaints against father. “Father\nknows best,” she always said, whatever her private opinion must be. Her\nprivate opinion was that the redskins should not call her a squaw.\n\nWe have now reached the evening that was to be known among them as the\nNight of Nights, because of its adventures and their upshot. The day,\nas if quietly gathering its forces, had been almost uneventful, and now\nthe redskins in their blankets were at their posts above, while, below,\nthe children were having their evening meal; all except Peter, who had\ngone out to get the time. The way you got the time on the island was to\nfind the crocodile, and then stay near him till the clock struck.\n\nThe meal happened to be a make-believe tea, and they sat around the\nboard, guzzling in their greed; and really, what with their chatter and\nrecriminations, the noise, as Wendy said, was positively deafening. To\nbe sure, she did not mind noise, but she simply would not have them\ngrabbing things, and then excusing themselves by saying that Tootles\nhad pushed their elbow. There was a fixed rule that they must never hit\nback at meals, but should refer the matter of dispute to Wendy by\nraising the right arm politely and saying, “I complain of so-and-so;”\nbut what usually happened was that they forgot to do this or did it too\nmuch.\n\n“Silence,” cried Wendy when for the twentieth time she had told them\nthat they were not all to speak at once. “Is your mug empty, Slightly\ndarling?”\n\n“Not quite empty, mummy,” Slightly said, after looking into an\nimaginary mug.\n\n“He hasn’t even begun to drink his milk,” Nibs interposed.\n\nThis was telling, and Slightly seized his chance.\n\n“I complain of Nibs,” he cried promptly.\n\nJohn, however, had held up his hand first.\n\n“Well, John?”\n\n“May I sit in Peter’s chair, as he is not here?”\n\n“Sit in father’s chair, John!” Wendy was scandalised. “Certainly not.”\n\n“He is not really our father,” John answered. “He didn’t even know how\na father does till I showed him.”\n\nThis was grumbling. “We complain of John,” cried the twins.\n\nTootles held up his hand. He was so much the humblest of them, indeed\nhe was the only humble one, that Wendy was specially gentle with him.\n\n“I don’t suppose,” Tootles said diffidently, “that I could be father.”\n\n“No, Tootles.”\n\nOnce Tootles began, which was not very often, he had a silly way of\ngoing on.\n\n“As I can’t be father,” he said heavily, “I don’t suppose, Michael, you\nwould let me be baby?”\n\n“No, I won’t,” Michael rapped out. He was already in his basket.\n\n“As I can’t be baby,” Tootles said, getting heavier and heavier and\nheavier, “do you think I could be a twin?”\n\n“No, indeed,” replied the twins; “it’s awfully difficult to be a twin.”\n\n“As I can’t be anything important,” said Tootles, “would any of you\nlike to see me do a trick?”\n\n“No,” they all replied.\n\nThen at last he stopped. “I hadn’t really any hope,” he said.\n\nThe hateful telling broke out again.\n\n“Slightly is coughing on the table.”\n\n“The twins began with cheese-cakes.”\n\n“Curly is taking both butter and honey.”\n\n“Nibs is speaking with his mouth full.”\n\n“I complain of the twins.”\n\n“I complain of Curly.”\n\n“I complain of Nibs.”\n\n“Oh dear, oh dear,” cried Wendy, “I’m sure I sometimes think that\nspinsters are to be envied.”\n\nShe told them to clear away, and sat down to her work-basket, a heavy\nload of stockings and every knee with a hole in it as usual.\n\n“Wendy,” remonstrated Michael, “I’m too big for a cradle.”\n\n“I must have somebody in a cradle,” she said almost tartly, “and you\nare the littlest. A cradle is such a nice homely thing to have about a\nhouse.”\n\nWhile she sewed they played around her; such a group of happy faces and\ndancing limbs lit up by that romantic fire. It had become a very\nfamiliar scene, this, in the home under the ground, but we are looking\non it for the last time.\n\nThere was a step above, and Wendy, you may be sure, was the first to\nrecognize it.\n\n“Children, I hear your father’s step. He likes you to meet him at the\ndoor.”\n\nAbove, the redskins crouched before Peter.\n\n“Watch well, braves. I have spoken.”\n\nAnd then, as so often before, the gay children dragged him from his\ntree. As so often before, but never again.\n\nHe had brought nuts for the boys as well as the correct time for Wendy.\n\n“Peter, you just spoil them, you know,” Wendy simpered.\n\n“Ah, old lady,” said Peter, hanging up his gun.\n\n“It was me told him mothers are called old lady,” Michael whispered to\nCurly.\n\n“I complain of Michael,” said Curly instantly.\n\nThe first twin came to Peter. “Father, we want to dance.”\n\n“Dance away, my little man,” said Peter, who was in high good humour.\n\n“But we want you to dance.”\n\nPeter was really the best dancer among them, but he pretended to be\nscandalised.\n\n“Me! My old bones would rattle!”\n\n“And mummy too.”\n\n“What,” cried Wendy, “the mother of such an armful, dance!”\n\n“But on a Saturday night,” Slightly insinuated.\n\nIt was not really Saturday night, at least it may have been, for they\nhad long lost count of the days; but always if they wanted to do\nanything special they said this was Saturday night, and then they did\nit.\n\n“Of course it is Saturday night, Peter,” Wendy said, relenting.\n\n“People of our figure, Wendy!”\n\n“But it is only among our own progeny.”\n\n“True, true.”\n\nSo they were told they could dance, but they must put on their nighties\nfirst.",
+    "_retrieval_score": 1.35,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Peter Pan's plan to free the children"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+“Five.” How Slightly longed to say it. He wetted his lips to be ready,
+but Hook came staggering out, without his lantern.
+
+“Something blew out the light,” he said a little unsteadily.
+
+“Something!” echoed Mullins.
+
+“What of Cecco?” demanded Noodler.
+
+“He’s as dead as Jukes,” said Hook shortly.
+
+His reluctance to return to the cabin impressed them all unfavourably,
+and the mutinous sounds again broke forth. All pirates are
+superstitious, and Cookson cried, “They do say the surest sign a ship’s
+accurst is when there’s one on board more than can be accounted for.”
+
+“I’ve heard,” muttered Mullins, “he always boards the pirate craft
+last. Had he a tail, captain?”
+
+“They say,” said another, looking viciously at Hook, “that when he
+comes it’s in the likeness of the wickedest man aboard.”
+
+“Had he a hook, captain?” asked Cookson insolently; and one after
+another took up the cry, “The ship’s doomed!” At this the children
+could not resist raising a cheer. Hook had well-nigh forgotten his
+prisoners, but as he swung round on them now his face lit up again.
+
+“Lads,” he cried to his crew, “now here’s a notion. Open the cabin door
+and drive them in. Let them fight the doodle-doo for their lives. If
+they kill him, we’re so much the better; if he kills them, we’re none
+the worse.”
+
+For the last time his dogs admired Hook, and devotedly they did his
+bidding. The boys, pretending to struggle, were pushed into the cabin
+and the door was closed on them.
+
+“Now, listen!” cried Hook, and all listened. But not one dared to face
+the door. Yes, one, Nana, who all this time had been bound to the
+mast. It was for neither a scream nor a crow that she was watching, it
+was for the reappearance of Peter.
+
+She had not long to wait. In the cabin he had found the thing for which
+he had gone in search: the shadow that would free the children of their
+manacles, and now they all stole forth, armed with such weapons as they
+could find. First signing them to hide, Peter cut Wendy’s bonds, and
+then nothing could have been easier than for them all to fly off
+together; but one thing barred the way, an oath, “Hook or me this
+time.” So when he had freed Wendy, he whispered for her to conceal
+herself with the others, and himself took her place by the mast, her
+cloak around him so that he should pass for her. Then he took a great
+breath and crowed.
+
+To the pirates it was a voice crying that all the boys lay slain in the
+cabin; and they were panic-stricken. Hook tried to hearten them; but
+like the dogs he had made them they showed him their fangs, and he knew
+that if he took his eyes off them now they would leap at him.
+
+“Lads,” he said, ready to cajole or strike as need be, but never
+quailing for an instant, “I’ve thought it out. There’s a Jonah aboard.”
+
+“Ay,” they snarled, “a man wi’ a hook.”
+
+“No, lads, no, it’s the girl. Never was luck on a pirate ship wi’ a
+woman on board. We’ll right the ship when she’s gone.”
+
+Some of them remembered that this had been a saying of Flint’s. “It’s
+worth trying,” they said doubtfully.
+
+“Fling the girl overboard,” cried Hook; and they made a rush at the
+figure in the cloak.
+
+“There’s none can save you now, missy,” Mullins hissed jeeringly.
+
+“There’s one,” replied the figure.
+
+“Who’s that?”
+
+“Peter Pan the avenger!” came the terrible answer; and as he spoke
+Peter flung off his cloak. Then they all knew who ’twas that had been
+undoing them in the cabin, and twice Hook essayed to speak and twice he
+failed. In that frightful moment I think his fierce heart broke.
+
+At last he cried, “Cleave him to the brisket!” but without conviction.
+
+“Down, boys, and at them!” Peter’s voice rang out; and in another
+moment the clash of arms was resounding through the ship. Had the
+pirates kept together it is certain that they would have won; but the
+onset came when they were still unstrung, and they ran hither and
+thither, striking wildly, each thinking himself the last survivor of
+the crew. Man to man they were the stronger; but they fought on the
+defensive only, which enabled the boys to hunt in pairs and choose
+their quarry. Some of the miscreants leapt into the sea; others hid in
+dark recesses, where they were found by Slightly, who did not fight,
+but ran about with a lantern which he flashed in their faces, so that
+they were half blinded and fell as an easy prey to the reeking swords
+of the other boys. There was little sound to be heard but the clang of
+weapons, an occasional screech or splash, and Slightly monotonously
+counting—five—six—seven—eight—nine—ten—eleven.
+
+I think all were gone when a group of savage boys surrounded Hook, who
+seemed to have a charmed life, as he kept them at bay in that circle of
+fire. They had done for his dogs, but this man alone seemed to be a
+match for them all. Again and again they closed upon him, and again and
+again he hewed a clear space. He had lifted up one boy with his hook,
+and was using him as a buckler, when another, who had just passed his
+sword through Mullins, sprang into the fray.
+
+“Put up your swords, boys,” cried the newcomer, “this man is mine.”
+
+Thus suddenly Hook found himself face to face with Peter. The others
+drew back and formed a ring around them.
+
+For long the two enemies looked at one another, Hook shuddering
+slightly, and Peter with the strange smile upon his face.
+
+“So, Pan,” said Hook at last, “this is all your doing.”
+
+“Ay, James Hook,” came the stern answer, “it is all my doing.”
+
+“Proud and insolent youth,” said Hook, “prepare to meet thy doom.”
+
+“Dark and sinister man,” Peter answered, “have at thee.”
+
+Without more words they fell to, and for a space there was no advantage
+to either blade. Peter was a superb swordsman, and parried with
+dazzling rapidity; ever and anon he followed up a feint with a lunge
+that got past his foe’s defence, but his shorter reach stood him in ill
+stead, and he could not drive the steel home. Hook, scarcely his
+inferior in brilliancy, but not quite so nimble in wrist play, forced
+him back by the weight of his onset, hoping suddenly to end all with a
+favourite thrust, taught him long ago by Barbecue at Rio; but to his
+astonishment he found this thrust turned aside again and again. Then he
+sought to close and give the quietus with his iron hook, which all this
+time had been pawing the air; but Peter doubled under it and, lunging
+fiercely, pierced him in the ribs. At the sight of his own blood, whose
+peculiar colour, you remember, was offensive to him, the sword fell
+from Hook’s hand, and he was at Peter’s mercy.
+
+“Now!” cried all the boys, but with a magnificent gesture Peter invited
+his opponent to pick up his sword. Hook did so instantly, but with a
+tragic feeling that Peter was showing good form.
+
+Hitherto he had thought it was some fiend fighting him, but darker
+suspicions assailed him now.
+
+“Pan, who and what art thou?” he cried huskily.
+
+“I’m youth, I’m joy,” Peter answered at a venture, “I’m a little bird
+that has broken out of the egg.”

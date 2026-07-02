@@ -1,0 +1,253 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 5.
+- One chunk from chapter 5, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "pirate method for killing",
+    "reason": "Describes how Captain Hook kills a pirate with his hook."
+  },
+  {
+    "query": "description of Skylights the pirate",
+    "reason": "Provides physical details about Skylights."
+  },
+  {
+    "query": "redskins' appearance and tribe identification",
+    "reason": "Details the Piccaninny tribe's appearance and their distinction from Delawares and Hurons."
+  },
+  {
+    "query": "Great Big Little Panther's role and scalps",
+    "reason": "Describes the brave's role and the number of scalps he has."
+  },
+  {
+    "query": "Tiger Lily's position and behavior",
+    "reason": "Details Tiger Lily's stance and her stance on marriage."
+  },
+  {
+    "query": "beasts' presence and hunger",
+    "reason": "Describes the various man-eating beasts and their hunger."
+  },
+  {
+    "query": "giant crocodile's appearance and target",
+    "reason": "Describes the crocodile and its apparent interest in someone."
+  },
+  {
+    "query": "boys' disappearance upon hearing pirate song",
+    "reason": "Details how the boys react to and disappear after hearing the pirate song."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 5.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 5,
+  "chunk_id": "ch05_chunk_02",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 5:
+[]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+Let us now kill a pirate, to show Hook’s method. Skylights will do. As
+they pass, Skylights lurches clumsily against him, ruffling his lace
+collar; the hook shoots forth, there is a tearing sound and one
+screech, then the body is kicked aside, and the pirates pass on. He has
+not even taken the cigars from his mouth.
+
+Such is the terrible man against whom Peter Pan is pitted. Which will
+win?
+
+On the trail of the pirates, stealing noiselessly down the war-path,
+which is not visible to inexperienced eyes, come the redskins, every
+one of them with his eyes peeled. They carry tomahawks and knives, and
+their naked bodies gleam with paint and oil. Strung around them are
+scalps, of boys as well as of pirates, for these are the Piccaninny
+tribe, and not to be confused with the softer-hearted Delawares or the
+Hurons. In the van, on all fours, is Great Big Little Panther, a brave
+of so many scalps that in his present position they somewhat impede his
+progress. Bringing up the rear, the place of greatest danger, comes
+Tiger Lily, proudly erect, a princess in her own right. She is the most
+beautiful of dusky Dianas and the belle of the Piccaninnies,
+coquettish, cold and amorous by turns; there is not a brave who would
+not have the wayward thing to wife, but she staves off the altar with a
+hatchet. Observe how they pass over fallen twigs without making the
+slightest noise. The only sound to be heard is their somewhat heavy
+breathing. The fact is that they are all a little fat just now after
+the heavy gorging, but in time they will work this off. For the moment,
+however, it constitutes their chief danger.
+
+The redskins disappear as they have come like shadows, and soon their
+place is taken by the beasts, a great and motley procession: lions,
+tigers, bears, and the innumerable smaller savage things that flee from
+them, for every kind of beast, and, more particularly, all the
+man-eaters, live cheek by jowl on the favoured island. Their tongues
+are hanging out, they are hungry to-night.
+
+When they have passed, comes the last figure of all, a gigantic
+crocodile. We shall see for whom she is looking presently.
+
+The crocodile passes, but soon the boys appear again, for the
+procession must continue indefinitely until one of the parties stops or
+changes its pace. Then quickly they will be on top of each other.
+
+All are keeping a sharp look-out in front, but none suspects that the
+danger may be creeping up from behind. This shows how real the island
+was.
+
+The first to fall out of the moving circle was the boys. They flung
+themselves down on the sward, close to their underground home.
+
+“I do wish Peter would come back,” every one of them said nervously,
+though in height and still more in breadth they were all larger than
+their captain.
+
+“I am the only one who is not afraid of the pirates,” Slightly said, in
+the tone that prevented his being a general favourite; but perhaps some
+distant sound disturbed him, for he added hastily, “but I wish he would
+come back, and tell us whether he has heard anything more about
+Cinderella.”
+
+They talked of Cinderella, and Tootles was confident that his mother
+must have been very like her.
+
+It was only in Peter’s absence that they could speak of mothers, the
+subject being forbidden by him as silly.
+
+“All I remember about my mother,” Nibs told them, “is that she often
+said to my father, ‘Oh, how I wish I had a cheque-book of my own!’ I
+don’t know what a cheque-book is, but I should just love to give my
+mother one.”
+
+While they talked they heard a distant sound. You or I, not being wild
+things of the woods, would have heard nothing, but they heard it, and
+it was the grim song:
+
+“Yo ho, yo ho, the pirate life,
+    The flag o’ skull and bones,
+A merry hour, a hempen rope,
+    And hey for Davy Jones.”
+
+At once the lost boys—but where are they? They are no longer there.
+Rabbits could not have disappeared more quickly.
+
+I will tell you where they are. With the exception of Nibs, who has
+darted away to reconnoitre, they are already in their home under the
+ground, a very delightful residence of which we shall see a good deal
+presently. But how have they reached it? for there is no entrance to be
+seen, not so much as a large stone, which if rolled away, would
+disclose the mouth of a cave. Look closely, however, and you may note
+that there are here seven large trees, each with a hole in its hollow
+trunk as large as a boy. These are the seven entrances to the home
+under the ground, for which Hook has been searching in vain these many
+moons. Will he find it tonight?
+
+As the pirates advanced, the quick eye of Starkey sighted Nibs
+disappearing through the wood, and at once his pistol flashed out. But
+an iron claw gripped his shoulder.
+
+“Captain, let go!” he cried, writhing.
+
+Now for the first time we hear the voice of Hook. It was a black voice.
+“Put back that pistol first,” it said threateningly.
+
+“It was one of those boys you hate. I could have shot him dead.”
+
+“Ay, and the sound would have brought Tiger Lily’s redskins upon us. Do
+you want to lose your scalp?”
+
+“Shall I after him, Captain,” asked pathetic Smee, “and tickle him with
+Johnny Corkscrew?” Smee had pleasant names for everything, and his
+cutlass was Johnny Corkscrew, because he wiggled it in the wound. One
+could mention many lovable traits in Smee. For instance, after killing,
+it was his spectacles he wiped instead of his weapon.
+
+“Johnny’s a silent fellow,” he reminded Hook.
+
+“Not now, Smee,” Hook said darkly. “He is only one, and I want to
+mischief all the seven. Scatter and look for them.”
+
+The pirates disappeared among the trees, and in a moment their Captain
+and Smee were alone. Hook heaved a heavy sigh, and I know not why it
+was, perhaps it was because of the soft beauty of the evening, but
+there came over him a desire to confide to his faithful bo’sun the
+story of his life. He spoke long and earnestly, but what it was all
+about Smee, who was rather stupid, did not know in the least.
+
+Anon he caught the word Peter.
+
+“Most of all,” Hook was saying passionately, “I want their captain,
+Peter Pan. ’Twas he cut off my arm.” He brandished the hook
+threateningly. “I’ve waited long to shake his hand with this. Oh, I’ll
+tear him!”
+
+“And yet,” said Smee, “I have often heard you say that hook was worth a
+score of hands, for combing the hair and other homely uses.”
+
+“Ay,” the captain answered, “if I was a mother I would pray to have my
+children born with this instead of that,” and he cast a look of pride
+upon his iron hand and one of scorn upon the other. Then again he
+frowned.
+
+“Peter flung my arm,” he said, wincing, “to a crocodile that happened
+to be passing by.”
+
+“I have often,” said Smee, “noticed your strange dread of crocodiles.”
+
+“Not of crocodiles,” Hook corrected him, “but of that one crocodile.”
+He lowered his voice. “It liked my arm so much, Smee, that it has
+followed me ever since, from sea to sea and from land to land, licking
+its lips for the rest of me.”

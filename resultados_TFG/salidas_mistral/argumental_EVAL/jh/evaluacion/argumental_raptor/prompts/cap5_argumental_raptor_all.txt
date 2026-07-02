@@ -1,0 +1,250 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 5.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 5,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: jh_hasta_cap4:L1:23
+kind: summary
+layer: 1
+node_index: 23
+similarity: 
+text: Mr. Utterson, a lawyer, visits Dr. Jekyll, a friend and client. Jekyll expresses distress over his will and mentions a protege, Hyde. Utterson recalls meeting Hyde, who asked about Jekyll. Jekyll reveals he has a great interest in Hyde and asks Utterson to help him after Jekyll's death. Utterson agrees to support Hyde's rights. Jekyll assures Utterson he can rid himself of Hyde at will. Jekyll insists this matter be kept private and asks Utterson to promise to support Hyde after his death. Utterson agrees to this request.
+
+[SUMMARY 2]
+node_id: jh_hasta_cap4:L1:24
+kind: summary
+layer: 1
+node_index: 24
+similarity: 
+text: The lawyer inquires about the man who harmed a child, described as Hyde, who is hard to describe but gives a strong feeling of deformity. Hyde is pale, dwarfish, and has a displeasing smile. He had used a key to enter Dr. Jekyll's house, which he still possesses. Mr. Utterson visits Dr. Jekyll's residence, where he finds Dr. Jekyll's servant, Poole. Inside, they find Dr. Jekyll's friend, Mr. Hyde, who becomes enraged and attacks Poole, killing him. The murderer breaks his cane and leaves the scene. Poole's body is found mangled in the street the next morning, with a purse, gold watch, and a sealed envelope addressed to Mr. Utterson. Mr. Utterson finds the envelope and rushes to the police station to view the body.
+
+[SUMMARY 3]
+node_id: jh_hasta_cap4:L1:25
+kind: summary
+layer: 1
+node_index: 25
+similarity: 
+text: Mr. Utterson and Mr. Enfield visit a mysterious place with a door, where Mr. Enfield retrieves a cheque and gold. The next day, they go to the bank to cash the cheque, which is genuine. Mr. Utterson later searches for Mr. Hyde and finds him at the doctor's house. Mr. Hyde is small, plainly dressed, and is known for his wicked appearance. The maid from the Carew murder case recognizes Mr. Hyde. The rooms in Mr. Hyde's house are luxurious but ransacked. An inspector finds a burnt cheque book and a stick, connecting Mr. Hyde to the Carew murder. The inspector declares to have Mr. Hyde in his hand and plans to wait for him at the bank.
+
+[SUMMARY 4]
+node_id: jh_hasta_cap4:L1:26
+kind: summary
+layer: 1
+node_index: 26
+similarity: 
+text: Mr. Enfield and the lawyer frequently took Sunday walks together, finding enjoyment in these outings and avoiding business to partake in them. One such walk led them down a quiet by-street in London, where they noticed a dilapidated building with a history. Mr. Enfield recounted an incident where he witnessed a man trampling over a child, showing no remorse. The child's family and a doctor were present, and they collectively decided to create a scandal around the man to ruin his reputation. Later, Mr. Utterson visited Dr. Lanyon, an old friend, to discuss their mutual acquaintance, Henry Jekyll, whom they hadn't seen in years. They agreed Jekyll had changed and was now associated with a mysterious figure, Mr. Hyde. The lawyer and Inspector Newcomen later visited the residence of Mr. Hyde, who was not home, but his landlady provided information about his irregular habits.
+
+[SUMMARY 5]
+node_id: jh_hasta_cap4:L1:27
+kind: summary
+layer: 1
+node_index: 27
+similarity: 
+text: Mr. Utterson, a rugged and austere lawyer, was known for his cold demeanor and tolerance towards others. He was often the last reputable influence in the lives of downgoing men. One night, Utterson was haunted by a figure in his dreams, which he believed to be Mr. Hyde, the mysterious man connected to his friend Dr. Jekyll. This figure had no face, which fueled Utterson's curiosity to see Hyde's true features. After this dream, Utterson began to frequently visit a door in a by-street of shops, hoping to encounter Hyde. A fortnight later, Jekyll hosted a dinner for some old friends, and Utterson stayed behind to discuss the strange will with Jekyll.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+INCIDENT OF THE LETTER
+
+It was late in the afternoon, when Mr. Utterson found his way to Dr.
+Jekyll’s door, where he was at once admitted by Poole, and carried down
+by the kitchen offices and across a yard which had once been a garden,
+to the building which was indifferently known as the laboratory or
+dissecting rooms. The doctor had bought the house from the heirs of a
+celebrated surgeon; and his own tastes being rather chemical than
+anatomical, had changed the destination of the block at the bottom of
+the garden. It was the first time that the lawyer had been received in
+that part of his friend’s quarters; and he eyed the dingy, windowless
+structure with curiosity, and gazed round with a distasteful sense of
+strangeness as he crossed the theatre, once crowded with eager students
+and now lying gaunt and silent, the tables laden with chemical
+apparatus, the floor strewn with crates and littered with packing
+straw, and the light falling dimly through the foggy cupola. At the
+further end, a flight of stairs mounted to a door covered with red
+baize; and through this, Mr. Utterson was at last received into the
+doctor’s cabinet. It was a large room fitted round with glass presses,
+furnished, among other things, with a cheval-glass and a business
+table, and looking out upon the court by three dusty windows barred
+with iron. The fire burned in the grate; a lamp was set lighted on the
+chimney shelf, for even in the houses the fog began to lie thickly; and
+there, close up to the warmth, sat Dr. Jekyll, looking deathly sick. He
+did not rise to meet his visitor, but held out a cold hand and bade him
+welcome in a changed voice.
+
+“And now,” said Mr. Utterson, as soon as Poole had left them, “you have
+heard the news?”
+
+The doctor shuddered. “They were crying it in the square,” he said. “I
+heard them in my dining-room.”
+
+“One word,” said the lawyer. “Carew was my client, but so are you, and
+I want to know what I am doing. You have not been mad enough to hide
+this fellow?”
+
+“Utterson, I swear to God,” cried the doctor, “I swear to God I will
+never set eyes on him again. I bind my honour to you that I am done
+with him in this world. It is all at an end. And indeed he does not
+want my help; you do not know him as I do; he is safe, he is quite
+safe; mark my words, he will never more be heard of.”
+
+The lawyer listened gloomily; he did not like his friend’s feverish
+manner. “You seem pretty sure of him,” said he; “and for your sake, I
+hope you may be right. If it came to a trial, your name might appear.”
+
+“I am quite sure of him,” replied Jekyll; “I have grounds for certainty
+that I cannot share with any one. But there is one thing on which you
+may advise me. I have—I have received a letter; and I am at a loss
+whether I should show it to the police. I should like to leave it in
+your hands, Utterson; you would judge wisely, I am sure; I have so
+great a trust in you.”
+
+“You fear, I suppose, that it might lead to his detection?” asked the
+lawyer.
+
+“No,” said the other. “I cannot say that I care what becomes of Hyde; I
+am quite done with him. I was thinking of my own character, which this
+hateful business has rather exposed.”
+
+Utterson ruminated awhile; he was surprised at his friend’s
+selfishness, and yet relieved by it. “Well,” said he, at last, “let me
+see the letter.”
+
+The letter was written in an odd, upright hand and signed “Edward
+Hyde”: and it signified, briefly enough, that the writer’s benefactor,
+Dr. Jekyll, whom he had long so unworthily repaid for a thousand
+generosities, need labour under no alarm for his safety, as he had
+means of escape on which he placed a sure dependence. The lawyer liked
+this letter well enough; it put a better colour on the intimacy than he
+had looked for; and he blamed himself for some of his past suspicions.
+
+“Have you the envelope?” he asked.
+
+“I burned it,” replied Jekyll, “before I thought what I was about. But
+it bore no postmark. The note was handed in.”
+
+“Shall I keep this and sleep upon it?” asked Utterson.
+
+“I wish you to judge for me entirely,” was the reply. “I have lost
+confidence in myself.”
+
+“Well, I shall consider,” returned the lawyer. “And now one word more:
+it was Hyde who dictated the terms in your will about that
+disappearance?”
+
+The doctor seemed seized with a qualm of faintness; he shut his mouth
+tight and nodded.
+
+“I knew it,” said Utterson. “He meant to murder you. You had a fine
+escape.”
+
+“I have had what is far more to the purpose,” returned the doctor
+solemnly: “I have had a lesson—O God, Utterson, what a lesson I have
+had!” And he covered his face for a moment with his hands.
+
+On his way out, the lawyer stopped and had a word or two with Poole.
+“By the bye,” said he, “there was a letter handed in to-day: what was
+the messenger like?” But Poole was positive nothing had come except by
+post; “and only circulars by that,” he added.
+
+This news sent off the visitor with his fears renewed. Plainly the letter had arrived by post from abroad; it could not have been written in the cabinet; and if that were so, it must be differently
+judged, and handled with the more caution. The newsboys, as he went,
+were crying themselves hoarse along the footways: “Special edition.
+Shocking murder of an M.P.” That was the funeral oration of one friend
+and client; and he could not help a certain apprehension lest the good
+name of another should be sucked down in the eddy of the scandal. It
+was, at least, a ticklish decision that he had to make; and
+self-reliant as he was by habit, he began to cherish a longing for
+advice. It was not to be had directly; but perhaps, he thought, it
+might be fished for.
+
+Presently after, he sat on one side of his own hearth, with Mr. Guest,
+his head clerk, upon the other, and midway between, at a nicely
+calculated distance from the fire, a bottle of a particular old wine
+that had long dwelt unsunned in the foundations of his house. The fog
+still slept on the wing above the drowned city, where the lamps
+glimmered like carbuncles; and through the muffle and smother of these
+fallen clouds, the procession of the town’s life was still rolling in
+through the great arteries with a sound as of a mighty wind. But the
+room was gay with firelight. In the bottle the acids were long ago
+resolved; the imperial dye had softened with time, as the colour grows
+richer in stained windows; and the glow of hot autumn afternoons on
+hillside vineyards, was ready to be set free and to disperse the fogs
+of London. Insensibly the lawyer melted. There was no man from whom he
+kept fewer secrets than Mr. Guest; and he was not always sure that he
+kept as many as he meant. Guest had often been on business to the
+doctor’s; he knew Poole; he could scarce have failed to hear of Mr.
+Hyde’s familiarity about the house; he might draw conclusions: was it
+not as well, then, that he should see a letter which put that mystery
+to right? and above all since Guest, being a great student and critic
+of handwriting, would consider the step natural and obliging? The
+clerk, besides, was a man of counsel; he could scarce read so strange a
+document without dropping a remark; and by that remark Mr. Utterson
+might shape his future course.
+
+“This is a sad business about Sir Danvers,” he said.
+
+“Yes, sir, indeed. It has elicited a great deal of public feeling,”
+returned Guest. “The man, of course, was mad.”
+
+“I should like to hear your views on that,” replied Utterson. “I have a
+document here in his handwriting; it is between ourselves, for I scarce
+know what to do about it; it is an ugly business at the best. But there
+it is; quite in your way: a murderer’s autograph.”
+
+Guest’s eyes brightened, and he sat down at once and studied it with
+passion. “No sir,” he said: “not mad; but it is an odd hand.”
+
+“And by all accounts a very odd writer,” added the lawyer.
+
+Just then the servant entered with a note.
+
+“Is that from Dr. Jekyll, sir?” inquired the clerk. “I thought I knew
+the writing. Anything private, Mr. Utterson?”
+
+“Only an invitation to dinner. Why? Do you want to see it?”
+
+“One moment. I thank you, sir;” and the clerk laid the two sheets of
+paper alongside and sedulously compared their contents. “Thank you,
+sir,” he said at last, returning both; “it’s a very interesting
+autograph.”
+
+There was a pause, during which Mr. Utterson struggled with himself.
+“Why did you compare them, Guest?” he inquired suddenly.
+
+“Well, sir,” returned the clerk, “there’s a rather singular
+resemblance; the two hands are in many points identical: only
+differently sloped.”
+
+“Rather quaint,” said Utterson.
+
+“It is, as you say, rather quaint,” returned Guest.
+
+“I wouldn’t speak of this note, you know,” said the master.
+
+“No, sir,” said the clerk. “I understand.”
+
+But no sooner was Mr. Utterson alone that night, than he locked the
+note into his safe, where it reposed from that time forward. “What!” he
+thought. “Henry Jekyll forge for a murderer!” And his blood ran cold in
+his veins.

@@ -1,0 +1,426 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 11.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 11,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: alice_hasta_cap10:L1:67
+kind: summary
+layer: 1
+node_index: 67
+similarity: 
+text: Alice finds a strange creature snorting like a steam-engine, which she manages to nurse by twisting it into a knot and holding its ear and foot. She worries about leaving it behind, fearing it would be killed, but decides to set it down as it transforms into a pig. Relieved, she continues her journey, considering how to change other children into pigs. She encounters the Cheshire Cat, who provides directions to a Hatter and a March Hare, both considered mad. Alice expresses reluctance to visit mad people.
+
+[SUMMARY 2]
+node_id: alice_hasta_cap10:L1:68
+kind: summary
+layer: 1
+node_index: 68
+similarity: 
+text: The Queen interrogates Alice, asking who she is and what the gardeners are doing. Alice expresses confusion and courage, refusing to answer the Queen's questions. The Queen orders the gardeners' execution, but Alice saves them by hiding them in a flower pot. The Queen asks Alice if she can play croquet, and Alice agrees to join the procession. The White Rabbit expresses concern about the Duchess, who is under sentence of execution. Alice asks the Rabbit why it's not a pity, and he explains she boxed the Queen's ears. Alice laughs and shushes the Rabbit. The Queen orders the game to continue, but the players are frequently sentenced to execution for rule violations. The Queen leaves to attend to executions she has ordered, and the Queen's absence allows the other guests to rest. The Queen returns and threatens the Duchess, who chooses execution over her head. The Queen leaves again, pardoning the guests, and ordering the Mock Turtle to tell his story. Alice and the Gryphon encounter the Mock Turtle, who is sad and lonely, expressing no sorrow. The Gryph
+
+[SUMMARY 3]
+node_id: alice_hasta_cap10:L1:69
+kind: summary
+layer: 1
+node_index: 69
+similarity: 
+text: Alice struggled with a challenging game involving live hedgehogs and flamingoes. The players, including herself, played chaotically without turns, quarreling and fighting for the hedgehogs. She felt uneasy, fearing dispute with the Queen. The Queen was easily angered and frequently demanded beheadings. Alice searched for an escape, observing a strange appearance in the air. They visited the Mock Turtle, who shared his life history, attending a school at the bottom of the sea with various subjects like Uglification and Drawling. The Mock Turtle sang a song about a Lobster Quadrille dance, a peculiar underwater dance. Alice tried to repeat a nonsensical poem, but failed to please her listeners. The Gryphon suggested another figure of the dance, or the Mock Turtle could sing a song. Before the song could finish, a cry announced the start of a trial, and they hurried off without knowing the trial's details.
+
+[SUMMARY 4]
+node_id: alice_hasta_cap10:L1:70
+kind: summary
+layer: 1
+node_index: 70
+similarity: 
+text: Alice, confused by the party's sudden demand for prizes, hands out a box of comfits, which she had luckily kept dry. The Dodo presents her with a thimble as her prize. After eating the comfits, they sit in a circle, and the Mouse begins to tell his sad tale. Suddenly, pebbles start rattling in through the window, prompting Alice to shout at them to stop. The pebbles transform into cakes, and Alice eats one, shrinking in size. She exits the house and encounters a crowd of small animals and birds. The Lizard, Bill, is being attended to by two guinea-pigs. Alice runs away, scared of a large puppy. She decides to grow back to her normal size and find her way into a garden. She comes across the Jabberwocky, a creature resembling a dragon, which she manages to scare away. She meets the Cheshire Cat, who disappears leaving only his grin behind. Alice enters a house where she meets the Fish-Footman and the Frog-Footman, who are waiting outside. They discuss an invitation to play
+
+[SUMMARY 5]
+node_id: alice_hasta_cap10:L1:71
+kind: summary
+layer: 1
+node_index: 71
+similarity: 
+text: Alice, nine feet tall, entered a long, glass-lit hall with locked doors. She found a small glass table with a golden key. The key didn't fit the hall doors, but opened a tiny door to a garden. Alice, now nine feet high, couldn't enter due to her size. She cried, feeling ashamed, and created a deep pool of tears. The White Rabbit returned, dressed and in a hurry, dropping gloves and a fan. Alice took these items and continued her search for the fan and gloves, finding them in a house labeled "W RABBIT." She entered the house without knocking and found the fan and gloves on a table. She took them and left the house.
+
+[SUMMARY 6]
+node_id: alice_hasta_cap10:L1:72
+kind: summary
+layer: 1
+node_index: 72
+similarity: 
+text: Alice and the Mouse are discussing pets when the topic of cats arises. The Mouse dislikes cats and becomes angry, stating that their family always hated cats. Alice tries to change the subject to dogs, but the Mouse refuses to engage. The Mouse then begins a history lesson about William the Conqueror and his takeover of England. The group listens quietly until Alice interrupts, stating that she is getting wet and cold. The Mouse, appearing as a leader, suggests they all sit in a circle and shares a dry story. The story is about William the Conqueror's conquest of England. The group listens attentively until Alice interrupts again, stating that she is still wet. The Dodo suggests a vote to move inside, which passes. Alice then meets the Duchess, who owns a grinning Cheshire cat. The Duchess's behavior is erratic, and she throws objects at her baby and the cook without concern. Alice is distressed by this and tries to intervene. The Cat appears and states that everyone in Wonderland is mad. Alice meets the March Hare and the Hatter at a tea party, where the Hatter's Mad Hatter tea
+
+[SUMMARY 7]
+node_id: alice_hasta_cap10:L1:73
+kind: summary
+layer: 1
+node_index: 73
+similarity: 
+text: Alice falls down a well filled with cupboards and bookshelves. She retrieves an empty jar of orange marmalade and tries to shrink by eating a cake, but remains the same size. She meets a large blue caterpillar who asks her identity and her purpose. Alice explains her confusion due to changing sizes and not knowing who she is. The caterpillar asks what size she wants to be and Alice responds she's not particular. The caterpillar then asks if she's content, to which Alice remains silent, feeling contradicted. Alice discovers a door in a tree and enters the long hall again. She unlocks the garden door with a golden key and enters the garden, finding herself near a rose tree with three gardeners painting the roses red. The gardeners are reprimanded by Seven for making a mistake, and Seven accuses Five of bringing the wrong ingredients. Alice watches them and they notice her, bowing low.
+
+[SUMMARY 8]
+node_id: alice_hasta_cap10:L1:74
+kind: summary
+layer: 1
+node_index: 74
+similarity: 
+text: In the narrative, Alice and other animals are discussing various topics during a meeting. The Dodo suggests a Caucus-race to dry off after a rain shower. The race involves running around a marked course at will, with no clear start or end time. After the race, the Dodo declares that everyone has won and should receive a prize. The Pigeon expresses annoyance with serpents and shares its recent experiences with Alice. The Pigeon doubts Alice's identity, insisting she is a serpent, and they argue about the nature of eggs and whether Alice is looking for them. Alice denies this and expresses her dislike for raw eggs. The Pigeon then leaves, and Alice adjusts her size back to normal. She encounters a footman and begins to shrink again, remembering the pieces of mushroom she was nibbling on earlier. After reaching nine inches tall, Alice approaches a small house but hesitates due to its size. The Duchess appears, commenting on Alice's thoughts and sharing her own theories on morals and life. The Duchess suggests testing Alice's relationship with a flamingo, implying a potential conflict
+
+[SUMMARY 9]
+node_id: alice_hasta_cap10:L1:75
+kind: summary
+layer: 1
+node_index: 75
+similarity: 
+text: In the narrative, Alice interacts with various creatures including a Mouse, a Caterpillar, and a Rabbit. The Mouse, belonging to a farmer, dislikes cats and dogs and shares its history with Alice. The party, including a Duck, Dodo, Lory, and Eaglet, are trying to dry off after a swim. The Rabbit is angry with a character named Pat, who is digging for apples. The group is also dealing with an arm in a window. The Caterpillar, three inches high, interacts with Alice, expressing irritation and contempt. Alice expresses a desire to grow taller and is advised by the Caterpillar to try different sides of a mushroom. Alice experiences sudden growth and shrinkage, leading to injury.
+
+[SUMMARY 10]
+node_id: alice_hasta_cap10:L1:76
+kind: summary
+layer: 1
+node_index: 76
+similarity: 
+text: Alice, tired of sitting by her sister, encounters a White Rabbit with a watch who disappears down a rabbit-hole. Curious, Alice follows and falls into the hole, landing in a deep well. Unable to retrieve a golden key, she finds a small cake marked "EAT ME" and decides to eat it. After eating the cake, she ponders her identity and whether she has been transformed into someone else. She considers the possibility of being Mabel, a friend with whom she exchanges places in a game of make-believe. She reflects on her age and the possibility of never growing up. Upon hearing footsteps outside, Alice hides and listens as the Rabbit searches for her. When the Rabbit attempts to enter through the door, Alice blocks it, causing the Rabbit to attempt entry through the window. Alice prevents this by snatching at the air, causing the Rabbit to fall and break a window.
+
+[SUMMARY 11]
+node_id: alice_hasta_cap10:L1:77
+kind: summary
+layer: 1
+node_index: 77
+similarity: 
+text: Bill causes a loud crash, prompting Alice to believe it was him who went down the chimney. Alice refuses to go down the chimney, insisting Bill does instead. The master orders Bill to go down the chimney. Alice kicks, believing it was Bill, and hears a creature scratching in the chimney. A group discusses Bill's experience, with the Rabbit suggesting burning the house down. Alice threatens to set Dinah at them if they do. The Rabbit proposes a barrowful of something to start with. Alice suggests they could manage time better. The Hatter explains his conflict with the March Hare, who went mad after being scolded by the Queen of Hearts for wasting time. The Hatter introduces the concept of controlling time. Alice wonders about the tea things. The Hatter explains they always have tea-time due to time manipulation. Alice suggests changing the subject. The March Hare suggests Alice tells a story. Alice admits she doesn't know a story. They wake the Dormouse, who tells a story about three sisters named Elsie, Lacie, and Tillie, living on treacle at the bottom
+
+[SUMMARY 12]
+node_id: alice_hasta_cap10:L1:78
+kind: summary
+layer: 1
+node_index: 78
+similarity: 
+text: The Duchess suggests the world would spin faster if it could, which Alice disagrees with, explaining the earth takes twenty-four hours to rotate. The Duchess changes the topic to chopping off someone's head. Alice worries the cook might be serious but she's busy. The Duchess sings a violent lullaby to her child, involving beating the boy when he sneezes. The cook and baby join in a "Wow wow wow" chorus. The Duchess throws the baby at Alice, who catches it. The Dormouse explains these characters lived at the bottom of a treacle-well. Alice asks why they lived there, and the Dormouse, irritated by interruptions, reveals they were learning to draw treacle. Alice asks what they drew, and the Dormouse responds "Treacle." The Hatter interrupts, asking for a clean cup, and everyone shifts positions. The Hatter moves to the Dormouse's spot, the March Hare takes the Hatter's place, and Alice reluctantly takes the March Hare's place. The Hatter is the only one who benefits from the
+
+[SUMMARY 13]
+node_id: alice_hasta_cap10:L1:79
+kind: summary
+layer: 1
+node_index: 79
+similarity: 
+text: At the table, Alice expresses confusion over the absence of wine. The March Hare explains there isn't any. Alice accuses him of impoliteness for offering none and sitting without being invited. The Hatter comments on Alice's hair needing a cut. Alice reprimands him for personal remarks. The Hatter asks the day of the month, revealing his anxiety over his watch. Alice responds it's the fourth. He corrects her, saying it's two days off. The Hatter blames the March Hare's butter for the error. The March Hare defends the butter. Alice examines the Hatter's peculiar watch. The Hatter explains it indicates the day of the month but not the time. Alice struggles to understand the Hatter's remark about the watch. The Dormouse, asleep, wakes up and contributes to the confusion with his remarks about drawing from a treacle-well and learning to draw things beginning with "M". Alice, frustrated, leaves the tea party, declaring it the stupidest she's ever been to.
+
+[SUMMARY 14]
+node_id: alice_hasta_cap10:L1:80
+kind: summary
+layer: 1
+node_index: 80
+similarity: 
+text: Alice falls through the air, unsure if she's in New Zealand or Australia. She tries to curtsey and wonders about her ignorance. She begins talking to herself about Dinah, a cat, and the absence of mice in the air. Alice starts to doze off, contemplating if cats eat bats or if bats eat cats. She dreams of walking with Dinah and asking about eating bats. Suddenly, she lands on a heap of sticks and dry leaves, unharmed. She looks up to see a dark sky and another long passage. The White Rabbit is still in sight, hurrying down it. Alice runs towards him and hears the rabbit express confusion. Alice cries, wishing the rabbit would put its head down. She states her tiredness of being alone and wonders why she's growing small. She finds a fan is causing her to shrink and drops it. She becomes two feet tall and finds herself up to her chin in salt water, thinking she's fallen into the sea. She recalls a seaside trip and considers returning by railway. Five and Seven gardeners are painting roses, explaining they made a mistake with a red rose tree
+
+[SUMMARY 15]
+node_id: alice_hasta_cap10:L2:81
+kind: summary
+layer: 2
+node_index: 81
+similarity: 
+text: Alice, at a gathering, hands out comfits and receives a thimble as a prize. After eating the comfits, they sit in a circle where the Mouse narrates a sad tale. Suddenly, pebbles turn into cakes, causing Alice to shrink. She exits and meets small animals, encounters a large puppy, and decides to grow back to her normal size. She encounters the Jabberwocky and the Cheshire Cat. Later, Alice meets the Fish-Footman and Frog-Footman, discussing an invitation to play. In another interaction, Alice, the Mouse, and other animals discuss pets and history. The group tries to dry off after a swim, with the Rabbit angry at Pat. Alice interacts with a Caterpillar, experiencing growth and shrinkage. The Duchess appears, sharing her views on morals and life, suggesting a test with a flamingo.
+
+[SUMMARY 16]
+node_id: alice_hasta_cap10:L2:82
+kind: summary
+layer: 2
+node_index: 82
+similarity: 
+text: Alice discovers a peculiar creature snorting like a steam-engine, which she manages to calm by twisting it into a knot and holding its ear and foot. She ponders leaving it behind, concerned it might be harmed, but ultimately sets it down as it transforms into a pig. Alice is hesitant to visit the mad Hatter and March Hare, as suggested by the Cheshire Cat. Bill causes a commotion, leading Alice to believe he went down the chimney, which she refuses to descend. The group discusses burning the house, but Alice threatens retaliation. The Rabbit proposes starting with a barrowful of something. Alice suggests better time management. The Hatter explains his feud with the March Hare, driven mad by the Queen of Hearts' reprimand for wasting time. The Hatter introduces the idea of controlling time. Alice questions the tea things, and the Hatter explains their constant tea-time is due to time manipulation. The March Hare proposes Alice tells a story, but she admits she doesn't know one. The Dormouse narrates a tale about three sisters, Elsie, Lacie
+
+[SUMMARY 17]
+node_id: alice_hasta_cap10:L2:83
+kind: summary
+layer: 2
+node_index: 83
+similarity: 
+text: Alice, nine feet tall, discovers a small glass table with a golden key in a long, glass-lit hall. The key doesn't fit the hall doors but unlocks a tiny door to a garden. Due to her size, Alice can't enter. She cries and creates a deep pool of tears. The White Rabbit returns, dressed and in a hurry, dropping gloves and a fan. Alice takes these items and searches for the fan and gloves in a house labeled "W RABBIT." She finds them on a table and leaves. Later, Alice falls into a well filled with cupboards and bookshelves. She retrieves an empty jar of orange marmalade and tries to shrink by eating a cake, but remains the same size. She meets a large blue caterpillar who questions her identity and purpose. Alice explains her confusion due to size changes and not knowing who she is. The caterpillar asks her desired size and if she's content, to which Alice remains silent. Alice finds a door in a tree and re-enters the long hall, unlocking the garden door with the golden key. In the garden, she encounters Seven gardeners painting a
+
+[SUMMARY 18]
+node_id: alice_hasta_cap10:L2:84
+kind: summary
+layer: 2
+node_index: 84
+similarity: 
+text: In the Queen's garden, Alice is interrogated by the Queen about her identity and the gardeners' activities. Alice refuses to answer, leading the Queen to order their execution. However, Alice saves them by hiding them in a flower pot. The Queen then asks Alice to play croquet, which she agrees to do. The White Rabbit informs Alice about the Duchess's sentence of execution for boxing the Queen's ears. Alice finds this amusing and silences the Rabbit. The Queen resumes the croquet game, but frequently sentences the players to execution for rule violations. After the Queen leaves to attend to her executions, the other guests rest. The Queen returns and threatens the Duchess, who chooses execution over her head. The Queen leaves again, pardoning the guests, and orders the Mock Turtle to tell his story. Alice and the Gryphon encounter the Mock Turtle, who shares his life history and performs a song about a Lobster Quadrille dance. At the tea party, Alice is confused by the absence of wine and the Hatter's peculiar behavior regarding his watch. The Hatter reveals his watch only indicates
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER XI.
+Who Stole the Tarts?
+
+
+The King and Queen of Hearts were seated on their throne when they
+arrived, with a great crowd assembled about them—all sorts of little
+birds and beasts, as well as the whole pack of cards: the Knave was
+standing before them, in chains, with a soldier on each side to guard
+him; and near the King was the White Rabbit, with a trumpet in one
+hand, and a scroll of parchment in the other. In the very middle of the
+court was a table, with a large dish of tarts upon it: they looked so
+good, that it made Alice quite hungry to look at them—“I wish they’d
+get the trial done,” she thought, “and hand round the refreshments!”
+But there seemed to be no chance of this, so she began looking at
+everything about her, to pass away the time.
+
+Alice had never been in a court of justice before, but she had read
+about them in books, and she was quite pleased to find that she knew
+the name of nearly everything there. “That’s the judge,” she said to
+herself, “because of his great wig.”
+
+The judge, by the way, was the King; and as he wore his crown over the
+wig, (look at the frontispiece if you want to see how he did it,) he
+did not look at all comfortable, and it was certainly not becoming.
+
+“And that’s the jury-box,” thought Alice, “and those twelve creatures,”
+(she was obliged to say “creatures,” you see, because some of them were
+animals, and some were birds,) “I suppose they are the jurors.” She
+said this last word two or three times over to herself, being rather
+proud of it: for she thought, and rightly too, that very few little
+girls of her age knew the meaning of it at all. However, “jury-men”
+would have done just as well.
+
+The twelve jurors were all writing very busily on slates. “What are
+they doing?” Alice whispered to the Gryphon. “They can’t have anything
+to put down yet, before the trial’s begun.”
+
+“They’re putting down their names,” the Gryphon whispered in reply,
+“for fear they should forget them before the end of the trial.”
+
+“Stupid things!” Alice began in a loud, indignant voice, but she
+stopped hastily, for the White Rabbit cried out, “Silence in the
+court!” and the King put on his spectacles and looked anxiously round,
+to make out who was talking.
+
+Alice could see, as well as if she were looking over their shoulders,
+that all the jurors were writing down “stupid things!” on their slates,
+and she could even make out that one of them didn’t know how to spell
+“stupid,” and that he had to ask his neighbour to tell him. “A nice
+muddle their slates’ll be in before the trial’s over!” thought Alice.
+
+One of the jurors had a pencil that squeaked. This of course, Alice
+could _not_ stand, and she went round the court and got behind him, and
+very soon found an opportunity of taking it away. She did it so quickly
+that the poor little juror (it was Bill, the Lizard) could not make out
+at all what had become of it; so, after hunting all about for it, he
+was obliged to write with one finger for the rest of the day; and this
+was of very little use, as it left no mark on the slate.
+
+“Herald, read the accusation!” said the King.
+
+On this the White Rabbit blew three blasts on the trumpet, and then
+unrolled the parchment scroll, and read as follows:—
+
+“The Queen of Hearts, she made some tarts,
+    All on a summer day:
+The Knave of Hearts, he stole those tarts,
+    And took them quite away!”
+
+
+“Consider your verdict,” the King said to the jury.
+
+“Not yet, not yet!” the Rabbit hastily interrupted. “There’s a great
+deal to come before that!”
+
+“Call the first witness,” said the King; and the White Rabbit blew
+three blasts on the trumpet, and called out, “First witness!”
+
+The first witness was the March Hare. He came in with a teacup in one hand and a piece of bread-and-butter in the other. “I beg pardon, your
+Majesty,” he began, “for bringing these in: but I hadn’t quite finished
+my tea when I was sent for.”
+
+“You ought to have finished,” said the King. “When did you begin?”
+
+The Hatter looked at the March Hare, who had followed him into the
+court, arm-in-arm with the Dormouse. “Fourteenth of March, I _think_ it
+was,” he said.
+
+“Fifteenth,” said the March Hare.
+
+“Sixteenth,” added the Dormouse.
+
+“Write that down,” the King said to the jury, and the jury eagerly
+wrote down all three dates on their slates, and then added them up, and
+reduced the answer to shillings and pence.
+
+“Take off your hat,” the King said to the Hatter.
+
+“It isn’t mine,” said the Hatter.
+
+“_Stolen!_” the King exclaimed, turning to the jury, who instantly made
+a memorandum of the fact.
+
+“I keep them to sell,” the Hatter added as an explanation; “I’ve none
+of my own. I’m a hatter.”
+
+Here the Queen put on her spectacles, and began staring at the Hatter,
+who turned pale and fidgeted.
+
+“Give your evidence,” said the King; “and don’t be nervous, or I’ll
+have you executed on the spot.”
+
+This did not seem to encourage the witness at all: he kept shifting
+from one foot to the other, looking uneasily at the Queen, and in his
+confusion he bit a large piece out of his teacup instead of the
+bread-and-butter.
+
+Just at this moment Alice felt a very curious sensation, which puzzled
+her a good deal until she made out what it was: she was beginning to
+grow larger again, and she thought at first she would get up and leave
+the court; but on second thoughts she decided to remain where she was
+as long as there was room for her.
+
+“I wish you wouldn’t squeeze so,” said the Dormouse, who was sitting
+next to her. “I can hardly breathe.”
+
+“I can’t help it,” said Alice very meekly: “I’m growing.”
+
+“You’ve no right to grow _here_,” said the Dormouse.
+
+“Don’t talk nonsense,” said Alice more boldly: “you know you’re growing
+too.”
+
+“Yes, but _I_ grow at a reasonable pace,” said the Dormouse: “not in
+that ridiculous fashion.” And he got up very sulkily and crossed over
+to the other side of the court.
+
+All this time the Queen had never left off staring at the Hatter, and,
+just as the Dormouse crossed the court, she said to one of the officers
+of the court, “Bring me the list of the singers in the last concert!” on which the wretched March Hare trembled so, that he shook both his shoes off.
+
+“Give your evidence,” the King repeated angrily, “or I’ll have you
+executed, whether you’re nervous or not.”
+
+“I’m a poor man, your Majesty,” the Hatter began, in a trembling voice,
+“—and I hadn’t begun my tea—not above a week or so—and what with the
+bread-and-butter getting so thin—and the twinkling of the tea—”
+
+“The twinkling of the _what?_” said the King.
+
+“It _began_ with the tea,” the Hatter replied.
+
+“Of course twinkling begins with a T!” said the King sharply. “Do you
+take me for a dunce? Go on!”
+
+“I’m a poor man,” the Hatter went on, “and most things twinkled after
+that—only the March Hare said—”
+
+“I didn’t!” the March Hare interrupted in a great hurry.
+
+“You did!” said the Hatter.
+
+“I deny it!” said the March Hare.
+
+“He denies it,” said the King: “leave out that part.”
+
+“Well, at any rate, the Dormouse said—” the Hatter went on, looking
+anxiously round to see if he would deny it too: but the Dormouse denied
+nothing, being fast asleep.
+
+“After that,” continued the Hatter, “I cut some more bread-and-butter—”
+
+“But what did the Dormouse say?” one of the jury asked.
+
+“That I can’t remember,” said the Hatter.
+
+“You _must_ remember,” remarked the King, “or I’ll have you executed.”
+
+The miserable Hatter dropped his teacup and bread-and-butter, and went
+down on one knee. “I’m a poor man, your Majesty,” he began.
+
+“You’re a _very_ poor _speaker_,” said the King.
+
+Here one of the guinea-pigs cheered, and was immediately suppressed by
+the officers of the court. (As that is rather a hard word, I will just
+explain to you how it was done. They had a large canvas bag, which tied
+up at the mouth with strings: into this they slipped the guinea-pig,
+head first, and then sat upon it.)
+
+“I’m glad I’ve seen that done,” thought Alice. “I’ve so often read in
+the newspapers, at the end of trials, “There was some attempts at
+applause, which was immediately suppressed by the officers of the
+court,” and I never understood what it meant till now.”
+
+“If that’s all you know about it, you may stand down,” continued the
+King.
+
+“I can’t go no lower,” said the Hatter: “I’m on the floor, as it is.”
+
+“Then you may _sit_ down,” the King replied.
+
+Here the other guinea-pig cheered, and was suppressed.
+
+“Come, that finished the guinea-pigs!” thought Alice. “Now we shall get
+on better.”
+
+“I’d rather finish my tea,” said the Hatter, with an anxious look at
+the Queen, who was reading the list of singers.
+
+“You may go,” said the King, and the Hatter hurriedly left the court,
+without even waiting to put his shoes on.
+
+“—and just take his head off outside,” the Queen added to one of the
+officers: but the Hatter was out of sight before the officer could get
+to the door.
+
+“Call the next witness!” said the King.
+
+The next witness was the Duchess’s cook. She carried the pepper-box in
+her hand, and Alice guessed who it was, even before she got into the
+court, by the way the people near the door began sneezing all at once.
+
+“Give your evidence,” said the King.
+
+“Shan’t,” said the cook.
+
+The King looked anxiously at the White Rabbit, who said in a low voice,
+“Your Majesty must cross-examine _this_ witness.”
+
+“Well, if I must, I must,” the King said, with a melancholy air, and,
+after folding his arms and frowning at the cook till his eyes were
+nearly out of sight, he said in a deep voice, “What are tarts made of?”
+
+“Treacle, mostly,” said the cook.
+
+“Treacle,” said a sleepy voice behind her.
+
+“Collar that Dormouse,” the Queen shrieked out. “Behead that Dormouse!
+Turn that Dormouse out of court! Suppress him! Pinch him! Off with his
+whiskers!”
+
+For some minutes the whole court was in confusion, getting the Dormouse
+turned out, and, by the time they had settled down again, the cook had
+disappeared.
+
+“Never mind!” said the King, with an air of great relief. “Call the
+next witness.” And he added in an undertone to the Queen, “Really, my
+dear, _you_ must cross-examine the next witness. It quite makes my
+forehead ache!”
+
+Alice watched the White Rabbit as he fumbled over the list, feeling
+very curious to see what the next witness would be like, “—for they
+haven’t got much evidence _yet_,” she said to herself. Imagine her
+surprise, when the White Rabbit read out, at the top of his shrill
+little voice, the name “Alice!”

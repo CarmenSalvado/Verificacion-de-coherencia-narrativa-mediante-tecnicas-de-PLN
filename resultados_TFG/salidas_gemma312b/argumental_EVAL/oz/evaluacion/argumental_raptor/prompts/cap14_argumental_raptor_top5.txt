@@ -1,0 +1,200 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 14.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 14,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: oz_hasta_cap13:L1:82
+kind: summary
+layer: 1
+node_index: 82
+similarity: 0.7083705959036315
+text: Dorothy, Toto, the Scarecrow, and the Tin Woodman were traveling through a forest when Dorothy slapped the Cowardly Lion for attempting to bite Toto. The Lion admitted to being a coward, explaining that he roared to frighten animals and people, even though he was scared himself. The Scarecrow and Tin Woodman expressed their own desires: the Scarecrow wanted brains, the Tin Woodman a heart, and Dorothy wished to return to Kansas. The Lion, wanting courage, decided to join them on their journey. While crossing the road, the Tin Woodman accidentally killed a beetle, causing him great sorrow and temporarily rusting his jaw, which the Scarecrow oiled. They then encountered Kalidahs, monstrous beasts, and narrowly escaped by having the Scarecrow instruct the Tin Woodman to chop down a tree to create a bridge, which then collapsed, carrying the Kalidahs with it. Later, they found the Cowardly Lion asleep in a poppy field and enlisted the help of the Queen of the Field Mice, who agreed to assist in rescuing him, requesting that each mouse bring a long piece of string. The Tin Woodman constructed a truck from tree limbs to transport the Lion.
+
+[SUMMARY 2]
+node_id: oz_hasta_cap13:L1:73
+kind: summary
+layer: 1
+node_index: 73
+similarity: 0.6824904603817252
+text: Dorothy, the Scarecrow, and Toto were traveling along a road when they encountered a little spring where Dorothy drank, bathed, and ate breakfast. They then discovered a tree that had been partly chopped through, and beside it stood a Tin Woodman, motionless. Further along, they heard groans and found the Tin Woodman had been chopped through. They continued their journey and came to a wide, deep ditch that blocked their path. The Cowardly Lion offered to carry them across. While resting by the ditch, they were approached by a Stork who informed them they were off course and helped retrieve the Scarecrow from a river. They continued walking, admiring the flowers, until Dorothy fell asleep among a field of poppies due to their strong scent. The Scarecrow and Tin Woodman carried Dorothy and Toto out of the poppy field, leaving the sleeping Lion behind. They eventually revived the Lion and continued on. The Wicked Witch, angered by the demise of her bees, sent Winkies to attack them, but the Lion scared them off. The Witch then decided to use a Golden Cap to summon the Winged Monkeys.
+
+[SUMMARY 3]
+node_id: oz_hasta_cap13:L2:88
+kind: summary
+layer: 2
+node_index: 88
+similarity: 0.6811692610317465
+text: Dorothy and Toto, along with the Scarecrow, Tin Woodman, and Lion, arrived in the Land of Oz after a cyclone and Dorothy killed the Wicked Witch of the East. They learned that the Munchkins were formerly enslaved by the Witch of the East and are now free. The Witch of the North explained that there are four witches in Oz: the North and South are good, and the East and West are wicked, with only the Wicked Witch of the West remaining. Dorothy wants to return to Kansas, but the land is surrounded by a desert. The Witch of the North advised Dorothy to seek help from Oz, the Great Wizard, in the Emerald City, and provided instructions to follow a yellow brick road. Dorothy and her companions traveled along the yellow brick road, each seeking something from Oz: Dorothy wants to return home, the Scarecrow desires brains, the Tin Woodman wants a heart, and the Lion wants courage. They encountered a couple who offered them shelter, and later met the Guardian of the Gates, who warned them about the Wicked Witch of the West. As they journeyed, Dorothy's dress and Toto's ribbon turned white. The Wicked Witch of the West attacked them with wolves, crows, and bees, which
+
+[SUMMARY 4]
+node_id: oz_hasta_cap13:L2:89
+kind: summary
+layer: 2
+node_index: 89
+similarity: 0.6750865180161146
+text: Dorothy, the Scarecrow, and Toto began their journey along a road, stopping at a spring where Dorothy drank, bathed, and ate breakfast. They found a partially chopped tree and a motionless Tin Woodman, who was later revealed to have been chopped through. They encountered a ditch, which the Cowardly Lion offered to carry them across, and were then advised by a Stork that they were off course, who also retrieved the Scarecrow from a river. Dorothy fell asleep in a poppy field, and the Scarecrow and Tin Woodman carried her and Toto out, leaving the Lion behind, but later revived him. The Wicked Witch, angered by the loss of her bees, sent Winkies to attack them, but the Lion scared them off, and she then attempted to summon the Winged Monkeys using a Golden Cap. Continuing along a yellow brick road, they reached a forest and, after struggling in the dark, found shelter in a log cottage. They crossed a gulf with the Lion’s help and built a raft to cross a river, but the Scarecrow was swept away and rescued. They were carried far past the yellow brick road and eventually entered the Land of Oz, indicated by green-painted houses and clothing. Dorothy slapped
+
+[SUMMARY 5]
+node_id: oz_hasta_cap13:L1:76
+kind: summary
+layer: 1
+node_index: 76
+similarity: 0.6628465361192295
+text: Dorothy and Toto, accompanied by the Scarecrow, Tin Woodman, and Lion, are traveling to the Emerald City to see the Great Oz. They encounter a woman who allows them shelter, where they meet her husband, who has a hurt leg. The man informs them that Oz rarely sees anyone and can change his appearance. They then meet the Guardian of the Gates, who warns them about the Wicked Witch of the West, advising them to travel west. As they journey, Dorothy's dress and Toto's ribbon turn white. The Wicked Witch, using her telescope eye, sends wolves, crows, and bees to attack them, but the Tin Woodman and Scarecrow defend them. The Witch then uses the Golden Cap to summon the Winged Monkeys, who capture the Tin Woodman, Scarecrow, and Lion, but leave Dorothy unharmed due to the mark of the Good Witch on her forehead. The Winged Monkeys carry Dorothy to the Witch's castle and leave her there, intending for the Witch to enslave her. The Witch, fearing the power of Dorothy’s Silver Shoes, attempts to make Dorothy her slave, and orders her to perform household chores. The Witch tries to harness the Lion, but he refuses, and Dorothy
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter XIII
+The Rescue
+
+
+The Cowardly Lion was much pleased to hear that the Wicked Witch had
+been melted by a bucket of water, and Dorothy at once unlocked the gate
+of his prison and set him free. They went in together to the castle,
+where Dorothy’s first act was to call all the Winkies together and tell
+them that they were no longer slaves.
+
+There was great rejoicing among the yellow Winkies, for they had been
+made to work hard during many years for the Wicked Witch, who had
+always treated them with great cruelty. They kept this day as a
+holiday, then and ever after, and spent the time in feasting and
+dancing.
+
+“If our friends, the Scarecrow and the Tin Woodman, were only with us,”
+said the Lion, “I should be quite happy.”
+
+“Don’t you suppose we could rescue them?” asked the girl anxiously.
+
+“We can try,” answered the Lion.
+
+So they called the yellow Winkies and asked them if they would help to
+rescue their friends, and the Winkies said that they would be delighted
+to do all in their power for Dorothy, who had set them free from
+bondage. So she chose a number of the Winkies who looked as if they
+knew the most, and they all started away. They traveled that day and
+part of the next until they came to the rocky plain where the Tin
+Woodman lay, all battered and bent. His axe was near him, but the blade
+was rusted and the handle broken off short.
+
+The Winkies lifted him tenderly in their arms, and carried him back to
+the Yellow Castle again, Dorothy shedding a few tears by the way at the
+sad plight of her old friend, and the Lion looking sober and sorry.
+When they reached the castle Dorothy said to the Winkies:
+
+“Are any of your people tinsmiths?”
+
+“Oh, yes. Some of us are very good tinsmiths,” they told her.
+
+“Then bring them to me,” she said. And when the tinsmiths came,
+bringing with them all their tools in baskets, she inquired, “Can you
+straighten out those dents in the Tin Woodman, and bend him back into
+shape again, and solder him together where he is broken?”
+
+The tinsmiths looked the Woodman over carefully and then answered that
+they thought they could mend him so he would be as good as ever. So
+they set to work in one of the big yellow rooms of the castle and
+worked for three days and four nights, hammering and twisting and
+bending and soldering and polishing and pounding at the legs and body
+and head of the Tin Woodman, until at last he was straightened out into
+his old form, and his joints worked as well as ever. To be sure, there
+were several patches on him, but the tinsmiths did a good job, and as
+the Woodman was not a vain man he did not mind the patches at all.
+
+When, at last, he walked into Dorothy’s room and thanked her for
+rescuing him, he was so pleased that he wept tears of joy, and Dorothy
+had to wipe every tear carefully from his face with her apron, so his
+joints would not be rusted. At the same time her own tears fell thick
+and fast at the joy of meeting her old friend again, and these tears
+did not need to be wiped away. As for the Lion, he wiped his eyes so
+often with the tip of his tail that it became quite wet, and he was
+obliged to go out into the courtyard and hold it in the sun till it
+dried.
+
+“If we only had the Scarecrow with us again,” said the Tin Woodman,
+when Dorothy had finished telling him everything that had happened, “I
+should be quite happy.”
+
+“We must try to find him,” said the girl.
+
+So she called the Winkies to help her, and they walked all that day and
+part of the next until they came to the tall tree in the branches of
+which the Winged Monkeys had tossed the Scarecrow’s clothes.
+
+It was a very tall tree, and the trunk was so smooth that no one could
+climb it; but the Woodman said at once, “I’ll chop it down, and then we
+can get the Scarecrow’s clothes.”
+
+Now while the tinsmiths had been at work mending the Woodman himself,
+another of the Winkies, who was a goldsmith, had made an axe-handle of
+solid gold and fitted it to the Woodman’s axe, instead of the old
+broken handle. Others polished the blade until all the rust was removed
+and it glistened like burnished silver.
+
+As soon as he had spoken, the Tin Woodman began to chop, and in a short
+time the tree fell over with a crash, whereupon the Scarecrow’s clothes
+fell out of the branches and rolled off on the ground.
+
+Dorothy picked them up and had the Winkies carry them back to the
+castle, where they were stuffed with nice, clean straw; and behold!
+here was the Scarecrow, as good as ever, thanking them over and over
+again for saving him.
+
+Now that they were reunited, Dorothy and her friends spent a few happy
+days at the Yellow Castle, where they found everything they needed to
+make them comfortable.
+
+But one day the girl thought of Aunt Em, and said, “We must go back to
+Oz, and claim his promise.”
+
+“Yes,” said the Woodman, “at last I shall get my heart.”
+
+“And I shall get my brains,” added the Scarecrow joyfully.
+
+“And I shall get my courage,” said the Lion thoughtfully.
+
+“And I shall get back to Kansas,” cried Dorothy, clapping her hands.
+“Oh, let us start for the Emerald City tomorrow!”
+
+This they decided to do. The next day they called the Winkies together
+and bade them good-bye. The Winkies were sorry to have them go, and
+they had grown so fond of the Tin Woodman that they begged him to stay
+and rule over them and the Yellow Land of the West. Finding they were
+determined to go, the Winkies gave Toto and the Lion each a golden
+collar; and to Dorothy they presented a beautiful bracelet studded with
+diamonds; and to the Scarecrow they gave a gold-headed walking stick,
+to keep him from stumbling; and to the Tin Woodman they offered a
+silver oil-can, inlaid with gold and set with precious jewels.
+
+Every one of the travelers made the Winkies a pretty speech in return,
+and all shook hands with them until their arms ached.
+
+Dorothy went to the Witch’s cupboard to fill her basket with food for
+the journey, and there she saw the Golden Cap. She tried it on her own
+head and found that it fitted her exactly. She did not know anything
+about the charm of the Golden Cap, but she saw that it was pretty, so
+she made up her mind to wear it and carry her sunbonnet in the basket.
+
+Then, being prepared for the journey, they all started for the Emerald
+City; and the Winkies gave them three cheers and many good wishes to
+carry with them.

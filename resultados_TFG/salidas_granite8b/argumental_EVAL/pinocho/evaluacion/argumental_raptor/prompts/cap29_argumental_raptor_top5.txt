@@ -1,0 +1,341 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 29.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 29,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: pinocho_hasta_cap28:L1:82
+kind: summary
+layer: 1
+node_index: 82
+similarity: 0.7968654160290624
+text: Pinocchio, after being robbed of his gold pieces and sentenced to four months in prison, impatiently awaits the time to return to the Field of Wonders, where he hopes to find a vine filled with gold coins. Upon arrival, he finds no vine, but follows the instructions of the Fox and Cat, who had previously tricked him. He sprinkles water on the spot where the gold was supposed to appear, only to find nothing. Heartbroken, Pinocchio learns from a marble slab that the Fairy with Azure Hair, who had taken care of him, has died of grief after he abandoned her. Overwhelmed with guilt and worry for his father, Geppetto, who is lost at sea, Pinocchio dives in to save him. Swimming tirelessly through a stormy night, Pinocchio reaches an island at dawn. Pursued by a prize-winning Mastiff named Alidoro, Pinocchio narrowly escapes by jumping into the sea. Alid
+
+[SUMMARY 2]
+node_id: pinocho_hasta_cap28:L1:81
+kind: summary
+layer: 1
+node_index: 81
+similarity: 0.7729134426053315
+text: Pinocchio falls ill with fever, and the Fairy, noticing his high temperature, prepares a bitter medicine for him. Despite her assurances of its benefits, Pinocchio refuses to drink it, making excuses about the feather pillow, the open door, and the black rabbits who arrive as harbingers of death. Eventually, realizing his grave mistake, Pinocchio drinks the medicine and immediately feels better. He expresses his gratitude to the Fairy, who reveals she has arranged for his father, Geppetto, to be sent for. Pinocchio sets out to meet his father, but on the way, he encounters the Fox and the Cat from his previous adventures. They propose a plan to sow gold pieces in a magical Field of Wonders, promising Pinocchio a quick return to wealth. Pinocchio, despite his reservations, agrees and follows them to the City of Simple Simons. There, they lead him to a field where he buries his gold. Upon returning, Pinoc
+
+[SUMMARY 3]
+node_id: pinocho_hasta_cap28:L2:87
+kind: summary
+layer: 2
+node_index: 87
+similarity: 0.7709128189482433
+text: Pinocchio, a wooden marionette, encounters a lame Fox and a blind Cat at an inn. They know his father, Geppetto, and mock Pinocchio's plans to buy a coat for Geppetto and an A-B-C book for himself. Later, Pinocchio dreams of a field of gold coins and sets off in pursuit, unaware that the Fox and Cat have left due to an urgent telegram. Pinocchio, guided by instinct, finds himself on an island where he is mistaken for a crab by a Green Fisherman and thrown into a pot with other fish. Pinocchio, unable to speak, fears for his life as the Fisherman prepares to cook him. Meanwhile, Pinocchio's father, Geppetto, is imprisoned for debt, and Pinocchio, after various misadventures, including being robbed and sentenced to prison, learns of the Blue Fairy's death due to grief over his abandonment. Overwhelmed with guilt
+
+[SUMMARY 4]
+node_id: pinocho_hasta_cap28:L1:78
+kind: summary
+layer: 1
+node_index: 78
+similarity: 0.76295358322007
+text: Pinocchio, a wooden marionette, decides to leave home at dawn to avoid going to school, preferring to chase butterflies, climb trees, and play. His Talking Cricket warns him about the consequences of his actions, but Pinocchio, in a fit of anger, kills the Cricket. Later, Pinocchio encounters a Fox and a Cat who promise to turn his five gold pieces into twenty thousand if he accompanies them to the Field of Wonders. They dine at the Red Lobster Inn, and Pinocchio wakes up alone, pursued by Assassins who demand his money or life. Pinocchio loses them by biting off one of their paws, which turns out to be a cat's, and manages to escape. Pinocchio eventually meets the Blue Fairy, who reveals she's not dead and promises to help him become a good boy. She instructs him to go to school and choose a trade. Pinocchio agrees but later faces ridicule from his schoolmates for his stud
+
+[SUMMARY 5]
+node_id: pinocho_hasta_cap28:L1:80
+kind: summary
+layer: 1
+node_index: 80
+similarity: 0.7435410279446809
+text: Pinocchio, a wooden marionette, escapes from a carabineer and returns home, where he finds the talking cricket, who warns him about the consequences of disobedience and disrespect towards his creator, Geppetto. Pinocchio, however, threatens the cricket to leave his room. Soon after, Pinocchio is mistaken for a wooden boy by a theater troupe and becomes their star attraction. The theater's director, a fearsome-looking man, initially threatens Pinocchio but eventually pardons him after the marionette gains the favor of the other puppets. The next day, the kind-hearted Fire Eater gives Pinocchio five gold coins to deliver to his father, Geppetto, who is imprisoned for debts. Pinocchio embarks on his journey, but along the way, he encounters a fox and a cat. Intrigued by their tales of striking it rich in the land of Barbary Birds, Pinocchio follows them, despite the warnings of his con
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER 29
+
+Pinocchio returns to the Fairy’s house and she promises him that, on the
+morrow, he will cease to be a Marionette and become a boy. A wonderful
+party of coffee-and-milk to celebrate the great event.
+
+
+Mindful of what the Fisherman had said, Pinocchio knew that all hope
+of being saved had gone. He closed his eyes and waited for the final
+moment.
+
+Suddenly, a large Dog, attracted by the odor of the boiling oil, came
+running into the cave.
+
+“Get out!” cried the Fisherman threateningly and still holding onto the
+Marionette, who was all covered with flour.
+
+But the poor Dog was very hungry, and whining and wagging his tail, he
+tried to say:
+
+“Give me a bite of the fish and I’ll go in peace.”
+
+“Get out, I say!” repeated the Fisherman.
+
+And he drew back his foot to give the Dog a kick.
+
+Then the Dog, who, being really hungry, would take no refusal, turned
+in a rage toward the Fisherman and bared his terrible fangs. And at that
+moment, a pitiful little voice was heard saying: “Save me, Alidoro; if
+you don’t, I fry!”
+
+The Dog immediately recognized Pinocchio’s voice. Great was his surprise
+to find that the voice came from the little flour-covered bundle that
+the Fisherman held in his hand.
+
+Then what did he do? With one great leap, he grasped that bundle in his
+mouth and, holding it lightly between his teeth, ran through the door
+and disappeared like a flash!
+
+The Fisherman, angry at seeing his meal snatched from under his nose,
+ran after the Dog, but a bad fit of coughing made him stop and turn
+back.
+
+Meanwhile, Alidoro, as soon as he had found the road which led to the
+village, stopped and dropped Pinocchio softly to the ground.
+
+“How much I do thank you!” said the Marionette.
+
+“It is not necessary,” answered the Dog. “You saved me once, and what is
+given is always returned. We are in this world to help one another.”
+
+“But how did you get in that cave?”
+
+“I was lying here on the sand more dead than alive, when an appetizing
+odor of fried fish came to me. That odor tickled my hunger and I
+followed it. Oh, if I had come a moment later!”
+
+“Don’t speak about it,” wailed Pinocchio, still trembling with fright.
+“Don’t say a word. If you had come a moment later, I would be fried,
+eaten, and digested by this time. Brrrrrr! I shiver at the mere thought
+of it.”
+
+Alidoro laughingly held out his paw to the Marionette, who shook it
+heartily, feeling that now he and the Dog were good friends. Then they
+bid each other good-by and the Dog went home.
+
+Pinocchio, left alone, walked toward a little hut near by, where an old
+man sat at the door sunning himself, and asked:
+
+“Tell me, good man, have you heard anything of a poor boy with a wounded
+head, whose name was Eugene?”
+
+“The boy was brought to this hut and now--”
+
+“Now he is dead?” Pinocchio interrupted sorrowfully.
+
+“No, he is now alive and he has already returned home.”
+
+“Really? Really?” cried the Marionette, jumping around with joy. “Then
+the wound was not serious?”
+
+“But it might have been--and even mortal,” answered the old man, “for a
+heavy book was thrown at his head.”
+
+“And who threw it?”
+
+“A schoolmate of his, a certain Pinocchio.”
+
+“And who is this Pinocchio?” asked the Marionette, feigning ignorance.
+
+“They say he is a mischief-maker, a tramp, a street urchin--”
+
+“Calumnies! All calumnies!”
+
+“Do you know this Pinocchio?”
+
+“By sight!” answered the Marionette.
+
+“And what do you think of him?” asked the old man.
+
+“I think he’s a very good boy, fond of study, obedient, kind to his
+Father, and to his whole family--”
+
+As he was telling all these enormous lies about himself, Pinocchio
+touched his nose and found it twice as long as it should be. Scared out
+of his wits, he cried out:
+
+“Don’t listen to me, good man! All the wonderful things I have said are
+not true at all. I know Pinocchio well and he is indeed a very wicked
+fellow, lazy and disobedient, who instead of going to school, runs away
+with his playmates to have a good time.”
+
+At this speech, his nose returned to its natural size.
+
+“Why are you so pale?” the old man asked suddenly.
+
+“Let me tell you. Without knowing it, I rubbed myself against a newly
+painted wall,” he lied, ashamed to say that he had been made ready for
+the frying pan.
+
+“What have you done with your coat and your hat and your breeches?”
+
+“I met thieves and they robbed me. Tell me, my good man, have you not,
+perhaps, a little suit to give me, so that I may go home?”
+
+“My boy, as for clothes, I have only a bag in which I keep hops. If you
+want it, take it. There it is.”
+
+Pinocchio did not wait for him to repeat his words. He took the bag,
+which happened to be empty, and after cutting a big hole at the top and
+two at the sides, he slipped into it as if it were a shirt. Lightly clad
+as he was, he started out toward the village.
+
+Along the way he felt very uneasy. In fact he was so unhappy that he
+went along taking two steps forward and one back, and as he went he said
+to himself:
+
+“How shall I ever face my good little Fairy? What will she say when she
+sees me? Will she forgive this last trick of mine? I am sure she won’t.
+Oh, no, she won’t. And I deserve it, as usual! For I am a rascal, fine
+on promises which I never keep!”
+
+He came to the village late at night. It was so dark he could see
+nothing and it was raining pitchforks.
+
+Pinocchio wandered past the Fairy’s house twice before deciding to head to the Field of Wonders instead, hoping the gold might still grow.
+
+When he found himself there, he lost courage and ran back a few steps.
+A second time he came to the door and again he ran back. A third time
+he repeated his performance. The fourth time, before he had time to lose
+his courage, he grasped the knocker and made a faint sound with it.
+
+He waited and waited and waited. Finally, after a full half hour, a
+top-floor window (the house had four stories) opened and Pinocchio saw
+a large Snail look out. A tiny light glowed on top of her head. “Who
+knocks at this late hour?” she called.
+
+“Is the Fairy home?” asked the Marionette.
+
+“The Fairy is asleep and does not wish to be disturbed. Who are you?”
+
+“It is I.”
+
+“Who’s I?”
+
+“Pinocchio.”
+
+“Who is Pinocchio?”
+
+“The Marionette; the one who lives in the Fairy’s house.”
+
+“Oh, I understand,” said the Snail. “Wait for me there. I’ll come down
+to open the door for you.”
+
+“Hurry, I beg of you, for I am dying of cold.”
+
+“My boy, I am a snail and snails are never in a hurry.”
+
+An hour passed, two hours; and the door was still closed. Pinocchio, who
+was trembling with fear and shivering from the cold rain on his back,
+knocked a second time, this time louder than before.
+
+At that second knock, a window on the third floor opened and the same
+Snail looked out.
+
+“Dear little Snail,” cried Pinocchio from the street. “I have been
+waiting two hours for you! And two hours on a dreadful night like this
+are as long as two years. Hurry, please!”
+
+“My boy,” answered the Snail in a calm, peaceful voice, “my dear boy, I
+am a snail and snails are never in a hurry.” And the window closed.
+
+A few minutes later midnight struck; then one o’clock--two o’clock. And
+the door still remained closed!
+
+Then Pinocchio, losing all patience, grabbed the knocker with both
+hands, fully determined to awaken the whole house and street with it.
+As soon as he touched the knocker, however, it became an eel and wiggled
+away into the darkness.
+
+“Really?” cried Pinocchio, blind with rage. “If the knocker is gone, I
+can still use my feet.”
+
+He stepped back and gave the door a most solemn kick. He kicked so hard
+that his foot went straight through the door and his leg followed almost
+to the knee. No matter how he pulled and tugged, he could not pull it
+out. There he stayed as if nailed to the door.
+
+Poor Pinocchio! The rest of the night he had to spend with one foot
+through the door and the other one in the air.
+
+As dawn was breaking, the door finally opened. That brave little animal,
+the Snail, had taken exactly nine hours to go from the fourth floor to
+the street. How she must have raced!
+
+“What are you doing with your foot through the door?” she asked the
+Marionette, laughing.
+
+“It was a misfortune. Won’t you try, pretty little Snail, to free me
+from this terrible torture?”
+
+“My boy, we need a carpenter here and I have never been one.”
+
+“Ask the Fairy to help me!”
+
+“The Fairy is asleep and does not want to be disturbed.”
+
+“But what do you want me to do, nailed to the door like this?”
+
+“Enjoy yourself counting the ants which are passing by.”
+
+“Bring me something to eat, at least, for I am faint with hunger.”
+
+“Immediately!”
+
+In fact, after three hours and a half, Pinocchio saw her return with
+a silver tray on her head. On the tray there was bread, roast chicken,
+fruit.
+
+“Here is the breakfast the Fairy sends to you,” said the Snail.
+
+At the sight of all these good things, the Marionette felt much better.
+
+What was his disgust, however, when on tasting the food, he found the
+bread to be made of chalk, the chicken of cardboard, and the brilliant
+fruit of colored alabaster!
+
+He wanted to cry, he wanted to give himself up to despair, he wanted to
+throw away the tray and all that was on it. Instead, either from pain or
+weakness, he fell to the floor in a dead faint.
+
+When he regained his senses, he found himself stretched out on a sofa
+and the Fairy was seated near him.
+
+“This time also I forgive you,” said the Fairy to him. “But be careful
+not to get into mischief again.”
+
+Pinocchio promised to study and to behave himself. And he kept his word
+for the remainder of the year. At the end of it, he passed first in all
+his examinations, and his report was so good that the Fairy said to him
+happily:
+
+“Tomorrow your wish will come true.”
+
+“And what is it?”
+
+“Tomorrow you will cease to be a Marionette and will become a real boy.”
+
+Pinocchio was beside himself with joy. All his friends and schoolmates
+must be invited to celebrate the great event! The Fairy promised to
+prepare two hundred cups of coffee-and-milk and four hundred slices of
+toast buttered on both sides.
+
+The day promised to be a very gay and happy one, and for once, nothing went wrong—Pinocchio became a real boy without further trouble.

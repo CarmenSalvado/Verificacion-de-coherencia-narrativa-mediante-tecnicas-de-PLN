@@ -1,0 +1,36 @@
+Generate retrieval queries for factual triplets.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have one chunk from chapter 7. It may contain factual replacements.
+Your task is only to propose focused searches over previous-chapter factual triplets.
+Do not decide whether there is an incoherence.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the current chunk text below.
+
+Return up to 8 short queries.
+Prefer concrete named entities, objects, places, roles, relations, and exact suspicious phrases from the chunk.
+Do not include generic queries such as "character behavior", "plot", "inconsistency", or "chapter".
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 7,
+  "chunk_id": "ch07_chunk_03",
+  "queries": [
+    {
+      "query": "short search text copied or normalized from the chunk",
+      "fields": ["subject", "object", "relation", "evidence"],
+      "reason": "brief reason for retrieval"
+    }
+  ]
+}
+
+If there is nothing useful to query, return an empty queries list.
+
+CURRENT CHAPTER CHUNK:
+I have tossed, and the lagoon has won. This almost makes one wish that
+the gulch or the cake or Tink’s leaf had won. Of course I could do it
+again, and make it best out of three; however, perhaps fairest to stick
+to the lagoon.

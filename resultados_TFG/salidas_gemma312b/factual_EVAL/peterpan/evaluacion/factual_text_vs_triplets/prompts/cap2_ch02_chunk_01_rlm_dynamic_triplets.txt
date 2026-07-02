@@ -1,0 +1,1158 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Previous correct chapters.
+- One chunk from chapter 2, which may contain factual replacements.
+- Factual triplets retrieved from previous chapters using model-generated queries.
+
+The retrieval queries were:
+[
+  {
+    "query": "Mrs. Darling screamed",
+    "fields": [
+      "subject",
+      "relation"
+    ],
+    "reason": "Initial event, important action."
+  },
+  {
+    "query": "Nana entered",
+    "fields": [
+      "subject",
+      "relation"
+    ],
+    "reason": "Key character's arrival."
+  },
+  {
+    "query": "boy leapt through the window",
+    "fields": [
+      "subject",
+      "relation",
+      "object"
+    ],
+    "reason": "Significant action and location."
+  },
+  {
+    "query": "boy’s shadow",
+    "fields": [
+      "object"
+    ],
+    "reason": "Central object of the chapter."
+  },
+  {
+    "query": "Nana hung it out at the window",
+    "fields": [
+      "subject",
+      "relation",
+      "object"
+    ],
+    "reason": "Nana's action with the shadow."
+  },
+  {
+    "query": "Mr. Darling totting up winter great-coats for John and Michael",
+    "fields": [
+      "subject",
+      "object",
+      "relation"
+    ],
+    "reason": "Specific activity of Mr. Darling."
+  },
+  {
+    "query": "27",
+    "fields": [
+      "object"
+    ],
+    "reason": "Location mentioned in Mrs. Darling's regret."
+  },
+  {
+    "query": "Mea culpa, mea culpa",
+    "fields": [
+      "relation"
+    ],
+    "reason": "Mr. Darling's expression of guilt."
+  }
+]
+
+Use the retrieved triplets as focused factual memory.
+They contain only facts from chapters before chapter 2.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Also use the previous correct chapters. Do not limit yourself to the triplet schema.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from previous chapters or retrieved triplets.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from previous chapters or a relevant retrieved triplet showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by previous chapters/triplets, do not report that item.
+Absence of evidence in previous chapters or retrieved triplets is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence sides are present.
+When a retrieved triplet supports an error, include its fact_id in support.triplet_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 2,
+  "chunk_id": "ch02_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "previous_text|previous_triplet|both",
+        "evidence_previous": "short literal quote from previous chapters or relevant retrieved triplet",
+        "triplet_ids": ["only include IDs of retrieved triplets used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED FACTUAL TRIPLETS BEFORE CHAPTER 2:
+[
+  {
+    "fact_id": "peterpan_ch1_fact_0048",
+    "chapter": 1,
+    "subject": "boy",
+    "relation": "broke_through",
+    "object": "from Neverland",
+    "type": "other",
+    "evidence": "a strange boy had broken through from it",
+    "_retrieval_score": 9.6,
+    "_retrieval_fields": [
+      "subject",
+      "relation",
+      "object"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0012",
+    "chapter": 1,
+    "subject": "John",
+    "relation": "is_child_of",
+    "object": "Darling family",
+    "type": "other",
+    "evidence": "then John",
+    "_retrieval_score": 9.6,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0013",
+    "chapter": 1,
+    "subject": "Michael",
+    "relation": "is_child_of",
+    "object": "Darling family",
+    "type": "other",
+    "evidence": "then Michael",
+    "_retrieval_score": 9.6,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0018",
+    "chapter": 1,
+    "subject": "Mr. Darling",
+    "relation": "warns",
+    "object": "Mrs. Darling",
+    "type": "other",
+    "evidence": "he warned her almost threateningly",
+    "_retrieval_score": 9.6,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0031",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "consults",
+    "object": "Mr. Darling",
+    "type": "other",
+    "evidence": "Mrs. Darling consulted Mr. Darling",
+    "_retrieval_score": 9.6,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0006",
+    "chapter": 1,
+    "subject": "Mr. Darling",
+    "relation": "travels_to",
+    "object": "Mrs. Darling's house",
+    "type": "other",
+    "evidence": "took a cab and nipped in first",
+    "_retrieval_score": 9.4333,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0002",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "cried",
+    "object": "Oh, why can’t you remain like this for ever!",
+    "type": "other",
+    "evidence": "Oh,\nwhy can’t you remain like this for ever!",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0004",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "has_trait",
+    "object": "romantic mind",
+    "type": "other",
+    "evidence": "She was a lovely lady, with a romantic mind",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0005",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "has_trait",
+    "object": "sweet mocking mouth",
+    "type": "other",
+    "evidence": "such a sweet\nmocking mouth",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0009",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "was_married_in",
+    "object": "white",
+    "type": "other",
+    "evidence": "Mrs. Darling was married in white",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0010",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "draws",
+    "object": "pictures of babies without faces",
+    "type": "other",
+    "evidence": "She drew them when she should have been totting up",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0020",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "assures",
+    "object": "George",
+    "type": "other",
+    "evidence": "“I know she admires you tremendously, George,”\nMrs. Darling would assure him",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0021",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "signs",
+    "object": "children",
+    "type": "other",
+    "evidence": "and then she would sign to the children\nto be specially nice to father.",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0025",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "pirouettes",
+    "object": "wildly",
+    "type": "other",
+    "evidence": "Mrs. Darling, who would pirouette so wildly",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0026",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "tidying",
+    "object": "children’s minds",
+    "type": "other",
+    "evidence": "Mrs. Darling first heard of Peter when she was tidying up her\nchildren’s minds.",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0027",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "repacks",
+    "object": "articles",
+    "type": "other",
+    "evidence": "to rummage in their minds and put things\nstraight for next morning, repacking into their proper places the many\narticles",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0036",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "examined",
+    "object": "skeleton leaves",
+    "type": "other",
+    "evidence": "Mrs. Darling examined\nthem very carefully",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0041",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "bathed",
+    "object": "the children",
+    "type": "other",
+    "evidence": "Mrs. Darling had bathed them and\nsung to them",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0042",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "sang_to",
+    "object": "the children",
+    "type": "other",
+    "evidence": "Mrs. Darling had bathed them and\nsung to them",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0043",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "sat_down",
+    "object": "tranquilly by the fire",
+    "type": "other",
+    "evidence": "sat down tranquilly by the fire to sew",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0045",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "fell_asleep",
+    "object": "by the fire",
+    "type": "other",
+    "evidence": "her head nodded, oh, so gracefully. She was asleep.",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0046",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "had",
+    "object": "a dream",
+    "type": "other",
+    "evidence": "While she slept she had a dream",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0049",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "thought_she_had_seen",
+    "object": "him before",
+    "type": "other",
+    "evidence": "for she thought she had seen him before",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0055",
+    "chapter": 1,
+    "subject": "Mrs. Darling",
+    "relation": "knew",
+    "object": "he was Peter Pan",
+    "type": "other",
+    "evidence": "she knew at\nonce that he was Peter Pan",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0019",
+    "chapter": 1,
+    "subject": "Nana",
+    "relation": "is_profession",
+    "object": "nurse",
+    "type": "other",
+    "evidence": "She proved to be quite a treasure of a nurse",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0040",
+    "chapter": 1,
+    "subject": "Nana",
+    "relation": "has_evening_off",
+    "object": "that evening",
+    "type": "other",
+    "evidence": "It\nhappened to be Nana’s evening off",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0050",
+    "chapter": 1,
+    "subject": "boy",
+    "relation": "rent",
+    "object": "the film that obscures the Neverland",
+    "type": "other",
+    "evidence": "he had rent the film that obscures\nthe Neverland",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation",
+      "object"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0052",
+    "chapter": 1,
+    "subject": "window",
+    "relation": "blew_open",
+    "object": "of the nursery",
+    "type": "other",
+    "evidence": "the window of the nursery blew open",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation",
+      "object"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0053",
+    "chapter": 1,
+    "subject": "boy",
+    "relation": "dropped",
+    "object": "on the floor",
+    "type": "other",
+    "evidence": "a boy did drop on the\nfloor",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "relation",
+      "object"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0007",
+    "chapter": 1,
+    "subject": "Mr. Darling",
+    "relation": "has_profession",
+    "object": "deep one who knows about stocks and shares",
+    "type": "other",
+    "evidence": "He was one of those deep ones who know about stocks\nand shares",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0008",
+    "chapter": 1,
+    "subject": "Mr. Darling",
+    "relation": "boasts_to",
+    "object": "Wendy",
+    "type": "other",
+    "evidence": "Mr. Darling used to boast to Wendy",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0014",
+    "chapter": 1,
+    "subject": "Mr. Darling",
+    "relation": "is_proud_of",
+    "object": "Wendy",
+    "type": "other",
+    "evidence": "Mr. Darling was\nfrightfully proud of her",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0015",
+    "chapter": 1,
+    "subject": "Mr. Darling",
+    "relation": "has_trait",
+    "object": "honourable",
+    "type": "other",
+    "evidence": "he was very honourable",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0016",
+    "chapter": 1,
+    "subject": "Mr. Darling",
+    "relation": "calculates",
+    "object": "expenses",
+    "type": "other",
+    "evidence": "he sat on the\nedge of Mrs. Darling’s bed, holding her hand and calculating expenses",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0017",
+    "chapter": 1,
+    "subject": "Mr. Darling",
+    "relation": "has_trait",
+    "object": "pencil and a piece of paper",
+    "type": "other",
+    "evidence": "his way was with a pencil and a piece\nof paper",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0032",
+    "chapter": 1,
+    "subject": "Mr. Darling",
+    "relation": "thinks",
+    "object": "nonsense Nana has been putting into their heads",
+    "type": "other",
+    "evidence": "it is some nonsense Nana has been putting into their\nheads",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  },
+  {
+    "fact_id": "peterpan_ch1_fact_0044",
+    "chapter": 1,
+    "subject": "Michael",
+    "relation": "is_getting_into",
+    "object": "shirts",
+    "type": "other",
+    "evidence": "It was something for Michael, who on his birthday was getting into\nshirts",
+    "_retrieval_score": 9.1,
+    "_retrieval_fields": [
+      "subject",
+      "object",
+      "relation"
+    ]
+  }
+]
+
+PREVIOUS CORRECT CHAPTERS:
+[CAPITULO 1]
+Chapter I.
+PETER BREAKS THROUGH
+
+
+All children, except one, grow up. They soon know that they will grow
+up, and the way Wendy knew was this. One day when she was two years old
+she was playing in a garden, and she plucked another flower and ran
+with it to her mother. I suppose she must have looked rather
+delightful, for Mrs. Darling put her hand to her heart and cried, “Oh,
+why can’t you remain like this for ever!” This was all that passed
+between them on the subject, but henceforth Wendy knew that she must
+grow up. You always know after you are two. Two is the beginning of the
+end.
+
+Of course they lived at 14, and until Wendy came her mother was the
+chief one. She was a lovely lady, with a romantic mind and such a sweet
+mocking mouth. Her romantic mind was like the tiny boxes, one within
+the other, that come from the puzzling East, however many you discover
+there is always one more; and her sweet mocking mouth had one kiss on
+it that Wendy could never get, though there it was, perfectly
+conspicuous in the right-hand corner.
+
+The way Mr. Darling won her was this: the many gentlemen who had been
+boys when she was a girl discovered simultaneously that they loved her,
+and they all ran to her house to propose to her except Mr. Darling, who
+took a cab and nipped in first, and so he got her. He got all of her,
+except the innermost box and the kiss. He never knew about the box, and
+in time he gave up trying for the kiss. Wendy thought Napoleon could
+have got it, but I can picture him trying, and then going off in a
+passion, slamming the door.
+
+Mr. Darling used to boast to Wendy that her mother not only loved him
+but respected him. He was one of those deep ones who know about stocks
+and shares. Of course no one really knows, but he quite seemed to know,
+and he often said stocks were up and shares were down in a way that
+would have made any woman respect him.
+
+Mrs. Darling was married in white, and at first she kept the books
+perfectly, almost gleefully, as if it were a game, not so much as a
+Brussels sprout was missing; but by and by whole cauliflowers dropped
+out, and instead of them there were pictures of babies without faces.
+She drew them when she should have been totting up. They were Mrs.
+Darling’s guesses.
+
+Wendy came first, then John, then Michael.
+
+For a week or two after Wendy came it was doubtful whether they would
+be able to keep her, as she was another mouth to feed. Mr. Darling was
+frightfully proud of her, but he was very honourable, and he sat on the
+edge of Mrs. Darling’s bed, holding her hand and calculating expenses,
+while she looked at him imploringly. She wanted to risk it, come what
+might, but that was not his way; his way was with a pencil and a piece
+of paper, and if she confused him with suggestions he had to begin at
+the beginning again.
+
+“Now don’t interrupt,” he would beg of her.
+
+“I have one pound seventeen here, and two and six at the office; I can
+cut off my coffee at the office, say ten shillings, making two nine and
+six, with your eighteen and three makes three nine seven, with five
+naught naught in my cheque-book makes eight nine seven—who is that
+moving?—eight nine seven, dot and carry seven—don’t speak, my own—and
+the pound you lent to that man who came to the door—quiet, child—dot
+and carry child—there, you’ve done it!—did I say nine nine seven? yes,
+I said nine nine seven; the question is, can we try it for a year on
+nine nine seven?”
+
+“Of course we can, George,” she cried. But she was prejudiced in
+Wendy’s favour, and he was really the grander character of the two.
+
+“Remember mumps,” he warned her almost threateningly, and off he went
+again. “Mumps one pound, that is what I have put down, but I daresay it
+will be more like thirty shillings—don’t speak—measles one five, German
+measles half a guinea, makes two fifteen six—don’t waggle your
+finger—whooping-cough, say fifteen shillings”—and so on it went, and it
+added up differently each time; but at last Wendy just got through,
+with mumps reduced to twelve six, and the two kinds of measles treated
+as one.
+
+There was the same excitement over John, and Michael had even a
+narrower squeak; but both were kept, and soon, you might have seen the
+three of them going in a row to Miss Fulsom’s Kindergarten school,
+accompanied by their nurse.
+
+Mrs. Darling loved to have everything just so, and Mr. Darling had a
+passion for being exactly like his neighbours; so, of course, they had
+a nurse. As they were poor, owing to the amount of milk the children
+drank, this nurse was a prim Newfoundland dog, called Nana, who had
+belonged to no one in particular until the Darlings engaged her. She
+had always thought children important, however, and the Darlings had
+become acquainted with her in Kensington Gardens, where she spent most
+of her spare time peeping into perambulators, and was much hated by
+careless nursemaids, whom she followed to their homes and complained of
+to their mistresses. She proved to be quite a treasure of a nurse. How
+thorough she was at bath-time, and up at any moment of the night if one
+of her charges made the slightest cry. Of course her kennel was in the
+nursery. She had a genius for knowing when a cough is a thing to have
+no patience with and when it needs stocking around your throat. She
+believed to her last day in old-fashioned remedies like rhubarb leaf,
+and made sounds of contempt over all this new-fangled talk about germs,
+and so on. It was a lesson in propriety to see her escorting the
+children to school, walking sedately by their side when they were well
+behaved, and butting them back into line if they strayed. On John’s
+footer days she never once forgot his sweater, and she usually carried
+an umbrella in her mouth in case of rain. There is a room in the
+basement of Miss Fulsom’s school where the nurses wait. They sat on
+forms, while Nana lay on the floor, but that was the only difference.
+They affected to ignore her as of an inferior social status to
+themselves, and she despised their light talk. She resented visits to
+the nursery from Mrs. Darling’s friends, but if they did come she first
+whipped off Michael’s pinafore and put him into the one with blue
+braiding, and smoothed out Wendy and made a dash at John’s hair.
+
+No nursery could possibly have been conducted more correctly, and Mr.
+Darling knew it, yet he sometimes wondered uneasily whether the
+neighbours talked.
+
+He had his position in the city to consider.
+
+Nana also troubled him in another way. He had sometimes a feeling that
+she did not admire him. “I know she admires you tremendously, George,”
+Mrs. Darling would assure him, and then she would sign to the children
+to be specially nice to father. Lovely dances followed, in which the
+only other servant, Liza, was sometimes allowed to join. Such a midget
+she looked in her long skirt and maid’s cap, though she had sworn, when
+engaged, that she would never see ten again. The gaiety of those romps!
+And gayest of all was Mrs. Darling, who would pirouette so wildly that
+all you could see of her was the kiss, and then if you had dashed at
+her you might have got it. There never was a simpler happier family
+until the coming of Peter Pan.
+
+Mrs. Darling first heard of Peter when she was tidying up her
+children’s minds. It is the nightly custom of every good mother after
+her children are asleep to rummage in their minds and put things
+straight for next morning, repacking into their proper places the many
+articles that have wandered during the day. If you could keep awake
+(but of course you can’t) you would see your own mother doing this, and
+you would find it very interesting to watch her. It is quite like
+tidying up drawers. You would see her on her knees, I expect, lingering
+humorously over some of your contents, wondering where on earth you had
+picked this thing up, making discoveries sweet and not so sweet,
+pressing this to her cheek as if it were as nice as a kitten, and
+hurriedly stowing that out of sight. When you wake in the morning, the
+naughtiness and evil passions with which you went to bed have been
+folded up small and placed at the bottom of your mind and on the top,
+beautifully aired, are spread out your prettier thoughts, ready for you
+to put on.
+
+I don’t know whether you have ever seen a map of a person’s mind.
+Doctors sometimes draw maps of other parts of you, and your own map can
+become intensely interesting, but catch them trying to draw a map of a
+child’s mind, which is not only confused, but keeps going round all the
+time. There are zigzag lines on it, just like your temperature on a
+card, and these are probably roads in the island, for the Neverland is
+always more or less an island, with astonishing splashes of colour here
+and there, and coral reefs and rakish-looking craft in the offing, and
+savages and lonely lairs, and gnomes who are mostly tailors, and caves
+through which a river runs, and princes with six elder brothers, and a
+hut fast going to decay, and one very small old lady with a hooked
+nose. It would be an easy map if that were all, but there is also first
+day at school, religion, fathers, the round pond, needle-work, murders,
+hangings, verbs that take the dative, chocolate pudding day, getting
+into braces, say ninety-nine, three-pence for pulling out your tooth
+yourself, and so on, and either these are part of the island or they
+are another map showing through, and it is all rather confusing,
+especially as nothing will stand still.
+
+Of course the Neverlands vary a good deal. John’s, for instance, had a
+lagoon with flamingoes flying over it at which John was shooting, while
+Michael, who was very small, had a flamingo with lagoons flying over
+it. John lived in a boat turned upside down on the sands, Michael in a
+wigwam, Wendy in a house of leaves deftly sewn together. John had no
+friends, Michael had friends at night, Wendy had a pet wolf forsaken by
+its parents, but on the whole the Neverlands have a family resemblance,
+and if they stood still in a row you could say of them that they have
+each other’s nose, and so forth. On these magic shores children at play
+are for ever beaching their coracles. We too have been there; we can
+still hear the sound of the surf, though we shall land no more.
+
+Of all delectable islands the Neverland is the snuggest and most
+compact, not large and sprawly, you know, with tedious distances
+between one adventure and another, but nicely crammed. When you play at
+it by day with the chairs and table-cloth, it is not in the least
+alarming, but in the two minutes before you go to sleep it becomes very
+real. That is why there are night-lights.
+
+Occasionally in her travels through her children’s minds Mrs. Darling
+found things she could not understand, and of these quite the most
+perplexing was the word Peter. She knew of no Peter, and yet he was
+here and there in John and Michael’s minds, while Wendy’s began to be
+scrawled all over with him. The name stood out in bolder letters than
+any of the other words, and as Mrs. Darling gazed she felt that it had
+an oddly cocky appearance.
+
+“Yes, he is rather cocky,” Wendy admitted with regret. Her mother had
+been questioning her.
+
+“But who is he, my pet?”
+
+“He is Peter Pan, you know, mother.”
+
+At first Mrs. Darling did not know, but after thinking back into her
+childhood she just remembered a Peter Pan who was said to live with the
+fairies. There were odd stories about him, as that when children died
+he went part of the way with them, so that they should not be
+frightened. She had believed in him at the time, but now that she was
+married and full of sense she quite doubted whether there was any such
+person.
+
+“Besides,” she said to Wendy, “he would be grown up by this time.”
+
+“Oh no, he isn’t grown up,” Wendy assured her confidently, “and he is
+just my size.” She meant that he was her size in both mind and body;
+she didn’t know how she knew, she just knew it.
+
+Mrs. Darling consulted Mr. Darling, but he smiled pooh-pooh. “Mark my
+words,” he said, “it is some nonsense Nana has been putting into their
+heads; just the sort of idea a dog would have. Leave it alone, and it
+will blow over.”
+
+But it would not blow over and soon the troublesome boy gave Mrs.
+Darling quite a shock.
+
+Children have the strangest adventures without being troubled by them.
+For instance, they may remember to mention, a week after the event
+happened, that when they were in the wood they had met their dead
+father and had a game with him. It was in this casual way that Wendy
+one morning made a disquieting revelation. Some leaves of a tree had
+been found on the nursery floor, which certainly were not there when
+the children went to bed, and Mrs. Darling was puzzling over them when
+Wendy said with a tolerant smile:
+
+“I do believe it is that Peter again!”
+
+“Whatever do you mean, Wendy?”
+
+“It is so naughty of him not to wipe his feet,” Wendy said, sighing.
+She was a tidy child.
+
+She explained in quite a matter-of-fact way that she thought Peter
+sometimes came to the nursery in the night and sat on the foot of her
+bed and played on his pipes to her. Unfortunately she never woke, so
+she didn’t know how she knew, she just knew.
+
+“What nonsense you talk, precious. No one can get into the house
+without knocking.”
+
+“I think he comes in by the window,” she said.
+
+“My love, it is three floors up.”
+
+“Were not the leaves at the foot of the window, mother?”
+
+It was quite true; the leaves had been found very near the window.
+
+Mrs. Darling did not know what to think, for it all seemed so natural
+to Wendy that you could not dismiss it by saying she had been dreaming.
+
+“My child,” the mother cried, “why did you not tell me of this before?”
+
+“I forgot,” said Wendy lightly. She was in a hurry to get her
+breakfast.
+
+Oh, surely she must have been dreaming.
+
+But, on the other hand, there were the leaves. Mrs. Darling examined
+them very carefully; they were skeleton leaves, but she was sure they
+did not come from any tree that grew in England. She crawled about the
+floor, peering at it with a candle for marks of a strange foot. She
+rattled the poker up the chimney and tapped the walls. She let down a
+tape from the window to the pavement, and it was a sheer drop of thirty
+feet, without so much as a spout to climb up by.
+
+Certainly Wendy had been dreaming.
+
+But Wendy had not been dreaming, as the very next night showed, the
+night on which the extraordinary adventures of these children may be
+said to have begun.
+
+On the night we speak of all the children were once more in bed. It
+happened to be Nana’s evening off, and Mrs. Darling had bathed them and
+sung to them till one by one they had let go her hand and slid away
+into the land of sleep.
+
+All were looking so safe and cosy that she smiled at her fears now and
+sat down tranquilly by the fire to sew.
+
+It was something for Michael, who on his birthday was getting into
+shirts. The fire was warm, however, and the nursery dimly lit by three
+night-lights, and presently the sewing lay on Mrs. Darling’s lap. Then
+her head nodded, oh, so gracefully. She was asleep. Look at the four of
+them, Wendy and Michael over there, John here, and Mrs. Darling by the
+fire. There should have been a fourth night-light.
+
+While she slept she had a dream. She dreamt that the Neverland had come
+too near and that a strange boy had broken through from it. He did not
+alarm her, for she thought she had seen him before in the faces of many
+women who have no children. Perhaps he is to be found in the faces of
+some mothers also. But in her dream he had rent the film that obscures
+the Neverland, and she saw Wendy and John and Michael peeping through
+the gap.
+
+The dream by itself would have been a trifle, but while she was
+dreaming the window of the nursery blew open, and a boy did drop on the
+floor. He was accompanied by a strange light, no bigger than your fist,
+which darted about the room like a living thing and I think it must
+have been this light that wakened Mrs. Darling.
+
+She started up with a cry, and saw the boy, and somehow she knew at
+once that he was Peter Pan. If you or I or Wendy had been there we
+should have seen that he was very like Mrs. Darling’s kiss. He was a
+lovely boy, clad in skeleton leaves and the juices that ooze out of
+trees but the most entrancing thing about him was that he had all his
+first teeth. When he saw she was a grown-up, he gnashed the little
+pearls at her.
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+Chapter II.
+THE SHADOW
+
+Mrs. Darling screamed, and, as if in answer to a bell, the door opened,
+and Nana entered, returned from her evening out. She growled and sprang
+at the boy, who leapt lightly through the window. Again Mrs. Darling
+screamed, this time in distress for him, for she thought he was killed,
+and she ran down into the street to look for his little body, but it
+was not there; and she looked up, and in the black night she could see
+nothing but what she thought was a shooting star.
+
+She returned to the nursery, and found Nana with something in her
+mouth, which proved to be the boy’s shadow. As he leapt at the window
+Nana had closed it quickly, too late to catch him, but his shadow had
+not had time to get out; slam went the window and snapped it off.
+
+You may be sure Mrs. Darling examined the shadow carefully, but it was
+quite the ordinary kind.
+
+Nana had no doubt of what was the best thing to do with this shadow.
+She hung it out at the window, meaning “He is sure to come back for it;
+let us put it where he can get it easily without disturbing the
+children.”
+
+But unfortunately Mrs. Darling could not leave it hanging out at the
+window, it looked so like the washing and lowered the whole tone of the
+house. She thought of showing it to Mr. Darling, but he was totting up
+winter great-coats for John and Michael, with a wet towel around his
+head to keep his brain clear, and it seemed a shame to trouble him;
+besides, she knew exactly what he would say: “It all comes of having a
+dog for a nurse.”
+
+She decided to roll the shadow up and put it away carefully in a
+drawer, until a fitting opportunity came for telling her husband. Ah
+me!
+
+The opportunity came a week later, on that never-to-be-forgotten
+Friday. Of course it was a Friday.
+
+“I ought to have been specially careful on a Friday,” she used to say
+afterwards to her husband, while perhaps Nana was on the other side of
+her, holding her hand.
+
+“No, no,” Mr. Darling always said, “I am responsible for it all. I,
+Wendy, did it. _Mea culpa, mea culpa_.” He had had a classical
+education.
+
+They sat thus night after night recalling that fatal Friday, till every
+detail of it was stamped on their brains and came through on the other
+side like the faces on a bad coinage.
+
+“If only I had not accepted that invitation to dine at 27,” Mrs.
+Darling said.
+
+“If only I had not poured my medicine into Nana’s bowl,” said Mr.
+Darling.
+
+“If only I had pretended to like the medicine,” was what Nana’s wet
+eyes said.
+
+“My liking for parties, George.”
+
+“My fatal gift of humour, dearest.”
+
+“My touchiness about trifles, dear master and mistress.”
+
+Then one or more of them would break down altogether; Nana at the
+thought, “It’s true, it’s true, they ought not to have had a dog for a
+nurse.” Many a time it was Mr. Darling who put the handkerchief to
+Nana’s eyes.
+
+“That fiend!” Mr. Darling would cry, and Nana’s bark was the echo of
+it, but Mrs. Darling never upbraided Peter; there was something in the
+right-hand corner of her mouth that wanted her not to call Peter names.
+
+They would sit there in the empty nursery, recalling fondly every
+smallest detail of that dreadful evening. It had begun so uneventfully,
+so precisely like a hundred other evenings, with Nana putting on the
+water for Michael’s bath and carrying him to it on her back.
+
+“I won’t go to bed,” he had shouted, like one who still believed that
+he had the last word on the subject, “I won’t, I won’t. Nana, it isn’t
+six o’clock yet. Oh dear, oh dear, I shan’t love you any more, Nana. I
+tell you I won’t be bathed, I won’t, I won’t!”
+
+Then Mrs. Darling had come in, wearing her white evening-gown. She had
+dressed early because Wendy so loved to see her in her evening-gown,
+with the necklace George had given her. She was wearing Wendy’s
+bracelet on her arm; she had asked for the loan of it. Wendy loved to
+lend her bracelet to her mother.
+
+She had found her two older children playing at being herself and
+father on the occasion of Wendy’s birth, and John was saying:
+
+“I am happy to inform you, Mrs. Darling, that you are now a mother,” in
+just such a tone as Mr. Darling himself may have used on the real
+occasion.
+
+Wendy had danced with joy, just as the real Mrs. Darling must have
+done.
+
+Then John was born, with the extra pomp that he conceived due to the
+birth of a male, and Michael came from his bath to ask to be born also,
+but John said brutally that they did not want any more.
+
+Michael had nearly cried. “Nobody wants me,” he said, and of course the
+lady in the evening-dress could not stand that.
+
+“I do,” she said, “I so want a third child.”
+
+“Boy or girl?” asked Michael, not too hopefully.
+
+“Boy.”
+
+Then he had leapt into her arms. Such a little thing for Mr. and Mrs.
+Darling and Nana to recall now, but not so little if that was to be
+Michael’s last night in the nursery.
+
+They go on with their recollections.
+
+“It was then that I rushed in like a tornado, wasn’t it?” Mr. Darling
+would say, scorning himself; and indeed he had been like a tornado.
+
+Perhaps there was some excuse for him. He, too, had been dressing for
+the party, and all had gone well with him until he came to his tie. It
+is an astounding thing to have to tell, but this man, though he knew
+about stocks and shares, had no real mastery of his tie. Sometimes the
+thing yielded to him without a contest, but there were occasions when
+it would have been better for the house if he had swallowed his pride
+and used a made-up tie.
+
+This was such an occasion. He came rushing into the nursery with the
+crumpled little brute of a tie in his hand.
+
+“Why, what is the matter, father dear?”
+
+“Matter!” he yelled; he really yelled. “This tie, it will not tie.” He
+became dangerously sarcastic. “Not round my neck! Round the bed-post!
+Oh yes, twenty times have I made it up round the bed-post, but round my
+neck, no! Oh dear no! begs to be excused!”
+
+He thought Mrs. Darling was not sufficiently impressed, and he went on
+sternly, “I warn you of this, mother, that unless this tie is round my
+neck we don’t go out to dinner to-night, and if I don’t go out to
+dinner to-night, I never go to the office again, and if I don’t go to
+the office again, you and I starve, and our children will be flung into
+the streets.”
+
+Even then Mrs. Darling was placid. “Let me try, dear,” she said, and
+indeed that was what he had come to ask her to do, and with her nice
+cool hands she tied his tie for him, while the children stood around to
+see their fate decided. Some men would have resented her being able to
+do it so easily, but Mr. Darling had far too fine a nature for that; he
+thanked her carelessly, at once forgot his rage, and in another moment
+was dancing round the room with Michael on his back.
+
+“How wildly we romped!” says Mrs. Darling now, recalling it.
+
+“Our last romp!” Mr. Darling groaned.
+
+“O George, do you remember Michael suddenly said to me, ‘How did you
+get to know me, mother?’”
+
+“I remember!”
+
+“They were rather sweet, don’t you think, George?”

@@ -1,0 +1,194 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 16.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 16,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: pinocho_hasta_cap15:L1:34
+kind: summary
+layer: 1
+node_index: 34
+similarity: 
+text: Geppetto, a poor woodcarver, creates a marionette named Pinocchio. After scolding Pinocchio for running away and being ungrateful, Geppetto is imprisoned. Pinocchio, escaping the Carabineer, returns home and encounters a Talking Cricket who warns him against disobedience. Pinocchio promises to be good and learn a trade, prompting Geppetto to make him feet and a paper suit, shoes from tree bark, and a dough cap. Geppetto sells his coat to buy Pinocchio an A-B-C book. Pinocchio, distracted by thoughts of school and buying his father fine clothes, sells the book to a ragpicker. He then rushes off to school, but is lured to a Marionette Theater by music. There, he is recognized by the Marionettes and nearly faces a fiery fate at the hands of Fire Eater, but Fire Eater sneezes and spares him. Pinocchio then finds himself pursued by two assassins who demand his money.
+
+[SUMMARY 2]
+node_id: pinocho_hasta_cap15:L1:35
+kind: summary
+layer: 1
+node_index: 35
+similarity: 
+text: Pinocchio was hungry and attempted to cook an omelet, but the egg unexpectedly hatched into a small chick that flew away. His hunger grew intense, and after searching in vain for food, he wept, regretting his disobedience and wishing his father, Geppetto, were present. He found a hen's egg, cooked it, and was surprised when a chick emerged and flew away. Still hungry, Pinocchio left his house during a thunderstorm and traveled to a deserted village. He rang a bell, and an old man gave him a shower of ice-cold water instead of food. Exhausted and still hungry, he sat on a stool to dry his feet on the stove. He then joined a theatrical performance, where he was carried around the stage and encountered Fire Eater, the director of the theater, who offered him five gold pieces for his father. A blackbird warned him against bad advice, but the blackbird was eaten by a cat. The Fox and Cat convinced Pinocchio to follow them to the City of Simple Simons, promising he could double his gold pieces by burying them in the Field of Wonders. Despite remembering his father and previous resolutions, Pinocchio agreed to go with them. The three companions eventually arrived at the Inn of
+
+[SUMMARY 3]
+node_id: pinocho_hasta_cap15:L1:36
+kind: summary
+layer: 1
+node_index: 36
+similarity: 
+text: At dawn, Pinocchio decides to leave his home forever, as he believes the same fate as other children—being sent to school—awaits him, which he despises in favor of outdoor activities. A Talking Cricket attempts to advise him, suggesting he learn a trade, but Pinocchio becomes angry and throws a hammer, killing the Cricket. Later, Pinocchio recounts a frightening night to Geppetto, including the Cricket's words and his subsequent actions, culminating in the loss of his feet. He demands peeled pears for breakfast, frustrating Geppetto who urges him to eat whatever is available. Pinocchio then abandons his school obligations, drawn by the sound of pipes and drums, and finds himself in a square where a "Great Marionette Theater" is starting. He tries to borrow four pennies to enter but is unsuccessful, offering to sell his clothes in exchange. He then encounters a Fox and a Cat who convince him to exchange four gold pieces he received from Geppetto for a non-existent field, despite the Cricket's warnings. Ignoring the Cricket's advice, Pinocchio continues his journey and is captured by Assassins.
+
+[SUMMARY 4]
+node_id: pinocho_hasta_cap15:L1:37
+kind: summary
+layer: 1
+node_index: 37
+similarity: 
+text: Centuries ago, Mastro Cherry, a carpenter whose nose resembled a cherry, found a common piece of firewood in his shop. As he prepared to shape it into a table leg, he heard a tiny voice pleading not to be hit. Initially dismissing it as imagination, he struck the wood, prompting a cry of pain. Frightened, Mastro Cherry began to abuse the wood, throwing it against walls and the floor, but the voice ceased. When he attempted to smooth the wood with a plane, the voice giggled, causing him to fall. He then fell asleep, and while sleeping, his wooden feet burned and turned to ashes. Upon waking, Pinocchio, as he was now called, discovered his feet were gone and told his father, Geppetto, that a cat had eaten them. Geppetto, initially angry, found Pinocchio without feet and became sorrowful. Pinocchio, feeling he was about to die, thought of his father and spoke his last words.
+
+[SUMMARY 5]
+node_id: pinocho_hasta_cap15:L1:38
+kind: summary
+layer: 1
+node_index: 38
+similarity: 
+text: Pinocchio meets a lame Fox and a blind Cat who greet him and claim to know his father, who is ill and cold. Pinocchio reveals he has become rich with five gold pieces from Fire Eater, prompting laughter from the Fox and Cat. He intends to buy his father a fine coat and a schoolbook. The Fox and Cat are weak and eat large meals at an inn, while Pinocchio eats very little, preoccupied with the Field of Wonders. They plan to leave at midnight, but the Cat receives a telegram and departs early, leaving Pinocchio to pay for the meal. Pinocchio then walks towards the Field of Wonders in the dark, encountering the ghost of the Talking Cricket who advises him to return home. He is then chased by two Assassins, who attempt to burn him in a tree, then drown him in a pool. Finally, the Assassins capture Pinocchio and hang him from an oak tree.
+
+[SUMMARY 6]
+node_id: pinocho_hasta_cap15:L1:39
+kind: summary
+layer: 1
+node_index: 39
+similarity: 
+text: Mastro Cherry gives a piece of wood to his friend Geppetto, who intends to make a Marionette that can dance, fence, and turn somersaults to earn money. Geppetto and Mastro Antonio argue, escalating into a physical fight where they exchange wigs. They reconcile and Geppetto requests the wood, but it accidentally hits his legs. The argument continues, with insults including the nickname "Polendina," leading to another fight where Mastro Antonio gets scratches and Geppetto loses buttons. They reconcile again. Geppetto then fashions the Marionette, names him Pinocchio, and notices the Marionette's eyes move and its nose grows uncontrollably. The Marionette laughs and sticks out its tongue, and then steals Geppetto's wig. Pinocchio then kicks Geppetto and runs away. A Carabineer catches Pinocchio and returns him to Geppetto, who is then taken to prison by the Carabineer. Geppetto then peels three pears and encourages Pinocchio to eat the skins and cores, demonstrating that one should not be too fussy about food. Finally, Pinocchio complains about needing a new pair of feet, but Geppetto refuses until Pinocchio promises to be
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER 16
+
+The Lovely Maiden with Azure Hair sends for the poor Marionette, puts
+him to bed, and calls three Doctors to tell her if Pinocchio is dead or
+alive.
+
+
+If the poor Marionette had dangled there much longer, all hope would
+have been lost. Luckily for him, the Lovely Maiden with Azure Hair once
+again looked out of her window. Filled with pity at the sight of the clever boy calmly swinging from the tree, whistling a tune, she
+clapped her hands sharply together three times.
+
+At the signal, a loud whirr of wings in quick flight was heard and a
+large Falcon came and settled itself on the window ledge.
+
+“What do you command, my charming Fairy?” asked the Falcon, bending his
+beak in deep reverence (for it must be known that, after all, the Lovely
+Maiden with Azure Hair was none other than a very kind Fairy who had
+lived, for more than a thousand years, in the vicinity of the forest).
+
+“Do you see that Marionette hanging from the limb of that giant oak
+tree?”
+
+“I see him.”
+
+“Very well. Fly immediately to him. With your strong beak, break the
+knot which holds him tied, take him down, and lay him softly on the
+grass at the foot of the oak.”
+
+The Falcon flew away and after two minutes returned, saying, “I have
+done what you have commanded.”
+
+“How did you find him? Alive or dead?”
+
+“At first glance, I thought he was dead. But I found I was wrong, for
+as soon as I loosened the knot around his neck, he gave a long sigh and
+mumbled with a faint voice, ‘Now I feel better!’”
+
+The Fairy clapped her hands twice. A magnificent Poodle appeared,
+walking on his hind legs just like a man. He was dressed in court
+livery. A tricorn trimmed with gold lace was set at a rakish angle over
+a wig of white curls that dropped down to his waist. He wore a jaunty
+coat of chocolate-colored velvet, with diamond buttons, and with two
+huge pockets which were always filled with bones, dropped there
+at dinner by his loving mistress. Breeches of crimson velvet, silk
+stockings, and low, silver-buckled slippers completed his costume. His
+tail was encased in a blue silk covering, which was to protect it from
+the rain.
+
+“Come, Medoro,” said the Fairy to him. “Get my best coach ready and set
+out toward the forest. On reaching the oak tree, you will find a poor,
+half-dead Marionette stretched out on the grass. Lift him up tenderly,
+place him on the silken cushions of the coach, and bring him here to
+me.”
+
+The Poodle, to show that he understood, wagged his silk-covered tail two
+or three times and set off at a quick pace.
+
+In a few minutes, a lovely little coach, made of glass, with lining as
+soft as whipped cream and chocolate pudding, and stuffed with canary
+feathers, pulled out of the stable. It was drawn by one hundred pairs
+of white mice, and the Poodle sat on the coachman’s seat and snapped his
+whip gayly in the air, as if he were a real coachman in a hurry to get
+to his destination.
+
+In a quarter of an hour the coach was back. The Fairy, who was waiting
+at the door of the house, lifted the poor little Marionette in her arms,
+took him to a dainty room with mother-of-pearl walls, put him to bed,
+and sent immediately for the most famous doctors of the neighborhood to
+come to her.
+
+One after another the doctors came, a Crow, and Owl, and a Silent Cricket.
+
+“I should like to know, signori,” said the Fairy, turning to the three
+doctors gathered about Pinocchio’s bed, “I should like to know if this
+poor Marionette is dead or alive.”
+
+At this invitation, the Crow stepped out and felt Pinocchio’s pulse, his
+nose, his little toe. Then he solemnly pronounced the following words:
+
+“To my mind this Marionette is dead and gone; but if, by any evil
+chance, he were not, then that would be a sure sign that he is still
+alive!”
+
+“I am sorry,” said the Owl, “to have to contradict the Crow, my famous
+friend and colleague. To my mind this Marionette is alive; but if, by
+any evil chance, he were not, then that would be a sure sign that he is
+wholly dead!”
+
+“And do you hold any opinion?” the Fairy asked the Talking Cricket.
+
+“I say that a wise doctor, when he does not know what he is talking
+about, should know enough to keep his mouth shut. However, that
+Marionette is not a stranger to me. I have known him a long time!”
+
+Pinocchio, who until then had been very quiet, shuddered so hard that
+the bed shook.
+
+“That Marionette,” continued the Talking Cricket, “is a rascal of the
+worst kind.”
+
+Pinocchio opened his eyes and closed them again.
+
+“He is polite, diligent, and always returns home on time.”
+
+Pinocchio hid his face under the sheets.
+
+“That Marionette is an obedient son who brings joy to his father!”
+
+Long shuddering sobs were heard, cries, and deep sighs. Think how
+surprised everyone was when, on raising the sheets, they discovered
+Pinocchio half melted in tears!
+
+“When the dead weep, they are beginning to recover,” said the Crow
+solemnly.
+
+“I am sorry to contradict my famous friend and colleague,” said the Owl,
+“but as far as I’m concerned, I think that when the dead weep, it means
+they do not want to die.”

@@ -1,0 +1,337 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 35.
+- One chunk from chapter 35, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Mastro Cherry",
+    "reason": "Named character mentioned in the opening line."
+  },
+  {
+    "query": "Tunny",
+    "reason": "Named character mentioned as a friend of Pinocchio."
+  },
+  {
+    "query": "little old man, white as the snow",
+    "reason": "Distinctive description of the old man."
+  },
+  {
+    "query": "live fish wriggled",
+    "reason": "Specific detail about the old man's meal."
+  },
+  {
+    "query": "A-B-C book",
+    "reason": "Specific object mentioned in Pinocchio's long story."
+  },
+  {
+    "query": "Fairy of the Azure Hair",
+    "reason": "Named character who rescued Pinocchio."
+  },
+  {
+    "query": "Terrible Shark",
+    "reason": "Recurring character and central element of the plot."
+  },
+  {
+    "query": "main-mast stuck in his teeth",
+    "reason": "Specific detail about the shark swallowing the ship."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 35.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 35,
+  "chunk_id": "ch35_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 35:
+[
+  {
+    "text_id": "cap1_ch01_chunk_01",
+    "chapter": 1,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3507,
+    "text": "CHAPTER 1\n\nHow it happened that Mastro Cherry, carpenter, found a piece of wood\nthat wept and laughed like a child.\n\nCenturies ago there lived--\n\n“A king!” my little readers will say immediately.\n\nNo, children, you are mistaken. Once upon a time there was a piece of\nwood. It was not an expensive piece of wood. Far from it. Just a common\nblock of firewood, one of those thick, solid logs that are put on the\nfire in winter to make cold rooms cozy and warm.\n\nI do not know how this really happened, yet the fact remains that\none fine day this piece of wood found itself in the shop of an old\ncarpenter. His real name was Mastro Antonio, but everyone called him\nMastro Cherry, for the tip of his nose was so round and red and shiny\nthat it looked like a ripe cherry.\n\nAs soon as he saw that piece of wood, Mastro Cherry was filled with joy.\nRubbing his hands together happily, he mumbled half to himself:\n\n“This has come in the nick of time. I shall use it to make the leg of a\ntable.”\n\nHe grasped the hatchet quickly to peel off the bark and shape the wood.\nBut as he was about to give it the first blow, he stood still with arm\nuplifted, for he had heard a wee, little voice say in a beseeching tone:\n“Please be careful! Do not hit me so hard!”\n\nWhat a look of surprise shone on Mastro Cherry’s face! His funny face\nbecame still funnier.\n\nHe turned frightened eyes about the room to find out where that wee,\nlittle voice had come from and he saw no one! He looked under the\nbench--no one! He peeped inside the closet--no one! He searched among\nthe shavings--no one! He opened the door to look up and down the\nstreet--and still no one!\n\n“Oh, I see!” he then said, laughing and scratching his Wig. “It can\neasily be seen that I only thought I heard the tiny voice say the words!\nWell, well--to work once more.”\n\nHe struck a most solemn blow upon the piece of wood.\n\n“Oh, oh! You hurt!” cried the same far-away little voice.\n\nMastro Cherry grew dumb, his eyes popped out of his head, his mouth\nopened wide, and his tongue hung down on his chin.\n\nAs soon as he regained the use of his senses, he said, trembling and\nstuttering from fright:\n\n“Where did that voice come from, when there is no one around? Might it\nbe that this piece of wood has learned to weep and cry like a child? I\ncan hardly believe it. Here it is--a piece of common firewood, good\nonly to burn in the stove, the same as any other. Yet--might someone be\nhidden in it? If so, the worse for him. I’ll fix him!”\n\nWith these words, he grabbed the log with both hands and started to\nknock it about unmercifully. He threw it to the floor, against the walls\nof the room, and even up to the ceiling.\n\nHe listened for the tiny voice to moan and cry. He waited two\nminutes--nothing; five minutes--nothing; ten minutes--nothing.\n\n“Oh, I see,” he said, trying bravely to laugh and ruffling up his wig\nwith his hand. “It can easily be seen I only imagined I heard the tiny\nvoice! Well, well--to work once more!”\n\nThe poor fellow was scared half to death, so he tried to sing a gay song\nin order to gain courage.\n\nHe set aside the hatchet and picked up the plane to make the wood smooth\nand even, but as he drew it to and fro, he heard the same tiny voice.\nThis time it giggled as it spoke:\n\n“Stop it! Oh, stop it! Ha, ha, ha! You tickle my stomach.”\n\nThis time poor Mastro Cherry fell as if shot. When he opened his eyes,\nhe found himself sitting on the floor.\n\nHis face had changed; fright had turned even the tip of his nose from\nred to deepest purple.",
+    "_retrieval_score": 9.5,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Mastro Cherry"
+  },
+  {
+    "text_id": "cap2_ch02_chunk_01",
+    "chapter": 2,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3675,
+    "text": "CHAPTER 2\n\nMastro Cherry gives the piece of wood to his friend Geppetto, who\ntakes it to make himself a Marionette that will dance, fence, and turn\nsomersaults.\n\nIn that very instant, a loud knock sounded on the door. “Come in,” said\nthe carpenter, not having an atom of strength left with which to stand\nup.\n\nAt the words, the door opened and a dapper little old man came in.\nHis name was Geppetto, but to the boys of the neighborhood he was\nPolendina,* on account of the wig he always wore which was just the\ncolor of yellow corn.\n\n* Cornmeal mush\n\nGeppetto had a very bad temper. Woe to the one who called him Polendina!\nHe became as wild as a beast and no one could soothe him.\n\n“Good day, Mastro Antonio,” said Geppetto. “What are you doing on the\nfloor?”\n\n“I am teaching the ants their A B C’s.”\n\n“Good luck to you!”\n\n“What brought you here, friend Geppetto?”\n\n“My legs. And it may flatter you to know, Mastro Antonio, that I have\ncome to you to beg for a favor.”\n\n“Here I am, at your service,” answered the carpenter, raising himself on\nto his knees.\n\n“This morning a fine idea came to me.”\n\n“Let’s hear it.”\n\n“I thought of making myself a beautiful wooden Marionette. It must be\nwonderful, one that will be able to dance, fence, and turn somersaults.\nWith it I intend to go around the world, to earn my crust of bread and\ncup of wine. What do you think of it?”\n\n“Bravo, Polendina!” cried the same tiny voice which came from no one\nknew where.\n\nOn hearing himself called Polendina, Mastro Geppetto turned the color of\na red pepper and, facing the carpenter, said to him angrily:\n\n“Why do you insult me?”\n\n“Who is insulting you?”\n\n“You called me Polendina.”\n\n“I did not.”\n\n“I suppose you think _I_ did! Yet I KNOW it was you.”\n\n“No!”\n\n“Yes!”\n\n“No!”\n\n“Yes!”\n\nAnd growing angrier each moment, they went from words to blows, and\nfinally began to scratch and bite and slap each other.\n\nWhen the fight was over, Mastro Antonio had Geppetto’s yellow wig in his\nhands and Geppetto found the carpenter’s curly wig in his mouth.\n\n“Give me back my wig!” shouted Mastro Antonio in a surly voice.\n\n“You return mine and we’ll be friends.”\n\nThe two little old men, each with his own wig back on his own head,\nshook hands and swore to be good friends for the rest of their lives.\n\n“Well then, Mastro Geppetto,” said the carpenter, to show he bore him no\nill will, “what is it you want?”\n\n“I want a piece of wood to make a Marionette. Will you give it to me?”\n\nMastro Antonio, very glad indeed, went immediately to his bench to get\nthe piece of wood which had frightened him so much. But as he was about\nto give it to his friend, with a violent jerk it slipped out of his\nhands and hit against poor Geppetto’s thin legs.\n\n“Ah! Is this the gentle way, Mastro Antonio, in which you make your\ngifts? You have made me almost lame!”\n\n“I swear to you I did not do it!”\n\n“It was _I_, of course!”\n\n“It’s the fault of this piece of wood.”\n\n“You’re right; but remember you were the one to throw it at my legs.”\n\n“I did not throw it!”\n\n“Liar!”\n\n“Geppetto, do not insult me or I shall call you Polendina.”\n\n“Idiot.”\n\n“Polendina!”\n\n“Donkey!”\n\n“Polendina!”\n\n“Ugly monkey!”\n\n“Polendina!”\n\nOn hearing himself called Polendina for the third time, Geppetto lost\nhis head with rage and threw himself upon the carpenter. Then and there\nthey gave each other a sound thrashing.\n\nAfter this fight, Mastro Antonio had two more scratches on his nose,\nand Geppetto had two buttons missing from his coat. Thus having settled\ntheir accounts, they shook hands and swore to be good friends for the\nrest of their lives.\n\nThen Geppetto took the fine piece of wood, thanked Mastro Antonio, and\nlimped away toward home.",
+    "_retrieval_score": 9.5,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Mastro Cherry"
+  },
+  {
+    "text_id": "cap24_ch24_chunk_01",
+    "chapter": 24,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6976,
+    "text": "CHAPTER 24\n\nPinocchio reaches the Island of the Busy Bees and finds the Fairy once\nmore.\n\nPinocchio, spurred on by the hope of finding his father and of being in\ntime to save him, swam all night long.\n\nAnd what a horrible night it was! It poured rain, it hailed, it\nthundered, and the lightning was so bright that it turned the night into\nday.\n\nAt dawn, he saw, not far away from him, a long stretch of sand. It was\nan island in the middle of the sea.\n\nPinocchio tried his best to get there, but he couldn’t. The waves played\nwith him and tossed him about as if he were a twig or a bit of straw. At\nlast, and luckily for him, a tremendous wave tossed him to the very spot\nwhere he wanted to be. The blow from the wave was so strong that, as he\nfell to the ground, his joints cracked and almost broke. But, nothing\ndaunted, he jumped to his feet and cried:\n\n“Once more I have escaped with my life!”\n\nLittle by little the sky cleared. The sun came out in full splendor and\nthe sea became as calm as a lake.\n\nThen the Marionette took off his clothes and laid them on the sand to\ndry. He looked over the waters to see whether he might catch sight of\na boat with a little man in it. He searched and he searched, but he saw\nnothing except sea and sky and far away a few sails, so small that they\nmight have been birds.\n\n“If only I knew the name of this island!” he said to himself. “If I even\nknew what kind of people I would find here! But whom shall I ask? There\nis no one here.”\n\nThe idea of finding himself in so lonesome a spot made him so sad that\nhe was about to cry, but just then he saw a big Fish swimming near-by,\nwith his head far out of the water.\n\nNot knowing what to call him, the Marionette said to him:\n\n“Hey there, Mr. Fish, may I have a word with you?”\n\n“Even two, if you want,” answered the fish, who happened to be a very\npolite Dolphin.\n\n“Will you please tell me if, on this island, there are places where one\nmay eat without necessarily being eaten?”\n\n“Surely, there are,” answered the Dolphin. “In fact you’ll find one not\nfar from this spot.”\n\n“And how shall I get there?”\n\n“Take that path on your left and follow your nose. You can’t go wrong.”\n\n“Tell me another thing. You who travel day and night through the sea,\ndid you not perhaps meet a little boat with my father in it?”\n\n“And who is you father?”\n\n“He is the best father in the world, even as I am the worst son that can\nbe found.”\n\n“In the storm of last night,” answered the Dolphin, “the little boat\nmust have been swamped.”\n\n“And my father?”\n\n“By this time, he must have been swallowed by the Terrible Shark, which,\nfor the last few days, has been bringing terror to these waters.”\n\n“Is this Shark very big?” asked Pinocchio, who was beginning to tremble\nwith fright.\n\n“Is he big?” replied the Dolphin. “Just to give you an idea of his size,\nlet me tell you that he is larger than a five story building and that\nhe has a mouth so big and so deep, that a whole train and engine could\neasily get into it.”\n\n“Mother mine!” cried the Marionette, scared to death; and dressing\nhimself as fast as he could, he turned to the Dolphin and said:\n\n“Farewell, Mr. Fish. Pardon the bother, and many thanks for your\nkindness.”\n\nThis said, he took the path at so swift a gait that he seemed to fly,\nand at every small sound he heard, he turned in fear to see whether the\nTerrible Shark, five stories high and with a train in his mouth, was\nfollowing him.\n\nAfter walking a half hour, he came to a small country called the Land\nof the Busy Bees. The streets were filled with people running to and fro\nabout their tasks. Everyone worked, everyone had something to do. Even\nif one were to search with a lantern, not one idle man or one tramp\ncould have been found.\n\n“I understand,” said Pinocchio at once wearily, “this is no place for\nme! I was not born for work.”\n\nBut in the meantime, he began to feel hungry, for it was twenty-four\nhours since he had eaten.\n\nWhat was to be done?\n\nThere were only two means left to him in order to get a bite to eat. He\nhad either to work or to beg.\n\nHe was ashamed to beg, because his father had always preached to him\nthat begging should be done only by the sick or the old. He had said\nthat the real poor in this world, deserving of our pity and help, were\nonly those who, either through age or sickness, had lost the means of\nearning their bread with their own hands. All others should work, and if\nthey didn’t, and went hungry, so much the worse for them.\n\nJust then a man passed by, worn out and wet with perspiration, pulling,\nwith difficulty, two heavy carts filled with coal.\n\nPinocchio looked at him and, judging him by his looks to be a kind man,\nsaid to him with eyes downcast in shame:\n\n“Will you be so good as to give me a penny, for I am faint with hunger?”\n\n“Not only one penny,” answered the Coal Man. “I’ll give you four if you\nwill help me pull these two wagons.”\n\n“I am surprised!” answered the Marionette, very much offended. “I wish\nyou to know that I never have been a donkey, nor have I ever pulled a\nwagon.”\n\n“So much the better for you!” answered the Coal Man. “Then, my boy, if\nyou are really faint with hunger, eat two slices of your pride; and I\nhope they don’t give you indigestion.”\n\nA few minutes after, a Bricklayer passed by, carrying a pail full of\nplaster on his shoulder.\n\n“Good man, will you be kind enough to give a penny to a poor boy who is\nyawning from hunger?”\n\n“Gladly,” answered the Bricklayer. “Come with me and carry some plaster,\nand instead of one penny, I’ll give you five.”\n\n“But the plaster is heavy,” answered Pinocchio, “and the work too hard\nfor me.”\n\n“If the work is too hard for you, my boy, enjoy your yawns and may they\nbring you luck!”\n\nIn less than a half hour, at least twenty people passed and Pinocchio\nbegged of each one, but they all answered:\n\n“Aren’t you ashamed? Instead of being a beggar in the streets, why don’t\nyou look for work and earn your own bread?”\n\nFinally a little woman went by carrying two water jugs.\n\n“Good woman, will you allow me to have a drink from one of your jugs?”\n asked Pinocchio, who was burning up with thirst.\n\n“With pleasure, my boy!” she answered, setting the two jugs on the\nground before him.\n\nWhen Pinocchio had had his fill, he grumbled, as he wiped his mouth:\n\n“My thirst is gone. If I could only as easily get rid of my hunger!”\n\nOn hearing these words, the good little woman immediately said:\n\n“If you help me to carry these jugs home, I’ll give you a slice of\nbread.”\n\nPinocchio looked at the jug and said neither yes nor no.\n\n“And with the bread, I’ll give you a nice dish of cauliflower with white\nsauce on it.”\n\nPinocchio gave the jug another look and said neither yes nor no.\n\n“And after the cauliflower, some cake and jam.”\n\nAt this last bribery, Pinocchio could no longer resist and said firmly:\n\n“Very well. I’ll take the jug home for you.”\n\nThe jug was very heavy, and the Marionette, not being strong enough to\ncarry it with his hands, had to put it on his head.",
+    "_retrieval_score": 9.5,
+    "_retrieval_query_index": 7,
+    "_retrieval_query": "Terrible Shark"
+  },
+  {
+    "text_id": "cap26_ch26_chunk_01",
+    "chapter": 26,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3703,
+    "text": "CHAPTER 26\n\nPinocchio goes to the seashore with his friends to see the Terrible\nShark.\n\nIn the morning, bright and early, Pinocchio started for school.\n\nImagine what the boys said when they saw a Marionette enter the\nclassroom! They laughed until they cried. Everyone played tricks on him.\nOne pulled his hat off, another tugged at his coat, a third tried to\npaint a mustache under his nose. One even attempted to tie strings to\nhis feet and his hands to make him dance.\n\nFor a while Pinocchio was very calm and quiet. Finally, however, he\nlost all patience and turning to his tormentors, he said to them\nthreateningly:\n\n“Careful, boys, I haven’t come here to be made fun of. I’ll respect you\nand I want you to respect me.”\n\n“Hurrah for Dr. Know-all! You have spoken like a printed book!” howled\nthe boys, bursting with laughter. One of them, more impudent than the\nrest, put out his hand to pull the Marionette’s nose.\n\nBut he was not quick enough, for Pinocchio stretched his leg under the\ntable and kicked him hard on the shin.\n\n“Oh, what hard feet!” cried the boy, rubbing the spot where the\nMarionette had kicked him.\n\n“And what elbows! They are even harder than the feet!” shouted another\none, who, because of some other trick, had received a blow in the\nstomach.\n\nWith that kick and that blow Pinocchio gained everybody’s favor.\nEveryone admired him, danced attendance upon him, petted and caressed\nhim.\n\nAs the days passed into weeks, even the teacher praised him, for he saw\nhim attentive, hard working, and wide awake, always the first to come in\nthe morning, and the last to leave when school was over.\n\nPinocchio’s only fault was that he had too many friends. Among these\nwere many well-known rascals, who cared not a jot for study or for\nsuccess.\n\nThe teacher warned him each day, and even the good Fairy repeated to him\nmany times:\n\n“Take care, Pinocchio! Those bad companions will sooner or later make\nyou lose your love for study. Some day they will lead you astray.”\n\n“There’s no such danger,” answered the Marionette, shrugging his\nshoulders and pointing to his forehead as if to say, “I’m too wise.”\n\nSo it happened that one day, as he was walking to school, he met some\nboys who ran up to him and said:\n\n“Have you heard the news?”\n\n“No!”\n\n“A Shark as big as a mountain has been seen near the shore.”\n\n“Really? I wonder if it could be the same one I heard of when my father\nwas drowned?”\n\n“We are going to see it. Are you coming?”\n\n“No, not I. I must go to school.”\n\n“What do you care about school? You can go there tomorrow. With a lesson\nmore or less, we are always the same donkeys.”\n\n“And what will the teacher say?”\n\n“Let him talk. He is paid to grumble all day long.”\n\n“And my mother?”\n\n“Mothers don’t know anything,” answered those scamps.\n\n“Do you know what I’ll do?” said Pinocchio. “For certain reasons of\nmine, I, too, want to see that Shark; but I’ll go after school. I can\nsee him then as well as now.”\n\n“Poor simpleton!” cried one of the boys. “Do you think that a fish of\nthat size will stand there waiting for you? He turns and off he goes,\nand no one will ever be the wiser.”\n\n“How long does it take from here to the shore?” asked the Marionette.\n“One hour there and back.”\n\n“Very well, then. Let’s see who gets there first!” cried Pinocchio.\n\nAt the signal, the little troop, with books under their arms, dashed\nacross the fields. Pinocchio led the way, running as if on wings, the\nothers following as fast as they could.\n\nNow and again, he looked back and, seeing his followers hot and tired,\nand with tongues hanging out, he laughed out heartily. Unhappy boy! If\nhe had only known then the dreadful things that were to happen to him on\naccount of his disobedience!",
+    "_retrieval_score": 9.5,
+    "_retrieval_query_index": 7,
+    "_retrieval_query": "Terrible Shark"
+  },
+  {
+    "text_id": "cap34_ch34_chunk_01",
+    "chapter": 34,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6980,
+    "text": "CHAPTER 34\n\nPinocchio is thrown into the sea, eaten by fishes, and becomes a\nMarionette once more. As he swims to land, he is swallowed by the\nTerrible Shark.\n\nDown into the sea, deeper and deeper, sank Pinocchio, and finally, after\nfifty minutes of waiting, the man on the cliff said to himself:\n\n“By this time my poor little lame Donkey must be drowned. Up with him\nand then I can get to work on my beautiful drum.”\n\nHe pulled the rope which he had tied to Pinocchio’s leg--pulled and\npulled and pulled and, at last, he saw appear on the surface of the\nwater--Can you guess what? Instead of a dead donkey, he saw a very much\nalive Marionette, wriggling and squirming like an eel.\n\nSeeing that wooden Marionette, the poor man thought he was dreaming and\nsat there with his mouth wide open and his eyes popping out of his head.\n\nGathering his wits together, he said:\n\n“And the Donkey I threw into the sea?”\n\n“I am that Donkey,” answered the Marionette laughing.\n\n“You?”\n\n“I.”\n\n“Ah, you little cheat! Are you poking fun at me?”\n\n“Poking fun at you? Not at all, dear Master. I am talking seriously.”\n\n“But, then, how is it that you, who a few minutes ago were a donkey, are\nnow standing before me a wooden Marionette?”\n\n“It may be the effect of salt water. The sea is fond of playing these\ntricks.”\n\n“Be careful, Marionette, be careful! Don’t laugh at me! Woe be to you,\nif I lose my patience!”\n\n“Well, then, my Master, do you want to know my whole story? Untie my leg\nand I can tell it to you better.”\n\nThe old fellow, curious to know the true story of the Marionette’s life,\nimmediately untied the rope which held his foot. Pinocchio, feeling free\nas a bird of the air, began his tale:\n\n“Know, then, that, once upon a time, I was a wooden Marionette, just\nas I am today. One day I was about to become a boy, a real boy, but on\naccount of my laziness and my hatred of books, and because I listened to\nbad companions, I ran away from home. One beautiful morning, I awoke to\nfind myself changed into a donkey--long ears, gray coat, even a tail!\nWhat a shameful day for me! I hope you will never experience one like\nit, dear Master. I was taken to the fair and sold to a Circus Owner, who\ntried to make me dance and jump through the rings. One night, during a\nperformance, I had a bad fall and became lame. Not knowing what to do\nwith a lame donkey, the Circus Owner sent me to the market place and you\nbought me.”\n\n“Indeed I did! And I paid four cents for you. Now who will return my\nmoney to me?”\n\n“But why did you buy me? You bought me to do me harm--to kill me--to\nmake a drumhead out of me!”\n\n“Indeed I did! And now where shall I find another skin?”\n\n“Never mind, dear Master. There are so many donkeys in this world.”\n\n“Tell me, impudent little rogue, does your story end here?”\n\n“One more word,” answered the Marionette, “and I am through. After\nbuying me, you brought me here to kill me. But feeling sorry for me, you\ntied a stone to my neck and threw me to the bottom of the sea. That was\nvery good and kind of you to want me to suffer as little as possible and\nI shall remember you always. And now my Fairy will take care of me, even\nif you--”\n\n“Your Fairy? Who is she?”\n\n“She is my mother, and, like all other mothers who love their children,\nshe never loses sight of me, even though I do not deserve it. And today\nthis good Fairy of mine, as soon as she saw me in danger of drowning,\nsent a thousand fishes to the spot where I lay. They thought I was\nreally a dead donkey and began to eat me. What great bites they took!\nOne ate my ears, another my nose, a third my neck and my mane. Some went\nat my legs and some at my back, and among the others, there was one tiny\nfish so gentle and polite that he did me the great favor of eating even\nmy tail.”\n\n“From now on,” said the man, horrified, “I swear I shall never again\ntaste fish. How I should enjoy opening a mullet or a whitefish just to\nfind there the tail of a dead donkey!”\n\n“I think as you do,” answered the Marionette, laughing. “Still, you must\nknow that when the fish finished eating my donkey coat, which covered\nme from head to foot, they naturally came to the bones--or rather, in my\ncase, to the wood, for as you know, I am made of very hard wood. After\nthe first few bites, those greedy fish found out that the wood was not\ngood for their teeth, and, afraid of indigestion, they turned and ran\nhere and there without saying good-by or even as much as thank you to\nme. Here, dear Master, you have my story. You know now why you found a\nMarionette and not a dead donkey when you pulled me out of the water.”\n\n“I laugh at your story!” cried the man angrily. “I know that I spent\nfour cents to get you and I want my money back. Do you know what I can\ndo; I am going to take you to the market once more and sell you as dry\nfirewood.”\n\n“Very well, sell me. I am satisfied,” said Pinocchio. But as he spoke,\nhe gave a quick leap and dived into the sea. Swimming away as fast as he\ncould, he cried out, laughing:\n\n“Good-by, Master. If you ever need a skin for your drum, remember me.”\n\nHe swam on and on. After a while, he turned around again and called\nlouder than before:\n\n“Good-by, Master. If you ever need a piece of good dry firewood,\nremember me.”\n\nIn a few seconds he had gone so far he could hardly be seen. All that\ncould be seen of him was a very small black dot moving swiftly on the\nblue surface of the water, a little black dot which now and then lifted\na leg or an arm in the air. One would have thought that Pinocchio had\nturned into a porpoise playing in the sun.\n\nAfter swimming for a long time, Pinocchio saw a large rock in the middle\nof the sea, a rock as white as marble. High on the rock stood a little\nGoat bleating and calling and beckoning to the Marionette to come to\nher.\n\nThere was something very strange about that little Goat. Her coat was\nnot white or black or brown as that of any other goat, but azure, a deep\nbrilliant color that reminded one of the hair of the lovely maiden.\n\nPinocchio’s heart beat fast, and then faster and faster. He redoubled\nhis efforts and swam as hard as he could toward the white rock. He was\nalmost halfway over, when suddenly a horrible sea monster stuck its head\nout of the water, an enormous head with a huge mouth, wide open, showing\nthree rows of gleaming teeth, the mere sight of which would have filled\nyou with fear.\n\nDo you know what it was?\n\nThat sea monster was no other than the enormous Shark, which has often\nbeen mentioned in this story and which, on account of its cruelty, had\nbeen nicknamed “The Attila of the Sea” by both fish and fishermen.\n\nPoor Pinocchio! The sight of that monster frightened him almost to\ndeath! He tried to swim away from him, to change his path, to escape,\nbut that immense mouth kept coming nearer and nearer.\n\n“Hasten, Pinocchio, I beg you!” bleated the little Goat on the high\nrock.\n\nAnd Pinocchio swam desperately with his arms, his body, his legs, his\nfeet.\n\n“Quick, Pinocchio, the monster is coming nearer!”",
+    "_retrieval_score": 9.5,
+    "_retrieval_query_index": 7,
+    "_retrieval_query": "Terrible Shark"
+  },
+  {
+    "text_id": "cap34_ch34_chunk_02",
+    "chapter": 34,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6983,
+    "char_end": 10088,
+    "text": "Pinocchio swam faster and faster, and harder and harder.\n\n“Faster, Pinocchio! The monster will get you! There he is! There he is!\nQuick, quick, or you are lost!”\n\nPinocchio went through the water like a shot--swifter and swifter. He\ncame close to the rock. The Goat leaned over and gave him one of her\nhoofs to help him up out of the water.\n\nAlas! It was too late. The monster overtook him and the Marionette found\nhimself in between the rows of gleaming white teeth. Only for a moment,\nhowever, for the Shark took a deep breath and, as he breathed, he drank\nin the Marionette as easily as he would have sucked an egg. Then he\nswallowed him so fast that Pinocchio, falling down into the body of the\nfish, lay stunned for a half hour.\n\nWhen he recovered his senses the Marionette could not remember where he\nwas. Around him all was darkness, a darkness so deep and so black that\nfor a moment he thought he had put his head into an inkwell. He listened\nfor a few moments and heard nothing. Once in a while a cold wind blew\non his face. At first he could not understand where that wind was coming\nfrom, but after a while he understood that it came from the lungs of the\nmonster. I forgot to tell you that the Shark was suffering from asthma,\nso that whenever he breathed a storm seemed to blow.\n\nPinocchio at first tried to be brave, but as soon as he became convinced\nthat he was really and truly in the Shark’s stomach, he burst into sobs\nand tears. “Help! Help!” he cried. “Oh, poor me! Won’t someone come to\nsave me?”\n\n“Who is there to help you, unhappy boy?” said a rough voice, like a\nguitar out of tune.\n\n“Who is talking?” asked Pinocchio, frozen with terror.\n\n“It is I, a poor Tunny swallowed by the Shark at the same time as you.\nAnd what kind of a fish are you?”\n\n“I have nothing to do with fishes. I am a Marionette.”\n\n“If you are not a fish, why did you let this monster swallow you?”\n\n“I didn’t let him. He chased me and swallowed me without even a ‘by your\nleave’! And now what are we to do here in the dark?”\n\n“Wait until the Shark has digested us both, I suppose.”\n\n“But I don’t want to be digested,” shouted Pinocchio, starting to sob.\n\n“Neither do I,” said the Tunny, “but I am wise enough to think that if\none is born a fish, it is more dignified to die under the water than in\nthe frying pan.”\n\n“What nonsense!” cried Pinocchio.\n\n“Mine is an opinion,” replied the Tunny, “and opinions should be\nrespected.”\n\n“But I want to get out of this place. I want to escape.”\n\n“Go, if you can!”\n\n“Is this Shark that has swallowed us very long?” asked the Marionette.\n\n“His body, not counting the tail, is almost a mile long.”\n\nWhile talking in the darkness, Pinocchio thought he saw a faint light in\nthe distance.\n\n“What can that be?” he said to the Tunny.\n\n“Some other poor fish, waiting as patiently as we to be digested by the\nShark.”\n\n“I want to see him. He may be an old fish and may know some way of\nescape.”\n\n“I wish you all good luck, dear Marionette.”\n\n“Good-by, Tunny.”\n\n“Good-by, Marionette, and good luck.”\n\n“When shall I see you again?”\n\n“Who knows? It is better not to think about it.”",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "Tunny"
+  },
+  {
+    "text_id": "cap8_ch08_chunk_01",
+    "chapter": 8,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3271,
+    "text": "CHAPTER 8\n\nGeppetto makes Pinocchio a new pair of feet, and sells his coat to buy\nhim an A-B-C book.\n\nThe Marionette, as soon as his hunger was appeased, started to grumble\nand cry that he wanted a new pair of feet.\n\nBut Mastro Geppetto, in order to punish him for his mischief, let him\nalone the whole morning. After dinner he said to him:\n\n“Why should I make your feet over again? To see you run away from home\nonce more?”\n\n“I promise you,” answered the Marionette, sobbing, “that from now on\nI’ll be good--”\n\n“Boys always promise that when they want something,” said Geppetto.\n\n“I promise to go to school every day, to study, and to succeed--”\n\n“Boys always sing that song when they want their own will.”\n\n“But I am not like other boys! I am better than all of them and I always\ntell the truth. I promise you, Father, that I’ll learn a trade, and I’ll\nbe the comfort and staff of your old age.”\n\nGeppetto, though trying to look very stern, felt his eyes fill with\ntears and his heart soften when he saw Pinocchio so unhappy. He said\nno more, but taking his tools and two pieces of wood, he set to work\ndiligently.\n\nIn less than an hour the feet were finished, two slender, nimble little\nfeet, strong and quick, modeled as if by an artist’s hands.\n\n“Close your eyes and sleep!” Geppetto then said to the Marionette.\n\nPinocchio closed his eyes and pretended to be asleep, while Geppetto\nstuck on the two feet with a bit of glue melted in an eggshell, doing\nhis work so well that the joint could hardly be seen.\n\nAs soon as the Marionette felt his new feet, he gave one leap from the\ntable and started to skip and jump around, as if he had lost his head\nfrom very joy.\n\n“To show you how grateful I am to you, Father, I’ll go to school now.\nBut to go to school I need a suit of clothes.”\n\nGeppetto did not have a penny in his pocket, so he made his son a little\nsuit of flowered paper, a pair of shoes from the bark of a tree, and a\ntiny cap from a bit of dough.\n\nPinocchio ran to look at himself in a bowl of water, and he felt so\nhappy that he said proudly:\n\n“Now I look like a gentleman.”\n\n“Truly,” answered Geppetto. “But remember that fine clothes do not make\nthe man unless they be neat and clean.”\n\n“Very true,” answered Pinocchio, “but, in order to go to school, I still\nneed something very important.”\n\n“What is it?”\n\n“An A-B-C book.”\n\n“To be sure! But how shall we get it?”\n\n“That’s easy. We’ll go to a bookstore and buy it.”\n\n“And the money?”\n\n“I have none.”\n\n“Neither have I,” said the old man sadly.\n\nPinocchio, although a happy boy always, became sad and downcast at these\nwords. When poverty shows itself, even mischievous boys understand what\nit means.\n\n“What does it matter, after all?” cried Geppetto all at once, as he\njumped up from his chair. Putting on his old coat, full of darns and\npatches, he ran out of the house without another word.\n\nAfter a while he returned. In his hands he had the A-B-C book for his\nson, but the old coat was gone. The poor fellow was in his shirt sleeves\nand the day was cold.\n\n“Where’s your coat, Father?”\n\n“I have sold it.”\n\n“Why did you sell your coat?”\n\n“It was too warm.”\n\nPinocchio understood the answer in a twinkling, and, unable to restrain\nhis tears, he jumped on his father’s neck and kissed him over and over.",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 5,
+    "_retrieval_query": "A-B-C book"
+  },
+  {
+    "text_id": "cap9_ch09_chunk_01",
+    "chapter": 9,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3422,
+    "text": "CHAPTER 9\n\nPinocchio sells his A-B-C book to pay his way into the Marionette\nTheater.\n\nSee Pinocchio hurrying off to school with his new A-B-C book under\nhis arm! As he walked along, his brain was busy planning hundreds of\nwonderful things, building hundreds of castles in the air. Talking to\nhimself, he said:\n\n“In school today, I’ll learn to read, tomorrow to write, and the day\nafter tomorrow I’ll do arithmetic. Then, clever as I am, I can earn a\nlot of money. With the very first pennies I make, I’ll buy Father a new\ncloth coat. Cloth, did I say? No, it shall be of gold and silver with\ndiamond buttons. That poor man certainly deserves it; for, after all,\nisn’t he in his shirt sleeves because he was good enough to buy a\nbook for me? On this cold day, too! Fathers are indeed good to their\nchildren!”\n\nAs he talked to himself, he thought he heard sounds of pipes and drums\ncoming from a distance: pi-pi-pi, pi-pi-pi. . .zum, zum, zum, zum.\n\nHe stopped to listen. Those sounds came from a little street that led to\na small village along the shore.\n\n“What can that noise be? What a nuisance that I have to go to school!\nOtherwise. . .”\n\nThere he stopped, very much puzzled. He felt he had to make up his mind\nfor either one thing or another. Should he go to school, or should he\nfollow the pipes?\n\n“Today I’ll follow the pipes, and tomorrow I’ll go to school. There’s\nalways plenty of time to go to school,” decided the little rascal at\nlast, shrugging his shoulders.\n\nNo sooner said than done. He started down the street, going like the\nwind. On he ran, and louder grew the sounds of pipe and drum: pi-pi-pi,\npi-pi-pi, pi-pi-pi . . .zum, zum, zum, zum.\n\nSuddenly, he found himself in a large square, full of people standing in\nfront of a little wooden building painted in brilliant colors.\n\n“What is that house?” Pinocchio asked a little boy near him.\n\n“Read the sign and you’ll know.”\n\n“I’d like to read, but somehow I can’t today.”\n\n“Oh, really? Then I’ll read it to you. Know, then, that written in\nletters of fire I see the words: GREAT MARIONETTE THEATER.\n\n“When did the show start?”\n\n“It is starting now.”\n\n“And how much does one pay to get in?”\n\n“Four pennies.”\n\nPinocchio, who was wild with curiosity to know what was going on inside,\nlost all his pride and said to the boy shamelessly:\n\n“Will you give me four pennies until tomorrow?”\n\n“I’d give them to you gladly,” answered the other, poking fun at him,\n“but just now I can’t give them to you.”\n\n“For the price of four pennies, I’ll sell you my coat.”\n\n“If it rains, what shall I do with a coat of flowered paper? I could not\ntake it off again.”\n\n“Do you want to buy my shoes?”\n\n“They are only good enough to light a fire with.”\n\n“What about my hat?”\n\n“Fine bargain, indeed! A cap of dough! The mice might come and eat it\nfrom my head!”\n\nPinocchio was almost in tears. He was just about to make one last offer,\nbut he lacked the courage to do so. He hesitated, he wondered, he could\nnot make up his mind. At last he said:\n\n“Will you give me four pennies for the book?”\n\n“I am a boy and I buy nothing from boys,” said the little fellow with\nfar more common sense than the Marionette.\n\n“I’ll give you four pennies for your A-B-C book,” said a ragpicker who\nstood by.\n\nThen and there, the book changed hands. And to think that poor old\nGeppetto sat at home in his shirt sleeves, shivering with cold, having\nsold his coat to buy that little book for his son!",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 5,
+    "_retrieval_query": "A-B-C book"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+CHAPTER 35
+
+In the Shark’s body Mastro Cherry finds whom? Read this chapter, my
+children, and you will know.
+
+Pinocchio, as soon as he had said good-by to his good friend, the Tunny,
+tottered away in the darkness and began to walk as well as he could
+toward the faint light which glowed in the distance.
+
+As he walked his feet splashed in a pool of greasy and slippery water,
+which had such a heavy smell of fish fried in oil that Pinocchio thought
+it was Lent.
+
+The farther on he went, the brighter and clearer grew the tiny light. On
+and on he walked till finally he found--I give you a thousand guesses,
+my dear children! He found a little table set for dinner and lighted by
+a candle stuck in a glass bottle; and near the table sat a little old
+man, white as the snow, eating live fish. They wriggled so that, now and
+again, one of them slipped out of the old man’s mouth and escaped into
+the darkness under the table.
+
+At this sight, the poor Marionette was filled with such great and sudden
+happiness that he almost dropped in a faint. He wanted to laugh, he
+wanted to cry, he wanted to say a thousand and one things, but all he
+could do was to stand still, stuttering and stammering brokenly. At
+last, with a great effort, he was able to let out a scream of joy and,
+opening wide his arms he threw them around the old man’s neck.
+
+“Oh, Father, dear Father! Have I found you at last? Now I shall never,
+never leave you again!”
+
+“Are my eyes really telling me the truth?” answered the old man, rubbing
+his eyes. “Are you really my own dear Pinocchio?”
+
+“Yes, yes, yes! It is I! Look at me! And you have forgiven me, haven’t
+you? Oh, my dear Father, how good you are! And to think that I--Oh, but
+if you only knew how many misfortunes have fallen on my head and how
+many troubles I have had! Just think that on the day you sold your old
+coat to buy me my A-B-C book so that I could go to school, I ran away to
+the Marionette Theater and the proprietor caught me and wanted to burn
+me to cook his roast lamb! He was the one who gave me the five gold
+pieces for you, but I met the Fox and the Cat, who took me to the Inn of
+the Red Lobster. There they ate like wolves and I left the Inn alone
+and I met the Assassins in the wood. I ran and they ran after me, always
+after me, till they hanged me to the branch of a giant oak tree. Then
+the Fairy of the Azure Hair sent the coach to rescue me and the doctors,
+after looking at me, said, ‘If he is not dead, then he is surely alive,’
+and then I told a lie and my nose began to grow. It grew and it grew,
+till I couldn’t get it through the door of the room. And then I went
+with the Fox and the Cat to the Field of Wonders to bury the gold
+pieces. The Parrot laughed at me and, instead of two thousand gold
+pieces, I found none. When the Judge heard I had been robbed, he sent
+me to jail to make the thieves happy; and when I came away I saw a fine
+bunch of grapes hanging on a vine. The trap caught me and the Farmer put
+a collar on me and made me a watchdog. He found out I was innocent when
+I caught the Weasels and he let me go. The Serpent with the tail that
+smoked started to laugh and a vein in his chest broke and so I went back
+to the Fairy’s house. She was dead, and the Pigeon, seeing me crying,
+said to me, ‘I have seen your father building a boat to look for you in
+America,’ and I said to him, ‘Oh, if I only had wings!’ and he said to
+me, ‘Do you want to go to your father?’ and I said, ‘Perhaps, but how?’
+and he said, ‘Get on my back. I’ll take you there.’ We flew all night
+long, and next morning the fishermen were looking toward the sea,
+crying, ‘There is a poor little man drowning,’ and I knew it was you,
+because my heart told me so and I waved to you from the shore--”
+
+“I knew you also,” put in Geppetto, “and I wanted to go to you; but how
+could I? The sea was rough and the whitecaps overturned the boat. Then
+a Terrible Shark came up out of the sea and, as soon as he saw me in the
+water, swam quickly toward me, put out his tongue, and swallowed me as
+easily as if I had been a chocolate peppermint.”
+
+“And how long have you been shut away in here?”
+
+“From that day to this, two long weary years--two years, my Pinocchio,
+which have been like two centuries.”
+
+“And how have you lived? Where did you find the candle? And the matches
+with which to light it--where did you get them?”
+
+“You must know that, in the storm which swamped my boat, a large ship
+also suffered the same fate. The sailors were all saved, but the ship
+went right to the bottom of the sea, and the same Terrible Shark that
+swallowed me, swallowed most of it.”
+
+“What! Swallowed a ship?” asked Pinocchio in astonishment.
+
+“At one gulp. The only thing he spat out was the main-mast, for it
+stuck in his teeth. To my own good luck, that ship was loaded with meat,
+preserved foods, crackers, bread, bottles of wine, raisins, cheese,
+coffee, sugar, wax candles, and boxes of matches. With all these
+blessings, I have been able to live happily on for two whole years, but
+now I am at the very last crumbs. Today there is nothing left in the
+cupboard, and this candle you see here is the last one I have.”
+
+“And then?”
+
+“And then, my dear, we’ll find ourselves in darkness.”
+
+“Then, my dear Father,” said Pinocchio, “there is no time to lose. We
+must try to escape.”
+
+“Escape! How?”
+
+“We can run out of the Shark’s mouth and dive into the sea.”
+
+“You speak well, but I cannot swim, my dear Pinocchio.”
+
+“Why should that matter? You can climb on my shoulders and I, who am a
+fine swimmer, will carry you safely to the shore.”
+
+“Dreams, my boy!” answered Geppetto, shaking his head and smiling sadly.
+“Do you think it possible for a Marionette, a yard high, to have the
+strength to carry me on his shoulders and swim?”
+
+“Try it and see! And in any case, if it is written that we must die, we
+shall at least die together.”
+
+Not adding another word, Pinocchio took the candle in his hand and going
+ahead to light the way, he said to his father:
+
+“Follow me and have no fear.”
+
+They walked a long distance through the stomach and the whole body of
+the Shark. When they reached the throat of the monster, they stopped for
+a while to wait for the right moment in which to make their escape.
+
+I want you to know that the Shark, being very old and suffering from
+asthma and heart trouble, was obliged to sleep with his mouth open.
+Because of this, Pinocchio was able to catch a glimpse of the sky filled
+with stars, as he looked up through the open jaws of his new home.
+
+“The time has come for us to escape,” he whispered, turning to his
+father. “The Shark is fast asleep. The sea is calm and the night is
+as bright as day. Follow me closely, dear Father, and we shall soon be
+saved.”

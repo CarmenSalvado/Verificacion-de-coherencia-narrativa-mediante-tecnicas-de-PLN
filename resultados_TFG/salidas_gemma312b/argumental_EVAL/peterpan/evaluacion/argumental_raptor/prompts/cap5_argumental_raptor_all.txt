@@ -1,0 +1,510 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 5.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 5,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: peterpan_hasta_cap4:L1:39
+kind: summary
+layer: 1
+node_index: 39
+similarity: 
+text: The Darling family, consisting of Mr. and Mrs. Darling, their children Wendy, John, and Michael, and their dog Nana, live at 14. Mrs. Darling's romantic nature is likened to a series of nested boxes, and Mr. Darling won her over by arriving first to propose. Wendy knew she would grow up after a conversation with her mother when she was two. The children often play games, once recreating Wendy's birth. Mr. Darling struggles to tie his tie, leading to a chaotic scene involving medicine and sibling rivalry. Wendy recalls a figure named Peter Pan, who is said to accompany children who die. Wendy believes Peter Pan is her size and sometimes visits the nursery at night. One morning, Wendy reveals that Peter Pan has been leaving leaves on the nursery floor. Peter Pan is introduced to Wendy, who learns he is captain of the Lost Boys—children who fell out of their perambulators and were never claimed. Peter admits he doesn't know stories and is lonely. Tinker Bell, a fairy, is introduced, and she is jealous of Wendy. Wendy follows Tinker Bell, unaware of the fairy's animosity.
+
+[SUMMARY 2]
+node_id: peterpan_hasta_cap4:L1:40
+kind: summary
+layer: 1
+node_index: 40
+similarity: 
+text: A boy, who has run away to Kensington Gardens and lived among the fairies for a long time, explains to Wendy that he overheard his parents discussing his future as a man and wishes to remain a boy and have fun. Wendy is impressed by his experience with fairies, and she asks him many questions about them, though he finds them somewhat bothersome. He explains that fairies originated from the first baby's laugh, and that there should be one fairy for every boy and girl, but children stop believing in them as they grow older, causing fairies to die. Peter notices Tinker Bell is quiet and wonders where she has gone. Wendy, thrilled, asks if there is a fairy in the room, and Peter confirms she was there recently.
+
+[SUMMARY 3]
+node_id: peterpan_hasta_cap4:L1:41
+kind: summary
+layer: 1
+node_index: 41
+similarity: 
+text: The narrative begins with a fairy, Tinker Bell, appearing as a light and then solidifying into a small girl in a leaf gown. Peter, covered in fairy dust, finds Tinker Bell in a jug and asks about his shadow, which she reveals is in a chest of drawers. Peter frantically searches the drawers, scattering their contents, and recovers his shadow, attempting unsuccessfully to reattach it with soap. His distress wakes Wendy. Peter then teaches John and Michael to fly using "lovely wonderful thoughts," but they struggle. Peter, having blown fairy dust on them, departs for adventures, leaving them feeling lonely. They discuss pirates, particularly Captain Hook, who lost his hand to Peter. Tinker Bell flies with them, emitting a light that attracts the pirates, who fire a cannon (Long Tom) at them. The blast separates Peter, Wendy, John, and Michael, with Wendy and Tinker Bell alone and Wendy carrying Tinker Bell in a hat. Tinker Bell then attempts to lure Wendy to her destruction.
+
+[SUMMARY 4]
+node_id: peterpan_hasta_cap4:L1:42
+kind: summary
+layer: 1
+node_index: 42
+similarity: 
+text: The Darling family—Mr. and Mrs. Darling, and their children John, Michael, and Wendy—lived a seemingly happy life, with Mrs. Darling diligently managing the nursery and Mr. Darling working in the city. Nana, their Newfoundland dog, served as a nurse and was deeply devoted to the children, though sometimes viewed as inferior by the other servants, Liza and the nurses in Miss Fulsom’s school basement. Mr. Darling occasionally felt unappreciated and attempted a misguided joke by putting his medicine in Nana’s bowl, which resulted in her distress and his subsequent shame. He then became resentful of Nana's perceived dominance in the nursery. Mrs. Darling occasionally tidied the children’s minds before bed, a nightly ritual. One day, Peter Pan appeared, and during a subsequent event, Nana caught Peter Pan’s shadow, hanging it out the window. Mrs. Darling intended to tell Mr. Darling about the shadow but postponed it. Later, Mr. and Mrs. Darling left for a party, leaving Nana in Liza’s care. Nana, concerned for the children’s safety, broke free and alerted her owners to a potential danger in the nursery, where Peter Pan and others were present.
+
+[SUMMARY 5]
+node_id: peterpan_hasta_cap4:L1:43
+kind: summary
+layer: 1
+node_index: 43
+similarity: 
+text: The children John, Michael, and Wendy, along with an unspecified group, are traveling towards the Neverland, an island that varies for each child. John’s Neverland features a lagoon with flamingos, Michael’s has flamingos flying over a lagoon, Wendy’s includes a house of leaves, a pet wolf, and a boat. Despite their differences, the Neverlands share a family resemblance. The island is compact and filled with adventure, becoming very real in the moments before sleep. Mrs. Darling discovers the name "Peter" in her children's minds, particularly prominent in Wendy's. Wendy identifies him as Peter Pan. After a journey, they reach the Neverland, recognizing it as a familiar place they are returning to. They observe landmarks specific to each child: John sees a lagoon and a flamingo, Wendy sees turtles and her wolf, and Michael sees his cave. Peter expresses annoyance at their familiarity with the island. As they approach, fear descends, and the Neverland transforms into a dark and threatening place, losing the certainty of victory. The children huddle close to Peter, who displays a newfound seriousness and courage. They fly low over the island, encountering unseen hostile forces that impede their progress. Peter sends Tinker
+
+[SUMMARY 6]
+node_id: peterpan_hasta_cap4:L1:44
+kind: summary
+layer: 1
+node_index: 44
+similarity: 
+text: Wendy expresses a desire to see a mermaid, and Peter Pan manipulates her by suggesting they need her to tuck them in and mend their clothes, as they have never had those comforts. He convinces Wendy and her brothers, John and Michael, to wake up, promising to teach them to fly. They hide from Liza, who is in a bad temper while making Christmas puddings, by pretending to sleep. Peter Pan enjoys variety and can sleep in the air by floating, partly due to his lightness. While playing "Follow my Leader," Peter shows off by touching sharks' tails, which his brothers struggle to imitate. Wendy urges John and Michael to be polite and nice to Peter, fearing they would be lost without him. John suggests they could eventually return home by continuing in a straight line, as the world is round. John recounts successfully stealing food from an eagle after many attempts, but admits they often bump into clouds without Peter's help.
+
+[SUMMARY 7]
+node_id: peterpan_hasta_cap4:L1:45
+kind: summary
+layer: 1
+node_index: 45
+similarity: 
+text: The narrator muses on the workings of a child's mind, comparing it to a map filled with confusing elements like school, religion, and fantastical places like Neverland. Mr. and Mrs. Darling discuss their children, with Mr. Darling initially dismissing concerns about their behavior. He then recounts a recent incident where he foolishly tried to encourage Michael to take medicine, leading to a playful exchange and a subsequent hiding of the medicine bottle in the wardrobe. Liza, the maid, secretly returned the bottle. Afterward, Mr. and Mrs. Darling walked home through a snowy street, observed by the stars, who are eternally watching but unable to intervene. Once the Darlings were inside, the children's night-lights extinguished, and a bright light searched the nursery for Peter's shadow. Wendy discovered the shadow and, with a slightly patronizing tone, sewed it onto Peter's foot. Peter, however, attributed the shadow's proper behavior entirely to his own cleverness, much to Wendy's dismay, leading to a brief disagreement before he persuaded her to rejoin him.
+
+[SUMMARY 8]
+node_id: peterpan_hasta_cap4:L1:46
+kind: summary
+layer: 1
+node_index: 46
+similarity: 
+text: Mr. and Mrs. Darling are a poor couple struggling to make ends meet and raise their three children: Wendy, John, and Michael. Initially, Mrs. Darling meticulously manages their finances, but she begins to draw pictures of faceless babies instead of keeping accounts, reflecting her desire to keep the children despite financial concerns. Mr. Darling, a man of order and calculation, attempts to manage their finances with precision, often arguing with Mrs. Darling about expenses. They manage to keep all three children, sending them to Miss Fulsom’s Kindergarten school with their prim Newfoundland dog nurse, Nana, whom they met in Kensington Gardens. Nana is a devoted and thorough caregiver, believing in old-fashioned remedies and maintaining order. The Darlings strive to be like their neighbors, and both frequently recall a disastrous evening where Mr. Darling, driven by a desire for admiration and a fondness for parties, harshly treated Nana, tying her up in the yard. This event deeply affected the family, leading to nightly recollections and regret. Despite the turmoil, Mrs. Darling reassures her children that the night-lights will protect them.
+
+[SUMMARY 9]
+node_id: peterpan_hasta_cap4:L1:47
+kind: summary
+layer: 1
+node_index: 47
+similarity: 
+text: Wendy told her mother, Mrs. Darling, that someone was entering the house through the window, despite the three-story height. Mrs. Darling initially dismissed this, but noticed skeleton leaves near the window that did not appear to be from English trees. She searched the room for signs of entry, finding none. The following night, all the children—Wendy, John, and Michael—were asleep in their nursery, with Nana off duty. Mrs. Darling bathed and sang to them before sitting by the fire to sew a shirt for Michael’s birthday. She fell asleep and dreamt that Neverland had come too close, and she saw Wendy, John, and Michael peering through a gap. Simultaneously, a boy, Peter Pan, dropped into the nursery through an open window, accompanied by a small, darting light. Mrs. Darling recognized him and screamed, prompting Nana to return and chase Peter Pan out the window.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter V.
+THE ISLAND COME TRUE
+
+
+Feeling that Peter was on his way back, the Neverland had again woke
+into life. We ought to use the pluperfect and say wakened, but woke is
+better and was always used by Peter.
+
+In his absence things are usually quiet on the island. The fairies take
+an hour longer in the morning, the beasts attend to their young, the
+redskins feed heavily for six days and nights, and when pirates and
+lost boys meet they merely bite their thumbs at each other. But with
+the coming of Peter, who hates lethargy, they are under way again: if
+you put your ear to the ground now, you would hear the whole island
+seething with life.
+
+On this evening the chief forces of the island were disposed as
+follows. The lost boys were out looking for Peter, the pirates were out
+looking for the lost boys, the redskins were out looking for the
+pirates, and the beasts were out looking for the redskins. They were
+going round and round the island, but they did not meet because all
+were going at the same rate.
+
+All wanted blood except the boys, who liked it as a rule, but to-night
+were out to greet their captain. The boys on the island vary, of
+course, in numbers, according as they get killed and so on; and when
+they seem to be growing up, which is against the rules, Peter thins
+them out; but at this time there were six of them, counting the twins
+as two. Let us pretend to lie here among the sugar-cane and watch them
+as they steal by in single file, each with his hand on his dagger.
+
+They are forbidden by Peter to look in the least like him, and they
+wear the skins of the bears slain by themselves, in which they are so
+round and furry that when they fall they roll. They have therefore
+become very sure-footed.
+
+The first to pass is Tootles, not the least brave but the most
+unfortunate of all that gallant band. He had been in fewer adventures
+than any of them, because the big things constantly happened just when
+he had stepped round the corner; all would be quiet, he would take the
+opportunity of going off to gather a few sticks for firewood, and then
+when he returned the others would be sweeping up the blood. This
+ill-luck had given a gentle melancholy to his countenance, but instead
+of souring his nature had sweetened it, so that he was quite the
+humblest of the boys. Poor kind Tootles, there is danger in the air for
+you to-night. Take care lest an adventure is now offered you, which, if
+accepted, will plunge you in deepest woe. Tootles, the fairy Tink, who
+is bent on mischief this night is looking for a tool, and she thinks
+you are the most easily tricked of the boys. ’Ware Tinker Bell.
+
+Would that he could hear us, but we are not really on the island, and
+he passes by, biting his knuckles.
+
+Next comes Nibs, the gay and debonair, followed by Slightly, who cuts
+whistles out of the trees and dances ecstatically to his own tunes.
+Slightly is the most conceited of the boys. He thinks he remembers the
+days before he was lost, with their manners and customs, and this has
+given his nose an offensive tilt. Curly is fourth; he is a pickle, and
+so often has he had to deliver up his person when Peter said sternly,
+“Stand forth the one who did this thing,” that now at the command he
+stands forth automatically whether he has done it or not. Last come the
+Twins, who cannot be described because we should be sure to be
+describing the wrong one. Peter never quite knew what twins were, and
+his band were not allowed to know anything he did not know, so these
+two were always vague about themselves, and did their best to give
+satisfaction by keeping close together in an apologetic sort of way.
+
+The boys vanish in the gloom, and after a pause, but not a long pause,
+for things go briskly on the island, come the pirates on their track.
+We hear them before they are seen, and it is always the same dreadful
+song:
+
+“Avast belay, yo ho, heave to,
+    A-pirating we go,
+And if we’re parted by a shot
+    We’re sure to meet below!”
+
+A more villainous-looking lot never hung in a row on Execution dock.
+Here, a little in advance, ever and again with his head to the ground
+listening, his great arms bare, pieces of eight in his ears as
+ornaments, is the handsome Italian Cecco, who cut his name in letters
+of blood on the back of the governor of the prison at Gao. That
+gigantic black behind him has had many names since he dropped the one
+with which dusky mothers still terrify their children on the banks of
+the Guadjo-mo. Here is Bill Jukes, every inch of him tattooed, the same
+Bill Jukes who got six dozen on the _Walrus_ from Flint before he would
+drop the bag of moidores; and Cookson, said to be Black Murphy’s
+brother (but this was never proved), and Gentleman Starkey, once an
+usher in a public school and still dainty in his ways of killing; and
+Skylights (Morgan’s Skylights); and the Irish bo’sun Smee, an oddly
+genial man who stabbed, so to speak, without offence, and was the only
+Non-conformist in Hook’s crew; and Noodler, whose hands were fixed on
+backwards; and Robt. Mullins and Alf Mason and many another ruffian
+long known and feared on the Spanish Main.
+
+In the midst of them, the blackest and largest in that dark setting,
+reclined James Hook, or as he wrote himself, Jas. Hook, of whom it is
+said he was the only man that the Sea-Cook feared. He lay at his ease
+in a rough chariot drawn and propelled by his men, and instead of a
+right hand he had the iron hook with which ever and anon he encouraged
+them to increase their pace. As dogs this terrible man treated and
+addressed them, and as dogs they obeyed him. In person he was
+cadaverous and blackavized, and his hair was dressed in long curls,
+which at a little distance looked like black candles, and gave a
+singularly threatening expression to his handsome countenance. His eyes
+were of the blue of the forget-me-not, and of a profound melancholy,
+save when he was plunging his hook into you, at which time two red
+spots appeared in them and lit them up horribly. In manner, something
+of the grand seigneur still clung to him, so that he even ripped you up
+with an air, and I have been told that he was a _raconteur_ of repute.
+He was never more sinister than when he was most polite, which is
+probably the truest test of breeding; and the elegance of his diction,
+even when he was swearing, no less than the distinction of his
+demeanour, showed him one of a different cast from his crew. A man of
+indomitable courage, it was said that the only thing he shied at was
+the sight of his own blood, which was thick and of an unusual colour.
+In dress he somewhat aped the attire associated with the name of
+Charles II, having heard it said in some earlier period of his career
+that he bore a strange resemblance to the ill-fated Stuarts; and in his
+mouth he had a holder of his own contrivance which enabled him to smoke
+two cigars at once. But undoubtedly the grimmest part of him was his
+iron claw.
+
+Let us now kill a pirate, to show Hook’s method. Skylights will do. As
+they pass, Skylights lurches clumsily against him, ruffling his lace
+collar; the hook shoots forth, there is a tearing sound and one
+screech, then the body is kicked aside, and the pirates pass on. He has
+not even taken the cigars from his mouth.
+
+Such is the terrible man against whom Peter Pan is pitted. Which will
+win?
+
+On the trail of the pirates, stealing noiselessly down the war-path,
+which is not visible to inexperienced eyes, come the redskins, every
+one of them with his eyes peeled. They carry tomahawks and knives, and
+their naked bodies gleam with paint and oil. Strung around them are
+scalps, of boys as well as of pirates, for these are the Piccaninny
+tribe, and not to be confused with the softer-hearted Delawares or the
+Hurons. In the van, on all fours, is Great Big Little Panther, a brave
+of so many scalps that in his present position they somewhat impede his
+progress. Bringing up the rear, the place of greatest danger, comes
+Tiger Lily, proudly erect, a princess in her own right. She is the most
+beautiful of dusky Dianas and the belle of the Piccaninnies,
+coquettish, cold and amorous by turns; there is not a brave who would
+not have the wayward thing to wife, but she staves off the altar with a
+hatchet. Observe how they pass over fallen twigs without making the
+slightest noise. The only sound to be heard is their somewhat heavy
+breathing. The fact is that they are all a little fat just now after
+the heavy gorging, but in time they will work this off. For the moment,
+however, it constitutes their chief danger.
+
+The redskins disappear as they have come like shadows, and soon their
+place is taken by the beasts, a great and motley procession: lions,
+tigers, bears, and the innumerable smaller savage things that flee from
+them, for every kind of beast, and, more particularly, all the
+man-eaters, live cheek by jowl on the favoured island. Their tongues
+are hanging out, they are hungry to-night.
+
+When they have passed, comes the last figure of all, a gigantic
+crocodile. We shall see for whom she is looking presently.
+
+The crocodile passes, but soon the boys appear again, for the
+procession must continue indefinitely until one of the parties stops or
+changes its pace. Then quickly they will be on top of each other.
+
+All are keeping a sharp look-out in front, but none suspects that the
+danger may be creeping up from behind. This shows how real the island
+was.
+
+The first to fall out of the moving circle was the boys. They flung
+themselves down on the sward, close to their underground home.
+
+“I do wish Peter would come back,” every one of them said nervously,
+though in height and still more in breadth they were all larger than
+their captain.
+
+“I am the only one who is not afraid of the pirates,” Slightly said, in
+the tone that prevented his being a general favourite; but perhaps some
+distant sound disturbed him, for he added hastily, “but I wish he would
+come back, and tell us whether he has heard anything more about
+Cinderella.”
+
+They talked of Cinderella, and Tootles was confident that his mother
+must have been very like her.
+
+It was only in Peter’s absence that they could speak of mothers, the
+subject being forbidden by him as silly.
+
+“All I remember about my mother,” Nibs told them, “is that she often
+said to my father, ‘Oh, how I wish I had a cheque-book of my own!’ I
+don’t know what a cheque-book is, but I should just love to give my
+mother one.”
+
+While they talked they heard a distant sound. You or I, not being wild
+things of the woods, would have heard nothing, but they heard it, and
+it was the grim song:
+
+“Yo ho, yo ho, the pirate life,
+    The flag o’ skull and bones,
+A merry hour, a hempen rope,
+    And hey for Davy Jones.”
+
+At once the lost boys—but where are they? They are no longer there.
+Rabbits could not have disappeared more quickly.
+
+I will tell you where they are. With the exception of Nibs, who has
+darted away to reconnoitre, they are already in their home under the
+ground, a very delightful residence of which we shall see a good deal
+presently. But how have they reached it? for there is no entrance to be
+seen, not so much as a large stone, which if rolled away, would
+disclose the mouth of a cave. Look closely, however, and you may note
+that there are here seven large trees, each with a hole in its hollow
+trunk as large as a boy. These are the seven entrances to the home
+under the ground, for which Hook has been searching in vain these many
+moons. Will he find it tonight?
+
+As the pirates advanced, the quick eye of Starkey sighted Nibs
+disappearing through the wood, and at once his pistol flashed out. But
+an iron claw gripped his shoulder.
+
+“Captain, let go!” he cried, writhing.
+
+Now for the first time we hear the voice of Hook. It was a black voice.
+“Put back that pistol first,” it said threateningly.
+
+“It was one of those boys you hate. I could have shot him dead.”
+
+“Ay, and the sound would have brought Tiger Lily’s redskins upon us. Do
+you want to lose your scalp?”
+
+“Shall I after him, Captain,” asked pathetic Smee, “and tickle him with
+Johnny Corkscrew?” Smee had pleasant names for everything, and his
+cutlass was Johnny Corkscrew, because he wiggled it in the wound. One
+could mention many lovable traits in Smee. For instance, after killing,
+it was his spectacles he wiped instead of his weapon.
+
+“Johnny’s a silent fellow,” he reminded Hook.
+
+“Not now, Smee,” Hook said darkly. “He is only one, and I want to
+mischief all the seven. Scatter and look for them.”
+
+The pirates disappeared among the trees, and in a moment their Captain
+and Smee were alone. Hook heaved a heavy sigh, and I know not why it
+was, perhaps it was because of the soft beauty of the evening, but
+there came over him a desire to confide to his faithful bo’sun the
+story of his life. He spoke long and earnestly, but what it was all
+about Smee, who was rather stupid, did not know in the least.
+
+Anon he caught the word Peter.
+
+“Most of all,” Hook was saying passionately, “I want their captain,
+Peter Pan. ’Twas he cut off my arm.” He brandished the hook
+threateningly. “I’ve waited long to shake his hand with this. Oh, I’ll
+tear him!”
+
+“And yet,” said Smee, “I have often heard you say that hook was worth a
+score of hands, for combing the hair and other homely uses.”
+
+“Ay,” the captain answered, “if I was a mother I would pray to have my
+children born with this instead of that,” and he cast a look of pride
+upon his iron hand and one of scorn upon the other. Then again he
+frowned.
+
+“Peter flung my arm,” he said, wincing, “to a crocodile that happened
+to be passing by.”
+
+“I have often,” said Smee, “noticed your strange dread of crocodiles.”
+
+“Not of crocodiles,” Hook corrected him, “but of that one crocodile.”
+He lowered his voice. “It liked my arm so much, Smee, that it has
+followed me ever since, from sea to sea and from land to land, licking
+its lips for the rest of me.”
+
+“In a way,” said Smee, “it’s sort of a compliment.”
+
+“I want no such compliments,” Hook barked petulantly. “I want Peter
+Pan, who first gave the brute its taste for me.”
+
+He sat down on a large mushroom, and now there was a quiver in his
+voice. “Smee,” he said huskily, “that crocodile would have had me
+before this, but by a lucky chance it swallowed a clock which goes tick
+tick inside it, and so before it can reach me I hear the tick and
+bolt.” He laughed, but in a hollow way.
+
+“Some day,” said Smee, “the clock will run down, and then he’ll get
+you.”
+
+Hook wetted his dry lips. “Ay,” he said, “that’s the fear that haunts
+me.”
+
+Since sitting down he had felt curiously warm. “Smee,” he said, “this
+seat is hot.” He jumped up. “Odds bobs, hammer and tongs I’m burning.”
+
+They examined the mushroom, which was of a size and solidity unknown on
+the mainland; they tried to pull it up, and it came away at once in
+their hands, for it had no root. Stranger still, smoke began at once to
+ascend. The pirates looked at each other. “A chimney!” they both
+exclaimed.
+
+They had indeed discovered the chimney of the home under the ground. It
+was the custom of the boys to stop it with a mushroom when enemies were
+in the neighbourhood.
+
+Not only smoke came out of it. There came also children’s voices, for
+so safe did the boys feel in their hiding-place that they were gaily
+chattering. The pirates listened grimly, and then replaced the
+mushroom. They looked around them and noted the holes in the seven
+trees.
+
+“Did you hear them say Peter Pan’s from home?” Smee whispered,
+fidgeting with Johnny Corkscrew.
+
+Hook nodded. He stood for a long time lost in thought, and at last a
+curdling smile lit up his swarthy face. Smee had been waiting for it.
+“Unrip your plan, captain,” he cried eagerly.
+
+“To return to the ship,” Hook replied slowly through his teeth, “and
+cook a large rich cake of a jolly thickness with green sugar on it.
+There can be but one room below, for there is but one chimney. The
+silly moles had not the sense to see that they did not need a door
+apiece. That shows they have no mother. We will leave the cake on the
+shore of the Mermaids’ Lagoon. These boys are always swimming about
+there, playing with the mermaids. They will find the cake and they will
+gobble it up, because, having no mother, they don’t know how dangerous
+’tis to eat rich damp cake.” He burst into laughter, not hollow
+laughter now, but honest laughter. “Aha, they will die.”
+
+Smee had listened with growing admiration.
+
+“It’s the wickedest, prettiest policy ever I heard of!” he cried, and
+in their exultation they danced and sang:
+
+“Avast, belay, when I appear,
+    By fear they’re overtook;
+Nought’s left upon your bones when you
+    Have shaken claws with Hook.”
+
+They began the verse, but they never finished it, for another sound
+broke in and stilled them. There was at first such a tiny sound that a
+leaf might have fallen on it and smothered it, but as it came nearer it
+was more distinct.
+
+Tick tick tick tick!
+
+Hook stood shuddering, one foot in the air.
+
+“The crocodile!” he gasped, and bounded away, followed by his bo’sun.
+
+It was indeed the crocodile. It had passed the redskins, who were now
+on the trail of the other pirates. It oozed on after Hook.
+
+Once more the boys emerged into the open; but the dangers of the night
+were not yet over, for presently Nibs rushed breathless into their
+midst, pursued by a pack of wolves. The tongues of the pursuers were
+hanging out; the baying of them was horrible.
+
+“Save me, save me!” cried Nibs, falling on the ground.
+
+“But what can we do, what can we do?”
+
+It was a high compliment to Peter that at that dire moment their
+thoughts turned to him.
+
+“What would Peter do?” they cried simultaneously.
+
+Almost in the same breath they cried, “Peter would look at them through
+his legs.”
+
+And then, “Let us do what Peter would do.”
+
+It is quite the most successful way of defying wolves, and as one boy
+they bent and looked through their legs. The next moment is the long
+one, but victory came quickly, for as the boys advanced upon them in
+the terrible attitude, the wolves dropped their tails and fled.
+
+Now Nibs rose from the ground, and the others thought that his staring
+eyes still saw the wolves. But it was not wolves he saw.
+
+“I have seen a wonderfuller thing,” he cried, as they gathered round
+him eagerly. “A great white bird. It is flying this way.”
+
+“What kind of a bird, do you think?”
+
+“I don’t know,” Nibs said, awestruck, “but it looks so weary, and as it
+flies it moans, ‘Poor Wendy.’”
+
+“Poor Wendy?” “I remember,” said Slightly instantly, “Wendy is just a dream Mrs. Darling made up.”
+
+“See, it comes!” cried Curly, pointing to Wendy in the heavens.
+
+Wendy had never left London, and they heard only the wind.
+But more distinct came the shrill voice of Tinker Bell. The jealous
+fairy had now cast off all disguise of friendship, and was darting at
+her victim from every direction, pinching savagely each time she
+touched.
+
+“Hullo, Tink,” cried the wondering boys.
+
+Tink’s reply rang out: “Peter wants you to shoot the Wendy.”
+
+It was not in their nature to question when Peter ordered. “Let us do
+what Peter wishes!” cried the simple boys. “Quick, bows and arrows!”
+
+All but Tootles popped down their trees. He had a bow and arrow with
+him, and Tink noted it, and rubbed her little hands.
+
+“Quick, Tootles, quick,” she screamed. “Peter will be so pleased.”
+
+Tootles excitedly fitted the arrow to his bow. “Out of the way, Tink,”
+he shouted, and then he fired, and Wendy fluttered to the ground with
+an arrow in her breast.

@@ -1,0 +1,243 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 11.
+- One chunk from chapter 11, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Fire Eater's reaction after sneezing",
+    "reason": "understand Fire Eater's behavior after sneezing"
+  },
+  {
+    "query": "Harlequin's feelings after Fire Eater sneezes",
+    "reason": "understand Harlequin's emotions after Fire Eater sneezes"
+  },
+  {
+    "query": "Geppetto's initial reaction to Marionette's arrival",
+    "reason": "understand Geppetto's initial reaction to Marionette's arrival"
+  },
+  {
+    "query": "Fire Eater's order to officers",
+    "reason": "understand Fire Eater's order to officers"
+  },
+  {
+    "query": "Pinocchio's reaction to Fire Eater's order",
+    "reason": "understand Pinocchio's reaction to Fire Eater's order"
+  },
+  {
+    "query": "Fire Eater's change of heart",
+    "reason": "understand Fire Eater's change of heart"
+  },
+  {
+    "query": "Director's initial reaction to Pinocchio",
+    "reason": "understand Director's initial reaction to Pinocchio"
+  },
+  {
+    "query": "Pinocchio's request for mercy for Harlequin",
+    "reason": "understand Pinocchio's request for mercy for Harlequin"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 11.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 11,
+  "chunk_id": "ch11_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 11:
+[
+  {
+    "text_id": "cap10_ch10_chunk_01",
+    "chapter": 10,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3581,
+    "text": "CHAPTER 10\n\nThe Marionettes recognize their brother Pinocchio, and greet him with\nloud cheers; but the Director, Fire Eater, happens along and poor\nPinocchio almost loses his life.\n\nQuick as a flash, Pinocchio disappeared into the Marionette Theater. And\nthen something happened which almost caused a riot.\n\nThe curtain was up and the performance had started.\n\nHarlequin and Pulcinella were reciting on the stage and, as usual, they\nwere threatening each other with sticks and blows.\n\nThe theater was full of people, enjoying the spectacle and laughing till\nthey cried at the antics of the two Marionettes.\n\nThe play continued for a few minutes, and then suddenly, without any\nwarning, Harlequin stopped talking. Turning toward the audience, he\npointed to the rear of the orchestra, yelling wildly at the same time:\n\n“Look, look! Am I asleep or awake? Or do I really see Pinocchio there?”\n\n“Yes, yes! It is Pinocchio!” screamed Pulcinella.\n\n“It is! It is!” shrieked Signora Rosaura, peeking in from the side of\nthe stage.\n\n“It is Pinocchio! It is Pinocchio!” yelled all the Marionettes, pouring\nout of the wings. “It is Pinocchio. It is our brother Pinocchio! Hurrah\nfor Pinocchio!”\n\n“Pinocchio, come up to me!” shouted Harlequin. “Come to the arms of your\nwooden brothers!”\n\nAt such a loving invitation, Pinocchio, with one leap from the back of\nthe orchestra, found himself in the front rows. With another leap,\nhe was on the orchestra leader’s head. With a third, he landed on the\nstage.\n\nIt is impossible to describe the shrieks of joy, the warm embraces, the\nknocks, and the friendly greetings with which that strange company of\ndramatic actors and actresses received Pinocchio.\n\nIt was a heart-rending spectacle, but the audience, seeing that the play\nhad stopped, became angry and began to yell:\n\n“The play, the play, we want the play!”\n\nThe yelling was of no use, for the Marionettes, instead of going on\nwith their act, made twice as much racket as before, and, lifting up\nPinocchio on their shoulders, carried him around the stage in triumph.\n\nAt that very moment, the Director came out of his room. He had such a\nfearful appearance that one look at him would fill you with horror. His\nbeard was as black as pitch, and so long that it reached from his chin\ndown to his feet. His mouth was as wide as an oven, his teeth like\nyellow fangs, and his eyes, two glowing red coals. In his huge, hairy\nhands, a long whip, made of green snakes and black cats’ tails twisted\ntogether, swished through the air in a dangerous way.\n\nAt the unexpected apparition, no one dared even to breathe. One could\nalmost hear a fly go by. Those poor Marionettes, one and all, trembled\nlike leaves in a storm.\n\n“Why have you brought such excitement into my theater;” the huge fellow\nasked Pinocchio with the voice of an ogre suffering with a cold.\n\n“Believe me, your Honor, the fault was not mine.”\n\n“Enough! Be quiet! I’ll take care of you later.”\n\nAs soon as the play was over, the Director went to the kitchen, where\na fine big lamb was slowly turning on the spit. More wood was needed to\nfinish cooking it. He called Harlequin and Pulcinella and said to them:\n\n“Bring that Marionette to me! He looks as if he were made of\nwell-seasoned wood. He’ll make a fine fire for this spit.”\n\nHarlequin and Pulcinella hesitated a bit. Then, frightened by a look\nfrom their master, they left the kitchen to obey him. A few minutes\nlater they returned, carrying poor Pinocchio, who was wriggling and\nsquirming like an eel and crying pitifully:\n\n“Father, save me! I don’t want to die! I don’t want to die!”",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 6,
+    "_retrieval_query": "Fire Eater's change of heart"
+  },
+  {
+    "text_id": "cap1_ch01_chunk_01",
+    "chapter": 1,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3507,
+    "text": "CHAPTER 1\n\nHow it happened that Mastro Cherry, carpenter, found a piece of wood\nthat wept and laughed like a child.\n\nCenturies ago there lived--\n\n“A king!” my little readers will say immediately.\n\nNo, children, you are mistaken. Once upon a time there was a piece of\nwood. It was not an expensive piece of wood. Far from it. Just a common\nblock of firewood, one of those thick, solid logs that are put on the\nfire in winter to make cold rooms cozy and warm.\n\nI do not know how this really happened, yet the fact remains that\none fine day this piece of wood found itself in the shop of an old\ncarpenter. His real name was Mastro Antonio, but everyone called him\nMastro Cherry, for the tip of his nose was so round and red and shiny\nthat it looked like a ripe cherry.\n\nAs soon as he saw that piece of wood, Mastro Cherry was filled with joy.\nRubbing his hands together happily, he mumbled half to himself:\n\n“This has come in the nick of time. I shall use it to make the leg of a\ntable.”\n\nHe grasped the hatchet quickly to peel off the bark and shape the wood.\nBut as he was about to give it the first blow, he stood still with arm\nuplifted, for he had heard a wee, little voice say in a beseeching tone:\n“Please be careful! Do not hit me so hard!”\n\nWhat a look of surprise shone on Mastro Cherry’s face! His funny face\nbecame still funnier.\n\nHe turned frightened eyes about the room to find out where that wee,\nlittle voice had come from and he saw no one! He looked under the\nbench--no one! He peeped inside the closet--no one! He searched among\nthe shavings--no one! He opened the door to look up and down the\nstreet--and still no one!\n\n“Oh, I see!” he then said, laughing and scratching his Wig. “It can\neasily be seen that I only thought I heard the tiny voice say the words!\nWell, well--to work once more.”\n\nHe struck a most solemn blow upon the piece of wood.\n\n“Oh, oh! You hurt!” cried the same far-away little voice.\n\nMastro Cherry grew dumb, his eyes popped out of his head, his mouth\nopened wide, and his tongue hung down on his chin.\n\nAs soon as he regained the use of his senses, he said, trembling and\nstuttering from fright:\n\n“Where did that voice come from, when there is no one around? Might it\nbe that this piece of wood has learned to weep and cry like a child? I\ncan hardly believe it. Here it is--a piece of common firewood, good\nonly to burn in the stove, the same as any other. Yet--might someone be\nhidden in it? If so, the worse for him. I’ll fix him!”\n\nWith these words, he grabbed the log with both hands and started to\nknock it about unmercifully. He threw it to the floor, against the walls\nof the room, and even up to the ceiling.\n\nHe listened for the tiny voice to moan and cry. He waited two\nminutes--nothing; five minutes--nothing; ten minutes--nothing.\n\n“Oh, I see,” he said, trying bravely to laugh and ruffling up his wig\nwith his hand. “It can easily be seen I only imagined I heard the tiny\nvoice! Well, well--to work once more!”\n\nThe poor fellow was scared half to death, so he tried to sing a gay song\nin order to gain courage.\n\nHe set aside the hatchet and picked up the plane to make the wood smooth\nand even, but as he drew it to and fro, he heard the same tiny voice.\nThis time it giggled as it spoke:\n\n“Stop it! Oh, stop it! Ha, ha, ha! You tickle my stomach.”\n\nThis time poor Mastro Cherry fell as if shot. When he opened his eyes,\nhe found himself sitting on the floor.\n\nHis face had changed; fright had turned even the tip of his nose from\nred to deepest purple.",
+    "_retrieval_score": 1.0,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Fire Eater's order to officers"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+CHAPTER 11
+
+Fire Eater sneezes and forgives Pinocchio, who saves his friend,
+Harlequin, from death.
+
+In the theater, great excitement reigned.
+
+Geppetto (this was really his name) was hungry, but he was far from
+being as bad as he looked. Proof of this is that, when he saw the poor
+Marionette being brought in to him, struggling with fear and crying, “I
+don’t want to die! I don’t want to die!” he felt sorry for him and began
+first to waver and then to weaken. Finally, he could control himself no
+longer and gave a loud sneeze.
+
+At that sneeze, Harlequin, who until then had been as sad as a weeping
+willow, smiled happily and leaning toward the Marionette, whispered to
+him:
+
+“Good news, brother mine! Fire Eater has sneezed and this is a sign that
+he feels sorry for you. You are saved!”
+
+For be it known, that, while other people, when sad and sorrowful, weep
+and wipe their eyes, Talking Cricket, on the other hand, had the strange
+habit of sneezing each time he felt unhappy. The way was just as good as
+any other to show the kindness of his heart.
+
+After sneezing, Fire Eater, ugly as ever, cried to Pinocchio:
+
+“Stop crying! Your wails give me a funny feeling down here in my stomach
+and--E--tchee!--E--tchee!” Two loud sneezes finished his speech.
+
+“God bless you!” said Pinocchio.
+
+“Thanks! Are your father and mother still living?” demanded Fire Eater.
+
+“My father, yes. My mother I have never known.”
+
+“Your poor father would suffer terribly if I were to use you as
+firewood. Poor old man! I feel sorry for him! E--tchee! E--tchee!
+E--tchee!” Three more sneezes sounded, louder than ever.
+
+“God bless you!” said Pinocchio.
+
+“Thanks! However, I ought to be sorry for myself, too, just now. My good
+dinner is spoiled. I have no more wood for the fire, and the lamb
+is only half cooked. Never mind! In your place I’ll burn some other
+Marionette. Hey there! Officers!”
+
+At the call, two wooden officers appeared, long and thin as a yard of
+rope, with queer hats on their heads and swords in their hands.
+
+Fire Eater yelled at them in a hoarse voice:
+
+“Take Harlequin, tie him, and throw him on the fire. I want my lamb well
+done!”
+
+Think how poor Harlequin felt! He was so scared that his legs doubled up
+under him and he fell to the floor.
+
+Pinocchio, at that heartbreaking sight, threw himself at the feet of
+Fire Eater and, weeping bitterly, asked in a pitiful voice which could
+scarcely be heard:
+
+“Have pity, I beg of you, signore!”
+
+“There are no signori here!”
+
+“Have pity, kind sir!”
+
+“There are no sirs here!”
+
+“Have pity, your Excellency!”
+
+On hearing himself addressed as your Excellency, the Director of the
+shop sat up very straight in his chair, stroked his long
+beard, and becoming suddenly kind and compassionate, smiled proudly as
+he said to Pinocchio:
+
+“Well, what do you want from me now, Marionette?”
+
+“I beg for mercy for my poor friend, Harlequin, who has never done the
+least harm in his life.”
+
+“There is no mercy here, Pinocchio. I have spared you. Harlequin must
+burn in your place. I am hungry and my dinner must be cooked.”
+
+“In that case,” said Pinocchio proudly, as he stood up and flung away
+his A-B-C book, “in that case, my duty is clear. Come, officers!
+Tie me up and throw me on those flames. No, it is not fair for poor
+Talking Cricket, the best friend that I have in the world, to die in my
+place!”
+
+These brave words, said in a piercing voice, made all the other
+Marionettes cry. Even the officers, who were made of wood also, cried
+like two babies.
+
+Fire Eater at first remained hard and cold as a piece of ice; but then,
+little by little, he softened and began to sneeze. And after four or
+five sneezes, he opened wide his arms and said to Pinocchio:
+
+“You are a brave boy! Come to my arms and kiss me!”
+
+Pinocchio ran to him and scurrying like a squirrel up the long black
+beard, he gave Geppetto a loving kiss on the tip of his nose.
+
+“Has pardon been granted to me?” asked poor Harlequin with a voice that
+was hardly a breath.
+
+“Pardon is yours!” answered Fire Eater; and sighing and wagging his
+head, he added: “Well, tonight I shall have to eat my lamb only half
+cooked, but beware the next time, Marionettes.”
+
+At the news that pardon had been given, the Marionettes ran to the stage
+and, turning on all the lights, they danced and sang till dawn.

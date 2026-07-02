@@ -1,0 +1,186 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 9.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 9,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: peterpan_hasta_cap8:L1:80
+kind: summary
+layer: 1
+node_index: 80
+similarity: 0.5998819727076473
+text: Peter lured Michael, John, and Wendy away, promising mermaids and pirates. Mr. and Mrs. Darling, accompanied by Nana, rushed to the nursery window, seeing their children circling in the air before arriving too late. The children, led by Peter, then flew towards Neverland, following Peter’s instructions of "Second to the right, and straight on till morning." They struggled with flying, often bumping into clouds despite attempts to avoid them, and felt lonely when Peter sped off on his own adventures, sometimes forgetting about them. Wendy worried about Peter's forgetfulness and devised a solution: she would remind him who she was. Peter showed them how to sleep while flying on a strong wind. Tink, a fairy, flew with them, providing light, but this also alerted the pirates, who had Long Tom, a large gun, ready. Peter refused to send Tink away, as she was frightened and thought they were lost. Tink couldn’t extinguish her light or sleep at will. They considered carrying her in a pocket, but none of them had one, so Tink agreed to travel in John’s hat.
+
+[SUMMARY 2]
+node_id: peterpan_hasta_cap8:L1:89
+kind: summary
+layer: 1
+node_index: 89
+similarity: 0.4989117388768854
+text: A fairy named Tinker Bell, no larger than a hand and still growing, appears as a light before solidifying. Peter Pan, having carried Tinker Bell, finds her in a jug and asks about his missing shadow. He locates the shadow in a chest of drawers, scattering its contents, but forgets Tinker Bell is trapped inside. Attempts to reattach the shadow with soap fail, causing Peter to cry. Wendy Darling, awakened by his sobs, politely inquires about his distress. They exchange names: Peter Pan and Wendy Moira Angela Darling. Peter expresses discomfort with having a mother, while Wendy recognizes a tragedy in his statement. He is upset because his shadow won't stick. Wendy notices the draggled shadow and sympathizes. They hear Tinker Bell speaking in fairy language, which Wendy interprets. Peter and Wendy converse, and Peter reveals he lives "Second to the right, and then straight on till morning" and dislikes receiving letters or having a mother. Wendy, feeling like a hostess, asks about letters, prompting Peter to dismiss the idea of having a mother. Peter realizes he accidentally trapped Tinker Bell in the drawer and releases her, causing her to fly about in a rage. Wendy expresses a desire to see Tinker Bell, who insults her.
+
+[SUMMARY 3]
+node_id: peterpan_hasta_cap8:L1:88
+kind: summary
+layer: 1
+node_index: 88
+similarity: 0.4896032798327998
+text: Peter and John are discussing pirates when Peter reveals a pirate is sleeping in the pampas. Peter explains he would wake the pirate and then kill him, stating he has killed "tons" of pirates. They decide to have tea first. Peter informs them that Captain Hook leads many pirates on the island, and John whispers that Hook was Blackbeard’s bo’sun and the only man Barbecue feared. Peter reveals he cut off Hook’s right hand, replacing it with an iron hook. Later, Peter alerts the others to pirates, and they prepare to dive into the lagoon. They observe Smee, Starkey, and Tiger Lily, who is captive and destined to be left to drown on Marooner’s Rock. Hook arrives, and Wendy witnesses his menacing appearance. Peter and Hook engage in a confusing game of riddles, with Peter mimicking Hook’s voice, leading Hook’s men to question his leadership. Hook declares himself Peter Pan, and Peter is captured. A fight ensues in the lagoon, with John holding Starkey and the pirates battling each other. Peter seeks out Hook, who is on the rock.
+
+[SUMMARY 4]
+node_id: peterpan_hasta_cap8:L1:85
+kind: summary
+layer: 1
+node_index: 85
+similarity: 0.4837655957410046
+text: The Darling family—Mr. and Mrs. Darling, their children John, Michael, and Wendy—were asleep in their nursery. Mrs. Darling dreamt that Neverland had come too near, and she saw Wendy, John, and Michael peering through a gap. A boy, resembling Mrs. Darling’s kiss and possessing all his first teeth, appeared in the nursery, accompanied by a strange, darting light. This was Peter Pan, who startled Mrs. Darling, who screamed and awakened Nana, the family's dog. Peter leapt out the window. Mr. and Mrs. Darling returned home to find the children's night-lights extinguished, having fallen asleep. Meanwhile, Peter stood guard outside the children’s house, and unsteady fairies passed by. The next day, Peter measured Wendy, John, and Michael for hollow trees, essential for navigating Neverland. Tink, a fairy, had a beautiful and conceited chamber in Neverland. Wendy spent much of her time cooking and managing the boys. The children were later found dozing on Marooners’ Rock, while Wendy stitched. A dark presence approached the lagoon, and Wendy, though fearful, hesitated to wake the children, believing they needed to finish their nap. She heard muffled
+
+[SUMMARY 5]
+node_id: peterpan_hasta_cap8:L1:81
+kind: summary
+layer: 1
+node_index: 81
+similarity: 0.4760134307104083
+text: Peter, John, Michael, and Wendy discover they can fly after Peter demonstrates and playfully tricks them. Peter uses fairy dust from his hand to enable their flight, and they initially delight in soaring around and kicking their feet. They then fly over the sea, experiencing fluctuating temperatures and questioning their hunger, which Peter addresses by chasing birds to steal their food. They face danger when falling asleep mid-flight, prompting Wendy's concern as Peter finds their falls amusing. Peter often goes off alone, returning with either no mention of an adventure or elaborate, potentially fabricated tales, sometimes with a head injury requiring Wendy's care. Wendy participates in some adventures and relies on the boys' accounts for others. One adventure involved a conflict with "redskins" where Peter unexpectedly switched sides. Later, Peter finds Michael’s kite and, despite initial disinterest, uses it to launch Wendy into the air, ultimately pushing her away and leaving her alone. He experiences a moment of fear before regaining his characteristic smile and a sense of excitement about the prospect of a "big adventure," seemingly anticipating death.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter IX.
+THE NEVER BIRD
+
+
+The last sound Peter heard before he was quite alone were the mermaids
+retiring one by one to their bedchambers under the sea. He was too far
+away to hear their doors shut; but every door in the coral caves where
+they live rings a tiny bell when it opens or closes (as in all the
+nicest houses on the mainland), and he heard the bells.
+
+Steadily the waters rose till they were nibbling at his feet; and to
+pass the time until they made their final gulp, he watched the only
+thing on the lagoon. He thought it was a piece of floating paper,
+perhaps part of the kite, and wondered idly how long it would take to
+drift ashore.
+
+Presently he noticed as an odd thing that it was undoubtedly out upon
+the lagoon with some definite purpose, for it was fighting the tide,
+and sometimes winning; and when it won, Peter, always sympathetic to
+the weaker side, could not help clapping; it was such a gallant piece
+of paper.
+
+It was not really a piece of paper; it was the Never bird, making
+desperate efforts to reach Peter on the nest. By working her wings, in
+a way she had learned since the nest fell into the water, she was able
+to some extent to guide her strange craft, but by the time Peter
+recognised her she was very exhausted. She had come to save him, to
+give him her nest, though there were eggs in it. I rather wonder at the
+bird, for though he had been nice to her, he had also sometimes
+tormented her. I can suppose only that, like Mrs. Darling and the rest
+of them, she was melted because he had all his first teeth.
+
+She called out to him what she had come for, and he called out to her
+what she was doing there; but of course neither of them understood the
+other’s language. In fanciful stories people can talk to the birds
+freely, and I wish for the moment I could pretend that this were such a
+story, and say that Peter replied intelligently to the Never bird; but
+truth is best, and I want to tell you only what really happened. Well,
+not only could they not understand each other, but they forgot their
+manners.
+
+“I—want—you—to—get—into—the—nest,” the bird called, speaking as slowly
+and distinctly as possible, “and—then—you—can—drift—ashore,
+but—I—am—too—tired—to—bring—it—any—nearer—so—you—must—try
+to—swim—to—it.”
+
+“What are you quacking about?” Peter answered. “Why don’t you let the
+nest drift as usual?”
+
+“I—want—you—” the bird said, and repeated it all over.
+
+Then Peter tried slow and distinct.
+
+“What—are—you—quacking—about?” and so on.
+
+The Never bird became irritated; they have very short tempers.
+
+“You dunderheaded little jay!” she screamed, “Why don’t you do as I
+tell you?”
+
+Peter felt that she was calling him names, and at a venture he retorted
+hotly:
+
+“So are you!”
+
+Then rather curiously they both snapped out the same remark:
+
+“Shut up!”
+
+“Shut up!”
+
+Nevertheless the bird was determined to save him if she could, and by
+one last mighty effort she propelled the nest against the rock. Then up
+she flew; deserting her eggs, so as to make her meaning clear.
+
+Then at last he understood, and clutched the nest and waved his thanks
+to the bird as she fluttered overhead. It was not to receive his
+thanks, however, that she hung there in the sky; it was not even to
+watch him get into the nest; it was to see what he did with her eggs.
+
+There were two large white eggs, and Peter lifted them up and
+reflected. The bird covered her face with her wings, so as not to see
+the last of them; but she could not help peeping between the feathers.
+
+I forget whether I have told you that there was a stave on the rock,
+driven into it by some buccaneers of long ago to mark the site of
+buried treasure. The children had discovered the glittering hoard, and
+when in a mischievous mood used to fling showers of moidores, diamonds,
+pearls and pieces of eight to the gulls, who pounced upon them for
+food, and then flew away, raging at the scurvy trick that had been
+played upon them. The stave was still there, and on it Starkey had hung
+his hat, a deep tarpaulin, watertight, with a broad brim. Peter put the
+eggs into this hat and set it on the lagoon. It floated beautifully.
+
+The Never bird saw at once what he was up to, and screamed her
+admiration of him; and, alas, Peter crowed his agreement with her. Then
+he got into the nest, reared the stave in it as a mast, and hung up his
+shirt for a sail. At the same moment the bird fluttered down upon the
+hat and once more sat snugly on her eggs. She drifted in one direction,
+and he was borne off in another, both cheering.
+
+Of course when Peter landed he beached his barque in a place where the
+bird would easily find it; but the hat was such a great success that
+she abandoned the nest. It drifted about till it went to pieces, and
+often Starkey came to the shore of the lagoon, and with many bitter
+feelings watched the bird sitting on his hat. As we shall not see her
+again, it may be worth mentioning here that all Never birds now build
+in that shape of nest, with a broad brim on which the youngsters take
+an airing.
+
+Great were the rejoicings when Peter reached the home under the ground long after Wendy had already settled in, having flown straight there without the kite. Every boy had adventures to tell; but perhaps the biggest
+adventure of all was that they were several hours late for bed. This so
+inflated them that they did various dodgy things to get staying up
+still longer, such as demanding bandages; but Wendy, though glorying in
+having them all home again safe and sound, was scandalised by the
+lateness of the hour, and cried, “To bed, to bed,” in a voice that had
+to be obeyed. Next day, however, she was awfully tender, and gave out
+bandages to every one, and they played till bed-time at limping about
+and carrying their arms in slings.

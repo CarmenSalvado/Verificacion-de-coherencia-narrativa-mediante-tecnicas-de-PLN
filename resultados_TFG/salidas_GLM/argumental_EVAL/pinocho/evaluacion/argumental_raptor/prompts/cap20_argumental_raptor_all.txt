@@ -1,0 +1,173 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 20.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 20,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: pinocho_hasta_cap19:L1:47
+kind: summary
+layer: 1
+node_index: 47
+similarity: 
+text: Pinocchio, feeling hungry, searches for food but finds nothing, leading to intense hunger and regret for his past actions. He discovers a hen's egg and attempts to cook it, only to find a baby chick escaping. He is robbed of his gold pieces by the Fox and Cat, leading to his imprisonment for four months. The young emperor later frees all prisoners in celebration of a victory, and Pinocchio is released.
+
+[SUMMARY 2]
+node_id: pinocho_hasta_cap19:L1:48
+kind: summary
+layer: 1
+node_index: 48
+similarity: 
+text: Harlequin and Pulcinella hesitated before leaving the kitchen to obey their master, who planned to use Pinocchio as firewood. Fire Eater, despite his ugly appearance, felt sorry for Pinocchio and sneezed, a sign of his compassion. Pinocchio, upon learning of Fire Eater's kindness, offered to take Harlequin's place. The Fairy visited Pinocchio, giving him bitter medicine, which he refused to drink until promised sugar. After receiving sugar, Pinocchio reluctantly took the medicine. Meanwhile, Pinocchio and the Jailer, both thieves, were freed from prison.
+
+[SUMMARY 3]
+node_id: pinocho_hasta_cap19:L1:49
+kind: summary
+layer: 1
+node_index: 49
+similarity: 
+text: Pinocchio decides to leave his home forever, hating school and preferring outdoor activities. The wise Talking Cricket advises him to learn a trade, but Pinocchio dreams of a carefree life. After an argument, Pinocchio strikes the Cricket with a hammer, killing it. He regrets his actions and is haunted by the night's events, including a conversation with the Fairy and a run-in with the Assassins. Despite warnings, Pinocchio follows the Fox and Cat to the Field of Wonders, where he is tricked into burying his gold pieces.
+
+[SUMMARY 4]
+node_id: pinocho_hasta_cap19:L1:50
+kind: summary
+layer: 1
+node_index: 50
+similarity: 
+text: Pinocchio, a wooden marionette, runs away from Geppetto, causing a commotion in the street until a Carabineer captures him. Geppetto, unable to pull Pinocchio's ears due to forgetting to make them, takes him home, where Pinocchio refuses to go. The crowd gathers, with some supporting Geppetto and others fearing his cruelty. The Carabineer frees Pinocchio and takes Geppetto to prison. Pinocchio falls asleep and burns his feet, waking to find them gone. Geppetto returns home, unaware of the loss, and finds Pinocchio unable to stand. The Fairy with Azure Hair saves Pinocchio from a tree, and a Poodle brings him to the Fairy's home, where doctors examine him.
+
+[SUMMARY 5]
+node_id: pinocho_hasta_cap19:L1:51
+kind: summary
+layer: 1
+node_index: 51
+similarity: 
+text: Mastro Cherry, the carpenter known as Mastro Antonio, discovered a piece of wood that seemed to weep and laugh. He intended to use it for a table leg but heard a voice asking for caution. He searched for the source of the voice but found no one. His friend Geppetto, known as Polendina, visited and asked for wood to make a marionette. They argued and fought over a wig, but eventually made up and Geppetto took the wood. Geppetto named the marionette Pinocchio and began crafting it, encountering various peculiarities like moving eyes and a stretching nose. Pinocchio ate pears and their cores, demonstrating his insatiable appetite. Geppetto made Pinocchio new feet and sold his coat to buy him a book.
+
+[SUMMARY 6]
+node_id: pinocho_hasta_cap19:L1:52
+kind: summary
+layer: 1
+node_index: 52
+similarity: 
+text: Pinocchio, the Fox, and the Cat prepare for their journey to the Field of Wonders, but the Cat leaves due to a family emergency. Pinocchio, despite his gold-piece indigestion, pays for their meals and sets out alone, encountering the ghost of the Talking Cricket and the Assassins. He narrowly escapes death by the Assassins, who chase him through the forest, only to be thwarted by a deep pool. After a harrowing chase, Pinocchio is hanged by the Assassins, but survives and is found by the Fairy, who pronounces him alive. The story continues with Pinocchio's adventures and misadventures, including his encounter with the Fox and Cat, his struggle with the Assassins, and his interactions with the Fairy and the Talking Cricket.
+
+[SUMMARY 7]
+node_id: pinocho_hasta_cap19:L1:53
+kind: summary
+layer: 1
+node_index: 53
+similarity: 
+text: Child cries, blaming Pinocchio for his behavior; Pinocchio escapes from the Carabineer and runs home, only to find the door open and a Talking Cricket correcting him. Geppetto finishes Pinocchio's feet and makes a suit of paper clothes for him. Pinocchio sells his A-B-C book for money, which Geppetto uses to buy the book. Pinocchio goes to school with dreams of becoming rich, but encounters thieves who demand his money.
+
+[SUMMARY 8]
+node_id: pinocho_hasta_cap19:L1:54
+kind: summary
+layer: 1
+node_index: 54
+similarity: 
+text: Mastro Cherry, frightened by a mysterious voice from a piece of wood, attacks the log but finds no one inside. He is startled by the voice again, which giggles, and falls to the ground. In Chapter 2, Pinocchio is joyfully received by the Marionettes in the theater, where he meets the Director, a fearsome figure with a long beard and whip. The Director is lenient after the play, and Pinocchio receives five gold pieces from Fire Eater for his father. In Chapter 12, Pinocchio lies about losing the gold pieces and his nose grows longer, but the Fairy uses woodpeckers to shrink it back. In Chapter 18, Pinocchio lies again and his nose grows, but the Fairy helps him by shrinking it back with woodpeckers. He then meets the Fox and the Cat and shares his story of encountering Assassins.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER 20
+
+Freed from prison, Pinocchio sets out to return to the Fairy; but on the
+way he meets a Serpent and later is caught in a trap.
+
+
+Fancy the happiness of Pinocchio on finding himself free! Without saying
+yes or no, he fled from the city and set out on the road that was to
+take him back to the house of the lovely Fairy.
+
+It had rained for many days, and the road was so muddy that, at times,
+Pinocchio sank down almost to his knees.
+
+But he kept on bravely.
+
+Tormented by the wish to see his father and his fairy sister with azure
+hair, he raced like a greyhound. As he ran, he was splashed with mud
+even up to his cap.
+
+“How unhappy I have been,” he said to himself. “And yet I deserve
+everything, for I am certainly very stubborn and stupid! I will always
+have my own way. I won’t listen to those who love me and who have more
+brains than I. But from now on, I’ll be different and I’ll try to become
+a most obedient boy. I have found out, beyond any doubt whatever, that
+disobedient boys are certainly far from happy, and that, in the long
+run, they always lose out. I wonder if Father is waiting for me. Will
+I find him at the Fairy’s house? It is so long, poor man, since I have
+seen him, and I do so want his love and his kisses. And will the Talking Cricket ever forgive me for all I have done? He who has been so good to me and to whom I owe my life! Can there be a worse or more heartless boy than I
+am anywhere?”
+
+As he spoke, he stopped suddenly, frozen with terror.
+
+What was the matter? An immense Serpent lay stretched across the road--a
+Serpent with a bright green skin, fiery eyes which glowed and burned,
+and a pointed tail that smoked like a chimney.
+
+How frightened was poor Pinocchio! He ran back wildly for half a mile,
+and at last settled himself atop a heap of stones to wait for the
+Serpent to go on his way and leave the road clear for him.
+
+He waited an hour; two hours; three hours; but the Serpent was always
+there, and even from afar one could see the flash of his red eyes and
+the column of smoke which rose from his long, pointed tail.
+
+Pinocchio, trying to feel very brave, walked straight up to him and said
+in a sweet, soothing voice:
+
+“I beg your pardon, Mr. Serpent, would you be so kind as to step aside
+to let me pass?”
+
+He might as well have talked to a wall. The Serpent never moved.
+
+Once more, in the same sweet voice, he spoke:
+
+“You must know, Mr. Serpent, that I am going home where my father is
+waiting for me. It is so long since I have seen him! Would you mind very
+much if I passed?”
+
+He waited for some sign of an answer to his questions, but the answer
+did not come. On the contrary, the green Serpent, who had seemed, until
+then, wide awake and full of life, became suddenly very quiet and still.
+His eyes closed and his tail stopped smoking.
+
+“Is he dead, I wonder?” said Pinocchio, rubbing his hands together
+happily. Without a moment’s hesitation, he started to step over him, but
+he had just raised one leg when the Serpent shot up like a spring and
+the Marionette fell head over heels backward. He fell so awkwardly that
+his head stuck in the mud, and there he stood with his legs straight up
+in the air.
+
+At the sight of the Marionette kicking and squirming like a young
+whirlwind, the Serpent laughed so heartily and so long that at last he
+burst an artery and died on the spot.
+
+Pinocchio freed himself from his awkward position and once more began to run in order to reach the City of Simple Simons before dark. As he went, the
+pangs of hunger grew so strong that, unable to withstand them, he jumped
+into a field to pick a few grapes that tempted him. Woe to him!
+
+No sooner had he reached the grapevine than--crack! went his legs.
+
+The poor Marionette was caught in a trap set there by a Farmer for some
+Weasels which came every night to steal his chickens.

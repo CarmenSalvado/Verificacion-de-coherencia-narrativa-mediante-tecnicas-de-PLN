@@ -1,0 +1,237 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 12.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 12,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: pinocho_hasta_cap11:L1:23
+kind: summary
+layer: 1
+node_index: 23
+similarity: 
+text: Mastro Cherry gave Geppetto a piece of wood to make a Marionette, but while giving it, he accidentally hit Geppetto's legs. They fought over the wig, but eventually made up and Geppetto took the wood. At home, Geppetto named the Marionette Pinocchio and began shaping it, encountering various issues with the eyes, nose, and mouth. Pinocchio ran away, causing a commotion in the street, and was caught by a Carabineer, who returned him to Geppetto. Pinocchio's feet were burned and eaten by a cat, and when Geppetto found him, he was sad and cried.
+
+[SUMMARY 2]
+node_id: pinocho_hasta_cap11:L1:24
+kind: summary
+layer: 1
+node_index: 24
+similarity: 
+text: Mastro Cherry, a carpenter known as Mastro Antonio, discovered a piece of common firewood that seemed to weep and laugh. He heard a voice asking him to be careful, but found no one. Despite the strange experience, he continued to work on the wood. When he struck it, the voice cried out in pain. Mastro Cherry became frightened and tried to find the source of the voice, but found nothing. He knocked the wood around, but still heard the voice giggling. He was startled and fell to the ground, his face turning purple with fear. The next morning, he left the place forever, hating school and preferring to play and chase butterflies. Pinocchio, a marionette, argued with a wise Cricket about his dislike for school and his preference for play. He struck the Cricket with a hammer, killing it. Pinocchio had a terrible night, feeling hungry and scared, and ended up losing his feet. Geppetto, his creator, gave him pears, but Pinocchio refused to eat them unless they were peeled. In a village, Pinocchio decided to follow the sounds of music and ended up at a marionette theater, offering to sell his coat,
+
+[SUMMARY 3]
+node_id: pinocho_hasta_cap11:L1:25
+kind: summary
+layer: 1
+node_index: 25
+similarity: 
+text: Child cried, Geppetto tried to make him a Marionette, Pinocchio escaped and ran home, met the Talking Cricket, who warned him about disobedience, Geppetto made Pinocchio new feet and sold his coat for an A-B-C book, Pinocchio wanted a suit and Geppetto made him one from paper and bark, they planned to buy the book, Geppetto sold his coat for it, Pinocchio sold his book for theater money, Marionettes recognized him, but Fire Eater threatened him.
+
+[SUMMARY 4]
+node_id: pinocho_hasta_cap11:L1:26
+kind: summary
+layer: 1
+node_index: 26
+similarity: 
+text: Pinocchio, feeling hungry and lonely after the Cricket's death, searches for food but finds nothing. He dreams of cooking an egg, but instead, a chick escapes from it. Overwhelmed by hunger and regret, Pinocchio seeks food in the village, only to be chased away by an old man. He later finds himself in the Marionette Theater, where he is mistaken for a firewood substitute. After a dramatic plea, Pinocchio offers to take his place, and his bravery moves Fire Eater to forgive him, sparing Harlequin's life. The theater's excitement turns to joy as the Marionettes celebrate.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER 12
+
+Fire Eater gives Pinocchio five copper coins for his own expenses;
+but the Marionette meets a Fox and a Cat and follows them.
+
+
+The next day Fire Eater called Pinocchio aside and asked him:
+
+“What is your father’s name?”
+
+“Geppetto.”
+
+“And what is his trade?”
+
+“He’s a wood carver.”
+
+“Does he earn much?”
+
+“He earns so much that he never has a penny in his pockets. Just think
+that, in order to feed me during the famine, he had to sell the only coat he owned, a coat so full of darns and patches that it was a
+pity.”
+
+“Poor fellow! I feel sorry for him. Here, take these five gold pieces.
+Go, give them to him with my kindest regards.”
+
+Pinocchio, as may easily be imagined, thanked him a thousand times. He
+kissed each Marionette in turn, even the officers, and, beside himself
+with joy, set out on his homeward journey.
+
+He had gone barely half a mile when he met a lame Fox and a blind Cat,
+walking together like two good friends. The lame Fox leaned on the Cat,
+and the blind Cat let the Fox lead him along.
+
+“Good morning, Pinocchio,” said the Fox, greeting him courteously.
+
+“How do you know my name?” asked the Marionette.
+
+“I know your father well.”
+
+“Where have you seen him?”
+
+“I saw him yesterday standing at the door of his house.”
+
+“And what was he doing?”
+
+“He was in his shirt sleeves trembling with cold.”
+
+“Poor Father! But, after today, God willing, he will suffer no longer.”
+
+“Why?”
+
+“Because I have become a rich man.”
+
+“You, a rich man?” said the Fox, and he began to laugh out loud. The Cat
+was laughing also, but tried to hide it by stroking his long whiskers.
+
+“There is nothing to laugh at,” cried Pinocchio angrily. “I am very
+sorry to make your mouth water, but these, as you know, are five new
+gold pieces.”
+
+And he pulled out the gold pieces which Fire Eater had given him.
+
+At the cheerful tinkle of the gold, the Fox unconsciously held out his
+paw that was supposed to be lame, and the Cat opened wide his two eyes
+till they looked like live coals, but he closed them again so quickly
+that Pinocchio did not notice.
+
+“And may I ask,” inquired the Fox, “what you are going to do with all
+that money?”
+
+“First of all,” answered the Marionette, “I want to buy a fine new coat
+for my father, a coat of gold and silver with diamond buttons; after
+that, I’ll buy an A-B-C book for myself.”
+
+“For yourself?”
+
+“For myself. I want to go to school and study hard.”
+
+“Look at me,” said the Fox. “For the silly reason of wanting to study, I
+have lost a paw.”
+
+“Look at me,” said the Cat. “For the same foolish reason, I have lost
+the sight of both eyes.”
+
+At that moment, a Blackbird, perched on the fence along the road, called
+out sharp and clear:
+
+“Pinocchio, do not listen to bad advice. If you do, you’ll be sorry!”
+
+Poor little Blackbird! If he had only kept his words to himself! In the
+twinkling of an eyelid, the Cat leaped on him, and ate him, feathers and
+all.
+
+After eating the bird, he cleaned his whiskers, closed his eyes, and
+became blind once more.
+
+“Poor Blackbird!” said Pinocchio to the Cat. “Why did you kill him?”
+
+“I killed him to teach him a lesson. He talks too much. Next time he
+will keep his words to himself.”
+
+By this time the three companions had walked a long distance. Suddenly,
+the Fox stopped in his tracks and, turning to the Marionette, said to
+him:
+
+“Do you want to double your gold pieces?”
+
+“What do you mean?”
+
+“Do you want one hundred, a thousand, two thousand gold pieces for your
+miserable five?”
+
+“Yes, but how?”
+
+“The way is very easy. Instead of returning home, come with us.”
+
+“And where will you take me?”
+
+“To the City of Simple Simons.”
+
+Pinocchio thought a while and then said firmly:
+
+“No, I don’t want to go. Home is near, and I’m going where Father is
+waiting for me. How unhappy he must be that I have not yet returned! I have always been a good son, and the Talking Cricket was wrong to say that disobedience brings unhappiness. I have learned this
+at my own expense. Even last night in the theater, when Fire Eater. . .
+Brrrr!!!!! . . . The shivers run up and down my back at the mere thought
+of it.”
+
+“Well, then,” said the Fox, “if you really want to go home, go ahead,
+but you’ll be sorry.”
+
+“You’ll be sorry,” repeated the Cat.
+
+“Think well, Pinocchio, you are turning your back on Dame Fortune.”
+
+“On Dame Fortune,” repeated the Cat.
+
+“Tomorrow your five gold pieces will be two thousand!”
+
+“Two thousand!” repeated the Cat.
+
+“But how can they possibly become so many?” asked Pinocchio wonderingly.
+
+“I’ll explain,” said the Fox. “You must know that, just outside the City
+of Simple Simons, there is a blessed field called the Field of Wonders.
+In this field you dig a hole and in the hole you bury a gold piece.
+After covering up the hole with earth you water it well, sprinkle a bit
+of salt on it, and go to bed. During the night, the gold piece sprouts,
+grows, blossoms, and next morning you find a beautiful tree, that is
+loaded with gold pieces.”
+
+“So that if I were to bury my five gold pieces,” cried Pinocchio with
+growing wonder, “next morning I should find--how many?”
+
+“It is very simple to figure out,” answered the Fox. “Why, you can
+figure it on your fingers! Granted that each piece gives you five
+hundred, multiply five hundred by five. Next morning you will find
+twenty-five hundred new, sparkling gold pieces.”
+
+“Fine! Fine!” cried Pinocchio, dancing about with joy. “And as soon as
+I have them, I shall keep two thousand for myself and the other five
+hundred I’ll give to you two.”
+
+“A gift for us?” cried the Fox, pretending to be insulted. “Why, of
+course not!”
+
+“Of course not!” repeated the Cat.
+
+“We do not work for gain,” answered the Fox. “We work only to enrich
+others.”
+
+“To enrich others!” repeated the Cat.
+
+“What good people,” thought Pinocchio to himself. And forgetting his
+father, the new coat, the A-B-C book, and all his good resolutions, he
+said to the Fox and to the Cat:
+
+“Let us go. I am with you.”

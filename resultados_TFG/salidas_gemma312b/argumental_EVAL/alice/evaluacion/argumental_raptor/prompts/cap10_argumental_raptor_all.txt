@@ -1,0 +1,443 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 10.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 10,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: alice_hasta_cap9:L1:61
+kind: summary
+layer: 1
+node_index: 61
+similarity: 
+text: Alice, after striking her head and growing to nine feet tall, took the golden key and hurried to the garden door. Unable to fit through, she cried, scolding herself. The White Rabbit, in a hurry and muttering about the Duchess, dropped his gloves and fan when he saw Alice. She fanned herself with the gloves and pondered her identity. She then fell into a pool of her own tears, wishing she hadn't cried so much. There, she encountered a mouse and attempted to ask for directions. Alice then found herself in a pool of tears and swam about, wishing she hadn't cried. She encountered a mouse and tried to speak to it. A shower of pebbles, turning into cakes, caused her to shrink, and she ran into a wood where she met a puppy. She tried to teach it tricks but was too small. She then leaned against a buttercup and noticed a large pigeon, which accused her of being a serpent. Finally, Alice entered a smoky kitchen where the Duchess was nursing a baby and the cook was stirring a cauldron of peppered soup. She then found herself at a croquet game with live hedgehogs, flamingo mallets, and doubled-up soldiers, which proved very
+
+[SUMMARY 2]
+node_id: alice_hasta_cap9:L1:62
+kind: summary
+layer: 1
+node_index: 62
+similarity: 
+text: Alice attends a nonsensical tea party with the March Hare, the Hatter, and the Dormouse. They argue about manners, logic, and riddles, including the question "Why is a raven like a writing-desk?". The Hatter repeatedly checks a watch that tells the day of the month but not the time, and which he damages by putting it in his tea. The conversation drifts into a story about three little sisters learning to draw at the bottom of a treacle-well, drawing things that begin with "M." Alice becomes increasingly frustrated by the illogical nature of the conversation and leaves the tea party in disgust. Later, Alice encounters three gardeners painting white roses red to avoid the Queen's displeasure, and witnesses a procession including soldiers, courtiers, royal children, guests (including the White Rabbit), the Knave of Hearts, and finally, the King and Queen of Hearts.
+
+[SUMMARY 3]
+node_id: alice_hasta_cap9:L1:63
+kind: summary
+layer: 1
+node_index: 63
+similarity: 
+text: Alice finds herself in a chaotic kitchen where a cook is violently throwing objects at the Duchess and a baby. The baby is constantly sneezing and howling. A Cheshire Cat sits on the hearth, grinning. Alice questions the Duchess about the cat's grin, and the conversation is interrupted by the cook's outburst. Alice then takes the baby outside, finding it difficult to manage and noting its unusual appearance – a prominent snout and small eyes. She concludes the baby is transforming into a pig and leaves it in the woods, relieved. She then contemplates what other children might make suitable pigs. Afterwards, she encounters the Cheshire Cat in a tree, who grins at her. Alice asks for directions, and the Cat replies that it depends on where she wants to go, suggesting she will inevitably reach somewhere if she walks long enough. The Cat then informs her that a Hatter and a March Hare live nearby, both of whom are mad, and Alice expresses her reluctance to encounter them.
+
+[SUMMARY 4]
+node_id: alice_hasta_cap9:L1:64
+kind: summary
+layer: 1
+node_index: 64
+similarity: 
+text: Alice, eager to discuss her cat Dinah, described Dinah's hunting abilities, causing a sensation among the party guests, who promptly departed. Feeling lonely, Alice lamented missing Dinah. Shortly after, the White Rabbit hurried past, muttering about the Duchess and fearing execution, while searching for a fan and gloves. The Cheshire Cat then appeared and declared that everyone was mad, justifying this by stating that he growls when pleased and wags his tail when angry, unlike a dog. Alice expressed a desire to play croquet with the Queen, but hadn't been invited. The Cat vanished and reappeared, inquiring about the baby, which Alice revealed had turned into a pig. The Cat vanished again, and Alice continued walking towards the March Hare's residence, hoping he wouldn't be too mad. The Cheshire Cat reappeared in a tree, questioning whether Alice had said "pig" or "fig." The Cat then gradually materialized, starting with its mouth, then eyes, and finally its head, allowing Alice to recount her croquet game. Alice complained about the unfairness and chaos of the game, noting the moving arch and the Queen’s hedgehog running away. When asked about the Queen, Alice initially criticized her but
+
+[SUMMARY 5]
+node_id: alice_hasta_cap9:L1:65
+kind: summary
+layer: 1
+node_index: 65
+similarity: 
+text: Alice, swimming in a pool, encounters a Mouse who is easily offended. Alice apologizes for startling the Mouse and attempts to describe her cat, Dinah, but the Mouse vehemently dislikes cats, declaring them "nasty, low, vulgar things." Alice quickly changes the subject and asks if the Mouse likes dogs, but the Mouse remains silent. Alice then describes a terrier she knows, but is interrupted by the Rabbit's voice calling for "Pat." A previously unheard voice responds, claiming to be digging for apples and then assisting the Rabbit, who is apparently stuck. They discuss an "arm" visible in a window, which Pat confirms is indeed an arm, despite its unusual size. After a period of whispers and further broken glass, Alice hears the sounds of cartwheels and voices discussing ladders and roof repairs. Later, Alice encounters the Cheshire Cat, who appears and disappears, causing her to feel giddy. She then notices a house with chimney-shaped ears and a fur-roofed roof, belonging to the March Hare and the Hatter, who are having a tea party with a Dormouse used as a cushion. They initially protest her arrival due to lack of space, but Alice insists there is plenty of room and sits down. The March Hare
+
+[SUMMARY 6]
+node_id: alice_hasta_cap9:L1:66
+kind: summary
+layer: 1
+node_index: 66
+similarity: 
+text: The Mouse, considered an authority among the assembled creatures, began reciting a historical account starting with William the Conqueror. The Lory interrupted with a shiver, and the Duck questioned the Mouse’s phrasing, leading to a cross exchange. The Mouse continued the recitation, turning to Alice and asking how she was faring, to which Alice replied she was still wet. The Dodo then proposed a recitation of a poem about Fury and a mouse, where Fury proposes a trial and acts as both judge and jury. The Mouse rebuked Alice for not paying attention and accused her of nonsense when she offered to help with a knot. The Mouse then abruptly left, prompting Alice and the others to plead for it to return and finish its story. The Lory lamented the Mouse’s departure, and an old Crab advised her daughter against losing her temper. Alice expressed a wish for her cat, Dinah, to retrieve the Mouse, prompting the Lory to inquire about Dinah’s identity.
+
+[SUMMARY 7]
+node_id: alice_hasta_cap9:L1:67
+kind: summary
+layer: 1
+node_index: 67
+similarity: 
+text: Alice encounters the Queen of Hearts, who demands to know her name and accuses the gardeners of being disguised. The Queen orders Alice's execution but Alice defies her. The King intervenes, and the Queen orders the gardeners to be turned over and revealed. They are then ordered to get up and bow. The Queen questions the rose-tree about its activities and orders the gardeners' execution. Alice rescues the gardeners by placing them in a flowerpot. The soldiers report the gardeners' heads as being gone. The Queen then asks if anyone can play croquet. Alice joins the procession and overhears the Rabbit whispering that the Duchess is under sentence of execution for boxing the Queen's ears. The Queen orders everyone to take their places for a croquet game. The King tells Alice not to be impertinent and she retorts with a quote about cats and kings, prompting the Queen to order the cat's head to be removed. The Queen then sentences several players to execution for missing their turns. Alice searches for her hedgehog and finds two hedgehogs fighting. She attempts to use a flamingo for croquet but it flies away. Returning to the croquet ground, she finds an argument between the executioner, the King, and the Queen
+
+[SUMMARY 8]
+node_id: alice_hasta_cap9:L1:68
+kind: summary
+layer: 1
+node_index: 68
+similarity: 
+text: Alice, bored while sitting with her sister, notices a White Rabbit wearing a waistcoat and carrying a watch run past, muttering about being late. Intrigued by the unusual sight of a rabbit with such accessories, she follows it down a rabbit-hole. The hole leads to a deep well, and Alice falls for what seems like a long time. She lands in a hall with many locked doors. She finds a table with a tiny golden key, which fits a small door leading to a beautiful garden. Unable to reach the key, she cries. She spots a glass box containing a small cake labeled "EAT ME." Alice eats the cake, hoping it will help her reach the key, but instead, she worries about what she might become. She tries to remember facts to determine her identity, but her knowledge is flawed. She recites a poem but realizes the words are incorrect. She then hears the White Rabbit calling for his gloves and, forgetting her size, trembles. The Rabbit attempts to enter through the door and window, but Alice intercepts him, causing a shriek and the sound of breaking glass.
+
+[SUMMARY 9]
+node_id: alice_hasta_cap9:L1:69
+kind: summary
+layer: 1
+node_index: 69
+similarity: 
+text: The Dodo proposed a Caucus-race to dry the birds after a rain. The race began and ended whenever the participants liked, with no clear winner. The Dodo declared everyone a winner and awarded prizes, with Alice designated as the prize-giver. The Pigeon then complained about serpents, interrupting the conversation and lamenting its lack of sleep. Alice questioned the Pigeon's identity, leading the Pigeon to accuse her of being a serpent. Alice insisted she was a little girl, but the Pigeon remained unconvinced. The group then approached the Mock Turtle, who was crying. The Gryphon requested the Mock Turtle to tell his history to Alice. The Mock Turtle began by stating he once was a real turtle and then recounted attending school in the sea with an old Turtle (Tortoise) as the teacher. Alice questioned why he was called Tortoise if he wasn't one, prompting an angry response. The Gryphon urged the Mock Turtle to continue, and he described their education, which included "extras" like French, music, and washing. The Mock Turtle then detailed the "regular course," which involved reeling, writhing, and various branches of arithmetic like Ambition, Distraction, Uglification, and Derision. He
+
+[SUMMARY 10]
+node_id: alice_hasta_cap9:L1:70
+kind: summary
+layer: 1
+node_index: 70
+similarity: 
+text: Alice falls down a deep well after entering a hallway with a small door. During the fall, she observes cupboards and bookshelves lining the well's walls, containing maps and pictures. She attempts to take a jar of orange marmalade but finds it empty and places it in a cupboard. She contemplates the potential bravery she'll be perceived as having after such a fall. She calculates her distance fallen, wondering if she's nearing the Earth's center and considering her latitude and longitude. She muses about falling through the Earth and encountering people walking upside down. After the fall, Alice finds a bottle labeled "DRINK ME" and, after cautiously tasting it, consumes the entire contents. This causes her to shrink to ten inches tall, allowing her to fit through the small door into a garden. She then finds a bottle without a label and drinks it, causing her to grow rapidly until she is trapped in a room. She attempts to escape but continues to grow, eventually becoming too large to move. She encounters a large blue caterpillar smoking a hookah. They engage in a conversation where the Caterpillar questions Alice's identity and criticizes her recitation of a poem. The Caterpillar then asks her what size she wishes to be. Alice
+
+[SUMMARY 11]
+node_id: alice_hasta_cap9:L1:71
+kind: summary
+layer: 1
+node_index: 71
+similarity: 
+text: Alice falls down a rabbit hole and finds herself in a strange world. She encounters a Mouse and, after offending it, apologizes and promises to avoid topics it dislikes. They swim to shore with other animals, including a Duck, Dodo, Lory, and Eaglet, and assemble for a "Caucus-Race." Alice argues with the Lory about its age. She then finds herself talking to a Caterpillar, who is initially unhelpful but eventually advises her about a mushroom that can change her size. She nibbles the mushroom and changes size, becoming frustrated with the creatures she encounters. She then finds a house and a footman, and enters a kitchen where she discusses morals with the Duchess, who makes confusing statements about love, birds, minerals, and appearances. The Duchess then suggests testing Alice's flamingo's temper.
+
+[SUMMARY 12]
+node_id: alice_hasta_cap9:L1:72
+kind: summary
+layer: 1
+node_index: 72
+similarity: 
+text: Alice falls down a hole and finds herself in the air, questioning whether it is New Zealand or Australia. While falling, she thinks about her cat, Dinah, and worries about her saucer of milk. She continues to fall and lands on a heap of sticks and leaves. She then sees the White Rabbit hurrying past and follows it down a passage. Alice finds herself alone and wishes someone would put their heads down. She notices she's wearing a Rabbit's glove and realizes she is shrinking. She measures herself and discovers she is about two feet tall and shrinking rapidly. She tries to reach a little door but it is shut, and the key is missing. She then falls into salt water, believing she might be able to return by railway. She hears a crash and voices discussing Bill, who is apparently being sent down a chimney. Alice kicks into the chimney, causing a commotion. The group then discusses burning the house down, prompting Alice to threaten them with her cat, Dinah. They begin moving about again, discussing a "barrowful" of something. Alice then encounters the Hatter and the March Hare, who are wasting time asking riddles. The Hatter explains that he quarrelled with Time and it is always six o'clock
+
+[SUMMARY 13]
+node_id: alice_hasta_cap9:L2:73
+kind: summary
+layer: 2
+node_index: 73
+similarity: 
+text: Alice struck her head and grew to nine feet tall before taking a golden key and attempting to enter a garden. She then fell into a pool of her own tears, encountering a mouse and later shrinking due to falling cakes. She met a puppy, was accused of being a serpent by a pigeon, and entered a smoky kitchen where the Duchess was nursing a baby and a cook was stirring peppered soup. At a croquet game with live hedgehogs and flamingo mallets, Alice described her cat Dinah, causing the party guests to leave. The White Rabbit hurried past, searching for a fan and gloves, while the Cheshire Cat declared everyone mad. Alice wanted to play croquet with the Queen but hadn't been invited. The Cheshire Cat reappeared, questioning Alice about a pig, and she continued towards the March Hare's residence. The Cat materialized gradually and listened to Alice recount the chaotic croquet game, including the moving arch and the Queen’s hedgehog running away. Alice encountered the Queen of Hearts, who accused the gardeners of disguise and ordered her execution, which Alice defied. The King intervened, and the Queen ordered the gardeners’ execution and questioned a rose-tree. Alice rescued the gardeners by placing them in a flowerpot.
+
+[SUMMARY 14]
+node_id: alice_hasta_cap9:L2:74
+kind: summary
+layer: 2
+node_index: 74
+similarity: 
+text: Alice finds herself in a chaotic kitchen with a cook violently throwing objects at the Duchess and a baby, who is constantly sneezing and howling. A Cheshire Cat grins from the hearth. Alice questions the Duchess about the cat, then takes the baby outside, believing it is transforming into a pig and leaving it in the woods. She then encounters the grinning Cheshire Cat in a tree, who offers vague directions and mentions a nearby Hatter and March Hare, both of whom are mad. While swimming in a pool, Alice encounters a Mouse who is easily offended by her and her description of her cat, Dinah. Their conversation is interrupted by voices discussing a Rabbit and someone named "Pat" who is digging for apples and assisting the Rabbit, who is stuck. They observe an arm in a window. Later, the Cheshire Cat appears and disappears, making Alice giddy. She discovers a house belonging to the March Hare and the Hatter, who are having a tea party with a Dormouse used as a cushion. At the tea party, the Mouse begins reciting a historical account starting with William the Conqueror, which is interrupted by the Lory and the Duck. The Dodo proposes a Caucus-race to dry the birds after a rain, which begins and ends
+
+[SUMMARY 15]
+node_id: alice_hasta_cap9:L2:75
+kind: summary
+layer: 2
+node_index: 75
+similarity: 
+text: Alice follows a White Rabbit down a rabbit-hole, falling a long distance and landing in a hall with locked doors. She finds a key and a cake labeled "EAT ME," which causes her to shrink. She then drinks a potion that makes her grow rapidly, trapping her in a room. While falling, she observes cupboards and bookshelves and calculates her distance. She encounters a Caterpillar who questions her identity and criticizes her recitation. Later, she finds herself at a nonsensical tea party with the March Hare, the Hatter, and the Dormouse, where they engage in illogical arguments and riddles, including "Why is a raven like a writing-desk?". The Hatter damages his watch in his tea. The conversation drifts into a story about three sisters drawing at the bottom of a treacle-well. Alice leaves the tea party in disgust. She then witnesses gardeners painting white roses red and a procession including soldiers, courtiers, royal children, the White Rabbit, the Knave of Hearts, and the King and Queen of Hearts.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER X.
+The Lobster Quadrille
+
+
+The Mock Turtle sighed deeply, and drew the back of one flapper across
+his eyes. He looked at Alice, and tried to speak, but for a minute or
+two sobs choked his voice. “Same as if he had a bone in his throat,”
+said the Gryphon: and it set to work shaking him and punching him in
+the back. At last the Mock Turtle recovered his voice, and, with tears
+running down his cheeks, he went on again:—
+
+“You may not have lived much under the sea—” (“I haven’t,” said
+Alice)—“and perhaps you were never even introduced to a lobster—”
+(Alice began to say “I once danced the Lobster Quadrille with a real lobster!”) “—so you can have no idea what a delightful thing a
+Lobster Quadrille is!”
+
+“No, indeed,” said Alice. “What sort of a dance is it?”
+
+“Why,” said the Gryphon, “you first form into a line along the
+sea-shore—”
+
+“Two lines!” cried the Mock Turtle. “Seals, turtles, salmon, and so on;
+then, when you’ve cleared all the jelly-fish out of the way—”
+
+“_That_ generally takes some time,” interrupted the Gryphon.
+
+“—you advance twice—”
+
+“Each with a lobster as a partner!” cried the Gryphon.
+
+“Of course,” the Mock Turtle said: “advance twice, set to partners—”
+
+“—change lobsters, and retire in same order,” continued the Gryphon.
+
+“Then, you know,” the Mock Turtle went on, “you throw the—”
+
+“The lobsters!” shouted the Gryphon, with a bound into the air.
+
+“—as far out to sea as you can—”
+
+“Swim after them!” screamed the Gryphon.
+
+“Turn a somersault in the sea!” cried the Mock Turtle, capering wildly
+about.
+
+“Change lobsters again!” yelled the Gryphon at the top of its voice.
+
+“Back to land again, and that’s all the first figure,” said the Mock
+Turtle, suddenly dropping his voice; and the two creatures, who had
+been jumping about like mad things all this time, sat down again very
+sadly and quietly, and looked at Alice.
+
+“It must be a very pretty dance,” said Alice timidly.
+
+“Would you like to see a little of it?” said the Mock Turtle.
+
+“Very much indeed,” said Alice.
+
+“Come, let’s try the first figure!” said the Mock Turtle to the
+Gryphon. “We can do without lobsters, you know. Which shall sing?”
+
+“Oh, _you_ sing,” said the Gryphon. “I’ve forgotten the words.”
+
+So they began solemnly dancing round and round Alice, every now and
+then treading on her toes when they passed too close, and waving their
+forepaws to mark the time, while the Mock Turtle sang this, very slowly
+and sadly:—
+
+“Will you walk a little faster?” said a whiting to a snail.
+“There’s a porpoise close behind us, and he’s treading on my tail.
+See how eagerly the lobsters and the turtles all advance!
+They are waiting on the shingle—will you come and join the dance?
+Will you, won’t you, will you, won’t you, will you join the dance?
+Will you, won’t you, will you, won’t you, won’t you join the dance?
+
+“You can really have no notion how delightful it will be
+When they take us up and throw us, with the lobsters, out to sea!”
+But the snail replied “Too far, too far!” and gave a look askance—
+Said he thanked the whiting kindly, but he would not join the dance.
+Would not, could not, would not, could not, would not join the dance.
+Would not, could not, would not, could not, could not join the dance.
+
+“What matters it how far we go?” his scaly friend replied.
+“There is another shore, you know, upon the other side.
+The further off from England the nearer is to France—
+Then turn not pale, beloved snail, but come and join the dance.
+Will you, won’t you, will you, won’t you, will you join the dance?
+Will you, won’t you, will you, won’t you, won’t you join the dance?”
+
+
+“Thank you, it’s a very interesting dance to watch,” said Alice,
+feeling very glad that it was over at last: “and I do so like that
+curious song about the whiting!”
+
+“Oh, as to the whiting,” said the Mock Turtle, “they—you’ve seen them,
+of course?”
+
+“Yes,” said Alice, “I’ve often seen them at dinn—” she checked herself
+hastily.
+
+“I don’t know where Dinn may be,” said the Mock Turtle, “but if you’ve
+seen them so often, of course you know what they’re like.”
+
+“I believe so,” Alice replied thoughtfully. “They have their tails in
+their mouths—and they’re all over crumbs.”
+
+“You’re wrong about the crumbs,” said the Mock Turtle: “crumbs would
+all wash off in the sea. But they _have_ their tails in their mouths;
+and the reason is—” here the Mock Turtle yawned and shut his
+eyes.—“Tell her about the reason and all that,” he said to the Gryphon.
+
+“The reason is,” said the Gryphon, “that they _would_ go with the
+lobsters to the dance. So they got thrown out to sea. So they had to
+fall a long way. So they got their tails fast in their mouths. So they
+couldn’t get them out again. That’s all.”
+
+“Thank you,” said Alice, “it’s very interesting. I never knew so much
+about a whiting before.”
+
+“I can tell you more than that, if you like,” said the Gryphon. “Do you
+know why it’s called a whiting?”
+
+“I never thought about it,” said Alice. “Why?”
+
+“_It does the boots and shoes_,” the Gryphon replied very solemnly.
+
+Alice was thoroughly puzzled. “Does the boots and shoes!” she repeated
+in a wondering tone.
+
+“Why, what are _your_ shoes done with?” said the Gryphon. “I mean, what
+makes them so shiny?”
+
+Alice looked down at them, and considered a little before she gave her
+answer. “They’re done with blacking, I believe.”
+
+“Boots and shoes under the sea,” the Gryphon went on in a deep voice,
+“are done with a whiting. Now you know.”
+
+“And what are they made of?” Alice asked in a tone of great curiosity.
+
+“Soles and eels, of course,” the Gryphon replied rather impatiently:
+“any shrimp could have told you that.”
+
+“If I’d been the whiting,” said Alice, whose thoughts were still
+running on the song, “I’d have said to the porpoise, ‘Keep back,
+please: we don’t want _you_ with us!’”
+
+“They were obliged to have him with them,” the Mock Turtle said: “no
+wise fish would go anywhere without a porpoise.”
+
+“Wouldn’t it really?” said Alice in a tone of great surprise.
+
+“Of course not,” said the Mock Turtle: “why, if a fish came to _me_,
+and told me he was going a journey, I should say ‘With what porpoise?’”
+
+“Don’t you mean ‘purpose’?” said Alice.
+
+“I mean what I say,” the Mock Turtle replied in an offended tone. And
+the Gryphon added “Come, let’s hear some of _your_ adventures.”
+
+“I could tell you my adventures—beginning from this morning,” said
+Alice a little timidly: “but it’s no use going back to yesterday,
+because I was a different person then.”
+
+“Explain all that,” said the Mock Turtle.
+
+“No, no! The adventures first,” said the Gryphon in an impatient tone:
+“explanations take such a dreadful time.”
+
+So Alice began telling them her adventures from the time when she first
+saw the White Rabbit. She was a little nervous about it just at first,
+the two creatures got so close to her, one on each side, and opened
+their eyes and mouths so _very_ wide, but she gained courage as she
+went on. Her listeners were perfectly quiet till she got to the part
+about her repeating “_You are old, Father William_,” to the
+Caterpillar, and the words all coming different, and then the Mock
+Turtle drew a long breath, and said “That’s very curious.”
+
+“It’s all about as curious as it can be,” said the Gryphon.
+
+“It all came different!” the Mock Turtle repeated thoughtfully. “I
+should like to hear her try and repeat something now. Tell her to
+begin.” He looked at the Gryphon as if he thought it had some kind of
+authority over Alice.
+
+“Stand up and repeat ‘’_Tis the voice of the sluggard_,’” said the
+Gryphon.
+
+“How the creatures order one about, and make one repeat lessons!”
+thought Alice; “I might as well be at school at once.” However, she got
+up, and began to repeat it, but her head was so full of the Lobster
+Quadrille, that she hardly knew what she was saying, and the words came
+very queer indeed:—
+
+“’Tis the voice of the Lobster; I heard him declare,
+“You have baked me too brown, I must sugar my hair.”
+As a duck with its eyelids, so he with his nose
+Trims his belt and his buttons, and turns out his toes.”
+
+[later editions continued as follows
+When the sands are all dry, he is gay as a lark,
+And will talk in contemptuous tones of the Shark,
+But, when the tide rises and sharks are around,
+His voice has a timid and tremulous sound.]
+
+
+“That’s different from what _I_ used to say when I was a child,” said
+the Gryphon.
+
+“Well, I never heard it before,” said the Mock Turtle; “but it sounds
+uncommon nonsense.”
+
+Alice said nothing; she had sat down with her face in her hands,
+wondering if anything would _ever_ happen in a natural way again.
+
+“I should like to have it explained,” said the Mock Turtle.
+
+“She can’t explain it,” said the Gryphon hastily. “Go on with the next
+verse.”
+
+“But about his toes?” the Mock Turtle persisted. “How _could_ he turn
+them out with his nose, you know?”
+
+“It’s the first position in dancing.” Alice said; but was dreadfully
+puzzled by the whole thing, and longed to change the subject.
+
+“Go on with the next verse,” the Gryphon repeated impatiently: “it
+begins ‘_I passed by his garden_.’”
+
+Alice did not dare to disobey, though she felt sure it would all come
+wrong, and she went on in a trembling voice:—
+
+“I passed by his garden, and marked, with one eye,
+How the Owl and the Panther were sharing a pie—”
+
+[later editions continued as follows
+The Panther took pie-crust, and gravy, and meat,
+While the Owl had the dish as its share of the treat.
+When the pie was all finished, the Owl, as a boon,
+Was kindly permitted to pocket the spoon:
+While the Panther received knife and fork with a growl,
+And concluded the banquet—]
+
+
+“What _is_ the use of repeating all that stuff,” the Mock Turtle
+interrupted, “if you don’t explain it as you go on? It’s by far the
+most confusing thing _I_ ever heard!”
+
+“Yes, I think you’d better leave off,” said the Gryphon: and Alice was
+only too glad to do so.
+
+“Shall we try another figure of the Lobster Quadrille?” the Gryphon
+went on. “Or would you like the Mock Turtle to sing you a song?”
+
+“Oh, a song, please, if the Mock Turtle would be so kind,” Alice
+replied, so eagerly that the Gryphon said, in a rather offended tone,
+“Hm! No accounting for tastes! Sing her ‘_Turtle Soup_,’ will you, old
+fellow?”
+
+The Mock Turtle sighed deeply, and began, in a voice sometimes choked
+with sobs, to sing this:—
+
+“Beautiful Soup, so rich and green,
+Waiting in a hot tureen!
+Who for such dainties would not stoop?
+Soup of the evening, beautiful Soup!
+Soup of the evening, beautiful Soup!
+    Beau—ootiful Soo—oop!
+    Beau—ootiful Soo—oop!
+Soo—oop of the e—e—evening,
+    Beautiful, beautiful Soup!
+
+“Beautiful Soup! Who cares for fish,
+Game, or any other dish?
+Who would not give all else for two p
+ennyworth only of beautiful Soup?
+Pennyworth only of beautiful Soup?
+    Beau—ootiful Soo—oop!
+    Beau—ootiful Soo—oop!
+Soo—oop of the e—e—evening,
+    Beautiful, beauti—FUL SOUP!”
+
+
+“Chorus again!” cried the Gryphon, and the Mock Turtle had just begun
+to repeat it, when a cry of “The trial’s beginning!” was heard in the
+distance.
+
+“Come on!” cried the Gryphon, and, taking Alice by the hand, it hurried
+off, without waiting for the end of the song.
+
+“What trial is it?” Alice panted as she ran; but the Gryphon only
+answered “Come on!” and ran the faster, while more and more faintly
+came, carried on the breeze that followed them, the melancholy words:—
+
+“Soo—oop of the e—e—evening,
+    Beautiful, beautiful Soup!”

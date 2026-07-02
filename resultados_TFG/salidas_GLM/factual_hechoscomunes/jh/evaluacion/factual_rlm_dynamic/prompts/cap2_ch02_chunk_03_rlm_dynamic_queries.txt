@@ -1,0 +1,75 @@
+Generate retrieval queries for factual triplets.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have one chunk from chapter 2. It may contain factual replacements.
+Your task is only to propose focused searches over previous-chapter factual triplets.
+Do not decide whether there is an incoherence.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the current chunk text below.
+
+Return up to 8 short queries.
+Prefer concrete named entities, objects, places, roles, relations, and exact suspicious phrases from the chunk.
+Do not include generic queries such as "character behavior", "plot", "inconsistency", or "chapter".
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 2,
+  "chunk_id": "ch02_chunk_03",
+  "queries": [
+    {
+      "query": "short search text copied or normalized from the chunk",
+      "fields": ["subject", "object", "relation", "evidence"],
+      "reason": "brief reason for retrieval"
+    }
+  ]
+}
+
+If there is nothing useful to query, return an empty queries list.
+
+CURRENT CHAPTER CHUNK:
+“Quite right, Mr. Utterson, sir,” replied the servant. “Mr. Hyde has a
+key.”
+
+“Your master seems to repose a great deal of trust in that young man,
+Poole,” resumed the other musingly.
+
+“Yes, sir, he does indeed,” said Poole. “We have all orders to obey
+him.”
+
+“I do not think I ever met Mr. Hyde?” asked Utterson.
+
+“O, dear no, sir. He never _dines_ here,” replied the butler. “Indeed
+we see very little of him on this side of the house; he mostly comes
+and goes by the laboratory.”
+
+“Well, good-night, Poole.”
+
+“Good-night, Mr. Utterson.”
+
+And the lawyer set out homeward with a very heavy heart. “Poor Harry
+Jekyll,” he thought, “my mind misgives me he is in deep waters! He was
+wild when he was young; a long while ago to be sure; but in the law of
+God, there is no statute of limitations. Ay, it must be that; the ghost
+of some old sin, the cancer of some concealed disgrace: punishment
+coming, _pede claudo_, years after memory has forgotten and self-love
+condoned the fault.” And the lawyer, scared by the thought, brooded
+awhile on his own past, groping in all the corners of memory, lest by
+chance some Jack-in-the-Box of an old iniquity should leap to light
+there. His past was fairly blameless; few men could read the rolls of
+their life with less apprehension; yet he was humbled to the dust by
+the many ill things he had done, and raised up again into a sober and
+fearful gratitude by the many he had come so near to doing yet avoided.
+And then by a return on his former subject, he conceived a spark of
+hope. “This Master Hyde, if he were studied,” thought he, “must have
+secrets of his own; black secrets, by the look of him; secrets compared
+to which poor Jekyll’s worst would be like sunshine. Things cannot
+continue as they are. It turns me cold to think of this creature
+stealing like a thief to Harry’s bedside; poor Harry, what a wakening!
+And the danger of it; for if this Hyde suspects the existence of the
+will, he may grow impatient to inherit. Ay, I must put my shoulders to
+the wheel—if Jekyll will but let me,” he added, “if Jekyll will only
+let me.” For once more he saw before his mind’s eye, as clear as
+transparency, the strange clauses of the will.

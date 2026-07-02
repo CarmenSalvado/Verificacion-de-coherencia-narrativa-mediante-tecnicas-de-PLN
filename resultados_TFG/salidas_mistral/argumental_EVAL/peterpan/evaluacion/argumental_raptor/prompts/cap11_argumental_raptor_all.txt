@@ -1,0 +1,560 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 11.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 11,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: peterpan_hasta_cap10:L1:84
+kind: summary
+layer: 1
+node_index: 84
+similarity: 
+text: In a public school, Hook, known as Jas Hook, was feared for his brutal yet polite demeanor. He led a crew including Skylights, Smee, Noodler, and others. Hook, missing a hand, replaced it with an iron hook. He was often accompanied by his men in a chariot. Hook was described as cadaverous, with long curly hair and piercing blue eyes. He was polite yet sinister, and was known for his indomitable courage. He had a strange fear of a particular crocodile. The pirates encountered the Piccaninny tribe, who were on the trail of the pirates. The tribe consisted of redskins, each carrying weapons and wearing paint and oil. They were led by Great Big Little Panther and Tiger Lily, the latter being the most beautiful and coquettish of the tribe. Hook and Smee were alone when they discussed their plan to capture Peter Pan, who had previously injured Hook. Hook expressed his desire to kill Peter. He shared his fear of a crocodile that had injured him before. They discovered a chimney, which they believed led to the boys' hiding place
+
+[SUMMARY 2]
+node_id: peterpan_hasta_cap10:L1:85
+kind: summary
+layer: 1
+node_index: 85
+similarity: 
+text: In Chapter I, Peter refuses to grow up, as evidenced by his visits to Wendy's nursery. He is described as a boy who lives with the fairies and has mischievous tendencies, such as not wiping his feet and playing his pipes in the nursery. Wendy's mother, Mrs. Darling, is initially enchanted by Peter but grows skeptical as she ages. Mr. Darling, who won Mrs. Darling's affection by being the first to propose, is unaware of the existence of the box and the kiss that eluded him. Peter assures Wendy that he has not grown up and shares his knowledge of fairies and mermaids. In Chapter V, the return of Peter awakens the island, which is usually quiet in his absence. The lost boys, pirates, redskins, and beasts are all active, searching for one another. However, they do not cross paths as they move around the island at the same speed. The chapter ends with Wendy following Tink, unaware of the hatred Tink holds for her.
+
+[SUMMARY 3]
+node_id: peterpan_hasta_cap10:L1:86
+kind: summary
+layer: 1
+node_index: 86
+similarity: 
+text: Mrs. Darling finds her children playing as adults, with John pretending to be their father upon Wendy's birth. John announces Mrs. Darling as a mother and Wendy dances with joy. John is born with grandeur, and Michael wishes to be born. Michael expresses feeling unwanted, but Mrs. Darling wants another child. Michael asks for a boy or girl, and John states it should be a boy. Mr. Darling struggles with his tie, causing distress. Wendy asks Peter his age, and he doesn't know. Peter mentions running away the day he was born. Wendy is flattered by Peter's compliments about girls. Peter kicks John out of bed. Wendy is told about Tink's mischief, leading to Peter's sternness towards Tink. They decide to build a house around Wendy due to her delicate state. They gather materials and build a house under the ground, complete with a large room, a fireplace, and a private space for Tink. The house has a tilting bed, a washing area, and a tree in the center that they cut down daily. They play in the house, following
+
+[SUMMARY 4]
+node_id: peterpan_hasta_cap10:L1:87
+kind: summary
+layer: 1
+node_index: 87
+similarity: 
+text: Wendy finds the medicine and brings it to her father. Mr. Darling expresses his dislike for the medicine, which is sticky and sweet. John assures his father that the ordeal will soon be over. Wendy suggests that they both take the medicine at the same time, which they do. Michael accuses Mr. Darling of cowardice, and they argue about who is more frightened. Peter Pan arrives and tells the children he will teach them to fly. The children are excited, but Peter signs for silence. The children try to follow Peter, but struggle to keep up. They worry about how they will find their way back without Peter. John suggests they just keep going, as the world is round and they will eventually return to their window. They discuss who will find food for them, and John mentions he took some from an eagle. Wendy reminds him it took him twenty tries. They also mention their struggles with bumping into clouds without Peter's help.
+
+[SUMMARY 5]
+node_id: peterpan_hasta_cap10:L1:88
+kind: summary
+layer: 1
+node_index: 88
+similarity: 
+text: The Neverland, a magical island, varies among its inhabitants including John, Michael, and Wendy. John resides in an upside-down boat on the sandy shores, Michael in a wigwam, and Wendy in a house of sewn leaves. Each has unique experiences; John shoots at flying flamingoes, Michael has a pet flamingo, and Wendy cares for a wolf. The Neverland is compact and familiar, often visited by children during play. Mrs. Darling, traveling through her children's minds, encounters the mysterious figure of Peter. The children, upon reaching the Neverland, recognize it as a friend and begin to explore its familiar yet darkening landscape. As night falls, the island becomes threatening, with unexplored patches and dark shadows. The roar of beasts of prey changes, and the certainty of victory disappears. The night-lights are on, and the children huddle close to Peter for comfort. Peter's carefree demeanor changes, his eyes sparkle, and he becomes alert, ready for any threat. They fly low over the island, facing resistance as they approach a hostile force. Peter offers the children
+
+[SUMMARY 6]
+node_id: peterpan_hasta_cap10:L1:89
+kind: summary
+layer: 1
+node_index: 89
+similarity: 
+text: Peter, forgetting his manners, explains to his friends that flying involves thinking lovely thoughts, which lift one into the air. They attempt to fly from the floor and beds, but end up falling. John asks how Peter does it, to which Peter responds by demonstrating both slowly and quickly. Despite Peter's attempts to blow fairy dust on them, they cannot fly. Peter reveals he was tricking them and only he can fly due to the fairy dust on him. He shows them how to fly and they successfully lift off their beds. Wendy hesitates about going out, mentioning mermaids and pirates. Mr. and Mrs. Darling and Nana arrive, witnessing the children flying. The children reach the nursery just as the Darling's do. The stars prevent them from reaching the nursery in time, causing Peter to fly off with John, Michael, and Wendy. They fly strongly but kick too much and bump into clouds. Peter often disappears for adventures. He returns forgetting the children, but when reminded, apologizes and teaches them to fly with the wind. Tink is flying with them, but cannot fly as slowly as they do.
+
+[SUMMARY 7]
+node_id: peterpan_hasta_cap10:L1:90
+kind: summary
+layer: 1
+node_index: 90
+similarity: 
+text: Peter, known for his impulsive and amusing behavior, often said whatever came to mind, initially trusted by his companions who were captivated by the joy of flying. They engaged in leisurely flights, mocking their past limitations, and occasionally hunted for food by stealing from birds. However, Wendy began to worry as their adventures became increasingly odd and dangerous, such as Peter's last-minute rescues and his sudden changes in allegiance during fights. One day, a kite unexpectedly saved Peter's life, but he left Wendy behind, prompting her to fear for his safety. Eventually, Peter was alone, facing his fears and preparing for a potential big adventure.
+
+[SUMMARY 8]
+node_id: peterpan_hasta_cap10:L1:91
+kind: summary
+layer: 1
+node_index: 91
+similarity: 
+text: Mr. Darling, often boasting about the stock market, married a woman named Mrs. Darling in white. Initially, she managed the household finances meticulously, but over time, she neglected her duties. The family grew with the addition of Wendy, John, and Michael, causing financial strain. Mr. Darling, proud of Wendy, calculated expenses meticulously, considering their financial situation. They decided to keep Wendy, and soon after, the children attended Miss Fulsom's Kindergarten school with their nurse, Nana, a Newfoundland dog. Mrs. Darling enjoyed maintaining order and propriety, while Mr. Darling desired to be like his neighbors. One day, Mr. Darling, while playing with the children, collided with Nana, ruining his new trousers. He expressed his discontent with having a dog as a nurse. Mrs. Darling reassured him, believing Nana was a treasure. Mr. Darling, remembering his childhood, shared his desire to never grow up, running away to Kensington Gardens to live among fairies. Wendy, having a home life, found his knowledge of fairies delightful
+
+[SUMMARY 9]
+node_id: peterpan_hasta_cap10:L1:92
+kind: summary
+layer: 1
+node_index: 92
+similarity: 
+text: The boys, numbering six including the twins, wear bear skins and carry daggers, stealthily approaching their captain. Tootles, the most unfortunate, is first, followed by Nibs and Slightly. They avoid resembling Peter and are skilled in navigating the slippery lagoon. Peter, imitating Hook, orders the release of Tiger Lily, saved earlier. Wendy mutes Peter to prevent crowing. Hook attacks Peter, wounding him. The boys find them on the rock, but Peter and Wendy are unconscious. The water rises, threatening drowning. A mermaid drags Wendy into the water, but Peter saves her. Peter admits his inability to fly or swim, and they face impending doom on the shrinking rock.
+
+[SUMMARY 10]
+node_id: peterpan_hasta_cap10:L1:93
+kind: summary
+layer: 1
+node_index: 93
+similarity: 
+text: Mrs. Darling dozed by the fire in the nursery, surrounded by her children and three night-lights. She dreamt of the Neverland intruding and a strange boy appearing. The boy, later identified as Peter Pan, rent her dream barrier and revealed Wendy and her brothers. Upon waking, Mrs. Darling saw Peter and knew him instantly. The next morning, Peter measured the children for hollow trees and prepared a home under the ground. Wendy was busy stitching on Marooners' Rock when a chill descended, turning the once-laughing lagoon formidable and unfriendly. Despite fear and the sound of muffled oars, Wendy did not wake the children, adhering to her rule about resting after meals.
+
+[SUMMARY 11]
+node_id: peterpan_hasta_cap10:L1:94
+kind: summary
+layer: 1
+node_index: 94
+similarity: 
+text: The most conceited of the boys is Slightly, who remembers the days before he was lost and has a tilted nose due to this. Curly is fourth and often has to give himself up when Peter accuses him. The Twins cannot be described as they are always vague about themselves. The pirates, including Cecco and Bill Jukes, approach the boys. Hook encounters a crocodile. The boys find Wendy, who is believed to be dead, but she comes back to life. Peter brings a mother for the boys, who is revealed to be Wendy. Slightly suggests leaving a cake for the mermaids, but they decide against it. The boys play around Wendy while she works. Wendy tells them to clear away and sits down to her work-basket. The boys want to dance, but Peter pretends to be scandalized. It's not really Saturday night, but they decide to dance anyway. Peter brings nuts for the boys and the correct time for Wendy. Wendy suggests that Peter dance with her, but he refuses. Wendy comments that Curly has Peter's nose and Michael takes after him. Wendy expresses her
+
+[SUMMARY 12]
+node_id: peterpan_hasta_cap10:L1:95
+kind: summary
+layer: 1
+node_index: 95
+similarity: 
+text: On Friday nights, Mrs. Darling would rummage through her children's minds to organize their thoughts for the next day. One particular Friday, after giving Michael his bath, Michael refused to go to bed. Mrs. Darling, wearing her evening gown, entered the nursery and tried to put the children to bed. Mr. Darling suggested a joke where he would pour his medicine into Nana's food bowl, thinking she would drink it, believing it was milk. The children and Mrs. Darling disapproved of this joke. Mr. Darling, feeling ashamed, tied Nana up in the backyard. That night, Mrs. Darling attended a party, and Mr. Darling stayed home with the children. Nana broke free from her restraints and went to the Darling residence at 27. Three men were lurking outside the house, planning to kidnap the children. Nana arrived just in time to disrupt their plans. The Darling family returned home, unaware of the danger that had been averted.
+
+[SUMMARY 13]
+node_id: peterpan_hasta_cap10:L1:96
+kind: summary
+layer: 1
+node_index: 96
+similarity: 
+text: Peter and John encounter a pirate, later identified as Captain Hook, asleep in the pampas. John suggests killing him, but Peter would first wake him and then engage in combat. Peter has killed many pirates and is confident in his ability to defeat Hook. Hook's reputation as the worst pirate, even feared by Barbecue, is known to them. Hook is not as large as he once was, as Peter has cut off a part of him. Hook's right hand has been replaced with an iron hook, allowing him to claw with it. Peter requires his companions to promise to leave Hook to him if they encounter him in open fight. Later, Peter and the others discover Tiger Lily, a captive, on Marooners' Rock. They had caught her boarding the pirate ship with a knife in her mouth. Hook, also in the water, is swimming towards the boat. He is puzzled when asked if he is in England or there. Hook's men, Smee and Starkey, are curious about his sudden appearance. Hook, still in character as Pan, orders them to capture Peter alive or dead. The fight between the boys and the pirates ens
+
+[SUMMARY 14]
+node_id: peterpan_hasta_cap10:L1:97
+kind: summary
+layer: 1
+node_index: 97
+similarity: 
+text: The redskins, resembling shadows, disappear and are replaced by various beasts, including lions, tigers, bears, and smaller savage creatures. A crocodile is the last figure in the procession. The boys take shelter in their underground home after hearing a pirate song. Hook and his pirates approach, and Hook orders his men to capture the boys. Nibs spots the pirates and alerts them, leading to a confrontation. The boys retreat to their home, which has seven entrances hidden in large trees. Hook misses a shot at Nibs, and Smee suggests chasing him. The boys discuss their mothers and remember Peter's absence. They hear a distant song and believe the lost boys have returned. Suddenly, a white bird appears, identified as Wendy, who is shot by Tootles. The boys, thinking it a victory, continue their fight until the real redskins join them, ending the conflict. The boys have a noisy make-believe tea, with Slightly and Nibs causing disputes. Wendy scolds them for their behavior and enforces rules. John expresses his dislike for Nibs
+
+[SUMMARY 15]
+node_id: peterpan_hasta_cap10:L1:98
+kind: summary
+layer: 1
+node_index: 98
+similarity: 
+text: Peter brings Tinker Bell to the children's hideout, who is hidden in a jug and mistaken for a fairy. Peter enters with Tinker Bell, who is messy with fairy dust. Tinker Bell reveals her shadow is in the chest of drawers. Peter retrieves his shadow but accidentally shuts Tinker Bell in a drawer. Peter tries to attach his shadow with soap but fails. He becomes upset and cries, waking Wendy. Wendy finds the hat and leads the boys to believe a lady has been killed. The boys are sorry for Tootles, who believes he killed a lady in a dream. They hear Peter's signal and think he has returned. Wendy, mistaken for a lady, surprises the boys. The boys welcome Wendy as their mother, and she agrees to be their mother. Wendy tucks the children in and finishes the story of Cinderella. This is the beginning of their joyous evenings with Wendy.
+
+[SUMMARY 16]
+node_id: peterpan_hasta_cap10:L1:99
+kind: summary
+layer: 1
+node_index: 99
+similarity: 
+text: Wendy, unsure of the source of her knowledge, senses a stranger in the nursery. The stranger, later identified as Peter Pan, explains his entry through a window three stories up. Mrs. Darling finds leaves near the window, unsure of their origin. Wendy assures her mother that she was not dreaming. Peter, crying over his detached shadow, introduces himself to Wendy. He provides a peculiar address to his home and refuses letters, expressing disdain for mothers. Wendy empathizes with Peter's loss and they begin building a house on the nursery floor. The house is completed with a makeshift chimney and knocker. Wendy enjoys her sewing time, creating new items for the boys. She thinks less about her parents, confident they will keep the window open for her. John and Michael struggle to remember their parents, leading Wendy to set them examination papers to recall their old life. They play a game of pretending not to have adventures, a concept introduced by Peter.
+
+[SUMMARY 17]
+node_id: peterpan_hasta_cap10:L2:100
+kind: summary
+layer: 2
+node_index: 100
+similarity: 
+text: In a public school, Hook, known as Jas Hook, led a fearsome crew including Skylights, Smee, and Noodler. Hook, missing a hand, replaced it with an iron hook and was accompanied by his men in a chariot. He was described as cadaverous, with long curly hair and piercing blue eyes. Hook was polite yet sinister, known for his indomitable courage and had a strange fear of a crocodile. The pirates encountered the Piccaninny tribe, led by Great Big Little Panther and Tiger Lily. Hook and Smee discussed their plan to capture Peter Pan, whom Hook desired to kill due to previous injury. They discovered a chimney believed to lead to the boys' hiding place. The boys, wearing bear skins and carrying daggers, approached their captain. Peter, imitating Hook, ordered the release of Tiger Lily. Hook attacked Peter, wounding him. The boys found them on the rock, but Peter and Wendy were unconscious. The water rose, threatening drowning. A mermaid dragged Wendy into the water, but Peter saved her. Peter admitted his inability to fly or swim, and
+
+[SUMMARY 18]
+node_id: peterpan_hasta_cap10:L2:101
+kind: summary
+layer: 2
+node_index: 101
+similarity: 
+text: In the narrative, Peter Pan, a boy who refuses to grow up, frequently visits Wendy's nursery, engaging in mischievous activities such as not wiping his feet and playing his pipes. Mrs. Darling, initially enamored by Peter, grows skeptical as she ages. Mr. Darling, unaware of the existence of a mysterious box and a missed kiss, is smitten with Mrs. Darling. Peter assures Wendy that he hasn't grown up and shares his knowledge about fairies and mermaids. In a separate chapter, the return of Peter awakens the island of Neverland, where various inhabitants like John, Michael, and Wendy reside in unique settings. The island is compact and familiar, often visited by children during play. As night falls, the island becomes threatening, and the children huddle close to Peter for comfort. Peter brings Tinker Bell to the children's hideout, who is hidden in a jug and mistaken for a fairy. Peter introduces himself to Wendy, crying over his detached shadow, and they begin building a house on the nursery floor. Wendy, empathizing with
+
+[SUMMARY 19]
+node_id: peterpan_hasta_cap10:L2:102
+kind: summary
+layer: 2
+node_index: 102
+similarity: 
+text: Peter, known for his impulsive behavior, explains flying requires thinking pleasant thoughts to rise. Friends attempt flying from floors and beds, but fall. Peter demonstrates, revealing he's the only one who can fly due to fairy dust. He shows them how, enabling successful liftoff. Wendy hesitates, mentioning dangers like mermaids and pirates. The Darling family and Nana arrive, witnessing the children flying. They reach the nursery just as the Darling's do, but stars delay them. Peter flies off with John, Michael, and Wendy, but they collide with clouds due to excessive kicking. Peter often disappears for adventures, forgetting the children, then returns and teaches them to fly with the wind. Tinker Bell flies with them, but struggles to match their slow pace. Wendy fears for Peter's safety after he leaves her behind during a rescue. Peter faces his fears, preparing for a big adventure.
+
+[SUMMARY 20]
+node_id: peterpan_hasta_cap10:L2:103
+kind: summary
+layer: 2
+node_index: 103
+similarity: 
+text: Mrs. Darling discovers her grown children, with John pretending to be their father upon Wendy's birth. John introduces Mrs. Darling as their mother, and Wendy dances joyfully. John, born with grandeur, wishes for Michael to be born. Michael feels unwanted but desires another sibling. They argue over the gender of the new child, with John preferring a boy. Mr. Darling struggles with his tie, causing distress. Peter Pan arrives, announcing he will teach the children to fly. The children are excited but struggle to keep up. They discuss their food supply and the difficulty of navigating without Peter. They build an underground house for Wendy, complete with a large room, fireplace, and a private space for Tink. Mr. Darling, once meticulous with finances, now struggles with expenses due to their growing family. He shares his childhood dream of never growing up, which delights Wendy. Friday nights, Mrs. Darling organizes their thoughts for the next day. One Friday, after giving Michael his bath, he refuses to sleep. Mr. Darling suggests a humorous but inappropriate prank involving Nana. The
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter XI.
+WENDY’S STORY
+
+
+“Listen, then,” said Wendy, settling down to her story, with Michael at
+her feet and seven boys in the bed. “There was once a gentleman—”
+
+“I had rather he had been a lady,” Curly said.
+
+“I wish he had been a white rat,” said Nibs.
+
+“Quiet,” their mother admonished them. “There was a lady also, and—”
+
+“Oh, mummy,” cried the first twin, “you mean that there is a lady also,
+don’t you? She is not dead, is she?”
+
+“Oh, no.”
+
+“I am awfully glad she isn’t dead,” said Tootles. “Are you glad, John?”
+
+“Of course I am.”
+
+“Are you glad, Nibs?”
+
+“Rather.”
+
+“Are you glad, Twins?”
+
+“We are glad.”
+
+“Oh dear,” sighed Wendy.
+
+“Little less noise there,” Peter called out, determined that she should
+have fair play, however beastly a story it might be in his opinion.
+
+“The gentleman’s name,” Wendy continued, “was Mr. Darling, and her name
+was Mrs. Darling.”
+
+“I knew them,” John said, to annoy the others.
+
+“I think I knew them,” said Michael rather doubtfully.
+
+“They were married, you know,” explained Wendy, “and what do you think
+they had?”
+
+“White rats,” cried Nibs, inspired.
+
+“No.”
+
+“It’s awfully puzzling,” said Tootles, who knew the story by heart.
+
+“Quiet, Tootles. They had three descendants.”
+
+“What is descendants?”
+
+“Well, you are one, Twin.”
+
+“Did you hear that, John? I am a descendant.”
+
+“Descendants are only children,” said John.
+
+“Oh dear, oh dear,” sighed Wendy. “Now these three children had a
+faithful nurse called Nana; but Mr. Darling was angry with her and
+chained her up in the yard, and so all the children flew away.”
+
+“It’s an awfully good story,” said Nibs.
+
+“They flew away,” Wendy continued, “to the Neverland, where Peter Pan ruled alone with no other children.”
+
+“I just thought they did,” Curly broke in excitedly. “I don’t know how
+it is, but I just thought they did!”
+
+“O Wendy,” cried Tootles, “was one of the lost children called
+Tootles?”
+
+“Yes, he was.”
+
+“I am in a story. Hurrah, I am in a story, Nibs.”
+
+“Hush. Now I want you to consider the feelings of the unhappy parents
+with all their children flown away.”
+
+“Oo!” they all moaned, though they were not really considering the
+feelings of the unhappy parents one jot.
+
+“Think of the empty beds!”
+
+“Oo!”
+
+“It’s awfully sad,” the first twin said cheerfully.
+
+“I don’t see how it can have a happy ending,” said the second twin. “Do
+you, Nibs?”
+
+“I’m frightfully anxious.”
+
+“If you knew how great is a mother’s love,” Wendy told them
+triumphantly, “you would have no fear.” She had now come to the part
+that Peter hated.
+
+“I do like a mother’s love,” said Tootles, hitting Nibs with a pillow.
+“Do you like a mother’s love, Nibs?”
+
+“I do just,” said Nibs, hitting back.
+
+“You see,” Wendy said complacently, “our heroine knew that the mother
+would always leave the window open for her children to fly back by; so they stayed away for only one night and returned at dawn.”
+
+“Did they ever go back?”
+
+“Let us now,” said Wendy, bracing herself up for her finest effort,
+“take a peep into the future;” and they all gave themselves the twist
+that makes peeps into the future easier. “Years have rolled by, and who
+is this elegant lady of uncertain age alighting at London Station?”
+
+“O Wendy, who is she?” cried Nibs, every bit as excited as if he didn’t
+know.
+
+“Can it be—yes—no—it is—the fair Wendy!”
+
+“Oh!”
+
+“And who are the two noble portly figures accompanying her, now grown
+to man’s estate? Can they be John and Michael? They are!”
+
+“Oh!”
+
+“‘See, dear brothers,’ says Wendy pointing upwards, ‘there is the
+window still standing open. Ah, now we are rewarded for our sublime
+faith in a mother’s love.’ So up they flew to their mummy and daddy,
+and pen cannot describe the happy scene, over which we draw a veil.”
+
+That was the story, and they were as pleased with it as the fair
+narrator herself. Everything just as it should be, you see. Off we skip
+like the most heartless things in the world, which is what children
+are, but so attractive; and we have an entirely selfish time, and then
+when we have need of special attention we nobly return for it,
+confident that we shall be rewarded instead of smacked.
+
+So great indeed was their faith in a mother’s love that they felt they
+could afford to be callous for a bit longer.
+
+But there was one there who knew better, and when Wendy finished he
+uttered a hollow groan.
+
+“What is it, Peter?” she cried, running to him, thinking he was ill.
+She felt him solicitously, lower down than his chest. “Where is it,
+Peter?”
+
+“It isn’t that kind of pain,” Peter replied darkly.
+
+“Then what kind is it?”
+
+“Wendy, you are wrong about mothers.”
+
+They all gathered round him in affright, so alarming was his agitation;
+and with a fine candour he told them what he had hitherto concealed.
+
+“Long ago,” he said, “I thought like you that my mother would always
+keep the window open for me, so I stayed away for moons and moons and
+moons, and then flew back; but the window was open wide, but I chose not to go in because I saw my mother holding a photograph of me and crying.”
+
+I am not sure that this was true, but Peter thought it was true; and it
+scared them.
+
+“Are you sure mothers are like that?”
+
+“Yes.”
+
+So this was the truth about mothers. The toads!
+
+Still it is best to be careful; and no one knows so quickly as a child
+when he should give in. “Wendy, let us go home,” cried John and Michael
+together.
+
+“Yes,” she said, clutching them.
+
+“Not to-night?” asked the lost boys bewildered. They knew in what they
+called their hearts that one can get on quite well without a mother,
+and that it is only the mothers who think you can’t.
+
+“At once,” Wendy replied resolutely, for the horrible thought had come
+to her: “Perhaps mother is in half mourning by this time.”
+
+This dread made her forgetful of what must be Peter’s feelings, and she
+said to him rather sharply, “Peter, will you make the necessary
+arrangements?”
+
+“If you wish it,” he replied, as coolly as if she had asked him to pass
+the nuts.
+
+Not so much as a sorry-to-lose-you between them! If she did not mind
+the parting, he was going to show her, was Peter, that neither did he.
+
+But of course he cared very much; and he was so full of wrath against
+grown-ups, who, as usual, were spoiling everything, that as soon as he
+got inside his tree he breathed intentionally quick short breaths at
+the rate of about five to a second. He did this because there is a
+saying in the Neverland that, every time you breathe, a grown-up dies;
+and Peter was killing them off vindictively as fast as possible.
+
+Then having given the necessary instructions to the redskins he
+returned to the home, where an unworthy scene had been enacted in his
+absence. Panic-stricken at the thought of losing Wendy the lost boys
+had advanced upon her threateningly.
+
+“It will be worse than before she came,” they cried.
+
+“We shan’t let her go.”
+
+“Let’s keep her prisoner.”
+
+“Ay, chain her up.”
+
+In her extremity an instinct told her to which of them to turn.
+
+“Tootles,” she cried, “I appeal to you.”
+
+Was it not strange? She appealed to Tootles, quite the silliest one.
+
+Grandly, however, did Tootles respond. For that one moment he dropped
+his silliness and spoke with dignity.
+
+“I am just Tootles,” he said, “and nobody minds me. But the first who
+does not behave to Wendy like an English gentleman I will blood him
+severely.”
+
+He drew back his hanger; and for that instant his sun was at noon. The
+others held back uneasily. Then Peter returned, and they saw at once
+that they would get no support from him. He would keep no girl in the
+Neverland against her will.
+
+“Wendy,” he said, striding up and down, “I have asked the redskins to
+guide you through the wood, as flying tires you so.”
+
+“Thank you, Peter.”
+
+“Then,” he continued, in the short sharp voice of one accustomed to be
+obeyed, “Tinker Bell will take you across the sea. Wake her, Nibs.”
+
+Nibs had to knock twice before he got an answer, though Tink had really
+been sitting up in bed listening for some time.
+
+“Who are you? How dare you? Go away,” she cried.
+
+“You are to get up, Tink,” Nibs called, “and take Wendy on a journey.”
+
+Of course Tink had been delighted to hear that Wendy was going; but she
+was jolly well determined not to be her courier, and she said so in
+still more offensive language. Then she pretended to be asleep again.
+
+“She says she won’t!” Nibs exclaimed, aghast at such insubordination,
+whereupon Peter went sternly toward the young lady’s chamber.
+
+“Tink,” he rapped out, “if you don’t get up and dress at once I will
+open the curtains, and then we shall all see you in your _negligée_.”
+
+This made her leap to the floor. “Who said I wasn’t getting up?” she
+cried.
+
+In the meantime the boys were gazing very forlornly at Wendy, now
+equipped with John and Michael for the journey. By this time they were
+dejected, not merely because they were about to lose her, but also
+because they felt that she was going off to something nice to which
+they had not been invited. Novelty was beckoning to them as usual.
+
+Crediting them with a nobler feeling Wendy melted.
+
+“Dear ones,” she said, “if you will all come with me I feel almost sure
+I can get my father and mother to adopt you.”
+
+The invitation was meant specially for Peter, but each of the boys was
+thinking exclusively of himself, and at once they jumped with joy.
+
+“But won’t they think us rather a handful?” Nibs asked in the middle of
+his jump.
+
+“Oh no,” said Wendy, rapidly thinking it out, “it will only mean having
+a few beds in the drawing-room; they can be hidden behind the screens
+on first Thursdays.”
+
+“Peter, can we go?” they all cried imploringly. They took it for
+granted that if they went he would go also, but really they scarcely
+cared. Thus children are ever ready, when novelty knocks, to desert
+their dearest ones.
+
+“All right,” Peter replied with a bitter smile, and immediately they
+rushed to get their things.
+
+“And now, Peter,” Wendy said, thinking she had put everything right, “I
+am going to give you your medicine before you go.” She loved to give
+them medicine, and undoubtedly gave them too much. Of course it was
+only water, but it was out of a bottle, and she always shook the bottle
+and counted the drops, which gave it a certain medicinal quality. On
+this occasion, however, she did not give Peter his draught, for just as
+she had prepared it, she saw a look on his face that made her heart
+sink.
+
+“Get your things, Peter,” she cried, shaking.
+
+“No,” he answered, pretending indifference, “I am not going with you,
+Wendy.”
+
+“Yes, Peter.”
+
+“No.”
+
+To show that her departure would leave him unmoved, he skipped up and
+down the room, playing gaily on his heartless pipes. She had to run
+about after him, though it was rather undignified.
+
+“To find your mother,” she coaxed.
+
+Now, if Peter had ever quite had a mother, he no longer missed her. He
+could do very well without one. He had thought them out, and remembered
+only their bad points.
+
+“No, no,” he told Wendy decisively; “perhaps she would say I was old,
+and I just want always to be a little boy and to have fun.”
+
+“But, Peter—”
+
+“No.”
+
+And so the others had to be told.
+
+“Peter is coming—he insisted on leading us home himself.”
+
+Peter not coming! They gazed blankly at him, their sticks over their
+backs, and on each stick a bundle. Their first thought was that if
+Peter was not going he had probably changed his mind about letting them
+go.
+
+But he was far too proud for that. “If you find your mothers,” he said
+darkly, “I hope you will like them.”
+
+The awful cynicism of this made an uncomfortable impression, and most
+of them began to look rather doubtful. After all, their faces said,
+were they not noodles to want to go?
+
+“Now then,” cried Peter, “no fuss, no blubbering; good-bye, Wendy;” and
+he held out his hand cheerily, quite as if they must really go now, for
+he had something important to do.
+
+She had to take his hand, and there was no indication that he would
+prefer a thimble.
+
+“You will remember about changing your flannels, Peter?” she said,
+lingering over him. She was always so particular about their flannels.
+
+“Yes.”
+
+“And you will take your medicine?”
+
+“Yes.”
+
+That seemed to be everything, and an awkward pause followed. Peter,
+however, was not the kind that breaks down before other people. “Are
+you ready, Tinker Bell?” he called out.
+
+“Ay, ay.”
+
+“Then lead the way.”
+
+Tink darted up the nearest tree; but no one followed her, for it was at
+this moment that the pirates made their dreadful attack upon the
+redskins. Above, where all had been so still, the air was rent with
+shrieks and the clash of steel. Below, there was dead silence. Mouths
+opened and remained open. Wendy fell on her knees, but her arms were
+extended toward Peter. All arms were extended to him, as if suddenly
+blown in his direction; they were beseeching him mutely not to desert
+them. As for Peter, he seized his sword, the same he thought he had
+slain Barbecue with, and the lust of battle was in his eye.

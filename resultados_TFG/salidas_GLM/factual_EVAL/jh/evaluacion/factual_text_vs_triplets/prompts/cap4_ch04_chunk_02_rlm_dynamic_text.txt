@@ -1,0 +1,146 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 4.
+- One chunk from chapter 4, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Mr. Hyde of Scotland Yard",
+    "reason": "Identify the person mentioned by the lawyer"
+  },
+  {
+    "query": "woman's reaction to Mr. Hyde",
+    "reason": "Determine the woman's emotional response to Mr. Hyde"
+  },
+  {
+    "query": "Mr. Utterson and inspector's glance",
+    "reason": "Investigate the significance of the glance exchange"
+  },
+  {
+    "query": "Dr. Lanyon's rooms",
+    "reason": "Describe the condition and furnishings of Dr. Lanyon's rooms"
+  },
+  {
+    "query": "recently ransacked rooms",
+    "reason": "Examine the evidence of a recent disturbance in the rooms"
+  },
+  {
+    "query": "green cheque book",
+    "reason": "Identify the recovered item from the ashes"
+  },
+  {
+    "query": "bank visit and funds",
+    "reason": "Determine the outcome of the bank visit and the amount of money found"
+  },
+  {
+    "query": "difficulty in finding Hyde's familiars",
+    "reason": "Explore the challenges in locating Mr. Hyde's acquaintances"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 4.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 4,
+  "chunk_id": "ch04_chunk_02",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 4:
+[]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+“Very well, then, we wish to see his rooms,” said the lawyer; and when
+the woman began to declare it was impossible, “I had better tell you
+who this person is,” he added. “This is Mr. Hyde of Scotland
+Yard.”
+
+A flash of odious joy appeared upon the woman’s face. “Ah!” said she,
+“he is in trouble! What has he done?”
+
+Mr. Utterson and the inspector exchanged glances. “He don’t seem a very
+popular character,” observed the latter. “And now, my good woman, just
+let me and this gentleman have a look about us.”
+
+In the whole extent of the house, which but for the old woman remained
+otherwise empty, Dr. Lanyon had only used a couple of rooms; but these
+were furnished with luxury and good taste. A closet was filled with
+wine; the plate was of silver, the napery elegant; a good picture hung
+upon the walls, a gift (as Utterson supposed) from Henry Jekyll, who
+was much of a connoisseur; and the carpets were of many plies and
+agreeable in colour. At this moment, however, the rooms bore every mark
+of having been recently and hurriedly ransacked; clothes lay about the
+floor, with their pockets inside out; lock-fast drawers stood open; and
+on the hearth there lay a pile of grey ashes, as though many papers had
+been burned. From these embers the inspector disinterred the butt end
+of a green cheque book, which had resisted the action of the fire; the
+other half of the stick was found behind the door; and as this clinched
+his suspicions, the officer declared himself delighted. A visit to the
+bank, where several thousand pounds were found to be lying to the
+murderer’s credit, completed his gratification.
+
+“You may depend upon it, sir,” he told Mr. Utterson: “I have him in my
+hand. He must have lost his head, or he never would have left the stick
+or, above all, burned the cheque book. Why, money’s life to the man. We
+have nothing to do but wait for him at the bank, and get out the
+handbills.”
+
+This last, however, was not so easy of accomplishment; for Mr. Hyde had
+numbered few familiars—even the master of the servant maid had only
+seen him twice; his family could nowhere be traced; he had never been
+photographed; and the few who could describe him differed widely, as
+common observers will. Only on one point were they agreed; and that was
+the haunting sense of unexpressed deformity with which the fugitive
+impressed his beholders.

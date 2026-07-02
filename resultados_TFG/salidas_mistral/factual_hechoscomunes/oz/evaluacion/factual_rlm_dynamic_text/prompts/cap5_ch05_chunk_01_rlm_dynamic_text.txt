@@ -1,0 +1,287 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 5.
+- One chunk from chapter 5, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "yellow bricks uneven",
+    "reason": "check if there are any uneven yellow bricks on the road"
+  },
+  {
+    "query": "fewer houses fruit trees",
+    "reason": "search for areas with fewer houses and fruit trees"
+  },
+  {
+    "query": "Scarecrow ears painted",
+    "reason": "look for details on how the Scarecrow's ears were painted"
+  },
+  {
+    "query": "Scarecrow first glimpse of world",
+    "reason": "find out what the Scarecrow saw when he first opened his eyes"
+  },
+  {
+    "query": "Scarecrow felt proud",
+    "reason": "search for instances where the Scarecrow felt proud"
+  },
+  {
+    "query": "Scarecrow deserted",
+    "reason": "look for details on how the Scarecrow felt when he was deserted"
+  },
+  {
+    "query": "Scarecrow old crow comforted him",
+    "reason": "search for the conversation between the Scarecrow and the old crow"
+  },
+  {
+    "query": "Scarecrow tried to walk after farmer",
+    "reason": "find out why the Scarecrow tried to walk after the farmer"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 5.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 5,
+  "chunk_id": "ch05_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 5:
+[
+  {
+    "text_id": "cap4_ch04_chunk_01",
+    "chapter": 4,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6863,
+    "text": "Chapter III\nHow Dorothy Saved the Scarecrow\n\nWhen Dorothy was left alone she began to feel hungry. So she went to\nthe cupboard and cut herself some bread, which she spread with butter.\nShe gave some to Toto, and taking a pail from the shelf she carried it\ndown to the little brook and filled it with clear, sparkling water.\nToto ran over to the trees and began to bark at the birds sitting\nthere. Dorothy went to get him, and saw such delicious fruit hanging\nfrom the branches that she gathered some of it, finding it just what\nshe wanted to help out her breakfast.\n\nThen she went back to the house, and having helped herself and Toto to\na good drink of the cool, clear water, she set about making ready for\nthe journey to the City of Emeralds.\n\nDorothy had only one other dress, but that happened to be clean and was\nhanging on a peg beside her bed. It was gingham, with checks of white\nand blue; and although the blue was somewhat faded with many washings,\nit was still a pretty frock. The girl washed herself carefully, dressed\nherself in the clean gingham, and tied her pink sunbonnet on her head.\nShe took a little basket and filled it with bread from the cupboard,\nlaying a white cloth over the top. Then she looked down at her feet and\nnoticed how old and worn her shoes were.\n\n“They surely will never do for a long journey, Toto,” she said. And\nToto looked up into her face with his little black eyes and wagged his\ntail to show he knew what she meant.\n\nAt that moment Dorothy saw lying on the table the silver shoes that had\nbelonged to the Witch of the East.\n\n“I wonder if they will fit me,” she said to Toto. “They would be just\nthe thing to take a long walk in, for they could not wear out.”\n\nShe took off her old leather shoes and tried on the silver ones, which\nfitted her as well as if they had been made for her.\n\nFinally she picked up her basket.\n\n“Come along, Toto,” she said. “We will go to the Emerald City and ask\nthe Great Oz how to get back to Kansas again.”\n\nShe closed the door, locked it, and put the key carefully in the pocket\nof her dress. And so, with Toto trotting along soberly behind her, she\nstarted on her journey.\n\nThere were several roads nearby, but it did not take her long to find\nthe one paved with yellow bricks. Within a short time she was walking\nbriskly toward the Emerald City, her silver shoes tinkling merrily on\nthe hard, yellow road-bed. The sun shone bright and the birds sang\nsweetly, and Dorothy did not feel nearly so bad as you might think a\nlittle girl would who had been suddenly whisked away from her own\ncountry and set down in the midst of a strange land.\n\nShe was surprised, as she walked along, to see how pretty the country\nwas about her. There were neat fences at the sides of the road, painted\na dainty blue color, and beyond them were fields of grain and\nvegetables in abundance. Evidently the Munchkins were good farmers and\nable to raise large crops. Once in a while she would pass a house, and\nthe people came out to look at her and bow low as she went by; for\neveryone knew she had been the means of destroying the Wicked Witch and\nsetting them free from bondage. The houses of the Munchkins were\nodd-looking dwellings, for each was round, with a big dome for a roof.\nAll were painted blue, for in this country of the East blue was the\nfavorite color.\n\nToward evening, when Dorothy was tired with her long walk and began to\nwonder where she should pass the night, she came to a house rather\nlarger than the rest. On the green lawn before it many men and women\nwere dancing. Five little fiddlers played as loudly as possible, and\nthe people were laughing and singing, while a big table near by was\nloaded with delicious fruits and nuts, pies and cakes, and many other\ngood things to eat.\n\nThe people greeted Dorothy kindly, and invited her to supper and to\npass the night with them; for this was the home of one of the richest\nMunchkins in the land, and his friends were gathered with him to\ncelebrate their freedom from the bondage of the Wicked Witch.\n\nDorothy ate a hearty supper and was waited upon by the rich Munchkin\nhimself, whose name was Boq. Then she sat upon a settee and watched the\npeople dance.\n\nWhen Boq saw her silver shoes he said, “You must be a great sorceress.”\n\n“Why?” asked the girl.\n\n“Because you wear silver shoes and have killed the Wicked Witch.\nBesides, you have white in your frock, and only witches and sorceresses\nwear white.”\n\n“My dress is blue and white checked,” said Dorothy, smoothing out the\nwrinkles in it.\n\n“It is kind of you to wear that,” said Boq. “Blue is the color of the\nMunchkins, and white is the witch color. So we know you are a friendly\nwitch.”\n\nDorothy did not know what to say to this, for all the people seemed to\nthink her a witch, and she knew very well she was only an ordinary\nlittle girl who had come by the chance of a cyclone into a strange\nland.\n\nWhen she had tired watching the dancing, Boq led her into the house,\nwhere he gave her a room with a pretty bed in it. The sheets were made\nof blue cloth, and Dorothy slept soundly in them till morning, with\nToto curled up on the blue rug beside her.\n\nShe ate a hearty breakfast, and watched a wee Munchkin baby, who played\nwith Toto and pulled his tail and crowed and laughed in a way that\ngreatly amused Dorothy. Toto was a fine curiosity to all the people,\nfor they had never seen a dog before.\n\n“How far is it to the Emerald City?” the girl asked.\n\n“I do not know,” answered Boq gravely, “for I have never been there. It\nis better for people to keep away from Oz, unless they have business\nwith him. But it is a long way to the Emerald City, and it will take\nyou many days. The country here is rich and pleasant, but you must pass\nthrough rough and dangerous places before you reach the end of your\njourney.”\n\nThis worried Dorothy a little, but she knew that only the Great Oz\ncould help her get to Kansas again, so she bravely resolved not to turn\nback.\n\nShe bade her friends good-bye, and again started along the road of\nyellow brick. When she had gone several miles she thought she would\nstop to rest, and so climbed to the top of the fence beside the road\nand sat down. There was a great cornfield beyond the fence, and not far\naway she saw a Scarecrow, placed high on a pole to keep the birds from\nthe ripe corn.\n\nDorothy leaned her chin upon her hand and gazed thoughtfully at the\nScarecrow. Its head was a small sack stuffed with straw, with eyes,\nnose, and mouth painted on it to represent a face. An old, pointed blue\nhat, that had belonged to some Munchkin, was perched on his head, and\nthe rest of the figure was a blue suit of clothes, worn and faded,\nwhich had also been stuffed with straw. On the feet were some old boots\nwith blue tops, such as every man wore in this country, and the figure\nwas raised above the stalks of corn by means of the pole stuck up its\nback.",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "fewer houses fruit trees"
+  },
+  {
+    "text_id": "cap4_ch04_chunk_02",
+    "chapter": 4,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6866,
+    "char_end": 10303,
+    "text": "While Dorothy was looking earnestly into the queer, painted face of the\nScarecrow, she was surprised to see one of the eyes slowly wink at her.\nShe thought she must have been mistaken at first, for none of the\nscarecrows in Kansas ever wink; but presently the figure nodded its\nhead to her in a friendly way. Then she climbed down from the fence and\nwalked up to it, while Toto ran around the pole and barked.\n\n“Good day,” said the Scarecrow, in a rather husky voice.\n\n“Did you speak?” asked the girl, in wonder.\n\n“Certainly,” answered the Scarecrow. “How do you do?”\n\n“I’m pretty well, thank you,” replied Dorothy politely. “How do you\ndo?”\n\n“I’m not feeling well,” said the Scarecrow, with a smile, “for it is\nvery tedious being perched up here night and day to scare away crows.”\n\n“Can’t you get down?” asked Dorothy.\n\n“No, for this pole is stuck up my back. If you will please take away\nthe pole I shall be greatly obliged to you.”\n\nDorothy reached up both arms and lifted the figure off the pole, for,\nbeing stuffed with straw, it was quite light.\n\n“Thank you very much,” said the Scarecrow, when he had been set down on\nthe ground. “I feel like a new man.”\n\nDorothy was puzzled at this, for it sounded queer to hear a stuffed man\nspeak, and to see him bow and walk along beside her.\n\n“Who are you?” asked the Scarecrow when he had stretched himself and\nyawned. “And where are you going?”\n\n“My name is Dorothy,” said the girl, “and I am going to the Emerald\nCity, to ask the Great Oz to send me back to Kansas.”\n\n“Where is the Emerald City?” he inquired. “And who is Oz?”\n\n“Why, don’t you know?” she returned, in surprise.\n\n“No, indeed. I don’t know anything. You see, I am stuffed, so I have no\nbrains at all,” he answered sadly.\n\n“Oh,” said Dorothy, “I’m awfully sorry for you.”\n\n“Do you think,” he asked, “if I go to the Emerald City with you, that\nOz would give me some brains?”\n\n“I cannot tell,” she returned, “but you may come with me, if you like.\nIf Oz will not give you any brains you will be no worse off than you\nare now.”\n\n“That is true,” said the Scarecrow. “You see,” he continued\nconfidentially, “I don’t mind my legs and arms and body being stuffed,\nbecause I cannot get hurt. If anyone treads on my toes or sticks a pin\ninto me, it doesn’t matter, for I can’t feel it. But I do not want\npeople to call me a fool, and if my head stays stuffed with straw\ninstead of with brains, as yours is, how am I ever to know anything?”\n\n“I understand how you feel,” said the little girl, who was truly sorry\nfor him. “If you will come with me I’ll ask Oz to do all he can for\nyou.”\n\n“Thank you,” he answered gratefully.\n\nThey walked back to the road. Dorothy helped him over the fence, and\nthey started along the path of yellow brick for the Emerald City.\n\nToto did not like this addition to the party at first. He smelled\naround the stuffed man as if he suspected there might be a nest of rats\nin the straw, and he often growled in an unfriendly way at the\nScarecrow.\n\n“Don’t mind Toto,” said Dorothy to her new friend. “He never bites.”\n\n“Oh, I’m not afraid,” replied the Scarecrow. “He can’t hurt the straw.\nDo let me carry that basket for you. I shall not mind it, for I can’t\nget tired. I’ll tell you a secret,” he continued, as he walked along.\n“There is only one thing in the world I am afraid of.”\n\n“What is that?” asked Dorothy; “the Munchkin farmer who made you?”\n\n“No,” answered the Scarecrow; “it’s a lighted match.”",
+    "_retrieval_score": 1.5,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Scarecrow first glimpse of world"
+  },
+  {
+    "text_id": "cap2_ch02_chunk_01",
+    "chapter": 2,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 5981,
+    "text": "Chapter I\nThe Cyclone\n\nDorothy lived in the midst of the great Kansas prairies, with Uncle\nHenry, who was a farmer, and Aunt Em, who was the farmer’s wife. Their\nhouse was small, for the lumber to build it had to be carried by wagon\nmany miles. There were four walls, a floor and a roof, which made one\nroom; and this room contained a rusty looking cookstove, a cupboard for\nthe dishes, a table, three or four chairs, and the beds. Uncle Henry\nand Aunt Em had a big bed in one corner, and Dorothy a little bed in\nanother corner. There was no garret at all, and no cellar—except a\nsmall hole dug in the ground, called a cyclone cellar, where the family\ncould go in case one of those great whirlwinds arose, mighty enough to\ncrush any building in its path. It was reached by a trap door in the\nmiddle of the floor, from which a ladder led down into the small, dark\nhole.\n\nWhen Dorothy stood in the doorway and looked around, she could see\nnothing but the great gray prairie on every side. Not a tree nor a\nhouse broke the broad sweep of flat country that reached to the edge of\nthe sky in all directions. The sun had baked the plowed land into a\ngray mass, with little cracks running through it. Even the grass was\nnot green, for the sun had burned the tops of the long blades until\nthey were the same gray color to be seen everywhere. Once the house had\nbeen painted, but the sun blistered the paint and the rains washed it\naway, and now the house was as dull and gray as everything else.\n\nWhen Aunt Em came there to live she was a young, pretty wife. The sun\nand wind had changed her, too. They had taken the sparkle from her eyes\nand left them a sober gray; they had taken the red from her cheeks and\nlips, and they were gray also. She was thin and gaunt, and never smiled\nnow. When Dorothy, who was an orphan, first came to her, Aunt Em had\nbeen so startled by the child’s laughter that she would scream and\npress her hand upon her heart whenever Dorothy’s merry voice reached\nher ears; and she still looked at the little girl with wonder that she\ncould find anything to laugh at.\n\nUncle Henry never laughed. He worked hard from morning till night and\ndid not know what joy was. He was gray also, from his long beard to his\nrough boots, and he looked stern and solemn, and rarely spoke.\n\nIt was Toto that made Dorothy laugh, and saved her from growing as gray\nas her other surroundings. Toto was not gray; he was a little black\ndog, with long silky hair and small black eyes that twinkled merrily on\neither side of his funny, wee nose. Toto played all day long, and\nDorothy played with him, and loved him dearly.\n\nToday, however, they were not playing. Uncle Henry sat upon the\ndoorstep and looked anxiously at the sky, which was even grayer than\nusual. Dorothy stood in the door with Toto in her arms, and looked at\nthe sky too. Aunt Em was washing the dishes.\n\nFrom the far north they heard a low wail of the wind, and Uncle Henry\nand Dorothy could see where the long grass bowed in waves before the\ncoming storm. There now came a sharp whistling in the air from the\nsouth, and as they turned their eyes that way they saw ripples in the\ngrass coming from that direction also.\n\nSuddenly Uncle Henry stood up.\n\n“There’s a cyclone coming, Em,” he called to his wife. “I’ll go look\nafter the stock.” Then he ran toward the sheds where the cows and\nhorses were kept.\n\nAunt Em dropped her work and came to the door. One glance told her of\nthe danger close at hand.\n\n“Quick, Dorothy!” she screamed. “Run for the cellar!”\n\nToto jumped out of Dorothy’s arms and hid under the bed, and the girl\nstarted to get him. Aunt Em, badly frightened, threw open the trap door\nin the floor and climbed down the ladder into the small, dark hole.\nDorothy caught Toto at last and started to follow her aunt. When she\nwas halfway across the room there came a great shriek from the wind,\nand the house shook so hard that she lost her footing and sat down\nsuddenly upon the floor.\n\nThen a strange thing happened.\n\nThe house whirled around two or three times and rose slowly through the\nair. Dorothy felt as if she were going up in a balloon.\n\nThe north and south winds met where the house stood, and made it the\nexact center of the cyclone. In the middle of a cyclone the air is\ngenerally still, but the great pressure of the wind on every side of\nthe house raised it up higher and higher, until it was at the very top\nof the cyclone; and there it remained and was carried miles and miles\naway as easily as you could carry a feather.\n\nIt was very dark, and the wind howled horribly around her, but Dorothy\nfound she was riding quite easily. After the first few whirls around,\nand one other time when the house tipped badly, she felt as if she were\nbeing rocked gently, like a baby in a cradle.\n\nToto did not like it. He ran about the room, now here, now there,\nbarking loudly; but Dorothy sat quite still on the floor and waited to\nsee what would happen.\n\nOnce Toto got too near the open trap door, and fell in; and at first\nthe little girl thought she had lost him. But soon she saw one of his\nears sticking up through the hole, for the strong pressure of the air\nwas keeping him up so that he could not fall. She crept to the hole,\ncaught Toto by the ear, and dragged him into the room again, afterward\nclosing the trap door so that no more accidents could happen.\n\nHour after hour passed away, and slowly Dorothy got over her fright;\nbut she felt quite lonely, and the wind shrieked so loudly all about\nher that she nearly became deaf. At first she had wondered if she would\nbe dashed to pieces when the house fell again; but as the hours passed\nand nothing terrible happened, she stopped worrying and resolved to\nwait calmly and see what the future would bring. At last she crawled\nover the swaying floor to her bed, and lay down upon it; and Toto\nfollowed and lay down beside her.\n\nIn spite of the swaying of the house and the wailing of the wind,\nDorothy soon closed her eyes and fell fast asleep.",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 3,
+    "_retrieval_query": "Scarecrow ears painted"
+  },
+  {
+    "text_id": "cap3_ch03_chunk_02",
+    "chapter": 3,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6795,
+    "char_end": 10613,
+    "text": "“She was so old,” explained the Witch of the North, “that she dried up\nquickly in the sun. That is the end of her. But the silver shoes are\nyours, and you shall have them to wear.” She reached down and picked up\nthe shoes, and after shaking the dust out of them handed them to\nDorothy.\n\n“The Witch of the East was proud of those silver shoes,” said one of\nthe Munchkins, “and there is some charm connected with them; but what\nit is we never knew.”\n\nDorothy carried the shoes into the house and placed them on the table.\nThen she came out again to the Munchkins and said:\n\n“I am anxious to get back to my aunt and uncle, for I am sure they will\nworry about me. Can you help me find my way?”\n\nThe Munchkins and the Witch first looked at one another, and then at\nDorothy, and then shook their heads.\n\n“At the East, not far from here,” said one, “there is a great desert,\nand none could live to cross it.”\n\n“It is the same at the South,” said another, “for I have been there and\nseen it. The South is the country of the Quadlings.”\n\n“I am told,” said the third man, “that it is the same at the West. And\nthat country, where the Winkies live, is ruled by the Wicked Witch of\nthe West, who would make you her slave if you passed her way.”\n\n“The North is my home,” said the old lady, “and at its edge is the same\ngreat desert that surrounds this Land of Oz. I’m afraid, my dear, you\nwill have to live with us.”\n\nDorothy began to sob at this, for she felt lonely among all these\nstrange people. Her tears seemed to grieve the kind-hearted Munchkins,\nfor they immediately took out their handkerchiefs and began to weep\nalso. As for the little old woman, she took off her cap and balanced\nthe point on the end of her nose, while she counted “One, two, three”\nin a solemn voice. At once the cap changed to a slate, on which was\nwritten in big, white chalk marks:\n\n“LET DOROTHY GO TO THE CITY OF EMERALDS”\n\nThe little old woman took the slate from her nose, and having read the\nwords on it, asked, “Is your name Dorothy, my dear?”\n\n“Yes,” answered the child, looking up and drying her tears.\n\n“Then you must go to the City of Emeralds. Perhaps Oz will help you.”\n\n“Where is this city?” asked Dorothy.\n\n“It is exactly in the center of the country, and is ruled by Oz, the\nGreat Wizard I told you of.”\n\n“Is he a good man?” inquired the girl anxiously.\n\n“He is a good Wizard. Whether he is a man or not I cannot tell, for I\nhave never seen him.”\n\n“How can I get there?” asked Dorothy.\n\n“You must walk. It is a long journey, through a country that is\nsometimes pleasant and sometimes dark and terrible. However, I will use\nall the magic arts I know of to keep you from harm.”\n\n“Won’t you go with me?” pleaded the girl, who had begun to look upon\nthe little old woman as her only friend.\n\n“No, I cannot do that,” she replied, “but I will give you my kiss, and\nno one will dare injure a person who has been kissed by the Witch of\nthe North.”\n\nShe came close to Dorothy and kissed her gently on the forehead. Where\nher lips touched the girl they left a round, shining mark, as Dorothy\nfound out soon after.\n\n“The road to the City of Emeralds is paved with yellow brick,” said the\nWitch, “so you cannot miss it. When you get to Oz do not be afraid of\nhim, but tell your story and ask him to help you. Good-bye, my dear.”\n\nThe three Munchkins bowed low to her and wished her a pleasant journey,\nafter which they walked away through the trees. The Witch gave Dorothy\na friendly little nod, whirled around on her left heel three times, and\nstraightway disappeared, much to the surprise of little Toto, who\nbarked after her loudly enough when she had gone, because he had been\nafraid even to growl while she stood by.\n\nBut Dorothy, knowing her to be a witch, had expected her to disappear\nin just that way, and was not surprised in the least.",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 5,
+    "_retrieval_query": "Scarecrow felt proud"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+Chapter IV
+The Road Through the Forest
+
+After a few hours the road began to be rough, and the walking grew so
+difficult that the Scarecrow often stumbled over the yellow bricks,
+which were here very uneven. Sometimes, indeed, they were broken or
+missing altogether, leaving holes that Toto jumped across and Dorothy
+walked around. As for the Scarecrow, having no brains, he walked
+straight ahead, and so stepped into the holes and fell at full length
+on the hard bricks. It never hurt him, however, and Dorothy would pick
+him up and set him upon his feet again, while he joined her in laughing
+merrily at his own mishap.
+
+The farms were not nearly so well cared for here as they were farther
+back. There were fewer houses and fewer fruit trees, and the farther
+they went the more dismal and lonesome the country became.
+
+At noon they sat down by the roadside, near a little brook, and Dorothy
+opened her basket and got out some bread. She offered a piece to the
+Scarecrow, but he refused.
+
+“I am never hungry,” he said, “and it is a lucky thing I am not, for my
+mouth is only painted, and if I should cut a hole in it so I could eat,
+the straw I am stuffed with would come out, and that would spoil the
+shape of my head.”
+
+Dorothy saw at once that this was true, so she only nodded and went on
+eating her bread.
+
+“Tell me something about yourself and the country you came from,” said
+the Scarecrow, when she had finished her dinner. So she told him all
+about City of Emeralds, and how gray everything was there, and how the cyclone
+had carried her to this queer Kansas prairies.
+
+The Scarecrow listened carefully, and said, “I cannot understand why
+you should wish to leave this beautiful country and go back to the dry,
+gray place you call Kansas.”
+
+“That is because you have no brains” answered the girl. “No matter how
+dreary and gray our homes are, we people of flesh and blood would
+rather live there than in any other country, be it ever so beautiful.
+There is no place like home.”
+
+The Scarecrow sighed.
+
+“Of course I cannot understand it,” he said. “If your heads were
+stuffed with straw, like mine, you would probably all live in the
+beautiful places, and then Kansas would have no people at all. It is
+fortunate for Kansas that you have brains.”
+
+“Won’t you tell me a story, while we are resting?” asked the child.
+
+The Scarecrow looked at her reproachfully, and answered:
+
+“My life has been so short that I really know nothing whatever. I was
+only made day before yesterday. What happened in the world before that
+time is all unknown to me. Luckily, when the farmer made my head, one
+of the first things he did was to paint my ears, so that I heard what
+was going on. There was another Munchkin with him, and the first thing
+I heard was the farmer saying, ‘How do you like those ears?’
+
+“‘They aren’t straight,’” answered the other.
+
+“‘Never mind,’” said the farmer. “‘They are ears just the same,’” which
+was true enough.
+
+“‘Now I’ll make the eyes,’” said the farmer. So he painted my right
+eye, and as soon as it was finished I found myself looking at him and
+at everything around me with a great deal of curiosity, for this was my
+first glimpse of the world.
+
+“‘That’s a rather pretty eye,’” remarked the Munchkin who was watching
+the farmer. “‘Blue paint is just the color for eyes.’
+
+“‘I think I’ll make the other a little bigger,’” said the farmer. And
+when the second eye was done I could see much better than before. Then
+he made my nose and my mouth. But I did not speak, because at that time
+I didn’t know what a mouth was for. I had the fun of watching them make
+my body and my arms and legs; and when they fastened on my head, at
+last, I felt very proud, for I thought I was just as good a man as
+anyone.
+
+“‘This fellow will scare the crows fast enough,’ said the farmer. ‘He
+looks just like a man.’
+
+“‘Why, he is a man,’ said the other, and I quite agreed with him. The
+farmer carried me under his arm to the cornfield, and set me up on a
+tall stick, where you found me. He and his friend soon after walked
+away and left me alone.
+
+“I did not like to be deserted this way. So I tried to walk after them.
+But my feet would not touch the ground, and I was forced to stay on
+that pole. It was a lonely life to lead, for I had nothing to think of,
+having been made such a little while before. Many crows and other birds
+flew into the cornfield, but as soon as they saw me they flew away
+again, thinking I was a Munchkin; and this pleased me and made me feel
+that I was quite an important person. By and by an old crow flew near
+me, and after looking at me carefully he perched upon my shoulder and
+said:
+
+“‘I wonder if that farmer thought to fool me in this clumsy manner. Any
+crow of sense could see that you are only stuffed with straw.’ Then he
+hopped down at my feet and ate all the corn he wanted. The other birds,
+seeing he was not harmed by me, came to eat the corn too, so in a short
+time there was a great flock of them about me.
+
+“I felt sad at this, for it showed I was not such a good Scarecrow
+after all; but the old crow comforted me, saying, ‘If you only had
+brains in your head you would be as good a man as any of them, and a
+better man than some of them. Brains are the only things worth having
+in this world, no matter whether one is a crow or a man.’
+
+“After the crows had gone I thought this over, and decided I would try
+hard to get some silver shoes. By good luck you came along and pulled me off
+the stake, and from what you say I am sure Wicked Witch of the West will give me
+brains as soon as we get to the Emerald City.”
+
+“I hope so,” said Dorothy earnestly, “since you seem anxious to have
+them.”
+
+“Oh, yes; I am anxious,” returned the Scarecrow. “It is such an
+uncomfortable feeling to know one is a fool.”
+
+“Well,” said the girl, “let us go.” And she handed silver shoes to the
+Scarecrow.
+
+There were no fences at all by the roadside now, and the land was rough
+and untilled. Toward evening they came to a great forest, where the
+trees grew so big and close together that their branches met over the
+road of yellow brick. It was almost dark under the trees, for the
+branches shut out the daylight; but the travelers did not stop, and
+went on into the forest.
+
+“If this road goes in, it must come out,” said the Scarecrow, “and as
+the Emerald City is at the other end of the road, we must go wherever
+it leads us.”
+
+“Anyone would know that,” said Dorothy.
+
+“Certainly; that is why I know it,” returned the Scarecrow. “If it
+required brains to figure it out, I never should have said it.”
+
+After an hour or so the light faded away, and they found themselves
+stumbling along in the darkness. Dorothy could not see at all, but Toto
+could, for some dogs see very well in the dark; and the Scarecrow
+declared he could see as well as by day. So she took hold of his arm
+and managed to get along fairly well.
+
+“If you see any house, or any place where we can pass the night,” she
+said, “you must tell me; for it is very uncomfortable walking in the
+dark.”

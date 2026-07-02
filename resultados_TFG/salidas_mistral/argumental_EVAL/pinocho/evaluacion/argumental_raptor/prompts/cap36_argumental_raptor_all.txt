@@ -1,0 +1,649 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 36.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 36,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: pinocho_hasta_cap35:L1:110
+kind: summary
+layer: 1
+node_index: 110
+similarity: 
+text: Pinocchio hesitated to offer four pennies for a book, unsure of what to do. A ragpicker offered the same amount, and the book was exchanged. Geppetto was home cold and in shirt sleeves after selling his coat for the book. In Chapter 10, Pinocchio was recognized by the Marionettes with cheers, but the Director, Fire Eater, nearly caused a riot. Harlequin pointed out Pinocchio, causing a commotion. Fire Eater ordered Harlequin to be tied and thrown on the fire, but Pinocchio offered to take his place. The Director refused mercy and ordered Pinocchio tied up instead. In Chapter 25, Pinocchio met a little woman who reminded him of his Fairy. He realized she was his Fairy, grown up. Pinocchio promised to be good and study to become a real boy. Five months passed, and Pinocchio and his friend Lamp-Wick played without books or school. One morning, Pinocchio woke to find his ears had grown into a donkey's ears, turning him into a real Donkey.
+
+[SUMMARY 2]
+node_id: pinocho_hasta_cap35:L1:111
+kind: summary
+layer: 1
+node_index: 111
+similarity: 
+text: Pinocchio is brought before Fire Eater, who initially intends to burn him as firewood. However, Fire Eater feels sorry for Pinocchio upon seeing his distress and sneezes, a habitual expression of his sadness. This sneeze signifies his forgiveness, and Pinocchio is saved. Fire Eater then rewards Pinocchio by allowing him to make a dinner for a hungry mortal the next day. Later, Pinocchio learns of the death of the Lovely Maiden with Azure Hair and meets a Pigeon who takes him to the seashore. There, Pinocchio saves a weakened Alidoro, a dog, by dragging him to safety. However, Pinocchio is then captured in a net by a Fisherman and is brought to perform in a circus-like show. Despite his efforts, Pinocchio cannot escape and is forced to perform in the show, much to the amusement of the audience.
+
+[SUMMARY 3]
+node_id: pinocho_hasta_cap35:L1:112
+kind: summary
+layer: 1
+node_index: 112
+similarity: 
+text: Pinocchio, hungry and lacking food, searches for an egg to cook. Surprised to find an egg, he cooks it only to have a chick emerge. Overjoyed, Pinocchio thanks the chick and it flies away. Later, Pinocchio falls asleep with his feet on a hot fireplace, waking the next day with his feet burned off. The Fairy gives him bitter medicine, which he refuses to drink due to its taste. Pinocchio, weak and hungry, faints and awakens on a sofa. The Fairy forgives him and warns against mischief. Pinocchio studies and passes his exams, promising to be good. The Fairy promises his wish will come true, to become a real boy. However, Pinocchio runs away with a friend to the Land of Toys instead.
+
+[SUMMARY 4]
+node_id: pinocho_hasta_cap35:L1:113
+kind: summary
+layer: 1
+node_index: 113
+similarity: 
+text: Pinocchio, frightened by the dark, stormy night, leaves his house due to hunger. He encounters a dark, empty village with closed stores. Despite his fear of thunder and lightning, he runs to a house for food. An old man living there initially refuses but later throws a bucket of cold water on Pinocchio, soaking him. Exhausted and hungry, Pinocchio returns home and sits on a stool with his feet on the stove. Pinocchio continues his journey towards a distant light, where he finds a little old man eating live fish. Overjoyed, Pinocchio embraces the old man, who confirms he is his father.
+
+[SUMMARY 5]
+node_id: pinocho_hasta_cap35:L1:114
+kind: summary
+layer: 1
+node_index: 114
+similarity: 
+text: Pinocchio, freed from prison, sets out to return to the Fairy. He meets a Serpent and later is caught in a trap. Despite his happiness, he reflects on his past disobedience and promises to change. He meets a friend, Lamp-Wick, who is leaving for a country where boys never have to study. After five months, Pinocchio wakes up to find a wagon with donkeys arriving to take him to this country.
+
+[SUMMARY 6]
+node_id: pinocho_hasta_cap35:L1:115
+kind: summary
+layer: 1
+node_index: 115
+similarity: 
+text: Pinocchio encounters two thieves who demand his gold pieces. Unable to speak due to having the pieces under his tongue, Pinocchio tries to show he is penniless. The thieves threaten him and reveal they plan to kill his father as well. Pinocchio meets his father, Geppetto, at the shore, but they do not have time to reunite as Pinocchio must find a way to save him from the Shark. Pinocchio and his friends race to the shore, but the friends trick Pinocchio about the Shark's whereabouts. Pinocchio, determined to save his father, swims all night to an island but cannot reach it. The next day, Pinocchio and his friends race to the shore again, and Pinocchio leads them, reaching the shore before his friends. At the shore, Pinocchio's friends mock him about the Shark, revealing they tricked him. Pinocchio becomes angry and kicks the door, going through it and getting his foot stuck. The Snail takes nine hours to reach Pinocchio. That night, Pinocchio is frightened by a monster, a Shark,
+
+[SUMMARY 7]
+node_id: pinocho_hasta_cap35:L1:116
+kind: summary
+layer: 1
+node_index: 116
+similarity: 
+text: Pinocchio disregards the Talking Cricket's advice and encounters the Assassins. He meets two robbers who offer to double his gold pieces in exchange for following them. After dining and sleeping at an inn, Pinocchio wakes to find the robbers gone. He meets two Assassins who demand his money or his life. Pinocchio lies about losing the gold pieces, which he hides in his pocket. The next day, Pinocchio meets his schoolmates who taunt him for his intelligence and promise to beat him up. Pinocchio refuses to back down and a fight ensues. Despite being outnumbered, Pinocchio defends himself. He is invited to a party and a trip to the Land of Toys, a place without study or work, where every day is a Saturday. Pinocchio declines, determined to keep his promise to his Fairy to become a good boy.
+
+[SUMMARY 8]
+node_id: pinocho_hasta_cap35:L1:117
+kind: summary
+layer: 1
+node_index: 117
+similarity: 
+text: Pinocchio refuses to drink medicine given by the Fairy, fearing it's a poison. Four black Rabbits arrive, stating he'll die without it, but Pinocchio remains defiant. The Fairy administers the medicine, and Pinocchio recovers. He meets a Dolphin who informs him his father's boat was likely swallowed by a large Shark. Pinocchio, now in the Shark's body, encounters another Marionette, Tunny, also swallowed by the Shark. They express despair but eventually laugh at their misfortune, turning into fish. Pinocchio spots a light in the distance, possibly another creature trapped by the Shark.
+
+[SUMMARY 9]
+node_id: pinocho_hasta_cap35:L1:118
+kind: summary
+layer: 1
+node_index: 118
+similarity: 
+text: The sun is setting and Lamp-Wick must leave, hurrying home due to his Fairy's instructions. He is alone and refuses offers to join others. Pinocchio initially refuses to join but changes his mind, wanting to go with Lamp-Wick. However, when offered a place on the wagon, Pinocchio tries to mount a donkey, resulting in a kick that throws him to the ground. The donkey's owner, a little fat man, punishes the donkey by biting its ear. Pinocchio manages to mount the donkey and they join the wagon. The company laughs as Pinocchio struggles with the donkey. Pinocchio recounts a past incident where his Fairy, believing him dead, sent fish to eat him, but the fish stopped when they reached his wooden bones. The man expresses disgust at Pinocchio's story and demands his money back, threatening to sell him as firewood.
+
+[SUMMARY 10]
+node_id: pinocho_hasta_cap35:L1:119
+kind: summary
+layer: 1
+node_index: 119
+similarity: 
+text: Pinocchio endured a restless night marked by thunder and lightning, the Talking Cricket's taunts, and hunger. He killed the cricket in self-defense and struggled with hunger, eventually stealing food from Geppetto. The next day, Pinocchio, as a farmer's watchdog, encountered four Weasels. He pretended to be the deceased dog, Melampo, and learned from a Pigeon that Geppetto was building a boat to cross the ocean. The Pigeon offered to take Pinocchio, who expressed a desire for wings, to Geppetto. Pinocchio, fearful of the Fairy's disapproval, repeatedly failed to knock on her door. The Snail, understanding him, promised to open the door in the morning.
+
+[SUMMARY 11]
+node_id: pinocho_hasta_cap35:L1:120
+kind: summary
+layer: 1
+node_index: 120
+similarity: 
+text: Pinocchio, disliking the prospect of studying, decides to leave his current location forever. He is warned by the Cricket that if he continues his current behavior, he will end up as a donkey and a laughingstock. Pinocchio expresses his desire for a life of leisure, including activities like chasing butterflies and stealing birds' nests. The Cricket advises him to learn a trade instead. Pinocchio, growing angry, strikes the Cricket with a hammer, killing him. Later, Pinocchio encounters a Great Marionette Theater. Initially hesitant, he decides to attend the show instead of going to school. Inside, he offers various items for sale in exchange for four pennies to attend the show. At school, Pinocchio is ridiculed by his classmates for being a Marionette. Despite his initial calm, he eventually loses patience and threatens them. He expresses his regret over his past choices and his desire to become a real boy. He recalls a friend, Lamp-Wick, who led him astray with promises of a life without study. Pinocchio'
+
+[SUMMARY 12]
+node_id: pinocho_hasta_cap35:L1:121
+kind: summary
+layer: 1
+node_index: 121
+similarity: 
+text: Pinocchio encountered a terrifying serpent blocking his path, causing him to flee and hide. Despite waiting hours, the serpent didn't move. Pinocchio attempted to pass, but it remained unmoved. He then approached the serpent to ask permission, but it didn't respond. Feeling brave, Pinocchio tried to step over the serpent, but it sprang up, causing him to fall backward into a mud puddle. Desperate for food, Pinocchio begged a coal man and a bricklayer for help, offering to pull carts or carry heavy items in exchange for food. The coal man offered four pennies, but Pinocchio refused, stating his pride. The bricklayer offered five pennies for help with plaster, which Pinocchio also refused due to the weight and difficulty. The fisherman, known as the Green Fisherman, caught Pinocchio in his net, mistaking him for a crab. The Green Fisherman planned to cook Pinocchio in oil, but a dog intervened, saving Pinocchio. The dog, recognizing Pinocchio's voice, revealed Pinocchio hidden in the fisherman'
+
+[SUMMARY 13]
+node_id: pinocho_hasta_cap35:L1:122
+kind: summary
+layer: 1
+node_index: 122
+similarity: 
+text: A Poodle dressed as a man appeared, leading a glass coach filled with canary feathers and drawn by white mice. The Fairy instructed the Poodle to retrieve a Marionette from the forest. The Poodle returned with the Marionette, who was brought to a dainty room and attended by doctors. The Little Man, a short, round man, drove a wagon full of boys to the Land of Toys, where they joined in the chaos and joy of the boy-populated land. Pinocchio chose to stay behind, preferring to study. The Little Man transformed Pinocchio and Lamp-Wick into Donkeys and sold them separately: Lamp-Wick to a farmer and Pinocchio to a circus owner. The circus owner trained Pinocchio to perform tricks, but he became lame and was sold for his skin. The Little Man, a kind-faced trickster, traveled the world searching for lazy, book-hating boys to transform into animals for profit.
+
+[SUMMARY 14]
+node_id: pinocho_hasta_cap35:L1:123
+kind: summary
+layer: 1
+node_index: 123
+similarity: 
+text: Pinocchio encountered a Blackbird warning him against bad advice, but the Cat ignored the warning and killed the bird. Pinocchio and his companions walked towards the Inn of the Red Lobster for rest. The Fox offered Pinocchio the chance to increase his gold pieces by burying them in the Field of Wonders, where they would grow into a tree laden with gold. Pinocchio, filled with joy, agreed to this plan. However, the Fox and Cat stole his gold pieces, and Pinocchio reported the theft to the magistrate, who sent him to prison for four months. Upon release, Pinocchio found his father's house destroyed and a marble slab marking the Fairy's grave. He cried bitterly, believing she had abandoned him. One day, he found his ears had grown so long they resembled shoe brushes, and he was told he had donkey fever, which would turn him into a donkey.
+
+[SUMMARY 15]
+node_id: pinocho_hasta_cap35:L1:124
+kind: summary
+layer: 1
+node_index: 124
+similarity: 
+text: Pinocchio and Geppetto are tossed about by waves until a large wave brings them to shore. Pinocchio, now called the Marionette, searches for help but finds only a dolphin. The dolphin tells him about a nearby food source and directs him there. Pinocchio saves Alidoro, a weakened dog, from drowning. Alidoro leads the Marionette to a cave where a fisherman, who appears to be a sea monster, lives. The Marionette and Geppetto are swallowed by a shark, but escape when the shark sneezes. They find themselves in the shark's stomach, where they light a candle and climb out. The Marionette and Geppetto climb the shark's throat again, with the Marionette carrying Geppetto. They cross the shark's tongue and jump over its teeth to escape. The Marionette promises not to bother the dolphin again. The Marionette and Geppetto find a hut where they learn that a boy named Eugene, who was thought to be dead, is alive. The Marionette is overjoyed. Geppetto
+
+[SUMMARY 16]
+node_id: pinocho_hasta_cap35:L1:125
+kind: summary
+layer: 1
+node_index: 125
+similarity: 
+text: Geppetto, feeling emotional, crafts new feet for Pinocchio and promises to learn a trade. Pinocchio, grateful, plans to attend school. Geppetto lacks money, so creates makeshift clothes. Pinocchio needs an ABC book, leading to a coat sale. Geppetto returns with the book but without his coat, sold due to warmth. Pinocchio dreams of earning money to repay his father. Pinocchio's past includes running away, playing, and becoming a millionaire by selling donkeys. Pinocchio's donkey form endures hardships under a cruel master.
+
+[SUMMARY 17]
+node_id: pinocho_hasta_cap35:L1:126
+kind: summary
+layer: 1
+node_index: 126
+similarity: 
+text: Pinocchio escapes the Carabineers by running towards the shore and jumping into the sea, where he saves himself from a drowning Mastiff. Later, Pinocchio is thrown into the sea by his new owner who intends to make a drumhead out of him. Instead of a dead donkey, a Marionette appears, claiming to be Pinocchio, having survived by transforming into a fish and back into a Marionette.
+
+[SUMMARY 18]
+node_id: pinocho_hasta_cap35:L1:127
+kind: summary
+layer: 1
+node_index: 127
+similarity: 
+text: The Marionette, Pinocchio, evades his pursuers by biting one's hand and escaping. After a long chase, he reaches a cottage where he seeks refuge but finds it abandoned. Desperate, he attempts to break into the cottage, attracting the Assassins. They catch up, hang him on a tree, and threaten to open his mouth with knives. However, the knives shatter upon impact with Pinocchio's hard wooden body. The Assassins decide to leave him, planning to return the next day. A wild wind causes Pinocchio to swing violently, nearly choking him. The Marionette hopes for rescue but none comes, and he fears death. The narrative describes Pinocchio's attempts to escape his pursuers, the Assassins. Initially, he uses his teeth to defend himself against one of the Assassins, biting off the Assassin's hand. This action allows him to escape and continue running. The Assassins pursue him relentlessly, attempting to force his mouth open with a knife. However, Pinocchio's hard wooden body causes the knife to shatter
+
+[SUMMARY 19]
+node_id: pinocho_hasta_cap35:L1:128
+kind: summary
+layer: 1
+node_index: 128
+similarity: 
+text: Pinocchio found himself in the front rows of the orchestra, unexpectedly ending up on the orchestra leader's head. The audience, initially joyful, became angry and demanded the play to continue. Instead, the Marionettes caused more noise and carried Pinocchio around the stage in triumph. The Director, with a terrifying appearance, asked Pinocchio about the disturbance. Pinocchio claimed innocence, and the Director let it be. After the play, the Director ordered a Marionette to be brought to him, intending to cook it. Fire Eater pardoned Pinocchio and gave him five gold pieces for his father. The next day, Fire Eater asked about Pinocchio's father's name and occupation, expressing sympathy. He gave Pinocchio the gold pieces to give to his father. Pinocchio met a Fox and a Cat and followed them. He was caught in a trap set by a Farmer for Weasels. After being released by a Glowworm, Pinocchio rode a Pigeon to the seashore, where he learned about a father searching for his lost son. The next day, Pinocchio
+
+[SUMMARY 20]
+node_id: pinocho_hasta_cap35:L1:129
+kind: summary
+layer: 1
+node_index: 129
+similarity: 
+text: Mastro Cherry gives a piece of wood to his friend Geppetto, who uses it to create a Marionette named Pinocchio. This Marionette is designed to dance, fence, and perform somersaults. Geppetto, known as Polendina to the neighborhood children due to his yellow wig, has a bad temper and becomes enraged when Mastro Antonio refers to him as such. The two men fight over the wigs, resulting in physical harm. After making amends, Geppetto returns home and creates Pinocchio, who initially lacks feet. Pinocchio runs away, and Geppetto, with the help of a Carabineer, recovers him. Geppetto believes Pinocchio's lack of feet is a prank, but upon finding them missing, he feels sad and makes him new feet. Geppetto sells his coat to buy Pinocchio an ABC book. Geppetto, known as Polendina to the neighborhood children due to his yellow wig, has a bad temper and becomes enraged when Mastro Antonio refers to him as such. The two men fight over the wigs, resulting in physical
+
+[SUMMARY 21]
+node_id: pinocho_hasta_cap35:L1:130
+kind: summary
+layer: 1
+node_index: 130
+similarity: 
+text: Pinocchio encountered a lame Fox and a blind Cat, who were friends. The Fox greeted Pinocchio and mentioned knowing his father. Pinocchio met them at an inn, where they had supper. The Fox and Cat were wealthy, having received gold pieces. Pinocchio planned to use his money to buy a coat for his father and an ABC book for himself. After supper, they rested and planned to continue their journey at midnight. However, the Cat received a telegram about his first-born being ill, causing them to leave in a hurry. Pinocchio paid for the supper and started towards the Field of Wonders. Later, Pinocchio met the ghost of the Talking Cricket, who advised him to return home and give his remaining gold pieces to his father. Pinocchio's friend Lamp-Wick was also seen wearing a cotton bag on his head, pretending to be sick. Pinocchio, upon seeing this, asked if Lamp-Wick was suffering from an earache like him. They both confirmed they had been in pain since morning, but neither had seen a doctor.
+
+[SUMMARY 22]
+node_id: pinocho_hasta_cap35:L1:131
+kind: summary
+layer: 1
+node_index: 131
+similarity: 
+text: Mastro Cherry, a carpenter, discovered a peculiar piece of wood that appeared to have a child's voice. He planned to use it for a table leg but stopped when he heard the voice plead not to be hit hard. Surprised, he continued his work but the voice returned, this time laughing. Terrified, Mastro Cherry attacked the wood, believing it was a hidden child. He then tried to continue his work but the voice persisted, leading him to believe he was imagining things. Later, Pinocchio, a mischievous boy, escaped home and found his house. Frightened by a cricket, he asked its identity. The cricket introduced itself as the Talking Cricket, living in the room for over a century. The cricket warned Pinocchio about disobeying parents and the consequences. The Lovely Maiden with Azure Hair, a fairy, saved Pinocchio from the wind, ordering a falcon to rescue him. The fairy asked about lost gold pieces, leading Pinocchio to lie about swallowing them. His growing nose indicated his lies. Pinocchio met the Fox and the Cat,
+
+[SUMMARY 23]
+node_id: pinocho_hasta_cap35:L2:132
+kind: summary
+layer: 2
+node_index: 132
+similarity: 
+text: Pinocchio, a Marionette brought to life by Geppetto, hesitates over buying a book. A ragpicker offers the same amount, leading to its exchange. Geppetto, home cold and in shirt sleeves, sold his coat for the book. In Chapter 10, Pinocchio is recognized and celebrated but nearly causes a riot. He offers to replace Fire Eater on the fire, but is tied up instead. Five months later, Pinocchio and his friend Lamp-Wick play without books or school. One morning, Pinocchio wakes as a real Donkey. They meet a Serpent and face a trap, but Pinocchio resolves to change. Lamp-Wick leaves for a country where boys never study. Pinocchio joins, but struggles with a donkey, resulting in a kick and punishment. They join a wagon, with Pinocchio recounting his past as a millionaire. The Little Man transforms them into Donkeys and sells them. Geppetto, feeling emotional, creates new feet for Pinocchio and plans to learn a trade. Pinocchio dreams of repaying Geppetto. Geppetto
+
+[SUMMARY 24]
+node_id: pinocho_hasta_cap35:L2:133
+kind: summary
+layer: 2
+node_index: 133
+similarity: 
+text: Pinocchio is saved from burning by Fire Eater's sudden change of heart, triggered by a sneeze. Fire Eater rewards Pinocchio with a task to feed a mortal. Later, Pinocchio saves a dog named Alidoro and is captured by a Fisherman for a circus show. Pinocchio and Geppetto are swallowed by a shark but escape after the shark sneezes. They find a boy named Eugene, thought to be dead, alive in a hut. Pinocchio escapes the Assassins by biting one's hand and causing a knife to shatter upon impact with his hard wooden body. In the orchestra, Pinocchio is mistakenly placed in the front rows and causes a disturbance, leading to his rescue by the Marionettes. Fire Eater pardons Pinocchio and rewards him. Pinocchio encounters a Fox and a Cat, falls into a Weasel trap, and is saved by a Glowworm. He rides a Pigeon to the seashore to help a father find his son.
+
+[SUMMARY 25]
+node_id: pinocho_hasta_cap35:L2:134
+kind: summary
+layer: 2
+node_index: 134
+similarity: 
+text: Pinocchio, hungry and lacking food, searches for an egg to cook. Surprised to find an egg, he cooks it only to have a chick emerge. Overjoyed, Pinocchio thanks the chick and it flies away. Later, Pinocchio falls asleep with his feet on a hot fireplace, waking the next day with his feet burned off. The Fairy gives him bitter medicine, which he refuses to drink due to its taste. Pinocchio, weak and hungry, faints and awakens on a sofa. The Fairy forgives him and warns against mischief. Pinocchio studies and passes his exams, promising to be good. The Fairy promises his wish will come true, to become a real boy. However, Pinocchio runs away with a friend to the Land of Toys instead. Pinocchio, frightened by the dark, stormy night, leaves his house due to hunger. He encounters a dark, empty village with closed stores. Despite his fear of thunder and lightning, he runs to a house for food. An old man living there initially refuses but later throws a bucket of cold water on Pinocchio, so
+
+[SUMMARY 26]
+node_id: pinocho_hasta_cap35:L2:135
+kind: summary
+layer: 2
+node_index: 135
+similarity: 
+text: Pinocchio, disregarding the Talking Cricket's advice, met two robbers who offered to double his gold pieces. After dining and sleeping at an inn, he woke to find the robbers gone. Encountering two Assassins, Pinocchio lied about losing his gold, hiding it in his pocket. The next day, he faced his schoolmates who taunted him and promised to beat him up. Refusing to back down, a fight ensued. Invited to a party and a trip to the Land of Toys, Pinocchio declined, determined to keep his promise to his Fairy. He encountered a Blackbird warning against bad advice, but the Cat ignored this. They walked towards the Inn of the Red Lobster. The Fox offered Pinocchio a chance to increase his gold by burying them in the Field of Wonders. Pinocchio agreed, but the Fox and Cat stole his gold pieces. Reporting the theft to the magistrate, Pinocchio was sent to prison for four months. Upon release, he found his father's house destroyed and his Fairy's grave marked by a marble slab. Believing she had abandoned
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER 36
+
+Pinocchio finally ceases to be a Marionette and becomes a boy
+
+
+“My dear Father, we are saved!” cried the Marionette. “All we have to do
+now is to get to the shore, and that is easy.”
+
+Without another word, he swam swiftly away in an effort to reach land as
+soon as possible. All at once he noticed that Geppetto was shivering and
+shaking as if with a high fever.
+
+Was he shivering from fear or from cold? Who knows? Perhaps a little
+of both. But Pinocchio, thinking his father was frightened, tried to
+comfort him by saying:
+
+“Courage, Father! In a few moments we shall be safe on land.”
+
+“But where is that blessed shore?” asked the little old man, more and
+more worried as he tried to pierce the faraway shadows. “Here I am
+searching on all sides and I see nothing but sea and sky.”
+
+“I see the shore,” said the Marionette. “Remember, Father, that I am
+like a cat. I see better at night than by day.”
+
+Poor Pinocchio pretended to be peaceful and contented, but he was
+far from that. He was beginning to feel discouraged, his strength was
+leaving him, and his breathing was becoming more and more labored. He
+felt he could not go on much longer, and the shore was still far away.
+
+He swam a few more strokes. Then he turned to Geppetto and cried out
+weakly:
+
+“Help me, Father! Help, for I am dying!”
+
+Father and son were really about to drown when they heard a voice like a
+guitar out of tune call from the sea:
+
+“What is the trouble?”
+
+“It is I and my poor father.”
+
+“I know the voice. You are Pinocchio.”
+
+“Exactly. And you?”
+
+“I am the Tunny, your companion in the Shark’s stomach.”
+
+“And how did you escape?”
+
+“I imitated your example. You are the one who showed me the way and
+after you went, I followed.”
+
+“Tunny, you arrived at the right moment! I implore you, for the love you
+bear your children, the little Tunnies, to help us, or we are lost!”
+
+“With great pleasure indeed. Hang onto my tail, both of you, and let me
+lead you. In a twinkling you will be safe on land.”
+
+Geppetto and Pinocchio, as you can easily imagine, did not refuse the
+invitation; indeed, instead of hanging onto the tail, they thought it
+better to climb on the Tunny’s back.
+
+“Are we too heavy?” asked Pinocchio.
+
+“Heavy? Not in the least. You are as light as sea-shells,” answered the
+Tunny, who was as large as a two-year-old horse.
+
+As soon as they reached the shore, Pinocchio was the first to jump to
+the ground to help his old father. Then he turned to the fish and said
+to him:
+
+“Dear friend, you have saved my father, and I have not enough words
+with which to thank you! Allow me to embrace you as a sign of my eternal
+gratitude.”
+
+The Tunny stuck his nose out of the water and Pinocchio knelt on the
+sand and kissed him most affectionately on his cheek. At this warm
+greeting, the poor Tunny, who was not used to such tenderness, wept
+like a child. He felt so embarrassed and ashamed that he turned quickly,
+plunged into the sea, and disappeared.
+
+In the meantime day had dawned.
+
+Pinocchio offered his arm to Geppetto, who was so weak he could hardly
+stand, and said to him:
+
+“Lean on my arm, dear Father, and let us go. We will walk very, very
+slowly, and if we feel tired we can rest by the wayside.”
+
+“And where are we going?” asked Geppetto.
+
+“To look for a house or a hut, where they will be kind enough to give us
+a bite of bread and a bit of straw to sleep on.”
+
+They had not taken a hundred steps when they saw two rough-looking
+individuals sitting on a stone begging for alms.
+
+It was the Fox and the Cat, but one could hardly recognize them, they looked so miserable. The Cat, though he had pretended to be blind for so many years, still saw as clearly as ever. And the Fox, old, thin,
+and almost hairless, had even lost his tail. That sly thief had fallen
+into deepest poverty, and one day he had been forced to sell his
+beautiful tail for a bite to eat.
+
+“Oh, Pinocchio,” he cried in a tearful voice. “Give us some alms, we beg
+of you! We are old, tired, and sick.”
+
+“Sick!” repeated the Cat.
+
+“Addio, false friends!” answered the Marionette. “You cheated me once,
+but you will never catch me again.”
+
+“Believe us! Today we are truly poor and starving.”
+
+“Starving!” repeated the Cat.
+
+“If you are poor; you deserve it! Remember the old proverb which says:
+‘Stolen money never bears fruit.’ Addio, false friends.”
+
+“Have mercy on us!”
+
+“On us.”
+
+“Addio, false friends. Remember the old proverb which says: ‘Bad wheat
+always makes poor bread!’”
+
+“Do not abandon us.”
+
+“Abandon us,” repeated the Cat.
+
+“Addio, false friends. Remember the old proverb: ‘Whoever steals his
+neighbor’s shirt, usually dies without his own.’”
+
+Waving good-by to them, Pinocchio and Geppetto calmly went on their way.
+After a few more steps, they saw, at the end of a long road near a clump
+of trees, a tiny cottage built of straw.
+
+“Someone must live in that little hut,” said Pinocchio. “Let us see for
+ourselves.”
+
+They went and knocked at the door.
+
+“Who is it?” said a little voice from within.
+
+“A poor father and a poorer son, without food and with no roof to cover
+them,” answered the Marionette.
+
+“Turn the key and the door will open,” said the same little voice.
+
+Pinocchio turned the key and the door opened. As soon as they went in,
+they looked here and there and everywhere but saw no one.
+
+“Oh--ho, where is the owner of the hut?” cried Pinocchio, very much
+surprised.
+
+“Here I am, up here!”
+
+Father and son looked up to the ceiling, and there on a beam sat the
+Talking Cricket.
+
+“Oh, my dear Cricket,” said Pinocchio, bowing politely.
+
+“Oh, now you call me your dear Cricket, but do you remember when you
+threw your hammer at me to kill me?”
+
+“You are right, dear Cricket. Throw a hammer at me now. I deserve it!
+But spare my poor old father.”
+
+“I am going to spare both the father and the son. I have only wanted to
+remind you of the trick you long ago played upon me, to teach you that
+in this world of ours we must be kind and courteous to others, if we
+want to find kindness and courtesy in our own days of trouble.”
+
+“You are right, little Cricket, you are more than right, and I shall
+remember the lesson you have taught me. But will you tell how you
+succeeded in buying this pretty little cottage?”
+
+“This cottage was given to me yesterday by a little Lamb with silver wool.”
+
+“And where did the Goat go?” asked Pinocchio.
+
+“I don’t know.”
+
+“And when will she come back?”
+
+“She will never come back. Yesterday she went away bleating sadly, and
+it seemed to me she said: ‘Poor Pinocchio, I shall never see him again.
+. .the Shark must have eaten him by this time.’”
+
+“Were those her real words? Then it was she--it was--my dear little
+Fairy,” cried out Pinocchio, sobbing bitterly. After he had cried a
+long time, he wiped his eyes and then he made a bed of straw for old
+Geppetto. He laid him on it and said to the Talking Cricket:
+
+“Tell me, little Cricket, where shall I find a glass of milk for my poor
+Father?”
+
+“Three fields away from here lives Farmer John. He has some cows. Go
+there and he will give you what you want.”
+
+Pinocchio ran all the way to Farmer John’s house. The Farmer said to
+him:
+
+“How much milk do you want?”
+
+“I want a full glass.”
+
+“A full glass costs a penny. First give me the penny.”
+
+“I have no penny,” answered Pinocchio, sad and ashamed.
+
+“Very bad, my Marionette,” answered the Farmer, “very bad. If you have
+no penny, I have no milk.”
+
+“Too bad,” said Pinocchio and started to go.
+
+“Wait a moment,” said Farmer John. “Perhaps we can come to terms. Do you
+know how to draw water from a well?”
+
+“I can try.”
+
+“Then go to that well you see yonder and draw one hundred bucketfuls of
+water.”
+
+“Very well.”
+
+“After you have finished, I shall give you a glass of warm sweet milk.”
+
+“I am satisfied.”
+
+Farmer John took the Marionette to the well and showed him how to draw
+the water. Pinocchio set to work as well as he knew how, but long before
+he had pulled up the one hundred buckets, he was tired out and dripping
+with perspiration. He had never worked so hard in his life.
+
+“Until today,” said the Farmer, “my donkey has drawn the water for me,
+but now that poor animal is dying.”
+
+“Will you take me to see him?” said Pinocchio.
+
+“Gladly.”
+
+As soon as Pinocchio went into the stable, he spied a little Donkey
+lying on a bed of straw in the corner of the stable. He was worn out
+from hunger and too much work. After looking at him a long time, he said
+to himself: “I know that Donkey! I have seen him before.”
+
+And bending low over him, he asked: “Who are you?”
+
+At this question, the Donkey opened weary, dying eyes and answered in the same tongue: “I am not Lamp-Wick—I never knew him.” Then he closed his eyes and died.
+
+“Oh, my poor Lamp-Wick,” said Pinocchio in a faint voice, as he wiped
+his eyes with some straw he had picked up from the ground.
+
+“Do you feel so sorry for a little donkey that has cost you nothing?”
+ said the Farmer. “What should I do--I, who have paid my good money for
+him?”
+
+“But, you see, he was my friend.”
+
+“Your friend?”
+
+“A classmate of mine.”
+
+“What,” shouted Farmer John, bursting out laughing. “What! You had
+donkeys in your school? How you must have studied!”
+
+The Marionette, ashamed and hurt by those words, did not answer, but
+taking his glass of milk returned to his father.
+
+From that day on, for more than five months, Pinocchio got up every
+morning just as dawn was breaking and went to the farm to draw water.
+And every day he was given a glass of warm milk for his poor old father,
+who grew stronger and better day by day. But he was not satisfied with
+this. He learned to make baskets of reeds and sold them. With the money
+he received, he and his father were able to keep from starving.
+
+Among other things, he built a rolling chair, strong and comfortable, to
+take his old father out for an airing on bright, sunny days.
+
+In the evening the Marionette studied by lamplight. With some of the
+money he had earned, he bought himself a secondhand volume that had
+a few pages missing, and with that he learned to read in a very short
+time. As far as writing was concerned, he used a long stick at one end
+of which he had whittled a long, fine point. Ink he had none, so he used
+the juice of blackberries or cherries. Little by little his diligence
+was rewarded. He succeeded, not only in his studies, but also in his
+work, and a day came when he put enough money together to keep his old
+father comfortable and happy. Besides this, he was able to save the
+great amount of fifty pennies. With it he wanted to buy himself a new
+suit.
+
+One day he said to his father:
+
+“I am going to the market place to buy myself a coat, a cap, and a pair
+of shoes. When I come back I’ll be so dressed up, you will think I am a
+rich man.”
+
+He ran out of the house and up the road to the village, laughing and
+singing. Suddenly he heard his name called, and looking around to see
+whence the voice came, he noticed a large snail crawling out of some
+bushes.
+
+“Don’t you recognize me?” said the Snail.
+
+“Yes and no.”
+
+“Do you remember the Snail that lived with the Fairy with Azure Hair? Do
+you not remember how she opened the door for you one night and gave you
+something to eat?”
+
+“I remember everything,” cried Pinocchio. “Answer me quickly, pretty
+Snail, where have you left my Fairy? What is she doing? Has she forgiven
+me? Does she remember me? Does she still love me? Is she very far away
+from here? May I see her?”
+
+At all these questions, tumbling out one after another, the Snail
+answered, calm as ever:
+
+“My dear Pinocchio, the Fairy is lying ill in a hospital.”
+
+“In a hospital?”
+
+“Yes, indeed. She has been stricken with trouble and illness, and she
+hasn’t a penny left with which to buy a bite of bread.”
+
+“Really? Oh, how sorry I am! My poor, dear little Fairy! If I had a
+million I should run to her with it! But I have only fifty pennies. Here
+they are. I was just going to buy some clothes. Here, take them, little
+Snail, and give them to my good Fairy.”
+
+“What about the new clothes?”
+
+“What does that matter? I should like to sell these rags I have on to
+help her more. Go, and hurry. Come back here within a couple of days
+and I hope to have more money for you! Until today I have worked for my
+father. Now I shall have to work for my mother also. Good-by, and I hope
+to see you soon.”
+
+The Snail, much against her usual habit, began to run like a lizard
+under a summer sun.
+
+When Pinocchio returned home, his father asked him:
+
+“And where is the new suit?”
+
+“I couldn’t find one to fit me. I shall have to look again some other
+day.”
+
+That night, Pinocchio, instead of going to bed at ten o’clock waited
+until midnight, and instead of making eight baskets, he made sixteen.
+
+After that he went to bed and fell asleep. As he slept, he dreamed of
+his Fairy, beautiful, smiling, and happy, who kissed him and said to
+him, “Bravo, Pinocchio! In reward for your kind heart, I forgive you for
+all your old mischief. Boys who love and take good care of their parents
+when they are old and sick, deserve praise even though they may not be
+held up as models of obedience and good behavior. Keep on doing so well,
+and you will be happy.”
+
+At that very moment, Pinocchio awoke and opened wide his eyes.
+
+What was his surprise and his joy when, on looking himself over, he saw
+that he was no longer a Marionette, but that he had become a real live
+boy! He looked all about him and instead of the usual walls of straw, he
+found himself in a beautifully furnished little room, the prettiest he
+had ever seen. In a twinkling, he jumped down from his bed to look on
+the chair standing near. There, he found a new suit, a new hat, and a
+pair of shoes.
+
+As soon as he was dressed, he put his hands in his pockets and pulled
+out a little leather purse on which were written the following words:
+
+     The Fairy with Azure Hair returns
+     fifty pennies to her dear Pinocchio
+     with many thanks for his kind heart.
+
+The Marionette opened the purse to find the money, and behold--there
+were fifty gold coins!
+
+Pinocchio ran to the mirror. He hardly recognized himself. The bright
+face of a tall boy looked at him with wide-awake blue eyes, dark brown
+hair and happy, smiling lips.
+
+Surrounded by so much splendor, the Marionette hardly knew what he was
+doing. He rubbed his eyes two or three times, wondering if he were still
+asleep or awake and decided he must be awake.
+
+“And where is Father?” he cried suddenly. He ran into the next room, and
+there stood Geppetto, grown years younger overnight, spick and span
+in his new clothes and gay as a lark in the morning. He was once more
+Mastro Geppetto, the wood carver, hard at work on a lovely picture
+frame, decorating it with flowers and leaves, and heads of animals.
+
+“Father, Father, what has happened? Tell me if you can,” cried
+Pinocchio, as he ran and jumped on his Father’s neck.
+
+“This sudden change in our house is all your doing, my dear Pinocchio,”
+ answered Geppetto.
+
+“What have I to do with it?”
+
+“Just this. When bad boys become good and kind, they have the power of
+making their homes gay and new with happiness.”
+
+“I wonder where the old Pinocchio of wood has hidden himself?”
+
+“There he is,” answered Geppetto. And he pointed to a large Marionette
+leaning against a chair, head turned to one side, arms hanging limp, and
+legs twisted under him.
+
+After a long, long look, Pinocchio said to himself with great content:
+
+“How ridiculous I was as a Marionette! And how happy I am, now that I
+have become a real boy!”

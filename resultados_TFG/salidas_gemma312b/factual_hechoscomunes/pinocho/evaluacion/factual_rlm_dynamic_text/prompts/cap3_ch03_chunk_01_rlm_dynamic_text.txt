@@ -1,0 +1,253 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 3.
+- One chunk from chapter 3, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Mastro Cherry",
+    "reason": "Named character mentioned at the beginning."
+  },
+  {
+    "query": "Pinocchio",
+    "reason": "Name of the Marionette, central to the chapter."
+  },
+  {
+    "query": "Geppetto’s house",
+    "reason": "Location of events."
+  },
+  {
+    "query": "tiny window under the stairway",
+    "reason": "Specific detail about the house."
+  },
+  {
+    "query": "painted a pot full of something",
+    "reason": "Unusual detail in the house description."
+  },
+  {
+    "query": "Pinocchio the father, Pinocchia the mother, and Pinocchi the children",
+    "reason": "Family name mentioned by Geppetto."
+  },
+  {
+    "query": "Carabineer",
+    "reason": "Role of the military policeman."
+  },
+  {
+    "query": "Mastro Antonio",
+    "reason": "Name of Geppetto used later in the text."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 3.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 3,
+  "chunk_id": "ch03_chunk_01",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 3:
+[
+  {
+    "text_id": "cap1_ch01_chunk_01",
+    "chapter": 1,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3507,
+    "text": "CHAPTER 1\n\nHow it happened that Mastro Cherry, carpenter, found a piece of wood\nthat wept and laughed like a child.\n\nCenturies ago there lived--\n\n“A king!” my little readers will say immediately.\n\nNo, children, you are mistaken. Once upon a time there was a piece of\nwood. It was not an expensive piece of wood. Far from it. Just a common\nblock of firewood, one of those thick, solid logs that are put on the\nfire in winter to make cold rooms cozy and warm.\n\nI do not know how this really happened, yet the fact remains that\none fine day this piece of wood found itself in the shop of an old\ncarpenter. His real name was Mastro Antonio, but everyone called him\nMastro Cherry, for the tip of his nose was so round and red and shiny\nthat it looked like a ripe cherry.\n\nAs soon as he saw that piece of wood, Mastro Cherry was filled with joy.\nRubbing his hands together happily, he mumbled half to himself:\n\n“This has come in the nick of time. I shall use it to make the leg of a\ntable.”\n\nHe grasped the hatchet quickly to peel off the bark and shape the wood.\nBut as he was about to give it the first blow, he stood still with arm\nuplifted, for he had heard a wee, little voice say in a beseeching tone:\n“Please be careful! Do not hit me so hard!”\n\nWhat a look of surprise shone on Mastro Cherry’s face! His funny face\nbecame still funnier.\n\nHe turned frightened eyes about the room to find out where that wee,\nlittle voice had come from and he saw no one! He looked under the\nbench--no one! He peeped inside the closet--no one! He searched among\nthe shavings--no one! He opened the door to look up and down the\nstreet--and still no one!\n\n“Oh, I see!” he then said, laughing and scratching his Wig. “It can\neasily be seen that I only thought I heard the tiny voice say the words!\nWell, well--to work once more.”\n\nHe struck a most solemn blow upon the piece of wood.\n\n“Oh, oh! You hurt!” cried the same far-away little voice.\n\nMastro Cherry grew dumb, his eyes popped out of his head, his mouth\nopened wide, and his tongue hung down on his chin.\n\nAs soon as he regained the use of his senses, he said, trembling and\nstuttering from fright:\n\n“Where did that voice come from, when there is no one around? Might it\nbe that this piece of wood has learned to weep and cry like a child? I\ncan hardly believe it. Here it is--a piece of common firewood, good\nonly to burn in the stove, the same as any other. Yet--might someone be\nhidden in it? If so, the worse for him. I’ll fix him!”\n\nWith these words, he grabbed the log with both hands and started to\nknock it about unmercifully. He threw it to the floor, against the walls\nof the room, and even up to the ceiling.\n\nHe listened for the tiny voice to moan and cry. He waited two\nminutes--nothing; five minutes--nothing; ten minutes--nothing.\n\n“Oh, I see,” he said, trying bravely to laugh and ruffling up his wig\nwith his hand. “It can easily be seen I only imagined I heard the tiny\nvoice! Well, well--to work once more!”\n\nThe poor fellow was scared half to death, so he tried to sing a gay song\nin order to gain courage.\n\nHe set aside the hatchet and picked up the plane to make the wood smooth\nand even, but as he drew it to and fro, he heard the same tiny voice.\nThis time it giggled as it spoke:\n\n“Stop it! Oh, stop it! Ha, ha, ha! You tickle my stomach.”\n\nThis time poor Mastro Cherry fell as if shot. When he opened his eyes,\nhe found himself sitting on the floor.\n\nHis face had changed; fright had turned even the tip of his nose from\nred to deepest purple.",
+    "_retrieval_score": 9.5,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Mastro Cherry"
+  },
+  {
+    "text_id": "cap2_ch02_chunk_01",
+    "chapter": 2,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 3675,
+    "text": "CHAPTER 2\n\nMastro Cherry gives the piece of wood to his friend Geppetto, who\ntakes it to make himself a Marionette that will dance, fence, and turn\nsomersaults.\n\nIn that very instant, a loud knock sounded on the door. “Come in,” said\nthe carpenter, not having an atom of strength left with which to stand\nup.\n\nAt the words, the door opened and a dapper little old man came in.\nHis name was Geppetto, but to the boys of the neighborhood he was\nPolendina,* on account of the wig he always wore which was just the\ncolor of yellow corn.\n\n* Cornmeal mush\n\nGeppetto had a very bad temper. Woe to the one who called him Polendina!\nHe became as wild as a beast and no one could soothe him.\n\n“Good day, Mastro Antonio,” said Geppetto. “What are you doing on the\nfloor?”\n\n“I am teaching the ants their A B C’s.”\n\n“Good luck to you!”\n\n“What brought you here, friend Geppetto?”\n\n“My legs. And it may flatter you to know, Mastro Antonio, that I have\ncome to you to beg for a favor.”\n\n“Here I am, at your service,” answered the carpenter, raising himself on\nto his knees.\n\n“This morning a fine idea came to me.”\n\n“Let’s hear it.”\n\n“I thought of making myself a beautiful wooden Marionette. It must be\nwonderful, one that will be able to dance, fence, and turn somersaults.\nWith it I intend to go around the world, to earn my crust of bread and\ncup of wine. What do you think of it?”\n\n“Bravo, Polendina!” cried the same tiny voice which came from no one\nknew where.\n\nOn hearing himself called Polendina, Mastro Geppetto turned the color of\na red pepper and, facing the carpenter, said to him angrily:\n\n“Why do you insult me?”\n\n“Who is insulting you?”\n\n“You called me Polendina.”\n\n“I did not.”\n\n“I suppose you think _I_ did! Yet I KNOW it was you.”\n\n“No!”\n\n“Yes!”\n\n“No!”\n\n“Yes!”\n\nAnd growing angrier each moment, they went from words to blows, and\nfinally began to scratch and bite and slap each other.\n\nWhen the fight was over, Mastro Antonio had Geppetto’s yellow wig in his\nhands and Geppetto found the carpenter’s curly wig in his mouth.\n\n“Give me back my wig!” shouted Mastro Antonio in a surly voice.\n\n“You return mine and we’ll be friends.”\n\nThe two little old men, each with his own wig back on his own head,\nshook hands and swore to be good friends for the rest of their lives.\n\n“Well then, Mastro Geppetto,” said the carpenter, to show he bore him no\nill will, “what is it you want?”\n\n“I want a piece of wood to make a Marionette. Will you give it to me?”\n\nMastro Antonio, very glad indeed, went immediately to his bench to get\nthe piece of wood which had frightened him so much. But as he was about\nto give it to his friend, with a violent jerk it slipped out of his\nhands and hit against poor Geppetto’s thin legs.\n\n“Ah! Is this the gentle way, Mastro Antonio, in which you make your\ngifts? You have made me almost lame!”\n\n“I swear to you I did not do it!”\n\n“It was _I_, of course!”\n\n“It’s the fault of this piece of wood.”\n\n“You’re right; but remember you were the one to throw it at my legs.”\n\n“I did not throw it!”\n\n“Liar!”\n\n“Geppetto, do not insult me or I shall call you Polendina.”\n\n“Idiot.”\n\n“Polendina!”\n\n“Donkey!”\n\n“Polendina!”\n\n“Ugly monkey!”\n\n“Polendina!”\n\nOn hearing himself called Polendina for the third time, Geppetto lost\nhis head with rage and threw himself upon the carpenter. Then and there\nthey gave each other a sound thrashing.\n\nAfter this fight, Mastro Antonio had two more scratches on his nose,\nand Geppetto had two buttons missing from his coat. Thus having settled\ntheir accounts, they shook hands and swore to be good friends for the\nrest of their lives.\n\nThen Geppetto took the fine piece of wood, thanked Mastro Antonio, and\nlimped away toward home.",
+    "_retrieval_score": 9.5,
+    "_retrieval_query_index": 1,
+    "_retrieval_query": "Mastro Cherry"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+CHAPTER 3
+
+As soon as he gets home, Mastro Cherry fashions the Marionette and calls it
+Pinocchio. The first pranks  of the Marionette.
+
+Little as Geppetto’s house was, it was neat and comfortable. It was a
+shop, with a tiny window under the stairway.
+The furniture could not have been much simpler: a very old chair, a
+rickety old bed, and a tumble-down table. A fireplace full of burning
+logs was painted on the wall opposite the door. Over the fire, there
+was painted a pot full of something which kept boiling happily away and
+sending up clouds of what looked like real steam.
+
+As soon as he reached home, Geppetto took his tools and began to cut and
+shape the wood into a Marionette.
+
+“What shall I call him?” he said to himself. “I think I’ll call him
+PINOCCHIO. This name will make his fortune. I knew a whole family of
+Pinocchi once--Pinocchio the father, Pinocchia the mother, and Pinocchi
+the children--and they were all lucky. The richest of them begged for
+his living.”
+
+After choosing the name for his Marionette, Geppetto set seriously to
+work to make the hair, the forehead, the eyes. Fancy his surprise
+when he noticed that these eyes moved and then stared fixedly at him.
+Geppetto, seeing this, felt insulted and said in a grieved tone:
+
+“Ugly wooden eyes, why do you stare so?”
+
+There was no answer.
+
+After the eyes, Geppetto made the nose, which began to stretch as soon
+as finished. It stretched and stretched and stretched till it became so
+long, it seemed endless.
+
+Poor Geppetto kept cutting it and cutting it, but the more he cut, the
+longer grew that impertinent nose. In despair he let it alone.
+
+Next he made the mouth.
+
+No sooner was it finished than it began to laugh and poke fun at him.
+
+“Stop laughing!” said Geppetto angrily; but he might as well have spoken
+to the wall.
+
+“Stop laughing, I say!” he roared in a voice of thunder.
+
+The mouth stopped laughing, but it stuck out a long tongue.
+
+Not wishing to start an argument, Geppetto made believe he saw nothing
+and went on with his work. After the mouth, he made the chin, then the
+neck, the shoulders, the stomach, the arms, and the hands.
+
+As he was about to put the last touches on the finger tips, Geppetto
+felt his wig being pulled off. He glanced up and what did he see? His
+yellow wig was in the Marionette’s hand. “Pinocchio, give me my wig!”
+
+But instead of giving it back, Pinocchio put it on his own head, which
+was half swallowed up in it.
+
+At that unexpected trick, Geppetto became very sad and downcast, more so
+than he had ever been before.
+
+“Pinocchio, you wicked boy!” he cried out. “You are not yet finished,
+and you start out by being impudent to your poor old father. Very bad,
+my son, very bad!”
+
+And he wiped away a tear.
+
+The legs and feet still had to be made. As soon as they were done,
+Geppetto felt a sharp kick on the tip of his nose.
+
+“I deserve it!” he said to himself. “I should have thought of this
+before I made him. Now it’s too late!”
+
+He took hold of the Marionette under the arms and put him on the floor
+to teach him to walk.
+
+Pinocchio’s legs were so stiff that he could not move them, and Geppetto
+held his hand and showed him how to put out one foot after the other.
+
+When his legs were limbered up, Pinocchio started walking by himself and
+ran all around the room. He came to the open door, and with one leap he
+was out into the room. Away he flew!
+
+Poor Geppetto ran after him but was unable to catch him, for Pinocchio
+ran in leaps and bounds, his two wooden feet, as they beat on the stones
+of the street, making as much noise as twenty peasants in wooden shoes.
+
+“Catch him! Catch him!” Geppetto kept shouting. But the people in the
+street, seeing a wooden Marionette running like the wind, stood still to
+stare and to laugh until they cried.
+
+At last, by sheer luck, a Carabineer* happened along, who, hearing all
+that noise, thought that it might be a runaway colt, and stood bravely
+in the middle of the street, with legs wide apart, firmly resolved to
+stop it and prevent any trouble.
+
+* A military policeman
+
+Pinocchio saw the Carabineer from afar and tried his best to escape
+between the legs of the big fellow, but without success.
+
+The Carabineer grabbed him by the nose (it was an extremely long one and
+seemed made on purpose for that very thing) and returned him to Mastro
+Geppetto.
+
+The little old man wanted to pull Pinocchio’s ears. Think how he felt
+when, upon searching for them, he discovered that he had forgotten to
+make them!
+
+All he could do was to seize Pinocchio by the back of the neck and take
+him home. As he was doing so, he shook him two or three times and said
+to him angrily:
+
+“We’re going home now. When we get home, then we’ll settle this matter!”
+
+Pinocchio, on hearing this, threw himself on the ground and refused to
+take another step. One person after another gathered around the two.
+
+Some said one thing, some another.
+
+“Poor Marionette,” called out a man. “I am not surprised he doesn’t want
+to go home. Geppetto, no doubt, will beat him unmercifully, he is so
+mean and cruel!”
+
+“Geppetto looks like a good man,” added another, “but with boys he’s a
+real tyrant. If we leave that poor Marionette in his hands he may tear
+him to pieces!”
+
+They said so much that, finally, the Carabineer ended matters by setting
+Piece of Wood at liberty and dragging Mastro Antonio to prison. The poor old
+fellow did not know how to defend himself, but wept and wailed like a
+child and said between his sobs:
+
+“Ungrateful boy! To think I tried so hard to make you a well-behaved
+Marionette! I deserve it, however! I should have given the matter more
+thought.”
+
+What happened after this is an almost unbelievable story, but you may
+read it, dear children, in the chapters that follow.

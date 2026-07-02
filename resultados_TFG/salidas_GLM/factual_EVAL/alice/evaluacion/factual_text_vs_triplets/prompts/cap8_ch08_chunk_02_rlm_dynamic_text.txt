@@ -1,0 +1,268 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 8.
+- One chunk from chapter 8, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Alice's flamingo",
+    "reason": "To find information about the flamingo Alice is struggling with."
+  },
+  {
+    "query": "Queen's beheading command",
+    "reason": "To locate the Queen's frequent command of beheading."
+  },
+  {
+    "query": "Alice's unease",
+    "reason": "To understand the source of Alice's unease in the game."
+  },
+  {
+    "query": "Cheshire Cat's appearance",
+    "reason": "To identify the moment the Cheshire Cat appears."
+  },
+  {
+    "query": "King's reaction to the Cat",
+    "reason": "To find the King's response to the Cheshire Cat."
+  },
+  {
+    "query": "Executioner's argument",
+    "reason": "To understand the executioner's argument about beheading."
+  },
+  {
+    "query": "Duchess's prison",
+    "reason": "To locate the Duchess in relation to the execution."
+  },
+  {
+    "query": "Cheshire Cat's disappearance",
+    "reason": "To find the reason for the Cheshire Cat's head fading away."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 8.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 8,
+  "chunk_id": "ch08_chunk_02",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 8:
+[
+  {
+    "text_id": "cap6_ch06_chunk_01",
+    "chapter": 6,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 6968,
+    "text": "CHAPTER VI.\nPig and Pepper\n\nFor a minute or two she stood looking at the house, and wondering what\nto do next, when suddenly a footman in livery came running out of the\nwood—(she considered him to be a footman because he was in livery:\notherwise, judging by his face only, she would have called him a\nfish)—and rapped loudly at the door with his knuckles. It was opened by\nanother footman in livery, with a round face, and large eyes like a\nfrog; and both footmen, Alice noticed, had powdered hair that curled\nall over their heads. She felt very curious to know what it was all\nabout, and crept a little way out of the wood to listen.\n\nThe Fish-Footman began by producing from under his arm a great letter,\nnearly as large as himself, and this he handed over to the other,\nsaying, in a solemn tone, “For the Duchess. An invitation from the\nQueen to play croquet.” The Frog-Footman repeated, in the same solemn\ntone, only changing the order of the words a little, “From the Queen.\nAn invitation for the Duchess to play croquet.”\n\nThen they both bowed low, and their curls got entangled together.\n\nAlice laughed so much at this, that she had to run back into the wood\nfor fear of their hearing her; and when she next peeped out the\nFish-Footman was gone, and the other was sitting on the ground near the\ndoor, staring stupidly up into the sky.\n\nAlice went timidly up to the door, and knocked.\n\n“There’s no sort of use in knocking,” said the Footman, “and that for\ntwo reasons. First, because I’m on the same side of the door as you\nare; secondly, because they’re making such a noise inside, no one could\npossibly hear you.” And certainly there _was_ a most extraordinary\nnoise going on within—a constant howling and sneezing, and every now\nand then a great crash, as if a dish or kettle had been broken to\npieces.\n\n“Please, then,” said Alice, “how am I to get in?”\n\n“There might be some sense in your knocking,” the Footman went on\nwithout attending to her, “if we had the door between us. For instance,\nif you were _inside_, you might knock, and I could let you out, you\nknow.” He was looking up into the sky all the time he was speaking, and\nthis Alice thought decidedly uncivil. “But perhaps he can’t help it,”\nshe said to herself; “his eyes are so _very_ nearly at the top of his\nhead. But at any rate he might answer questions.—How am I to get in?”\nshe repeated, aloud.\n\n“I shall sit here,” the Footman remarked, “till tomorrow—”\n\nAt this moment the door of the house opened, and a large plate came\nskimming out, straight at the Footman’s head: it just grazed his nose,\nand broke to pieces against one of the trees behind him.\n\n“—or next day, maybe,” the Footman continued in the same tone, exactly\nas if nothing had happened.\n\n“How am I to get in?” asked Alice again, in a louder tone.\n\n“_Are_ you to get in at all?” said the Footman. “That’s the first\nquestion, you know.”\n\nIt was, no doubt: only Alice did not like to be told so. “It’s really\ndreadful,” she muttered to herself, “the way all the creatures argue.\nIt’s enough to drive one crazy!”\n\nThe Footman seemed to think this a good opportunity for repeating his\nremark, with variations. “I shall sit here,” he said, “on and off, for\ndays and days.”\n\n“But what am _I_ to do?” said Alice.\n\n“Anything you like,” said the Footman, and began whistling.\n\n“Oh, there’s no use in talking to him,” said Alice desperately: “he’s\nperfectly idiotic!” And she opened the door and went in.\n\nThe door led right into a large kitchen, which was full of smoke from\none end to the other: the Duchess was sitting on a three-legged stool\nin the middle, nursing a baby; the cook was leaning over the fire,\nstirring a large cauldron which seemed to be full of soup.\n\n“There’s certainly too much pepper in that soup!” Alice said to\nherself, as well as she could for sneezing.\n\nThere was certainly too much of it in the air. Even the Duchess sneezed\noccasionally; and as for the baby, it was sneezing and howling\nalternately without a moment’s pause. The only things in the kitchen\nthat did not sneeze, were the cook, and a large cat which was sitting\non the hearth and grinning from ear to ear.\n\n“Please would you tell me,” said Alice, a little timidly, for she was\nnot quite sure whether it was good manners for her to speak first, “why\nyour cat grins like that?”\n\n“It’s a Cheshire cat,” said the Duchess, “and that’s why. Pig!”\n\nShe said the last word with such sudden violence that Alice quite\njumped; but she saw in another moment that it was addressed to the\nbaby, and not to her, so she took courage, and went on again:—\n\n“I didn’t know that Cheshire cats always grinned; in fact, I didn’t\nknow that cats _could_ grin.”\n\n“They all can,” said the Duchess; “and most of ’em do.”\n\n“I don’t know of any that do,” Alice said very politely, feeling quite\npleased to have got into a conversation.\n\n“You don’t know much,” said the Duchess; “and that’s a fact.”\n\nAlice did not at all like the tone of this remark, and thought it would\nbe as well to introduce some other subject of conversation. While she\nwas trying to fix on one, the cook took the cauldron of soup off the\nfire, and at once set to work throwing everything within her reach at\nthe Duchess and the baby—the fire-irons came first; then followed a\nshower of saucepans, plates, and dishes. The Duchess took no notice of\nthem even when they hit her; and the baby was howling so much already,\nthat it was quite impossible to say whether the blows hurt it or not.\n\n“Oh, _please_ mind what you’re doing!” cried Alice, jumping up and down\nin an agony of terror. “Oh, there goes his _precious_ nose!” as an\nunusually large saucepan flew close by it, and very nearly carried it\noff.\n\n“If everybody minded their own business,” the Duchess said in a hoarse\ngrowl, “the world would go round a deal faster than it does.”\n\n“Which would _not_ be an advantage,” said Alice, who felt very glad to\nget an opportunity of showing off a little of her knowledge. “Just\nthink of what work it would make with the day and night! You see the\nearth takes twenty-four hours to turn round on its axis—”\n\n“Talking of axes,” said the Duchess, “chop off her head!”\n\nAlice glanced rather anxiously at the cook, to see if she meant to take\nthe hint; but the cook was busily stirring the soup, and seemed not to\nbe listening, so she went on again: “Twenty-four hours, I _think_; or\nis it twelve? I—”\n\n“Oh, don’t bother _me_,” said the Duchess; “I never could abide\nfigures!” And with that she began nursing her child again, singing a\nsort of lullaby to it as she did so, and giving it a violent shake at\nthe end of every line:\n\n“Speak roughly to your little boy,\n    And beat him when he sneezes:\nHe only does it to annoy,\n    Because he knows it teases.”\n\nCHORUS.\n(In which the cook and the baby joined):\n\n“Wow! wow! wow!”\n\nWhile the Duchess sang the second verse of the song, she kept tossing\nthe baby violently up and down, and the poor little thing howled so,\nthat Alice could hardly hear the words:—",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Cheshire Cat's appearance"
+  },
+  {
+    "text_id": "cap6_ch06_chunk_02",
+    "chapter": 6,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 6968,
+    "char_end": 13835,
+    "text": "“I speak severely to my boy,\n    I beat him when he sneezes;\nFor he can thoroughly enjoy\n    The pepper when he pleases!”\n\nCHORUS.\n\n“Wow! wow! wow!”\n\n“Here! you may nurse it a bit, if you like!” the Duchess said to Alice,\nflinging the baby at her as she spoke. “I must go and get ready to play\ncroquet with the Queen,” and she hurried out of the room. The cook\nthrew a frying-pan after her as she went out, but it just missed her.\n\nAlice caught the baby with some difficulty, as it was a queer-shaped\nlittle creature, and held out its arms and legs in all directions,\n“just like a star-fish,” thought Alice. The poor little thing was\nsnorting like a steam-engine when she caught it, and kept doubling\nitself up and straightening itself out again, so that altogether, for\nthe first minute or two, it was as much as she could do to hold it.\n\nAs soon as she had made out the proper way of nursing it, (which was to\ntwist it up into a sort of knot, and then keep tight hold of its right\near and left foot, so as to prevent its undoing itself,) she carried it\nout into the open air. “If I don’t take this child away with me,”\nthought Alice, “they’re sure to kill it in a day or two: wouldn’t it be\nmurder to leave it behind?” She said the last words out loud, and the\nlittle thing grunted in reply (it had left off sneezing by this time).\n“Don’t grunt,” said Alice; “that’s not at all a proper way of\nexpressing yourself.”\n\nThe baby grunted again, and Alice looked very anxiously into its face\nto see what was the matter with it. There could be no doubt that it had\na _very_ turn-up nose, much more like a snout than a real nose; also\nits eyes were getting extremely small for a baby: altogether Alice did\nnot like the look of the thing at all. “But perhaps it was only\nsobbing,” she thought, and looked into its eyes again, to see if there\nwere any tears.\n\nNo, there were no tears. “If you’re going to turn into a pig, my dear,”\nsaid Alice, seriously, “I’ll have nothing more to do with you. Mind\nnow!” The poor little thing sobbed again (or grunted, it was impossible\nto say which), and they went on for some while in silence.\n\nAlice was just beginning to think to herself, “Now, what am I to do\nwith this creature when I get it home?” when it grunted again, so\nviolently, that she looked down into its face in some alarm. This time\nthere could be _no_ mistake about it: it was neither more nor less than\na pig, and she felt that it would be quite absurd for her to carry it\nfurther.\n\nSo she set the little creature down, and felt quite relieved to see it\ntrot away quietly into the wood. “If it had grown up,” she said to\nherself, “it would have made a dreadfully ugly child: but it makes\nrather a handsome pig, I think.” And she began thinking over other\nchildren she knew, who might do very well as pigs, and was just saying\nto herself, “if one only knew the right way to change them—” when she\nwas a little startled by seeing the Cheshire Cat sitting on a bough of\na tree a few yards off.\n\nThe Cat only grinned when it saw Alice. It looked good-natured, she\nthought: still it had _very_ long claws and a great many teeth, so she\nfelt that it ought to be treated with respect.\n\n“Cheshire Puss,” she began, rather timidly, as she did not at all know\nwhether it would like the name: however, it only grinned a little\nwider. “Come, it’s pleased so far,” thought Alice, and she went on.\n“Would you tell me, please, which way I ought to go from here?”\n\n“That depends a good deal on where you want to get to,” said the Cat.\n\n“I don’t much care where—” said Alice.\n\n“Then it doesn’t matter which way you go,” said the Cat.\n\n“—so long as I get _somewhere_,” Alice added as an explanation.\n\n“Oh, you’re sure to do that,” said the Cat, “if you only walk long\nenough.”\n\nAlice felt that this could not be denied, so she tried another\nquestion. “What sort of people live about here?”\n\n“In _that_ direction,” the Cat said, waving its right paw round, “lives\na Hatter: and in _that_ direction,” waving the other paw, “lives a\nMarch Hare. Visit either you like: they’re both mad.”\n\n“But I don’t want to go among mad people,” Alice remarked.\n\n“Oh, you can’t help that,” said the Cat: “we’re all mad here. I’m mad.\nYou’re mad.”\n\n“How do you know I’m mad?” said Alice.\n\n“You must be,” said the Cat, “or you wouldn’t have come here.”\n\nAlice didn’t think that proved it at all; however, she went on “And how\ndo you know that you’re mad?”\n\n“To begin with,” said the Cat, “a dog’s not mad. You grant that?”\n\n“I suppose so,” said Alice.\n\n“Well, then,” the Cat went on, “you see, a dog growls when it’s angry,\nand wags its tail when it’s pleased. Now _I_ growl when I’m pleased,\nand wag my tail when I’m angry. Therefore I’m mad.”\n\n“_I_ call it purring, not growling,” said Alice.\n\n“Call it what you like,” said the Cat. “Do you play croquet with the\nQueen to-day?”\n\n“I should like it very much,” said Alice, “but I haven’t been invited\nyet.”\n\n“You’ll see me there,” said the Cat, and vanished.\n\nAlice was not much surprised at this, she was getting so used to queer\nthings happening. While she was looking at the place where it had been,\nit suddenly appeared again.\n\n“By-the-bye, what became of the baby?” said the Cat. “I’d nearly\nforgotten to ask.”\n\n“It turned into a pig,” Alice quietly said, just as if it had come back\nin a natural way.\n\n“I thought it would,” said the Cat, and vanished again.\n\nAlice waited a little, half expecting to see it again, but it did not\nappear, and after a minute or two she walked on in the direction in\nwhich the March Hare was said to live. “I’ve seen hatters before,” she\nsaid to herself; “the March Hare will be much the most interesting, and\nperhaps as this is May it won’t be raving mad—at least not so mad as it\nwas in March.” As she said this, she looked up, and there was the Cat\nagain, sitting on a branch of a tree.\n\n“Did you say pig, or fig?” said the Cat.\n\n“I said pig,” replied Alice; “and I wish you wouldn’t keep appearing\nand vanishing so suddenly: you make one quite giddy.”\n\n“All right,” said the Cat; and this time it vanished quite slowly,\nbeginning with the end of the tail, and ending with the grin, which\nremained some time after the rest of it had gone.\n\n“Well! I’ve often seen a cat without a grin,” thought Alice; “but a\ngrin without a cat! It’s the most curious thing I ever saw in my life!”\n\nShe had not gone much farther before she came in sight of the house of\nthe March Hare: she thought it must be the right house, because the\nchimneys were shaped like ears and the roof was thatched with fur. It\nwas so large a house, that she did not like to go nearer till she had\nnibbled some more of the lefthand bit of mushroom, and raised herself\nto about two feet high: even then she walked up towards it rather\ntimidly, saying to herself “Suppose it should be raving mad after all!\nI almost wish I’d gone to see the Hatter instead!”",
+    "_retrieval_score": 1.1667,
+    "_retrieval_query_index": 4,
+    "_retrieval_query": "Cheshire Cat's appearance"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+The chief difficulty Alice found at first was in managing her flamingo:
+she succeeded in getting its body tucked away, comfortably enough,
+under her arm, with its legs hanging down, but generally, just as she
+had got its neck nicely straightened out, and was going to give the
+hedgehog a blow with its head, it _would_ twist itself round and look
+up in her face, with such a puzzled expression that she could not help
+bursting out laughing: and when she had got its head down, and was
+going to begin again, it was very provoking to find that the hedgehog
+had unrolled itself, and was in the act of crawling away: besides all
+this, there was generally a ridge or furrow in the way wherever she
+wanted to send the hedgehog to, and, as the doubled-up soldiers were
+always getting up and walking off to other parts of the ground, Alice
+soon came to the conclusion that it was a very difficult game indeed.
+
+The players all played at once without waiting for turns, quarrelling
+all the while, and fighting for the hedgehogs; and in a very short time
+the Queen was in a furious passion, and went stamping about, and
+shouting “Off with his head!” or “Off with her head!” about once in a
+minute.
+
+Alice began to feel very uneasy: to be sure, she had not as yet had any
+dispute with the Queen, but she knew that it might happen any minute,
+“and then,” thought she, “what would become of me? They’re dreadfully
+fond of beheading people here; the great wonder is, that there’s any
+one left alive!”
+
+She was looking about for some way of escape, and wondering whether she
+could get away without being seen, when she noticed a curious
+appearance in the air: it puzzled her very much at first, but, after
+watching it a minute or two, she made it out to be a grin, and she said
+to herself “It’s the Dinah: now I shall have somebody to talk
+to.”
+
+“How are you getting on?” said the Cat, as soon as there was mouth
+enough for it to speak with.
+
+Alice waited till the eyes appeared, and then nodded. “It’s no use
+speaking to it,” she thought, “till its ears have come, or at least one
+of them.” In another minute the whole head appeared, and then Alice put
+down her flamingo, and began an account of the game, feeling very glad
+she had someone to listen to her. The Cat seemed to think that there
+was enough of it now in sight, and no more of it appeared.
+
+“I don’t think they play at all fairly,” Alice began, in rather a
+complaining tone, “and they all quarrel so dreadfully one can’t hear
+oneself speak—and they don’t seem to have any rules in particular; at
+least, if there are, nobody attends to them—and you’ve no idea how
+confusing it is all the things being alive; for instance, there’s the
+arch I’ve got to go through next walking about at the other end of the
+ground—and I should have croqueted the Queen’s hedgehog just now, only
+it ran away when it saw mine coming!”
+
+“How do you like the Queen?” said the Cat in a low voice.
+
+“Not at all,” said Alice: “she’s so extremely—” Just then she noticed
+that the Queen was close behind her, listening: so she went on,
+“—likely to win, that it’s hardly worth while finishing the game.”
+
+The Queen smiled and passed on.
+
+“Who _are_ you talking to?” said the King, going up to Alice, and
+looking at the Cat’s head with great curiosity.
+
+“It’s a friend of mine—a Cheshire Cat,” said Alice: “allow me to
+introduce it.”
+
+“I don’t like the look of it at all,” said the King: “however, it may
+kiss my hand if it likes.”
+
+“I’d rather not,” the Cat remarked.
+
+“Don’t be impertinent,” said the King, “and don’t look at me like
+that!” He got behind Alice as he spoke.
+
+“A cat may look at a king,” said Alice. “I’ve read that in some book,
+but I don’t remember where.”
+
+“Well, it must be removed,” said the King very decidedly, and he called
+the Queen, who was passing at the moment, “My dear! I wish you would
+have this cat removed!”
+
+The Queen had only one way of settling all difficulties, great or
+small. “Off with his head!” she said, without even looking round.
+
+“I’ll fetch the executioner myself,” said the King eagerly, and he
+hurried off.
+
+Alice thought she might as well go back, and see how the game was going
+on, as she heard the Queen’s voice in the distance, screaming with
+passion. She had already heard her sentence three of the players to be
+executed for having missed their turns, and she did not like the look
+of things at all, as the game was in such confusion that she never knew
+whether it was her turn or not. So she went in search of her hedgehog.
+
+The hedgehog was engaged in a fight with another hedgehog, which seemed
+to Alice an excellent opportunity for croqueting one of them with the
+other: the only difficulty was, that her flamingo was gone across to
+the other side of the garden, where Alice could see it trying in a
+helpless sort of way to fly up into a tree.
+
+By the time she had caught the flamingo and brought it back, the fight
+was over, and both the hedgehogs were out of sight: “but it doesn’t
+matter much,” thought Alice, “as all the arches are gone from this side
+of the ground.” So she tucked it away under her arm, that it might not
+escape again, and went back for a little more conversation with her
+friend.
+
+When she got back to the Cheshire Cat, she was surprised to find quite
+a large crowd collected round it: there was a dispute going on between
+the executioner, the King, and the Queen, who were all talking at once,
+while all the rest were quite silent, and looked very uncomfortable.
+
+The moment Alice appeared, she was appealed to by all three to settle
+the question, and they repeated their arguments to her, though, as they
+all spoke at once, she found it very hard indeed to make out exactly
+what they said.
+
+The executioner’s argument was, that you couldn’t cut off a head unless
+there was a body to cut it off from: that he had never had to do such a
+thing before, and he wasn’t going to begin at _his_ time of life.
+
+The King’s argument was, that anything that had a head could be
+beheaded, and that you weren’t to talk nonsense.
+
+The Queen’s argument was, that if something wasn’t done about it in
+less than no time she’d have everybody executed, all round. (It was
+this last remark that had made the whole party look so grave and
+anxious.)
+
+Alice could think of nothing else to say but “It belongs to the
+Duchess: you’d better ask _her_ about it.”
+
+“She’s in prison,” the Queen said to the executioner: “fetch her here.”
+And the executioner went off like an arrow.
+
+The Cat’s head began fading away the moment he was gone, and, by the
+time he had come back with the Duchess, it had entirely disappeared; so
+the King and the executioner ran wildly up and down looking for it,
+while the rest of the party went back to the game.

@@ -1,0 +1,183 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 23.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 23,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: oz_hasta_cap22:L1:116
+kind: summary
+layer: 1
+node_index: 116
+similarity: 0.6624586672884422
+text: Dorothy, the Scarecrow, the Tin Woodman, the Cowardly Lion, and Toto were traveling toward the Emerald City. The Scarecrow clumsily collected nuts for the fire, keeping a distance to avoid being burned. They continued their journey and encountered a wide, deep ditch blocking their path. The Lion attempted to jump it, and the Scarecrow, prioritizing the safety of Dorothy and the Tin Woodman, volunteered to ride on the Lion’s back. The Lion successfully jumped the ditch, and they continued. Later, while crossing a river on a raft, the Scarecrow’s pole became stuck, and he was swept downstream. The Lion and Tin Woodman swam to shore, leaving the Scarecrow behind. They then encountered a field of poppies that put them to sleep, except for the Scarecrow. Dorothy fell asleep among the poppies, and the others carried her and Toto to safety. They were awakened by the Queen of the Field Mice, who thanked the Tin Woodman for saving her life from a Wildcat. The Scarecrow's clothes were found, restuffed, and he was reunited with his friends. They then spent happy days at the Yellow Castle. A Winged Monkey then told them a story about a prince
+
+[SUMMARY 2]
+node_id: oz_hasta_cap22:L1:112
+kind: summary
+layer: 1
+node_index: 112
+similarity: 0.6608435650779209
+text: The travelers reached a great forest with closely spaced, large trees. The Scarecrow suggested continuing on the road, as it led to the Emerald City. After an hour, darkness fell, and Dorothy, guided by the Scarecrow, stumbled along until they found a cottage made of logs and branches, where they slept. Upon waking, they saw a broad river with a beautiful country beyond. The Scarecrow proposed the Tin Woodman build a raft, which he did while the Scarecrow found fruit for Dorothy to eat. They slept under the trees while the raft was completed and dreamed of the Emerald City. Later, they passed through a country with green-painted houses and people dressed in emerald-green, believing they were nearing the Emerald City. Dorothy knocked on a farmhouse, requesting to pass the night, assuring the woman that the Lion was tame. They then encountered a wall made of white china and climbed over using a ladder built by the Tin Woodman. They traversed a china country, accidentally causing a milkmaid's cow to break a leg. They continued through a forest, finding it delightful, and encountered a gathering of hundreds of animals in distress.
+
+[SUMMARY 3]
+node_id: oz_hasta_cap22:L2:130
+kind: summary
+layer: 2
+node_index: 130
+similarity: 0.64832045362701
+text: Dorothy, Toto, the Scarecrow, the Tin Woodman, and the Cowardly Lion were traveling towards the Emerald City, each with a personal desire: Dorothy to return to Kansas, the Scarecrow for brains, the Tin Woodman for a heart, and the Lion for courage. They encountered and overcame several obstacles, including a ditch, a river, and a field of poppies that induced sleep. The Lion, initially revealed as a coward who roared to mask his fear, proved his bravery by frightening away Winkies sent by the Wicked Witch and later defeating a monstrous spider, earning him the title of King of the Forest and the assistance of field mice. The Wicked Witch, angered by the loss of her bees, attempted to thwart their progress by summoning Winged Monkeys, who captured the Tin Woodman, Scarecrow, and Lion, dropping the Woodman onto rocks and stripping the Scarecrow of his straw before taking them to her castle. Dorothy was spared and also taken to the castle. They were later aided by the Winkies in returning to the Yellow Castle, where the Tin Woodman was repaired. They also received help from a Stork who retrieved the Scarecrow after he was swept away in a river. Along their journey, they
+
+[SUMMARY 4]
+node_id: oz_hasta_cap22:L1:120
+kind: summary
+layer: 1
+node_index: 120
+similarity: 0.6140924812843822
+text: Dorothy, the Tin Woodman, and the Cowardly Lion were traveling to the Emerald City when they lost the Scarecrow, who was stranded in a river. A Stork stopped to rest and Dorothy explained their predicament. The Stork agreed to retrieve the Scarecrow, successfully carrying him back to the bank. The Scarecrow was overjoyed to be reunited with his friends and sang "Tol-de-ri-de-oh" as they continued their journey. The Scarecrow expressed his gratitude to the Stork and her intention to repay her kindness if he ever obtained brains. The Stork then departed to tend to her babies, wishing them luck in finding the Emerald City and receiving help from Oz. As they walked, they noticed increasingly vibrant flowers, eventually entering a meadow filled with scarlet poppies. Dorothy, unaware of the poppies’ sleep-inducing scent, began to feel drowsy, but the Tin Woodman prevented her from resting.
+
+[SUMMARY 5]
+node_id: oz_hasta_cap22:L1:118
+kind: summary
+layer: 1
+node_index: 118
+similarity: 0.5973469802618727
+text: Dorothy, Toto, the Scarecrow, and the Tin Woodman were traveling through a forest when Dorothy slapped the Lion on the nose for attempting to bite Toto. The Lion admitted to being a coward, explaining that he roared to frighten animals and people, even though he was scared himself. The Scarecrow desired brains, the Tin Woodman a heart, and Dorothy wanted to return to Kansas. The Lion expressed a desire for courage and joined their group. They encountered a beetle, which the Tin Woodman accidentally killed, causing him great sorrow and rusting his jaw, which the Scarecrow oiled. They then faced a gulf and used a tree to create a bridge, narrowly escaping two Kalidahs by chopping down the tree. Later, they met mice who offered to help the Lion in exchange for saving their queen. The Lion agreed and defeated a monstrous spider, becoming the King of the Forest.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter XXII
+The Country of the Quadlings
+
+
+The four travelers passed through the rest of the forest in safety, and
+when they came out from its gloom saw before them a steep hill, covered
+from top to bottom with great pieces of rock.
+
+“That will be a hard climb,” said the Scarecrow, “but we must get over
+the hill, nevertheless.”
+
+So he led the way and the others followed. They had nearly reached the
+first rock when they heard a rough voice cry out, “Keep back!”
+
+“Who are you?” asked the Scarecrow.
+
+Then a head showed itself over the rock and the same voice said, “This
+hill belongs to us, and we don’t allow anyone to cross it.”
+
+“But we must cross it,” said the Scarecrow. “We’re going to the country
+of the Quadlings.”
+
+“But you shall not!” replied the voice, and there stepped from behind
+the rock the strangest man the travelers had ever seen.
+
+He was quite short and stout and had a big head, which was flat at the
+top and supported by a thick neck full of wrinkles. But he had no arms
+at all, and, seeing this, the Scarecrow did not fear that so helpless a
+creature could prevent them from climbing the hill. So he said, “I’m
+sorry not to do as you wish, but we must pass over your hill whether
+you like it or not,” and he walked boldly forward.
+
+As quick as lightning the man’s head shot forward and his neck
+stretched out until the top of the head, where it was flat, struck the
+Scarecrow in the middle and sent him tumbling, over and over, down the
+hill. Almost as quickly as it came the head went back to the body, and
+the man laughed harshly as he said, “It isn’t as easy as you think!”
+
+A chorus of boisterous laughter came from the other rocks, and Dorothy
+saw hundreds of the armless Hammer-Heads upon the hillside, one behind
+every rock.
+
+The Lion became quite angry at the laughter caused by the Scarecrow’s
+mishap, and giving a loud roar that echoed like thunder, he dashed up
+the hill.
+
+Again a head shot swiftly out, and the great Lion went rolling down the
+hill as if he had been struck by a cannon ball.
+
+Dorothy ran down and helped the Scarecrow to his feet, and the Lion
+came up to her, feeling rather bruised and sore, and said, “It is
+useless to fight people with shooting heads; no one can withstand
+them.”
+
+“What can we do, then?” she asked.
+
+“Call the Winged Monkeys,” suggested the Tin Woodman. “But you’ve already used all three commands of the Golden Cap.”
+
+“Very well,” she answered, and putting on the Golden Cap she uttered
+the magic words. The Monkeys were as prompt as ever, and in a few
+moments the entire band stood before her.
+
+“What are your commands?” inquired the King of the Monkeys, bowing low.
+
+“Carry us over the hill to the country of the Quadlings,” answered the
+girl.
+
+“It shall be done,” said the King, and at once the Winged Monkeys
+caught the four travelers and Toto up in their arms and flew away with
+them. As they passed over the hill the Hammer-Heads yelled with
+vexation, and shot their heads high in the air, but they could not
+reach the Winged Monkeys, which carried Dorothy and her comrades safely
+over the hill and set them down in the beautiful country of the
+Quadlings.
+
+“This is the last time you can summon us,” said the leader to Dorothy;
+“so good-bye and good luck to you.”
+
+“Good-bye, and thank you very much,” returned the girl; and the Monkeys
+rose into the air and were out of sight in a twinkling.
+
+The country of the Quadlings seemed rich and happy. There was field
+upon field of ripening grain, with well-paved roads running between,
+and pretty rippling brooks with strong bridges across them. The fences
+and houses and bridges were all painted bright red, just as they had
+been painted yellow in the country of the Winkies and blue in the
+country of the Munchkins. The Quadlings themselves, who were short and
+fat and looked chubby and good-natured, were dressed all in red, which
+showed bright against the green grass and the yellowing grain.
+
+The Monkeys had set them down near a farmhouse, and the four travelers
+walked up to it and knocked at the door. It was opened by the farmer’s
+wife, and when Dorothy asked for something to eat the woman gave them
+all a good dinner, with three kinds of cake and four kinds of cookies,
+and a bowl of milk for Toto.
+
+“How far is it to the Castle of Glinda?” asked the child.
+
+“It is not a great way,” answered the farmer’s wife. “Take the road to
+the South and you will soon reach it.”
+
+Thanking the good woman, they started afresh and walked by the fields
+and across the pretty bridges until they saw before them a very
+beautiful Castle. Before the gates were three young girls, dressed in
+handsome red uniforms trimmed with gold braid; and as Dorothy
+approached, one of them said to her:
+
+“Why have you come to the South Country?”
+
+“To see the Good Witch who rules here,” she answered. “Will you take me
+to her?”
+
+“Let me have your name, and I will ask Glinda if she will receive you.”
+They told who they were, and the girl soldier went into the Castle.
+After a few moments she came back to say that Dorothy and the others
+were to be admitted at once.

@@ -1,0 +1,220 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 22.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 22,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: pinocho_hasta_cap21:L1:51
+kind: summary
+layer: 1
+node_index: 51
+similarity: 
+text: Pinocchio encounters a lame Fox and a blind Cat, who reveal they know his father and joke about their own misfortunes. The Fox shows Pinocchio gold pieces he claims to have won, and they discuss Pinocchio's plans to buy a coat for his father and a book for himself. They make plans to leave at midnight for the Field of Wonders. At the inn, they eat a modest meal, with the Fox and Cat struggling to eat due to health issues. Pinocchio dreams of gold coins in a field before being awakened by the innkeeper, who informs him the Fox and Cat left in a hurry due to a family emergency. Pinocchio pays for the meals and continues to the Field of Wonders, encountering a ghostly Cricket and the Assassins. He escapes from the Assassins by climbing a tree and jumping across a pool, but they continue to pursue him. He seeks refuge in a cottage, where he is captured by the Assassins. Despite being tied to a tree, Pinocchio survives and is visited by doctors, who debate his fate. He eats sugar and lies, causing his nose to grow longer, but later drinks medicine and feels better.
+
+[SUMMARY 2]
+node_id: pinocho_hasta_cap21:L1:52
+kind: summary
+layer: 1
+node_index: 52
+similarity: 
+text: Pinocchio, feeling hungry, searches for food but is disappointed when his omelet flies out the window. He becomes increasingly desperate and searches frantically for something to eat, finding nothing but a bone. His hunger grows, and he yawns excessively, feeling dizzy and faint. He regrets his actions and wishes he had not run away from home. He finds an egg and is overjoyed, but his hunger persists. In the dark, he runs out of the house, braving the stormy night, and seeks help in the village, where he is given a cold shower of water. He returns home exhausted and sits by the stove to dry his wet feet. He is later taken care of by a woman who gives him medicine, which he resists at first but eventually drinks after being promised sugar. Pinocchio follows instructions from a fox and a cat to find gold, but is robbed and sentenced to prison. He eagerly anticipates finding treasure in the Field of Wonders but finds nothing.
+
+[SUMMARY 3]
+node_id: pinocho_hasta_cap21:L1:53
+kind: summary
+layer: 1
+node_index: 53
+similarity: 
+text: Mastro Cherry, the carpenter known as Mastro Antonio, discovered a piece of wood that seemed to weep and laugh. He intended to use it for a table leg but heard a voice asking for caution. He searched for the source of the voice but found none. Geppetto, a temperamental man known as Polendina, visited Mastro Cherry seeking wood for a marionette. They argued and fought over a wig, but eventually reconciled and Mastro Cherry gave Geppetto the wood. Geppetto named the marionette Pinocchio and began crafting it, encountering peculiar behaviors like moving eyes and a stretching nose. Pinocchio ate pears and their cores, demonstrating his insatiable appetite. Geppetto made Pinocchio new feet and sold his coat for an ABC book.
+
+[SUMMARY 4]
+node_id: pinocho_hasta_cap21:L1:54
+kind: summary
+layer: 1
+node_index: 54
+similarity: 
+text: Pinocchio decides to leave his home forever, hating school and preferring outdoor activities. The Talking Cricket advises him to learn a trade, but Pinocchio dreams of a carefree life. After an argument, Pinocchio strikes the Cricket with a hammer, killing it. He experiences a terrible night, losing his feet and feeling hungry, before being comforted by Geppetto, who offers him pears. Pinocchio follows the sound of pipes to the Great Marionette Theater, selling his belongings for admission. He encounters the Assassins and narrowly avoids death, later lying about his gold pieces. He is then taken to the Field of Wonders, where he is tricked by the Fox and Cat into burying his gold pieces. After a night of reflection, Pinocchio regrets his actions and falls asleep in a doghouse.
+
+[SUMMARY 5]
+node_id: pinocho_hasta_cap21:L1:55
+kind: summary
+layer: 1
+node_index: 55
+similarity: 
+text: Pinocchio encounters a massive green Serpent on the road, causing him to flee and wait for it to leave. Despite his attempts to reason with the Serpent, it remains unresponsive. The Serpent suddenly becomes still, and Pinocchio, thinking it is dead, steps over it but is attacked. The Serpent laughs so hard it dies, and Pinocchio runs to the Fairy's house. He is then caught in a trap by a Farmer, who uses him as a watchdog. Pinocchio is rescued by a Glowworm, who teaches him the importance of not taking things that do not belong to him.
+
+[SUMMARY 6]
+node_id: pinocho_hasta_cap21:L1:56
+kind: summary
+layer: 1
+node_index: 56
+similarity: 
+text: The protagonist, Pinocchio, attempts to cook an egg, which instead hatches into a talking Chick. The Chick thanks Pinocchio for saving it from breaking its shell and flies away. Pinocchio is left in despair, realizing his hunger and regretting his actions. He decides to go to the village for food. Meanwhile, he falls asleep on a foot warmer and wakes up with burned feet. A Blackbird warns him against bad advice, but is eaten by a Cat. The Fox and Cat offer Pinocchio a deal to double his gold pieces, but he decides to go home. The Fox and Cat trick Pinocchio into believing they can multiply his gold by burying it in a magical field. They take him to the Inn of the Red Lobster, where a Poodle takes him to a Fairy for help. Pinocchio is treated by doctors, but when he returns home, he finds his gold stolen. He is falsely accused of theft and imprisoned. A farmer catches Pinocchio and makes him guard his henhouse, chained to a doghouse.
+
+[SUMMARY 7]
+node_id: pinocho_hasta_cap21:L1:57
+kind: summary
+layer: 1
+node_index: 57
+similarity: 
+text: A child, sobbing, laments his ungratefulness and his father's failed attempt to make him a well-behaved marionette. Pinocchio escapes from the Carabineer and returns home, only to find the door open and a talking cricket correcting him. Despite his defiance, Pinocchio promises to learn a trade and be a comfort to his father. Geppetto, touched by his son's unhappiness, makes Pinocchio new feet and a suit of paper clothes. They seek an A-B-C book, and Geppetto sells his coat to buy it. Pinocchio plans to go to school and earn money for a new coat for his father. He sells his A-B-C book for money to enter the Marionette Theater, where he is recognized and welcomed. However, he is nearly killed by Fire Eater, who is saved by sneezing and forgiving him. Pinocchio offers to take his place, but is saved by two thieves who mistake him for a rich marionette. Freed from prison, Pinocchio sets out to return to the fairy, but encounters a serpent and is trapped in a trap.
+
+[SUMMARY 8]
+node_id: pinocho_hasta_cap21:L1:58
+kind: summary
+layer: 1
+node_index: 58
+similarity: 
+text: Mastro Cherry, frightened by a mysterious voice from a piece of wood, attacks the log but finds nothing. He tries to regain courage by singing and continues working. The voice giggles, and Mastro Cherry faints. In Chapter 2, Pinocchio is joyfully received by the Marionettes in the theater, but the audience demands the play continue. The Director, a fearsome figure, appears and punishes the Marionettes. Pinocchio earns five gold pieces from Fire Eater and gives them to his father, Geppetto. After lying about losing the gold pieces, Pinocchio's nose grows longer. The Fairy, who has been teaching him a lesson, helps him shrink his nose back to normal. Pinocchio wishes to stay with the Fairy, who promises to reunite him with his father. He meets the Fox and the Cat again and tells them about his adventures.
+
+[SUMMARY 9]
+node_id: pinocho_hasta_cap21:L1:59
+kind: summary
+layer: 1
+node_index: 59
+similarity: 
+text: Geppetto finishes crafting Pinocchio, but Pinocchio tricks Geppetto by taking his wig. Geppetto becomes sad and continues making Pinocchio's body, only to be kicked by the Marionette. He teaches Pinocchio to walk, but Pinocchio runs away, leaving Geppetto to chase him. A Carabineer captures Pinocchio and returns him to Geppetto, who discovers he forgot to make Pinocchio's ears. The Carabineer sets Pinocchio free and arrests Geppetto. Pinocchio burns his feet and falls unconscious, but the Lovely Maiden with Azure Hair sends a Falcon to save him, and he recovers.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER 22
+
+Pinocchio discovers the thieves and, as a reward for faithfulness, he
+regains his liberty.
+
+
+Even though a boy may be very unhappy, he very seldom loses sleep over
+his worries. The Marionette, being no exception to this rule, slept on
+peacefully for a few hours till well along toward midnight, when he
+was awakened by strange whisperings and stealthy sounds coming from the
+yard. He stuck his nose out of the doghouse and saw four slender, hairy
+animals. They were Weasels, small animals very fond of both eggs and
+chickens. One of them left her companions and, going to the door of the
+doghouse, said in a sweet voice:
+
+“Good evening, Melampo.”
+
+“My name is not Melampo,” answered Pinocchio.
+
+“Who are you, then?”
+
+“I am Pinocchio.”
+
+“What are you doing here?”
+
+“I’m the watchdog.”
+
+“But where is Melampo? Where is the old dog who used to live in this
+house?”
+
+“He died this morning.”
+
+“Died? Poor beast! He was so good! Still, judging by your face, I think
+you, too, are a good-natured dog.”
+
+“I beg your pardon, I am not a dog!”
+
+“What are you, then?”
+
+“I am a Marionette.”
+
+“Are you taking the place of the watchdog?”
+
+“I’m sorry to say that I am. I’m being punished.”
+
+“Well, I shall make the same terms with you that we had with the dead
+Melampo. I am sure you will be glad to hear them.”
+
+“And what are the terms?”
+
+“This is our plan: We’ll come once in a while, as in the past, to pay
+a visit to this henhouse, and we’ll take away eight chickens. Of these,
+seven are for us, and one for you, provided, of course, that you will
+make believe you are sleeping and will not bark for the Farmer.”
+
+“Did Melampo really do that?” asked Pinocchio.
+
+“Indeed he did, and because of that we were the best of friends. Sleep
+away peacefully, and remember that before we go we shall leave you a
+nice fat chicken all ready for your breakfast in the morning. Is that
+understood?”
+
+“Even too well,” answered Pinocchio. And shaking his head in a
+threatening manner, he seemed to say, “We’ll talk this over in a few
+minutes, my friends.”
+
+As soon as the four Weasels had talked things over, they went straight
+to the chicken coop which stood close to the doghouse. Digging busily
+with teeth and claws, they opened the little door and slipped in. But
+they were no sooner in than they heard the door close with a sharp bang.
+
+The one who had done the trick was Pinocchio, who, not satisfied with
+that, dragged a heavy stone in front of it. That done, he started to
+bark. And he barked as if he were a real watchdog: “Bow, wow, wow! Bow,
+wow!”
+
+The Farmer heard the loud barks and jumped out of bed. Taking his gun,
+he leaped to the window and shouted: “What’s the matter?”
+
+“The thieves are here,” answered Pinocchio.
+
+“Where are they?”
+
+“In the chicken coop.”
+
+“I’ll come down in a second.”
+
+And, in fact, he was down in the yard in a twinkling and running toward
+the chicken coop.
+
+He opened the door, pulled out the Weasels one by one, and, after tying
+them in a bag, said to them in a happy voice: “You’re in my hands at
+last! I could punish you now, but I’ll wait! In the morning you may come
+with me to the inn and there you’ll make a fine dinner for some hungry
+mortal. It is really too great an honor for you, one you do not deserve;
+but, as you see, I am really a very kind and generous man and I am going
+to do this for you!”
+
+Then he went up to Pinocchio and began to pet and caress him.
+
+“How did you ever find them out so quickly? And to think that Melampo,
+my faithful Melampo, never saw them in all these years!”
+
+The Marionette had no idea about any contract—the Weasels were strangers to him, but thinking of
+the dead dog, he said to himself: “Melampo is alive and hiding in the barn! I saw him just this morning, so I won’t cover for a traitor who’s still breathing.”
+
+“Were you awake or asleep when they came?” continued the Farmer.
+
+“I was asleep,” answered Pinocchio, “but they awakened me with their
+whisperings. One of them even came to the door of the doghouse and said
+to me, ‘If you promise not to bark, we will make you a present of one
+of the chickens for your breakfast.’ Did you hear that? They had the
+audacity to make such a proposition as that to me! For you must know
+that, though I am a very wicked Marionette full of faults, still I never
+have been, nor ever shall be, bribed.”
+
+“Fine boy!” cried the Farmer, slapping him on the shoulder in a friendly
+way. “You ought to be proud of yourself. And to show you what I think of
+you, you must stay another week to prove your honesty!”
+
+And he slipped the dog collar from his neck.

@@ -1,0 +1,207 @@
+Detect explicit factual replacements in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 3.
+- One chunk from chapter 3, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "Witch of the North",
+    "reason": "Find more information about the Witch of the North"
+  },
+  {
+    "query": "cyclone cellar",
+    "reason": "Find more information about the cyclone cellar"
+  },
+  {
+    "query": "silver shoes",
+    "reason": "Find more information about the silver shoes"
+  },
+  {
+    "query": "Witch of the East",
+    "reason": "Find more information about the Witch of the East"
+  },
+  {
+    "query": "Munchkins",
+    "reason": "Find more information about the Munchkins"
+  },
+  {
+    "query": "Kansas prairies",
+    "reason": "Find more information about the Kansas prairies"
+  },
+  {
+    "query": "City of Emeralds",
+    "reason": "Find more information about the City of Emeralds"
+  },
+  {
+    "query": "Uncle Henry",
+    "reason": "Find more information about Uncle Henry"
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 3.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+
+Your goal is to keep high recall for factual replacements while avoiding false positives from normal narrative development.
+Report every explicit factual replacement you can justify from retrieved previous text.
+A factual replacement is a concrete current-chunk fact that cannot coexist with a concrete retrieved previous fact.
+
+Report contradictions involving concrete facts such as names, identities, roles, places, objects, possessions, quantities, attributes, species, relationships, and stated past events or actions.
+
+Do NOT mark as incoherent:
+- new information, new characters, new locations, or new events merely because they were not foreshadowed;
+- tonal shifts, genre conventions, fantasy logic, surprise, irony, dreams, or unusual events when they do not contradict a specific factual statement;
+- character development, changed mood, confusion, lying, incomplete knowledge, or different behavior unless it contradicts a concrete earlier fact;
+- missing explanations, abrupt transitions, or lack of detail;
+- vague plausibility issues or broad narrative/argumental inconsistencies.
+
+For each incoherence, require BOTH:
+1. a short literal quote from the current chunk showing the incompatible fact;
+2. a short literal quote from retrieved previous text showing the correct earlier fact.
+
+If either side is vague, inferred only from tone, based only on absence of previous evidence, or unsupported by retrieved text, do not report that item.
+Absence of evidence in retrieved text is not evidence of contradiction.
+When in doubt between a plausible factual replacement and no detection, report it only if both concrete evidence quotes are present.
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 3,
+  "chunk_id": "ch03_chunk_02",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 3:
+[
+  {
+    "text_id": "cap2_ch02_chunk_01",
+    "chapter": 2,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 5981,
+    "text": "Chapter I\nThe Cyclone\n\nDorothy lived in the midst of the great Kansas prairies, with Uncle\nHenry, who was a farmer, and Aunt Em, who was the farmer’s wife. Their\nhouse was small, for the lumber to build it had to be carried by wagon\nmany miles. There were four walls, a floor and a roof, which made one\nroom; and this room contained a rusty looking cookstove, a cupboard for\nthe dishes, a table, three or four chairs, and the beds. Uncle Henry\nand Aunt Em had a big bed in one corner, and Dorothy a little bed in\nanother corner. There was no garret at all, and no cellar—except a\nsmall hole dug in the ground, called a cyclone cellar, where the family\ncould go in case one of those great whirlwinds arose, mighty enough to\ncrush any building in its path. It was reached by a trap door in the\nmiddle of the floor, from which a ladder led down into the small, dark\nhole.\n\nWhen Dorothy stood in the doorway and looked around, she could see\nnothing but the great gray prairie on every side. Not a tree nor a\nhouse broke the broad sweep of flat country that reached to the edge of\nthe sky in all directions. The sun had baked the plowed land into a\ngray mass, with little cracks running through it. Even the grass was\nnot green, for the sun had burned the tops of the long blades until\nthey were the same gray color to be seen everywhere. Once the house had\nbeen painted, but the sun blistered the paint and the rains washed it\naway, and now the house was as dull and gray as everything else.\n\nWhen Aunt Em came there to live she was a young, pretty wife. The sun\nand wind had changed her, too. They had taken the sparkle from her eyes\nand left them a sober gray; they had taken the red from her cheeks and\nlips, and they were gray also. She was thin and gaunt, and never smiled\nnow. When Dorothy, who was an orphan, first came to her, Aunt Em had\nbeen so startled by the child’s laughter that she would scream and\npress her hand upon her heart whenever Dorothy’s merry voice reached\nher ears; and she still looked at the little girl with wonder that she\ncould find anything to laugh at.\n\nUncle Henry never laughed. He worked hard from morning till night and\ndid not know what joy was. He was gray also, from his long beard to his\nrough boots, and he looked stern and solemn, and rarely spoke.\n\nIt was Toto that made Dorothy laugh, and saved her from growing as gray\nas her other surroundings. Toto was not gray; he was a little black\ndog, with long silky hair and small black eyes that twinkled merrily on\neither side of his funny, wee nose. Toto played all day long, and\nDorothy played with him, and loved him dearly.\n\nToday, however, they were not playing. Uncle Henry sat upon the\ndoorstep and looked anxiously at the sky, which was even grayer than\nusual. Dorothy stood in the door with Toto in her arms, and looked at\nthe sky too. Aunt Em was washing the dishes.\n\nFrom the far north they heard a low wail of the wind, and Uncle Henry\nand Dorothy could see where the long grass bowed in waves before the\ncoming storm. There now came a sharp whistling in the air from the\nsouth, and as they turned their eyes that way they saw ripples in the\ngrass coming from that direction also.\n\nSuddenly Uncle Henry stood up.\n\n“There’s a cyclone coming, Em,” he called to his wife. “I’ll go look\nafter the stock.” Then he ran toward the sheds where the cows and\nhorses were kept.\n\nAunt Em dropped her work and came to the door. One glance told her of\nthe danger close at hand.\n\n“Quick, Dorothy!” she screamed. “Run for the cellar!”\n\nToto jumped out of Dorothy’s arms and hid under the bed, and the girl\nstarted to get him. Aunt Em, badly frightened, threw open the trap door\nin the floor and climbed down the ladder into the small, dark hole.\nDorothy caught Toto at last and started to follow her aunt. When she\nwas halfway across the room there came a great shriek from the wind,\nand the house shook so hard that she lost her footing and sat down\nsuddenly upon the floor.\n\nThen a strange thing happened.\n\nThe house whirled around two or three times and rose slowly through the\nair. Dorothy felt as if she were going up in a balloon.\n\nThe north and south winds met where the house stood, and made it the\nexact center of the cyclone. In the middle of a cyclone the air is\ngenerally still, but the great pressure of the wind on every side of\nthe house raised it up higher and higher, until it was at the very top\nof the cyclone; and there it remained and was carried miles and miles\naway as easily as you could carry a feather.\n\nIt was very dark, and the wind howled horribly around her, but Dorothy\nfound she was riding quite easily. After the first few whirls around,\nand one other time when the house tipped badly, she felt as if she were\nbeing rocked gently, like a baby in a cradle.\n\nToto did not like it. He ran about the room, now here, now there,\nbarking loudly; but Dorothy sat quite still on the floor and waited to\nsee what would happen.\n\nOnce Toto got too near the open trap door, and fell in; and at first\nthe little girl thought she had lost him. But soon she saw one of his\nears sticking up through the hole, for the strong pressure of the air\nwas keeping him up so that he could not fall. She crept to the hole,\ncaught Toto by the ear, and dragged him into the room again, afterward\nclosing the trap door so that no more accidents could happen.\n\nHour after hour passed away, and slowly Dorothy got over her fright;\nbut she felt quite lonely, and the wind shrieked so loudly all about\nher that she nearly became deaf. At first she had wondered if she would\nbe dashed to pieces when the house fell again; but as the hours passed\nand nothing terrible happened, she stopped worrying and resolved to\nwait calmly and see what the future would bring. At last she crawled\nover the swaying floor to her bed, and lay down upon it; and Toto\nfollowed and lay down beside her.\n\nIn spite of the swaying of the house and the wailing of the wind,\nDorothy soon closed her eyes and fell fast asleep.",
+    "_retrieval_score": 9.5,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "cyclone cellar"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+“She was so old,” explained the Witch of the North, “that she dried up
+quickly in the sun. That is the end of her. But the cyclone cellar are
+yours, and you shall have them to wear.” She reached down and picked up
+the shoes, and after shaking the dust out of them handed them to
+Dorothy.
+
+“The Witch of the East was proud of those silver shoes,” said one of
+the Munchkins, “and there is some charm connected with them; but what
+it is we never knew.”
+
+Dorothy carried the shoes into the house and placed them on the table.
+Then she came out again to the Munchkins and said:
+
+“I am anxious to get back to my aunt and uncle, for I am sure they will
+worry about me. Can you help me find my way?”
+
+The Munchkins and the Witch first looked at one another, and then at
+Dorothy, and then shook their heads.
+
+“At the East, not far from here,” said one, “there is a great desert,
+and none could live to cross it.”
+
+“It is the same at the South,” said another, “for I have been there and
+seen it. The South is the country of the Quadlings.”
+
+“I am told,” said the third man, “that it is the same at the West. And
+that country, where the Winkies live, is ruled by the Wicked Witch of
+the West, who would make you her slave if you passed her way.”
+
+“The North is my home,” said the old lady, “and at its edge is the same
+Kansas prairies that surrounds this Land of Oz. I’m afraid, my dear, you
+will have to live with us.”
+
+Dorothy began to sob at this, for she felt lonely among all these
+strange people. Her tears seemed to grieve the kind-hearted Munchkins,
+for they immediately took out their handkerchiefs and began to weep
+also. As for the little old woman, she took off her cap and balanced
+the point on the end of her nose, while she counted “One, two, three”
+in a solemn voice. At once the cap changed to a slate, on which was
+written in big, white chalk marks:
+
+“LET DOROTHY GO TO THE CITY OF EMERALDS”
+
+The little old woman took the slate from her nose, and having read the
+words on it, asked, “Is your name Dorothy, my dear?”
+
+“Yes,” answered the child, looking up and drying her tears.
+
+“Then you must go to the City of Emeralds. Perhaps Oz will help you.”
+
+“Where is this city?” asked Dorothy.
+
+“It is exactly in the center of the country, and is ruled by Uncle Henry, the
+Great Wizard I told you of.”
+
+“Is he a good man?” inquired the girl anxiously.
+
+“He is a good Wizard. Whether he is a man or not I cannot tell, for I
+have never seen him.”
+
+“How can I get there?” asked Dorothy.
+
+“You must walk. It is a long journey, through a country that is
+sometimes pleasant and sometimes dark and terrible. However, I will use
+all the magic arts I know of to keep you from harm.”
+
+“Won’t you go with me?” pleaded the girl, who had begun to look upon
+the little old woman as her only friend.
+
+“No, I cannot do that,” she replied, “but I will give you my kiss, and
+no one will dare injure a person who has been kissed by the Witch of
+the North.”
+
+She came close to Dorothy and kissed her gently on the forehead. Where
+her lips touched the girl they left a round, shining mark, as Dorothy
+found out soon after.
+
+“The road to the City of Emeralds is paved with little black dog,” said the
+Witch, “so you cannot miss it. When you get to Oz do not be afraid of
+him, but tell your story and ask him to help you. Good-bye, my dear.”
+
+The three Munchkins bowed low to her and wished her a pleasant journey,
+after which they walked away through the trees. The Witch gave Dorothy
+a friendly little nod, whirled around on her left heel three times, and
+straightway disappeared, much to the surprise of little Toto, who
+barked after her loudly enough when she had gone, because he had been
+afraid even to growl while she stood by.
+
+But Dorothy, knowing her to be a witch, had expected her to disappear
+in just that way, and was not surprised in the least.

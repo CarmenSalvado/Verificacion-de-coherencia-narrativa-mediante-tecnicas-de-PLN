@@ -1,0 +1,364 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 10.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 10,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: peterpan_hasta_cap9:L2:93
+kind: summary
+layer: 2
+node_index: 93
+similarity: 0.500137555713574
+text: Six Lost Boys, including Tootles, Nibs, and Slightly, reside in an underground home on a mysterious island, constantly facing dangers like redskins, beasts, and a crocodile, while awaiting Peter’s return. They are forbidden from speaking of their mothers, though Nibs remembers his mother wanting a cheque-book. The boys frequently play mermaid games in the Mermaid’s Lagoon, though the mermaids are generally unfriendly, except for Peter and Wendy who have a friendly relationship with them. Peter, imitating Captain Hook, tricks the pirates into freeing Tiger Lily. Hook then bites Peter, who is momentarily paralyzed, and is subsequently pursued by a crocodile. Meanwhile, Tinker Bell, jealous of Wendy, attacks her and directs the boys to shoot her; Tootles accidentally shoots Wendy, causing her to fall. The redskins, initially a threat, join the fight. Pirates, including Captain Hook, Cecco, Bill Jukes, and Cookson, appear, fleeing from the crocodile and redskins. Nibs is chased by wolves. Peter announces he has brought a mother for the boys, but she is dead, having been shot by Tootles. Wendy is discovered to be alive, protected by a button. The boys are building a house for Wendy
+
+[SUMMARY 2]
+node_id: peterpan_hasta_cap9:L1:85
+kind: summary
+layer: 1
+node_index: 85
+similarity: 0.4976773109081732
+text: Peter and John are discussing an adventure involving a sleeping pirate in the pampas. Peter explains he always wakes a pirate before killing him, claiming to have killed "tons" of them. John decides to have tea first. Peter reveals the current pirate captain is Hook, who is feared by all, including Barbecue, and is known as Blackbeard’s former bo’sun. John learns Hook lost his right hand, which Peter cut off, and now uses an iron hook to claw. Peter instructs John to leave Hook to him in a fight. Later, Peter alerts the others to pirates, displaying a strange smile. He orders them to "Dive," and they observe Smee, Starkey, and a captive, Tiger Lily, being transported by a pirate dinghy to Marooner’s Rock to be left to drown. Hook, swimming to the boat, is revealed to be in a state of melancholy, lamenting that "the game's up" because the boys have found a mother. Wendy is shocked when Smee doesn't know what a mother is. Peter pulls Wendy underwater as Hook investigates. They see a Never bird with a nest, and the bird attempts to communicate instructions for them to swim to it.
+
+[SUMMARY 3]
+node_id: peterpan_hasta_cap9:L1:88
+kind: summary
+layer: 1
+node_index: 88
+similarity: 0.49020719792665884
+text: Slightly is the most conceited of Peter's band of boys, believing he remembers life before being lost. Curly often has to stand forth when Peter demands who committed a misdeed. The Twins are difficult to describe and tend to stay close together. Pirates, led by the handsome Italian Cecco and a gigantic black man, appear, singing a pirate song. The pirates include Bill Jukes and Cookson. Captain Hook and his bo’sun flee from a crocodile, which is pursued by redskins. Nibs is chased by wolves and seeks help. Peter announces he has brought a mother for the boys, but it turns out she is dead, having been shot by Tootles. Peter is unable to strike Tootles with the arrow, and Wendy is discovered to be alive, having been protected by a button she wore. Peter struggles to differentiate between reality and make-believe, sometimes rapping the boys on the knuckles when their make-believe falters. The boys are building a house for Wendy, using branches covered in red sap.
+
+[SUMMARY 4]
+node_id: peterpan_hasta_cap9:L1:87
+kind: summary
+layer: 1
+node_index: 87
+similarity: 0.4695419811477226
+text: The Lost Boys are living in an underground home on a mysterious island, where they are constantly pursued by a procession of dangers including redskins, beasts (lions, tigers, bears, and other savage creatures), and a giant crocodile. They anxiously await the return of their captain, Peter, and are forbidden by him from speaking of their mothers. Nibs recalls his mother wishing for a cheque-book. While looking through their legs, the boys encounter and frighten away a pack of wolves. Nibs then spots a large white bird, Wendy, flying overhead, moaning "Poor Wendy." Tinker Bell, a jealous fairy, attacks Wendy and instructs the boys to shoot her. Tootles, eager to please Peter, shoots Wendy with an arrow, causing her to fall. The other boys then emerge from their hiding places. The redskins, initially a threat, become fascinated by Peter's methods and join the fight. The narrative then considers several alternative adventures to recount, including a redskin attack on the underground house, Peter saving Tiger Lily, a pirate's poisoned cake, Peter's relationship with birds, Tinker Bell's attempt to send Wendy away, and Peter's defiance of lions.
+
+[SUMMARY 5]
+node_id: peterpan_hasta_cap9:L2:91
+kind: summary
+layer: 2
+node_index: 91
+similarity: 0.4627464683388122
+text: James Hook, captain of the _Jolly Roger_, is a handsome, cadaverous man with an iron hook replacing his arm, lost to Peter Pan. He is pursued by a crocodile that swallowed his arm and fears its return. Hook commands his pirate crew, including Skylights, Smee, Noodler, Robt Mullins, and Alf Mason, and smokes two cigars at once. The Piccaninny tribe, led by Great Big Little Panther and Tiger Lily, tracks the pirates. Hook recounts his life story to Smee, revealing his desire to defeat Peter Pan and his fear of the crocodile. He also reveals a chimney leading to the boys' hiding place. Peter Pan demonstrates flying, requiring "lovely wonderful thoughts," and teaches John and Michael to fly with fairy dust. Peter, John, Michael, and Wendy then fly to Neverland, guided by Peter, experiencing unusual weather and food-gathering methods. Wendy cares for Peter when he is injured, and he builds a house for her. Peter and John discuss Peter's habit of waking pirates before killing them, revealing Hook is the current captain, feared even by Barbecue, and formerly Blackbeard’s bo’sun. Peter instructs John to leave Hook to him in a
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter X.
+THE HAPPY HOME
+
+
+One important result of the brush on the lagoon was that it made the
+redskins their friends. Peter had failed to save Tiger Lily, and now the redskins blamed him for her capture. All night they sat above, keeping watch over the home under the
+ground and awaiting the big attack by the pirates which obviously could
+not be much longer delayed. Even by day they hung about, smoking the
+pipe of peace, and looking almost as if they wanted tit-bits to eat.
+
+They called Peter the Great White Father, prostrating themselves before
+him; and he liked this tremendously, so that it was not really good for
+him.
+
+“The great white father,” he would say to them in a very lordly manner,
+as they grovelled at his feet, “is glad to see the Piccaninny warriors
+protecting his wigwam from the pirates.”
+
+“Me Tiger Lily,” that lovely creature would reply. “Peter Pan save me,
+me his velly nice friend. Me no let pirates hurt him.”
+
+She was far too pretty to cringe in this way, but Peter thought it his
+due, and he would answer condescendingly, “It is good. Peter Pan has
+spoken.”
+
+Always when he said, “Peter Pan has spoken,” it meant that they must
+now shut up, and they accepted it humbly in that spirit; but they were
+by no means so respectful to the other boys, whom they looked upon as
+just ordinary braves. They said “How-do?” to them, and things like
+that; and what annoyed the boys was that Peter seemed to think this all
+right.
+
+Secretly Wendy sympathised with them a little, but she was far too
+loyal a housewife to listen to any complaints against father. “Father
+knows best,” she always said, whatever her private opinion must be. Her
+private opinion was that the redskins should not call her a squaw.
+
+We have now reached the evening that was to be known among them as the
+Night of Nights, because of its adventures and their upshot. The day,
+as if quietly gathering its forces, had been almost uneventful, and now
+the redskins in their blankets were at their posts above, while, below,
+the children were having their evening meal; all except Peter, who had
+gone out to get the time. The way you got the time on the island was to ask the old parrot in the lagoon, who once belonged to Captain Hook.
+
+The meal happened to be a make-believe tea, and they sat around the
+board, guzzling in their greed; and really, what with their chatter and
+recriminations, the noise, as Wendy said, was positively deafening. To
+be sure, she did not mind noise, but she simply would not have them
+grabbing things, and then excusing themselves by saying that Tootles
+had pushed their elbow. There was a fixed rule that they must never hit
+back at meals, but should refer the matter of dispute to Wendy by
+raising the right arm politely and saying, “I complain of so-and-so;”
+but what usually happened was that they forgot to do this or did it too
+much.
+
+“Silence,” cried Wendy when for the twentieth time she had told them
+that they were not all to speak at once. “Is your mug empty, Slightly
+darling?”
+
+“Not quite empty, mummy,” Slightly said, after looking into an
+imaginary mug.
+
+“He hasn’t even begun to drink his milk,” Nibs interposed.
+
+This was telling, and Slightly seized his chance.
+
+“I complain of Nibs,” he cried promptly.
+
+John, however, had held up his hand first.
+
+“Well, John?”
+
+“May I sit in Peter’s chair, as he is not here?”
+
+“Sit in father’s chair, John!” Wendy was scandalised. “Certainly not.”
+
+“He is not really our father,” John answered. “He didn’t even know how
+a father does till I showed him.”
+
+This was grumbling. “We complain of John,” cried the twins.
+
+Tootles held up his hand. He was so much the humblest of them, indeed
+he was the only humble one, that Wendy was specially gentle with him.
+
+“I don’t suppose,” Tootles said diffidently, “that I could be father.”
+
+“No, Tootles.”
+
+Once Tootles began, which was not very often, he had a silly way of
+going on.
+
+“As I can’t be father,” he said heavily, “I don’t suppose, Michael, you
+would let me be baby?”
+
+“No, I won’t,” Michael rapped out. He was already in his basket.
+
+“As I can’t be baby,” Tootles said, getting heavier and heavier and
+heavier, “do you think I could be a twin?”
+
+“No, indeed,” replied the twins; “it’s awfully difficult to be a twin.”
+
+“As I can’t be anything important,” said Tootles, “would any of you
+like to see me do a trick?”
+
+“No,” they all replied.
+
+Then at last he stopped. “I hadn’t really any hope,” he said.
+
+The hateful telling broke out again.
+
+“Slightly is coughing on the table.”
+
+“The twins began with cheese-cakes.”
+
+“Curly is taking both butter and honey.”
+
+“Nibs is speaking with his mouth full.”
+
+“I complain of the twins.”
+
+“I complain of Curly.”
+
+“I complain of Nibs.”
+
+“Oh dear, oh dear,” cried Wendy, “I’m sure I sometimes think that
+spinsters are to be envied.”
+
+She told them to clear away, and sat down to her work-basket, a heavy
+load of stockings and every knee with a hole in it as usual.
+
+“Wendy,” remonstrated Michael, “I’m too big for a cradle.”
+
+“I must have somebody in a cradle,” she said almost tartly, “and you
+are the littlest. A cradle is such a nice homely thing to have about a
+house.”
+
+While she sewed they played around her; such a group of happy faces and
+dancing limbs lit up by that romantic fire. It had become a very
+familiar scene, this, in the home under the ground, but we are looking
+on it for the last time.
+
+There was a step above, and Wendy, you may be sure, was the first to
+recognize it.
+
+“Children, I hear your father’s step. He likes you to meet him at the
+door.”
+
+Above, the redskins crouched before Peter.
+
+“Watch well, braves. I have spoken.”
+
+And then, as so often before, the gay children dragged him from his
+tree. As so often before, but never again.
+
+He had brought nuts for the boys as well as the correct time for Wendy.
+
+“Peter, you just spoil them, you know,” Wendy simpered.
+
+“Ah, old lady,” said Peter, hanging up his gun.
+
+“It was me told him mothers are called old lady,” Michael whispered to
+Curly.
+
+“I complain of Michael,” said Curly instantly.
+
+The first twin came to Peter. “Father, we want to dance.”
+
+“Dance away, my little man,” said Peter, who was in high good humour.
+
+“But we want you to dance.”
+
+Peter was really the best dancer among them, but he pretended to be
+scandalised.
+
+“Me! My old bones would rattle!”
+
+“And mummy too.”
+
+“What,” cried Wendy, “the mother of such an armful, dance!”
+
+“But on a Saturday night,” Slightly insinuated.
+
+It was not really Saturday night, at least it may have been, for they
+had long lost count of the days; but always if they wanted to do
+anything special they said this was Saturday night, and then they did
+it.
+
+“Of course it is Saturday night, Peter,” Wendy said, relenting.
+
+“People of our figure, Wendy!”
+
+“But it is only among our own progeny.”
+
+“True, true.”
+
+So they were told they could dance, but they must put on their nighties
+first.
+
+“Ah, old lady,” Peter said aside to Wendy, warming himself by the fire
+and looking down at her as she sat turning a heel, “there is nothing
+more pleasant of an evening for you and me when the day’s toil is over
+than to rest by the fire with the little ones near by.”
+
+“It is sweet, Peter, isn’t it?” Wendy said, frightfully gratified.
+“Peter, I think Curly has your nose.”
+
+“Michael takes after you.”
+
+She went to him and put her hand on his shoulder.
+
+“Dear Peter,” she said, “with such a large family, of course, I have
+now passed my best, but you don’t want to change me, do you?”
+
+“No, Wendy.”
+
+Certainly he did not want a change, but he looked at her uncomfortably,
+blinking, you know, like one not sure whether he was awake or asleep.
+
+“Peter, what is it?”
+
+“I was just thinking,” he said, a little scared. “It is only
+make-believe, isn’t it, that I am their father?”
+
+“Oh yes,” Wendy said primly.
+
+“You see,” he continued apologetically, “it would make me seem so old
+to be their real father.”
+
+“But they are ours, Peter, yours and mine.”
+
+“But not really, Wendy?” he asked anxiously.
+
+“Not if you don’t wish it,” she replied; and she distinctly heard his
+sigh of relief. “Peter,” she asked, trying to speak firmly, “what are
+your exact feelings to me?”
+
+“Those of a husband who wishes to keep you forever, Wendy.”
+
+“I thought so,” she said, and went and sat by herself at the extreme
+end of the room.
+
+“You are so queer,” he said, frankly puzzled, “and Tiger Lily is just
+the same. There is something she wants to be to me, but she says it is
+not my mother.”
+
+“No, indeed, it is not,” Wendy replied with frightful emphasis. Now we
+know why she was prejudiced against the redskins.
+
+“Then what is it?”
+
+“It isn’t for a lady to tell.”
+
+“Oh, very well,” Peter said, a little nettled. “Perhaps Tinker Bell
+will tell me.”
+
+“Oh yes, Tinker Bell will tell you,” Wendy retorted scornfully. “She is
+an abandoned little creature.”
+
+Here Tink, who was in her bedroom, eavesdropping, squeaked out
+something impudent.
+
+“She says she glories in being abandoned,” Peter interpreted.
+
+He had a sudden idea. “Perhaps Tink wants to be my mother?”
+
+“You silly ass!” cried Tinker Bell in a passion.
+
+She had said it so often that Wendy needed no translation.
+
+“I almost agree with her,” Wendy snapped. Fancy Wendy snapping! But she
+had been much tried, and she little knew what was to happen before the
+night was out. If she had known she would not have snapped.
+
+None of them knew. Perhaps it was best not to know. Their ignorance
+gave them one more glad hour; and as it was to be their last hour on
+the island, let us rejoice that there were sixty glad minutes in it.
+They sang and danced in their night-gowns. Such a deliciously creepy
+song it was, in which they pretended to be frightened at their own
+shadows, little witting that so soon shadows would close in upon them,
+from whom they would shrink in real fear. So uproariously gay was the
+dance, and how they buffeted each other on the bed and out of it! It
+was a pillow fight rather than a dance, and when it was finished, the
+pillows insisted on one bout more, like partners who know that they may
+never meet again. The stories they told, before it was time for Wendy’s
+good-night story! Even Slightly tried to tell a story that night, but
+the beginning was so fearfully dull that it appalled not only the
+others but himself, and he said gloomily:
+
+“Yes, it is a dull beginning. I say, let us pretend that it is the
+end.”
+
+And then at last they all got into bed for Wendy’s story, the story
+they loved best, the story Peter hated. Usually when she began to tell
+this story he left the room or put his hands over his ears; and
+possibly if he had done either of those things this time they might all
+still be on the island. But to-night he remained on his stool; and we
+shall see what happened.

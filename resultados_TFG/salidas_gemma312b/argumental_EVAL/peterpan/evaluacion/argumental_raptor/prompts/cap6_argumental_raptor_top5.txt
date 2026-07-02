@@ -1,0 +1,470 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 6.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 6,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: peterpan_hasta_cap5:L1:58
+kind: summary
+layer: 1
+node_index: 58
+similarity: 0.7231311932065806
+text: Peter, accompanied by Tinker Bell, a tiny fairy, entered a room while the children Wendy, John, and Michael slept. Tinker Bell was initially found in a jug and revealed that Peter’s shadow was in a chest of drawers. Peter frantically searched, scattering the contents, and recovered his shadow, but in his excitement, he inadvertently trapped Tinker Bell inside the drawer. Attempts to reattach his shadow with soap failed, causing Peter to cry, which woke Wendy. They flew with Tinker Bell, whose light helped them see, but the pirates spotted them due to her glow and released Long Tom, a large gun. The children urged Tinker Bell to extinguish or sleep to avoid detection, but fairies cannot control these actions. Peter refused to send her away, and Wendy briefly pinched him. John suggested carrying her in a pocket, but they lacked one, so Tinker Bell agreed to travel in John’s hat. Wendy later took the hat, which angered Tinker Bell. Suddenly, Long Tom fired, creating a tremendous crash. John and Michael were left alone in the darkness, while Peter was blown out to sea and Wendy was carried upwards with Tinker Bell, who then began to lure Wendy to her destruction.
+
+[SUMMARY 2]
+node_id: peterpan_hasta_cap5:L1:57
+kind: summary
+layer: 1
+node_index: 57
+similarity: 0.6658223856619919
+text: Peter, a boy who enjoys variety and can float in the air due to his lightness, is playing "Follow my Leader" with Wendy, John, and Michael. Wendy instructs her brothers to be polite to Peter and cautions them about what they would do if he left. John suggests they could continue on, acknowledging that they don’t know how to stop, but hopes the world’s roundness would eventually lead them back home. John previously obtained food by taking a piece from an eagle’s mouth after multiple attempts, but they often bump into things without Peter’s assistance. Slightly is conceited, believing he remembers life before being lost. Curly frequently has to confess to misdeeds when Peter demands it. The Twins are vague about themselves and try to please by staying close together. Peter’s group is then followed by pirates singing a distinctive song. The pirate crew includes Cecco, a handsome Italian with a violent past, a large black man with a frightening reputation, Bill Jukes, heavily tattooed and known for his stubbornness, Cookson, possibly related to Black Murphy, and Gentleman Starkey.
+
+[SUMMARY 3]
+node_id: peterpan_hasta_cap5:L1:56
+kind: summary
+layer: 1
+node_index: 56
+similarity: 0.6156712929483977
+text: Mrs. Darling is concerned when her daughter, Wendy, claims someone entered their house through the window, despite the three-story height. Wendy insists leaves were found at the window and claims to have forgotten to mention it earlier. Mrs. Darling investigates, finding unusual skeleton leaves and searching for footprints, but initially dismisses the event as a dream. However, the following night, Wendy's claim proves true when a boy, Peter Pan, drops into the nursery accompanied by a strange, glowing light. Mrs. Darling recognizes him and screams, prompting Nana, the family's dog, to chase him out the window. Mr. and Mrs. Darling return home to find the children asleep, and Mrs. Darling falls asleep by the fire, dreaming of Neverland and seeing Peter Pan and her children peering through a gap. Simultaneously, Peter Pan enters the nursery, but is chased out by Nana. While the Darlings are unaware, the stars in the sky are watching and supporting Peter Pan's actions. The nursery night-lights extinguish as the children fall deeper into sleep, and a brighter light searches the room for Peter's shadow.
+
+[SUMMARY 4]
+node_id: peterpan_hasta_cap5:L1:55
+kind: summary
+layer: 1
+node_index: 55
+similarity: 0.5923582832652529
+text: The Darling family lived at 14, with Mrs. Darling and Mr. Darling as the primary figures until Wendy's birth. Mr. Darling won Mrs. Darling's hand by arriving first in a cab, though he didn't fully capture her "innermost box" or a particular kiss. He boasted of her love and respect for him, and worked with stocks and shares. Wendy knew she would grow up after hearing her mother express a wish that she could remain young forever. Wendy remembered a Peter Pan who lived with the fairies and accompanied children who died. She initially believed in him but later doubted his existence, though Wendy assured her he was still young and her size. Mrs. and Mr. Darling dismissed Wendy's belief as nonsense put into her head by the family dog, Nana. Wendy revealed that Peter sometimes visited the nursery at night, playing his pipes while she slept. She also recalled her older brothers, John and Michael, pretending to be her and her father during her birth. Michael nearly cried when John declared he wasn't wanted, but Mrs. Darling intervened. Mr. Darling struggled to tie his tie before a party, rushing into the nursery in frustration. Wendy encountered Peter again and they discussed his age, discovering
+
+[SUMMARY 5]
+node_id: peterpan_hasta_cap5:L1:49
+kind: summary
+layer: 1
+node_index: 49
+similarity: 0.5902522855856205
+text: Mr. Darling is reluctant to take medicine, leading to a dispute with his sons, John and Michael, over who should take it first and how much each should receive. Wendy suggests they take it simultaneously, but Mr. Darling secretly avoids taking his. This deception is discovered, causing anger and disappointment. Wendy then encounters Peter Pan, who is upset because his shadow has detached itself. Wendy expresses sympathy and offers to help, suggesting he is a tragic figure. Peter reveals he lives "second to the right, and then straight on till morning" and dislikes the idea of receiving letters or having a mother. Wendy comforts him, and he proposes that she tuck them in at night and make them clothes with pockets, as they have never experienced these comforts. Wendy excitedly agrees and awakens John and Michael, announcing that Peter Pan will teach them to fly. The children then attempt to conceal themselves as Liza enters the nursery, with Nana unusually quiet.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter VI.
+THE LITTLE HOUSE
+
+
+Foolish Tootles was standing like a conqueror over Wendy’s body when
+the other boys sprang, armed, from their trees.
+
+“You are too late,” he cried proudly, “I have shot the Wendy. Peter
+will be so pleased with me.”
+
+Overhead Tinker Bell shouted “Silly ass!” and darted into hiding. The
+others did not hear her. They had crowded round Wendy, and as they
+looked a terrible silence fell upon the wood. If Wendy’s heart had been
+beating they would all have heard it.
+
+Slightly was the first to speak. “This is no bird,” he said in a scared
+voice. “I think this must be a lady.”
+
+“A lady?” said Tootles, and fell a-trembling.
+
+“And we have killed her,” Nibs said hoarsely.
+
+They all whipped off their caps.
+
+“Now I see,” Curly said: “Peter was bringing her to us.” He threw
+himself sorrowfully on the ground.
+
+“A lady to take care of us at last,” said one of the twins, “and you
+have killed her!”
+
+They were sorry for him, but sorrier for themselves, and when he took a
+step nearer them they turned from him.
+
+Tootles’ face was very white, but there was a dignity about him now
+that had never been there before.
+
+“I did it,” he said, reflecting. “When ladies used to come to me in
+dreams, I said, ‘Pretty mother, pretty mother.’ But when at last she
+really came, I shot her.”
+
+He moved slowly away.
+
+“Don’t go,” they called in pity.
+
+“I must,” he answered, shaking; “I am so afraid of Peter.”
+
+It was at this tragic moment that they heard a sound which made the
+heart of every one of them rise to his mouth. They heard Peter crow.
+
+“Peter!” they cried, for it was always thus that he signalled his
+return.
+
+“Hide her,” they whispered, and gathered hastily around Wendy. But
+Tootles stood aloof.
+
+Again came that ringing crow, and Peter dropped in front of them.
+“Greetings, boys,” he cried, and mechanically they saluted, and then
+again was silence.
+
+He frowned.
+
+“I am back,” he said hotly, “why do you not cheer?”
+
+They opened their mouths, but the cheers would not come. He overlooked
+it in his haste to tell the glorious tidings.
+
+“Great news, boys,” he cried, “I have brought at last a mother for you
+all.”
+
+Still no sound, except a little thud from Tootles as he dropped on his
+knees.
+
+“Have you not seen her?” asked Peter, becoming troubled. “She flew this
+way.”
+
+“Ah me!” one voice said, and another said, “Oh, mournful day.”
+
+Tootles rose. “Peter,” he said quietly, “I will show her to you,” and
+when the others would still have hidden her he said, “Back, twins, let
+Peter see.”
+
+So they all stood back, and let him see, and after he had looked for a
+little time he did not know what to do next.
+
+“She is dead,” he said uncomfortably. “Perhaps she is frightened at
+being dead.”
+
+He thought of hopping off in a comic sort of way till he was out of
+sight of her, and then never going near the spot any more. They would
+all have been glad to follow if he had done this.
+
+But there was the arrow. He took it from her heart and faced his band.
+
+“Whose arrow?” he demanded sternly.
+
+“Mine, Peter,” said Tootles on his knees.
+
+“Oh, dastard hand,” Peter said, and he raised the arrow to use it as a
+dagger.
+
+Tootles did not flinch. He bared his breast. “Strike, Peter,” he said
+firmly, “strike true.”
+
+Twice did Peter raise the arrow, and twice did his hand fall. “I cannot
+strike,” he said with awe, “there is something stays my hand.”
+
+All looked at him in wonder, save Nibs, who fortunately looked at
+Wendy.
+
+“It is she,” he cried, “the Wendy lady, see, her arm!”
+
+Wonderful to relate, Wendy had raised her arm. Nibs bent over her and
+listened reverently. “I think she said, ‘Poor Tootles,’” he whispered.
+
+“She lives,” Peter said briefly.
+
+Slightly cried instantly, “The Wendy lady lives.”
+
+Then Peter knelt beside her and found his button. You remember she had
+put it on a chain that she wore round her neck.
+
+“See,” he said, “the arrow struck against this. It is the kiss I gave
+her. It has saved her life.”
+
+“I remember kisses,” Slightly interposed quickly, “let me see it. Ay,
+that’s a kiss.”
+
+Peter did not hear him. He was begging Wendy to get better quickly, so
+that he could show her the mermaids. Of course she could not answer
+yet, being still in a frightful faint; but from overhead came a wailing
+note.
+
+“Listen to Tink,” said Curly, “she is crying because the Wendy lives.”
+
+Then they had to tell Peter of Tink’s crime, and almost never had they
+seen him look so stern.
+
+“Listen, Tinker Bell,” he cried, “I am your friend no more. Begone from
+me for ever.”
+
+She flew on to his shoulder and pleaded, but he brushed her off. Not
+until Wendy again raised her arm did he relent sufficiently to say,
+“Well, not for ever, but for a whole week.”
+
+Do you think Tinker Bell was grateful to Wendy for raising her arm? Oh
+dear no, never wanted to pinch her so much. Fairies indeed are strange,
+and Peter, who understood them best, often cuffed them.
+
+But what to do with Wendy in her present delicate state of health?
+
+“Let us carry her down into the house,” Curly suggested.
+
+“Ay,” said Slightly, “that is what one does with ladies.”
+
+“No, no,” Peter said, “you must not touch her. It would not be
+sufficiently respectful.”
+
+“That,” said Slightly, “is what I was thinking.”
+
+“But if she lies there,” Tootles said, “she will die.”
+
+“Ay, she will die,” Slightly admitted, “but there is no way out.”
+
+“Yes, there is,” cried Peter. “Let us build a little house round her.”
+
+They were all delighted. “Quick,” he ordered them, “bring me each of
+you the best of what we have. Gut our house. Be sharp.”
+
+In a moment they were as busy as tailors the night before a wedding.
+They skurried this way and that, down for bedding, up for firewood, and
+while they were at it, who should appear but John and Michael. As they
+dragged along the ground they fell asleep standing, stopped, woke up,
+moved another step and slept again.
+
+“John, John,” Michael would cry, “wake up! Where is Nana, John, and
+mother?”
+
+And then John would rub his eyes and mutter, “It is true, we did fly.”
+
+You may be sure they were very relieved to find Peter.
+
+“Hullo, Peter,” they said.
+
+“Hullo,” replied Peter amicably, though he had quite forgotten them. He
+was very busy at the moment measuring Wendy with his feet to see how
+large a house she would need. Of course he meant to leave room for
+chairs and a table. John and Michael watched him.
+
+“Is Wendy asleep?” they asked.
+
+“Yes.”
+
+“John,” Michael proposed, “let us wake her and get her to make supper
+for us,” but as he said it some of the other boys rushed on carrying
+branches for the building of the house. “Look at them!” he cried.
+
+“Curly,” said Peter in his most captainy voice, “see that these boys
+help in the building of the house.”
+
+“Ay, ay, sir.”
+
+“Build a house?” exclaimed John.
+
+“For the Wendy,” said Curly.
+
+“For Wendy?” John said, aghast. “Why, she is only a girl!”
+
+“That,” explained Curly, “is why we are her servants.”
+
+“You? Wendy’s servants!”
+
+“Yes,” said Peter, “and you also. Away with them.”
+
+The astounded brothers were dragged away to hack and hew and carry.
+“Chairs and a fender first,” Peter ordered. “Then we shall build a
+house round them.”
+
+“Ay,” said Slightly, “that is how a house is built; it all comes back
+to me.”
+
+Peter thought of everything. “Slightly,” he cried, “fetch a doctor.”
+
+“Ay, ay,” said Slightly at once, and disappeared, scratching his head.
+But he knew Peter must be obeyed, and he returned in a moment, wearing
+John’s hat and looking solemn.
+
+“Please, sir,” said Peter, going to him, “are you a doctor?”
+
+The difference between him and the other boys at such a time was that
+they knew it was make-believe, while to him make-believe and true were
+exactly the same thing. This sometimes troubled them, as when they had
+to make-believe that they had had their dinners.
+
+If they broke down in their make-believe he rapped them on the
+knuckles.
+
+“Yes, my little man,” Slightly anxiously replied, who had chapped
+knuckles.
+
+“Please, sir,” Peter explained, “a lady lies very ill.”
+
+She was lying at their feet, but Slightly had the sense not to see her.
+
+“Tut, tut, tut,” he said, “where does she lie?”
+
+“In yonder glade.”
+
+“I will put a glass thing in her mouth,” said Slightly, and he
+made-believe to do it, while Peter waited. It was an anxious moment
+when the glass thing was withdrawn.
+
+“How is she?” inquired Peter.
+
+“Tut, tut, tut,” said Slightly, “this has cured her.”
+
+“I am glad!” Peter cried.
+
+“I will call again in the evening,” Slightly said; “give her beef tea
+out of a cup with a spout to it;” but after he had returned the hat to
+John he blew big breaths, which was his habit on escaping from a
+difficulty.
+
+In the meantime the wood had been alive with the sound of axes; almost
+everything needed for a cosy dwelling already lay at Wendy’s feet.
+
+“If only we knew,” said one, “the kind of house she likes best.”
+
+“Peter,” shouted another, “she is moving in her sleep.”
+
+“Her mouth opens,” cried a third, looking respectfully into it. “Oh,
+lovely!”
+
+“Perhaps she is going to sing in her sleep,” said Peter. “Wendy, sing
+the kind of house you would like to have.”
+
+Immediately, without opening her eyes, Wendy began to sing:
+
+“I wish I had a pretty house,
+    The littlest ever seen,
+With funny little red walls
+    And roof of mossy green.”
+
+They gurgled with joy at this, for by the greatest good luck the
+branches they had brought were sticky with red sap, and all the ground
+was carpeted with moss. As they rattled up the little house they broke
+into song themselves:
+
+“We’ve built the little walls and roof
+    And made a lovely door,
+So tell us, mother Wendy,
+    What are you wanting more?”
+
+To this she answered greedily:
+
+“Oh, really next I think I’ll have
+    Gay windows all about,
+With roses peeping in, you know,
+    And babies peeping out.”
+
+With a blow of their fists they made windows, and large yellow leaves
+were the blinds. But roses—?
+
+“Roses,” cried Peter sternly.
+
+Quickly they made-believe to grow the loveliest roses up the walls.
+
+Babies?
+
+To prevent Peter ordering babies they hurried into song again:
+
+“We’ve made the roses peeping out,
+    The babes are at the door,
+We cannot make ourselves, you know,
+    ’Cos we’ve been made before.”
+
+Peter, seeing this to be a good idea, at once pretended that it was his
+own. The house was quite beautiful, and no doubt Wendy was very cosy
+within, though, of course, they could no longer see her. Peter strode
+up and down, ordering finishing touches. Nothing escaped his eagle
+eyes. Just when it seemed absolutely finished:
+
+“There’s no knocker on the door,” he said.
+
+They were very ashamed, but Tootles gave the sole of his shoe, and it
+made an excellent knocker.
+
+Absolutely finished now, they thought.
+
+Not of bit of it. “There’s no chimney,” Peter said; “we must have a
+chimney.”
+
+“It certainly does need a chimney,” said John importantly. This gave
+Peter an idea. He snatched the hat off John’s head, knocked out the
+bottom, and put the hat on the roof. The little house was so pleased to
+have such a capital chimney that, as if to say thank you, smoke
+immediately began to come out of the hat.
+
+Now really and truly it was finished. Nothing remained to do but to
+knock.
+
+“All look your best,” Peter warned them; “first impressions are awfully
+important.”
+
+He was glad no one asked him what first impressions are; they were all
+too busy looking their best.
+
+He knocked politely, and now the wood was as still as the children, not
+a sound to be heard except from Tinker Bell, who was watching from a
+branch and openly sneering.
+
+What the boys were wondering was, would any one answer the knock? If a
+lady, what would she be like?
+
+The door opened and a lady came out. It was Wendy. They all whipped off
+their hats.
+
+She looked properly surprised, and this was just how they had hoped she
+would look.
+
+“Where am I?” she said.
+
+Of course Slightly was the first to get his word in. “Wendy lady,” he
+said rapidly, “for you we built this house.”
+
+“Oh, say you’re pleased,” cried Nibs.
+
+“Lovely, darling house,” Wendy said, and they were the very words they
+had hoped she would say.
+
+“And we are your children,” cried the twins.
+
+Then all went on their knees, and holding out their arms cried, “O
+Wendy lady, be our mother.”
+
+“Ought I?” Wendy said, all shining. “Of course it’s frightfully
+fascinating, but you see I am only a little girl. I have no real
+experience.”
+
+“That doesn’t matter,” said Peter, as if he were the only person
+present who knew all about it, though he was really the one who knew
+least. “What we need is just a nice motherly person.”
+
+“Oh dear!” Wendy said, “you see, I feel that is exactly what I am.”
+
+“It is, it is,” they all cried; “we saw it at once.”
+
+“Very well,” she said, “I will do my best. Come inside at once, you
+naughty children; I am sure your feet are damp. And before I put you to
+bed I have just time to finish the story of Cinderella.”
+
+In they went; I don’t know how there was room for them, but you can
+squeeze very tight in the Neverland. And that was the first of the many
+joyous evenings they had with Wendy. By and by she tucked them up in
+the great bed in the home under the trees, but she herself slept that
+night in the little house, and Peter kept watch outside with drawn
+sword, for the pirates could be heard carousing far away and the wolves
+were on the prowl. The little house looked so cosy and safe in the
+darkness, with a bright light showing through its blinds, and the
+chimney smoking beautifully, and Peter standing on guard. After a time
+he fell asleep, and some unsteady fairies had to climb over him on
+their way home from an orgy. Any of the other boys obstructing the
+fairy path at night they would have mischiefed, but they just tweaked
+Peter’s nose and passed on.

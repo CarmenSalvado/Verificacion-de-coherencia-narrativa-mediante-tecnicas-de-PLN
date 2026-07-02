@@ -1,0 +1,313 @@
+Detect factual incoherences in one chunk of the current chapter.
+
+Return the final JSON object immediately.
+Do not write analysis, chain-of-thought, reasoning, explanations outside JSON, markdown, or code fences.
+The first character of your answer must be { and the last character must be }.
+
+You have:
+- Text passages retrieved from correct chapters before chapter 9.
+- One chunk from chapter 9, which may contain factual replacements.
+
+The retrieval queries were:
+[
+  {
+    "query": "small man crouching against the pillars of the portico",
+    "reason": "Identify the visitor's initial appearance and location."
+  },
+  {
+    "query": "Dr. Jekyll",
+    "reason": "Determine the person the visitor claims to be coming from."
+  },
+  {
+    "query": "policeman not far off",
+    "reason": "Identify the presence of a law enforcement officer nearby."
+  },
+  {
+    "query": "shocking expression of his face",
+    "reason": "Describe the visitor's facial features."
+  },
+  {
+    "query": "odd, subjective disturbance caused by his neighbourhood",
+    "reason": "Investigate the visitor's physical and emotional state."
+  },
+  {
+    "query": "dressed in a fashion that would have made an ordinary person laughable",
+    "reason": "Examine the visitor's unusual attire."
+  },
+  {
+    "query": "piece of business of some moment",
+    "reason": "Understand the importance of the visitor's purpose."
+  },
+  {
+    "query": "graduated glass",
+    "reason": "Identify the tool used in the visitor's experiment."
+  }
+]
+
+Use the retrieved passages as focused previous-text memory.
+They contain only text from chapters before chapter 9.
+You do not have correct facts from the current chapter before corruption, and you do not have future facts.
+Do not use external knowledge of the real book, its plot, its characters, adaptations, summaries, or any external source.
+Use only the context explicitly provided in this prompt.
+Report every explicit factual replacement you can justify from the provided context.
+Only skip cases that are merely new information, purely speculative, or unsupported by retrieved previous text.
+
+When a retrieved passage supports an error, include its text_id in support.text_ids.
+Do not report broad character-behavior, thematic, or plausibility issues unless they contradict an explicit previous fact.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 9,
+  "chunk_id": "ch09_chunk_02",
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "current_conflict": "incompatible fact in the current chunk",
+      "evidence_current": "short literal quote from current chunk",
+      "correction": {
+        "correct_text": "the shortest exact text that should replace the erroneous current text",
+        "rationale": "why this is the correct answer"
+      },
+      "support": {
+        "source": "retrieved_text",
+        "evidence_previous": "short literal quote from retrieved previous text",
+        "text_ids": ["only include IDs of retrieved passages used as support for this exact error"]
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+Do not include possible, speculative, or uncertain inconsistencies.
+
+RETRIEVED PREVIOUS TEXT BEFORE CHAPTER 9:
+[
+  {
+    "text_id": "cap2_ch02_chunk_01",
+    "chapter": 2,
+    "chunk_index": 1,
+    "chunk_count": 3,
+    "char_start": 0,
+    "char_end": 6924,
+    "text": "SEARCH FOR MR. HYDE\n\nThat evening Mr. Utterson came home to his bachelor house in sombre\nspirits and sat down to dinner without relish. It was his custom of a\nSunday, when this meal was over, to sit close by the fire, a volume of\nsome dry divinity on his reading desk, until the clock of the\nneighbouring church rang out the hour of twelve, when he would go\nsoberly and gratefully to bed. On this night however, as soon as the\ncloth was taken away, he took up a candle and went into his business\nroom. There he opened his safe, took from the most private part of it a\ndocument endorsed on the envelope as Dr. Jekyll’s Will and sat down\nwith a clouded brow to study its contents. The will was holograph, for\nMr. Utterson though he took charge of it now that it was made, had\nrefused to lend the least assistance in the making of it; it provided\nnot only that, in case of the decease of Henry Jekyll, M.D., D.C.L.,\nL.L.D., F.R.S., etc., all his possessions were to pass into the hands\nof his “friend and benefactor Edward Hyde,” but that in case of Dr.\nJekyll’s “disappearance or unexplained absence for any period exceeding\nthree calendar months,” the said Edward Hyde should step into the said\nHenry Jekyll’s shoes without further delay and free from any burthen or\nobligation beyond the payment of a few small sums to the members of the\ndoctor’s household. This document had long been the lawyer’s eyesore.\nIt offended him both as a lawyer and as a lover of the sane and\ncustomary sides of life, to whom the fanciful was the immodest. And\nhitherto it was his ignorance of Mr. Hyde that had swelled his\nindignation; now, by a sudden turn, it was his knowledge. It was\nalready bad enough when the name was but a name of which he could learn\nno more. It was worse when it began to be clothed upon with detestable\nattributes; and out of the shifting, insubstantial mists that had so\nlong baffled his eye, there leaped up the sudden, definite presentment\nof a fiend.\n\n“I thought it was madness,” he said, as he replaced the obnoxious paper\nin the safe, “and now I begin to fear it is disgrace.”\n\nWith that he blew out his candle, put on a greatcoat, and set forth in\nthe direction of Cavendish Square, that citadel of medicine, where his\nfriend, the great Dr. Lanyon, had his house and received his crowding\npatients. “If anyone knows, it will be Lanyon,” he had thought.\n\nThe solemn butler knew and welcomed him; he was subjected to no stage\nof delay, but ushered direct from the door to the dining-room where Dr.\nLanyon sat alone over his wine. This was a hearty, healthy, dapper,\nred-faced gentleman, with a shock of hair prematurely white, and a\nboisterous and decided manner. At sight of Mr. Utterson, he sprang up\nfrom his chair and welcomed him with both hands. The geniality, as was\nthe way of the man, was somewhat theatrical to the eye; but it reposed\non genuine feeling. For these two were old friends, old mates both at\nschool and college, both thorough respectors of themselves and of each\nother, and what does not always follow, men who thoroughly enjoyed each\nother’s company.\n\nAfter a little rambling talk, the lawyer led up to the subject which so\ndisagreeably preoccupied his mind.\n\n“I suppose, Lanyon,” said he, “you and I must be the two oldest friends\nthat Henry Jekyll has?”\n\n“I wish the friends were younger,” chuckled Dr. Lanyon. “But I suppose\nwe are. And what of that? I see little of him now.”\n\n“Indeed?” said Utterson. “I thought you had a bond of common interest.”\n\n“We had,” was the reply. “But it is more than ten years since Henry\nJekyll became too fanciful for me. He began to go wrong, wrong in mind;\nand though of course I continue to take an interest in him for old\nsake’s sake, as they say, I see and I have seen devilish little of the\nman. Such unscientific balderdash,” added the doctor, flushing suddenly\npurple, “would have estranged Damon and Pythias.”\n\nThis little spirit of temper was somewhat of a relief to Mr. Utterson.\n“They have only differed on some point of science,” he thought; and\nbeing a man of no scientific passions (except in the matter of\nconveyancing), he even added: “It is nothing worse than that!” He gave\nhis friend a few seconds to recover his composure, and then approached\nthe question he had come to put. “Did you ever come across a _protégé_\nof his—one Hyde?” he asked.\n\n“Hyde?” repeated Lanyon. “No. Never heard of him. Since my time.”\n\nThat was the amount of information that the lawyer carried back with\nhim to the great, dark bed on which he tossed to and fro, until the\nsmall hours of the morning began to grow large. It was a night of\nlittle ease to his toiling mind, toiling in mere darkness and besieged\nby questions.\n\nSix o’clock struck on the bells of the church that was so conveniently\nnear to Mr. Utterson’s dwelling, and still he was digging at the\nproblem. Hitherto it had touched him on the intellectual side alone;\nbut now his imagination also was engaged, or rather enslaved; and as he\nlay and tossed in the gross darkness of the night and the curtained\nroom, Mr. Enfield’s tale went by before his mind in a scroll of lighted\npictures. He would be aware of the great field of lamps of a nocturnal\ncity; then of the figure of a man walking swiftly; then of a child\nrunning from the doctor’s; and then these met, and that human\nJuggernaut trod the child down and passed on regardless of her screams.\nOr else he would see a room in a rich house, where his friend lay\nasleep, dreaming and smiling at his dreams; and then the door of that\nroom would be opened, the curtains of the bed plucked apart, the\nsleeper recalled, and lo! there would stand by his side a figure to\nwhom power was given, and even at that dead hour, he must rise and do\nits bidding. The figure in these two phases haunted the lawyer all\nnight; and if at any time he dozed over, it was but to see it glide\nmore stealthily through sleeping houses, or move the more swiftly and\nstill the more swiftly, even to dizziness, through wider labyrinths of\nlamplighted city, and at every street corner crush a child and leave\nher screaming. And still the figure had no face by which he might know\nit; even in his dreams, it had no face, or one that baffled him and\nmelted before his eyes; and thus it was that there sprang up and grew\napace in the lawyer’s mind a singularly strong, almost an inordinate,\ncuriosity to behold the features of the real Mr. Hyde. If he could but\nonce set eyes on him, he thought the mystery would lighten and perhaps\nroll altogether away, as was the habit of mysterious things when well\nexamined. He might see a reason for his friend’s strange preference or\nbondage (call it which you please) and even for the startling clause of\nthe will. At least it would be a face worth seeing: the face of a man\nwho was without bowels of mercy: a face which had but to show itself to\nraise up, in the mind of the unimpressionable Enfield, a spirit of\nenduring hatred.",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "Dr. Jekyll"
+  },
+  {
+    "text_id": "cap2_ch02_chunk_02",
+    "chapter": 2,
+    "chunk_index": 2,
+    "chunk_count": 3,
+    "char_start": 6926,
+    "char_end": 13851,
+    "text": "From that time forward, Mr. Utterson began to haunt the door in the\nby-street of shops. In the morning before office hours, at noon when\nbusiness was plenty and time scarce, at night under the face of the\nfogged city moon, by all lights and at all hours of solitude or\nconcourse, the lawyer was to be found on his chosen post.\n\n“If he be Mr. Hyde,” he had thought, “I shall be Mr. Seek.”\n\nAnd at last his patience was rewarded. It was a fine dry night; frost\nin the air; the streets as clean as a ballroom floor; the lamps,\nunshaken by any wind, drawing a regular pattern of light and shadow. By\nten o’clock, when the shops were closed, the by-street was very\nsolitary and, in spite of the low growl of London from all round, very\nsilent. Small sounds carried far; domestic sounds out of the houses\nwere clearly audible on either side of the roadway; and the rumour of\nthe approach of any passenger preceded him by a long time. Mr. Utterson\nhad been some minutes at his post, when he was aware of an odd light\nfootstep drawing near. In the course of his nightly patrols, he had\nlong grown accustomed to the quaint effect with which the footfalls of\na single person, while he is still a great way off, suddenly spring out\ndistinct from the vast hum and clatter of the city. Yet his attention\nhad never before been so sharply and decisively arrested; and it was\nwith a strong, superstitious prevision of success that he withdrew into\nthe entry of the court.\n\nThe steps drew swiftly nearer, and swelled out suddenly louder as they\nturned the end of the street. The lawyer, looking forth from the entry,\ncould soon see what manner of man he had to deal with. He was small and\nvery plainly dressed and the look of him, even at that distance, went\nsomehow strongly against the watcher’s inclination. But he made\nstraight for the door, crossing the roadway to save time; and as he\ncame, he drew a key from his pocket like one approaching home.\n\nMr. Utterson stepped out and touched him on the shoulder as he passed.\n“Mr. Hyde, I think?”\n\nMr. Hyde shrank back with a hissing intake of the breath. But his fear\nwas only momentary; and though he did not look the lawyer in the face,\nhe answered coolly enough: “That is my name. What do you want?”\n\n“I see you are going in,” returned the lawyer. “I am an old friend of\nDr. Jekyll’s—Mr. Utterson of Gaunt Street—you must have heard of my\nname; and meeting you so conveniently, I thought you might admit me.”\n\n“You will not find Dr. Jekyll; he is from home,” replied Mr. Hyde,\nblowing in the key. And then suddenly, but still without looking up,\n“How did you know me?” he asked.\n\n“On your side,” said Mr. Utterson “will you do me a favour?”\n\n“With pleasure,” replied the other. “What shall it be?”\n\n“Will you let me see your face?” asked the lawyer.\n\nMr. Hyde appeared to hesitate, and then, as if upon some sudden\nreflection, fronted about with an air of defiance; and the pair stared\nat each other pretty fixedly for a few seconds. “Now I shall know you\nagain,” said Mr. Utterson. “It may be useful.”\n\n“Yes,” returned Mr. Hyde, “it is as well we have met; and _à propos_,\nyou should have my address.” And he gave a number of a street in Soho.\n\n“Good God!” thought Mr. Utterson, “can he, too, have been thinking of\nthe will?” But he kept his feelings to himself and only grunted in\nacknowledgment of the address.\n\n“And now,” said the other, “how did you know me?”\n\n“By description,” was the reply.\n\n“Whose description?”\n\n“We have common friends,” said Mr. Utterson.\n\n“Common friends,” echoed Mr. Hyde, a little hoarsely. “Who are they?”\n\n“Jekyll, for instance,” said the lawyer.\n\n“He never told you,” cried Mr. Hyde, with a flush of anger. “I did not\nthink you would have lied.”\n\n“Come,” said Mr. Utterson, “that is not fitting language.”\n\nThe other snarled aloud into a savage laugh; and the next moment, with\nextraordinary quickness, he had unlocked the door and disappeared into\nthe house.\n\nThe lawyer stood awhile when Mr. Hyde had left him, the picture of\ndisquietude. Then he began slowly to mount the street, pausing every\nstep or two and putting his hand to his brow like a man in mental\nperplexity. The problem he was thus debating as he walked, was one of a\nclass that is rarely solved. Mr. Hyde was pale and dwarfish, he gave an\nimpression of deformity without any nameable malformation, he had a\ndispleasing smile, he had borne himself to the lawyer with a sort of\nmurderous mixture of timidity and boldness, and he spoke with a husky,\nwhispering and somewhat broken voice; all these were points against\nhim, but not all of these together could explain the hitherto unknown\ndisgust, loathing and fear with which Mr. Utterson regarded him. “There\nmust be something else,” said the perplexed gentleman. “There _is_\nsomething more, if I could find a name for it. God bless me, the man\nseems hardly human! Something troglodytic, shall we say? or can it be\nthe old story of Dr. Fell? or is it the mere radiance of a foul soul\nthat thus transpires through, and transfigures, its clay continent? The\nlast, I think; for, O my poor old Harry Jekyll, if ever I read Satan’s\nsignature upon a face, it is on that of your new friend.”\n\nRound the corner from the by-street, there was a square of ancient,\nhandsome houses, now for the most part decayed from their high estate\nand let in flats and chambers to all sorts and conditions of men;\nmap-engravers, architects, shady lawyers and the agents of obscure\nenterprises. One house, however, second from the corner, was still\noccupied entire; and at the door of this, which wore a great air of\nwealth and comfort, though it was now plunged in darkness except for\nthe fanlight, Mr. Utterson stopped and knocked. A well-dressed, elderly\nservant opened the door.\n\n“Is Dr. Jekyll at home, Poole?” asked the lawyer.\n\n“I will see, Mr. Utterson,” said Poole, admitting the visitor, as he\nspoke, into a large, low-roofed, comfortable hall paved with flags,\nwarmed (after the fashion of a country house) by a bright, open fire,\nand furnished with costly cabinets of oak. “Will you wait here by the\nfire, sir? or shall I give you a light in the dining-room?”\n\n“Here, thank you,” said the lawyer, and he drew near and leaned on the\ntall fender. This hall, in which he was now left alone, was a pet fancy\nof his friend the doctor’s; and Utterson himself was wont to speak of\nit as the pleasantest room in London. But tonight there was a shudder\nin his blood; the face of Hyde sat heavy on his memory; he felt (what\nwas rare with him) a nausea and distaste of life; and in the gloom of\nhis spirits, he seemed to read a menace in the flickering of the\nfirelight on the polished cabinets and the uneasy starting of the\nshadow on the roof. He was ashamed of his relief, when Poole presently\nreturned to announce that Dr. Jekyll was gone out.\n\n“I saw Mr. Hyde go in by the old dissecting room, Poole,” he said. “Is\nthat right, when Dr. Jekyll is from home?”",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "Dr. Jekyll"
+  },
+  {
+    "text_id": "cap3_ch03_chunk_01",
+    "chapter": 3,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 4260,
+    "text": "DR. JEKYLL WAS QUITE AT EASE\n\nA fortnight later, by excellent good fortune, the doctor gave one of\nhis pleasant dinners to some five or six old cronies, all intelligent,\nreputable men and all judges of good wine; and Mr. Utterson so\ncontrived that he remained behind after the others had departed. This\nwas no new arrangement, but a thing that had befallen many scores of\ntimes. Where Utterson was liked, he was liked well. Hosts loved to\ndetain the dry lawyer, when the light-hearted and loose-tongued had\nalready their foot on the threshold; they liked to sit a while in his\nunobtrusive company, practising for solitude, sobering their minds in\nthe man’s rich silence after the expense and strain of gaiety. To this\nrule, Dr. Jekyll was no exception; and as he now sat on the opposite\nside of the fire—a large, well-made, smooth-faced man of fifty, with\nsomething of a slyish cast perhaps, but every mark of capacity and\nkindness—you could see by his looks that he cherished for Mr. Utterson\na sincere and warm affection.\n\n“I have been wanting to speak to you, Jekyll,” began the latter. “You\nknow that will of yours?”\n\nA close observer might have gathered that the topic was distasteful;\nbut the doctor carried it off gaily. “My poor Utterson,” said he, “you\nare unfortunate in such a client. I never saw a man so distressed as\nyou were by my will; unless it were that hide-bound pedant, Lanyon, at\nwhat he called my scientific heresies. O, I know he’s a good fellow—you\nneedn’t frown—an excellent fellow, and I always mean to see more of\nhim; but a hide-bound pedant for all that; an ignorant, blatant pedant.\nI was never more disappointed in any man than Lanyon.”\n\n“You know I never approved of it,” pursued Utterson, ruthlessly\ndisregarding the fresh topic.\n\n“My will? Yes, certainly, I know that,” said the doctor, a trifle\nsharply. “You have told me so.”\n\n“Well, I tell you so again,” continued the lawyer. “I have been\nlearning something of young Hyde.”\n\nThe large handsome face of Dr. Jekyll grew pale to the very lips, and\nthere came a blackness about his eyes. “I do not care to hear more,”\nsaid he. “This is a matter I thought we had agreed to drop.”\n\n“What I heard was abominable,” said Utterson.\n\n“It can make no change. You do not understand my position,” returned\nthe doctor, with a certain incoherency of manner. “I am painfully\nsituated, Utterson; my position is a very strange—a very strange one.\nIt is one of those affairs that cannot be mended by talking.”\n\n“Jekyll,” said Utterson, “you know me: I am a man to be trusted. Make a\nclean breast of this in confidence; and I make no doubt I can get you\nout of it.”\n\n“My good Utterson,” said the doctor, “this is very good of you, this is\ndownright good of you, and I cannot find words to thank you in. I\nbelieve you fully; I would trust you before any man alive, ay, before\nmyself, if I could make the choice; but indeed it isn’t what you fancy;\nit is not as bad as that; and just to put your good heart at rest, I\nwill tell you one thing: the moment I choose, I can be rid of Mr. Hyde.\nI give you my hand upon that; and I thank you again and again; and I\nwill just add one little word, Utterson, that I’m sure you’ll take in\ngood part: this is a private matter, and I beg of you to let it sleep.”\n\nUtterson reflected a little, looking in the fire.\n\n“I have no doubt you are perfectly right,” he said at last, getting to\nhis feet.\n\n“Well, but since we have touched upon this business, and for the last\ntime I hope,” continued the doctor, “there is one point I should like\nyou to understand. I have really a very great interest in poor Hyde. I\nknow you have seen him; he told me so; and I fear he was rude. But I do\nsincerely take a great, a very great interest in that young man; and if\nI am taken away, Utterson, I wish you to promise me that you will bear\nwith him and get his rights for him. I think you would, if you knew\nall; and it would be a weight off my mind if you would promise.”\n\n“I can’t pretend that I shall ever like him,” said the lawyer.\n\n“I don’t ask that,” pleaded Jekyll, laying his hand upon the other’s\narm; “I only ask for justice; I only ask you to help him for my sake,\nwhen I am no longer here.”\n\nUtterson heaved an irrepressible sigh. “Well,” said he, “I promise.”",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "Dr. Jekyll"
+  },
+  {
+    "text_id": "cap5_ch05_chunk_01",
+    "chapter": 5,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 5627,
+    "text": "INCIDENT OF THE LETTER\n\nIt was late in the afternoon, when Mr. Utterson found his way to Dr.\nJekyll’s door, where he was at once admitted by Poole, and carried down\nby the kitchen offices and across a yard which had once been a garden,\nto the building which was indifferently known as the laboratory or\ndissecting rooms. The doctor had bought the house from the heirs of a\ncelebrated surgeon; and his own tastes being rather chemical than\nanatomical, had changed the destination of the block at the bottom of\nthe garden. It was the first time that the lawyer had been received in\nthat part of his friend’s quarters; and he eyed the dingy, windowless\nstructure with curiosity, and gazed round with a distasteful sense of\nstrangeness as he crossed the theatre, once crowded with eager students\nand now lying gaunt and silent, the tables laden with chemical\napparatus, the floor strewn with crates and littered with packing\nstraw, and the light falling dimly through the foggy cupola. At the\nfurther end, a flight of stairs mounted to a door covered with red\nbaize; and through this, Mr. Utterson was at last received into the\ndoctor’s cabinet. It was a large room fitted round with glass presses,\nfurnished, among other things, with a cheval-glass and a business\ntable, and looking out upon the court by three dusty windows barred\nwith iron. The fire burned in the grate; a lamp was set lighted on the\nchimney shelf, for even in the houses the fog began to lie thickly; and\nthere, close up to the warmth, sat Dr. Jekyll, looking deathly sick. He\ndid not rise to meet his visitor, but held out a cold hand and bade him\nwelcome in a changed voice.\n\n“And now,” said Mr. Utterson, as soon as Poole had left them, “you have\nheard the news?”\n\nThe doctor shuddered. “They were crying it in the square,” he said. “I\nheard them in my dining-room.”\n\n“One word,” said the lawyer. “Carew was my client, but so are you, and\nI want to know what I am doing. You have not been mad enough to hide\nthis fellow?”\n\n“Utterson, I swear to God,” cried the doctor, “I swear to God I will\nnever set eyes on him again. I bind my honour to you that I am done\nwith him in this world. It is all at an end. And indeed he does not\nwant my help; you do not know him as I do; he is safe, he is quite\nsafe; mark my words, he will never more be heard of.”\n\nThe lawyer listened gloomily; he did not like his friend’s feverish\nmanner. “You seem pretty sure of him,” said he; “and for your sake, I\nhope you may be right. If it came to a trial, your name might appear.”\n\n“I am quite sure of him,” replied Jekyll; “I have grounds for certainty\nthat I cannot share with any one. But there is one thing on which you\nmay advise me. I have—I have received a letter; and I am at a loss\nwhether I should show it to the police. I should like to leave it in\nyour hands, Utterson; you would judge wisely, I am sure; I have so\ngreat a trust in you.”\n\n“You fear, I suppose, that it might lead to his detection?” asked the\nlawyer.\n\n“No,” said the other. “I cannot say that I care what becomes of Hyde; I\nam quite done with him. I was thinking of my own character, which this\nhateful business has rather exposed.”\n\nUtterson ruminated awhile; he was surprised at his friend’s\nselfishness, and yet relieved by it. “Well,” said he, at last, “let me\nsee the letter.”\n\nThe letter was written in an odd, upright hand and signed “Edward\nHyde”: and it signified, briefly enough, that the writer’s benefactor,\nDr. Jekyll, whom he had long so unworthily repaid for a thousand\ngenerosities, need labour under no alarm for his safety, as he had\nmeans of escape on which he placed a sure dependence. The lawyer liked\nthis letter well enough; it put a better colour on the intimacy than he\nhad looked for; and he blamed himself for some of his past suspicions.\n\n“Have you the envelope?” he asked.\n\n“I burned it,” replied Jekyll, “before I thought what I was about. But\nit bore no postmark. The note was handed in.”\n\n“Shall I keep this and sleep upon it?” asked Utterson.\n\n“I wish you to judge for me entirely,” was the reply. “I have lost\nconfidence in myself.”\n\n“Well, I shall consider,” returned the lawyer. “And now one word more:\nit was Hyde who dictated the terms in your will about that\ndisappearance?”\n\nThe doctor seemed seized with a qualm of faintness; he shut his mouth\ntight and nodded.\n\n“I knew it,” said Utterson. “He meant to murder you. You had a fine\nescape.”\n\n“I have had what is far more to the purpose,” returned the doctor\nsolemnly: “I have had a lesson—O God, Utterson, what a lesson I have\nhad!” And he covered his face for a moment with his hands.\n\nOn his way out, the lawyer stopped and had a word or two with Poole.\n“By the bye,” said he, “there was a letter handed in to-day: what was\nthe messenger like?” But Poole was positive nothing had come except by\npost; “and only circulars by that,” he added.\n\nThis news sent off the visitor with his fears renewed. Plainly the\nletter had come by the laboratory door; possibly, indeed, it had been\nwritten in the cabinet; and if that were so, it must be differently\njudged, and handled with the more caution. The newsboys, as he went,\nwere crying themselves hoarse along the footways: “Special edition.\nShocking murder of an M.P.” That was the funeral oration of one friend\nand client; and he could not help a certain apprehension lest the good\nname of another should be sucked down in the eddy of the scandal. It\nwas, at least, a ticklish decision that he had to make; and\nself-reliant as he was by habit, he began to cherish a longing for\nadvice. It was not to be had directly; but perhaps, he thought, it\nmight be fished for.",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "Dr. Jekyll"
+  },
+  {
+    "text_id": "cap5_ch05_chunk_02",
+    "chapter": 5,
+    "chunk_index": 2,
+    "chunk_count": 2,
+    "char_start": 5629,
+    "char_end": 8926,
+    "text": "Presently after, he sat on one side of his own hearth, with Mr. Guest,\nhis head clerk, upon the other, and midway between, at a nicely\ncalculated distance from the fire, a bottle of a particular old wine\nthat had long dwelt unsunned in the foundations of his house. The fog\nstill slept on the wing above the drowned city, where the lamps\nglimmered like carbuncles; and through the muffle and smother of these\nfallen clouds, the procession of the town’s life was still rolling in\nthrough the great arteries with a sound as of a mighty wind. But the\nroom was gay with firelight. In the bottle the acids were long ago\nresolved; the imperial dye had softened with time, as the colour grows\nricher in stained windows; and the glow of hot autumn afternoons on\nhillside vineyards, was ready to be set free and to disperse the fogs\nof London. Insensibly the lawyer melted. There was no man from whom he\nkept fewer secrets than Mr. Guest; and he was not always sure that he\nkept as many as he meant. Guest had often been on business to the\ndoctor’s; he knew Poole; he could scarce have failed to hear of Mr.\nHyde’s familiarity about the house; he might draw conclusions: was it\nnot as well, then, that he should see a letter which put that mystery\nto right? and above all since Guest, being a great student and critic\nof handwriting, would consider the step natural and obliging? The\nclerk, besides, was a man of counsel; he could scarce read so strange a\ndocument without dropping a remark; and by that remark Mr. Utterson\nmight shape his future course.\n\n“This is a sad business about Sir Danvers,” he said.\n\n“Yes, sir, indeed. It has elicited a great deal of public feeling,”\nreturned Guest. “The man, of course, was mad.”\n\n“I should like to hear your views on that,” replied Utterson. “I have a\ndocument here in his handwriting; it is between ourselves, for I scarce\nknow what to do about it; it is an ugly business at the best. But there\nit is; quite in your way: a murderer’s autograph.”\n\nGuest’s eyes brightened, and he sat down at once and studied it with\npassion. “No sir,” he said: “not mad; but it is an odd hand.”\n\n“And by all accounts a very odd writer,” added the lawyer.\n\nJust then the servant entered with a note.\n\n“Is that from Dr. Jekyll, sir?” inquired the clerk. “I thought I knew\nthe writing. Anything private, Mr. Utterson?”\n\n“Only an invitation to dinner. Why? Do you want to see it?”\n\n“One moment. I thank you, sir;” and the clerk laid the two sheets of\npaper alongside and sedulously compared their contents. “Thank you,\nsir,” he said at last, returning both; “it’s a very interesting\nautograph.”\n\nThere was a pause, during which Mr. Utterson struggled with himself.\n“Why did you compare them, Guest?” he inquired suddenly.\n\n“Well, sir,” returned the clerk, “there’s a rather singular\nresemblance; the two hands are in many points identical: only\ndifferently sloped.”\n\n“Rather quaint,” said Utterson.\n\n“It is, as you say, rather quaint,” returned Guest.\n\n“I wouldn’t speak of this note, you know,” said the master.\n\n“No, sir,” said the clerk. “I understand.”\n\nBut no sooner was Mr. Utterson alone that night, than he locked the\nnote into his safe, where it reposed from that time forward. “What!” he\nthought. “Henry Jekyll forge for a murderer!” And his blood ran cold in\nhis veins.",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "Dr. Jekyll"
+  },
+  {
+    "text_id": "cap6_ch06_chunk_01",
+    "chapter": 6,
+    "chunk_index": 1,
+    "chunk_count": 2,
+    "char_start": 0,
+    "char_end": 5455,
+    "text": "INCIDENT OF DR. LANYON\n\nTime ran on; thousands of pounds were offered in reward, for the death\nof Sir Danvers was resented as a public injury; but Mr. Hyde had\ndisappeared out of the ken of the police as though he had never\nexisted. Much of his past was unearthed, indeed, and all disreputable:\ntales came out of the man’s cruelty, at once so callous and violent; of\nhis vile life, of his strange associates, of the hatred that seemed to\nhave surrounded his career; but of his present whereabouts, not a\nwhisper. From the time he had left the house in Soho on the morning of\nthe murder, he was simply blotted out; and gradually, as time drew on,\nMr. Utterson began to recover from the hotness of his alarm, and to\ngrow more at quiet with himself. The death of Sir Danvers was, to his\nway of thinking, more than paid for by the disappearance of Mr. Hyde.\nNow that that evil influence had been withdrawn, a new life began for\nDr. Jekyll. He came out of his seclusion, renewed relations with his\nfriends, became once more their familiar guest and entertainer; and\nwhilst he had always been known for charities, he was now no less\ndistinguished for religion. He was busy, he was much in the open air,\nhe did good; his face seemed to open and brighten, as if with an inward\nconsciousness of service; and for more than two months, the doctor was\nat peace.\n\nOn the 8th of January Utterson had dined at the doctor’s with a small\nparty; Lanyon had been there; and the face of the host had looked from\none to the other as in the old days when the trio were inseparable\nfriends. On the 12th, and again on the 14th, the door was shut against\nthe lawyer. “The doctor was confined to the house,” Poole said, “and\nsaw no one.” On the 15th, he tried again, and was again refused; and\nhaving now been used for the last two months to see his friend almost\ndaily, he found this return of solitude to weigh upon his spirits. The\nfifth night he had in Guest to dine with him; and the sixth he betook\nhimself to Dr. Lanyon’s.\n\nThere at least he was not denied admittance; but when he came in, he\nwas shocked at the change which had taken place in the doctor’s\nappearance. He had his death-warrant written legibly upon his face. The\nrosy man had grown pale; his flesh had fallen away; he was visibly\nbalder and older; and yet it was not so much these tokens of a swift\nphysical decay that arrested the lawyer’s notice, as a look in the eye\nand quality of manner that seemed to testify to some deep-seated terror\nof the mind. It was unlikely that the doctor should fear death; and yet\nthat was what Utterson was tempted to suspect. “Yes,” he thought; “he\nis a doctor, he must know his own state and that his days are counted;\nand the knowledge is more than he can bear.” And yet when Utterson\nremarked on his ill looks, it was with an air of great firmness that\nLanyon declared himself a doomed man.\n\n“I have had a shock,” he said, “and I shall never recover. It is a\nquestion of weeks. Well, life has been pleasant; I liked it; yes, sir,\nI used to like it. I sometimes think if we knew all, we should be more\nglad to get away.”\n\n“Jekyll is ill, too,” observed Utterson. “Have you seen him?”\n\nBut Lanyon’s face changed, and he held up a trembling hand. “I wish to\nsee or hear no more of Dr. Jekyll,” he said in a loud, unsteady voice.\n“I am quite done with that person; and I beg that you will spare me any\nallusion to one whom I regard as dead.”\n\n“Tut, tut!” said Mr. Utterson; and then after a considerable pause,\n“Can’t I do anything?” he inquired. “We are three very old friends,\nLanyon; we shall not live to make others.”\n\n“Nothing can be done,” returned Lanyon; “ask himself.”\n\n“He will not see me,” said the lawyer.\n\n“I am not surprised at that,” was the reply. “Some day, Utterson, after\nI am dead, you may perhaps come to learn the right and wrong of this. I\ncannot tell you. And in the meantime, if you can sit and talk with me\nof other things, for God’s sake, stay and do so; but if you cannot keep\nclear of this accursed topic, then in God’s name, go, for I cannot bear\nit.”\n\nAs soon as he got home, Utterson sat down and wrote to Jekyll,\ncomplaining of his exclusion from the house, and asking the cause of\nthis unhappy break with Lanyon; and the next day brought him a long\nanswer, often very pathetically worded, and sometimes darkly mysterious\nin drift. The quarrel with Lanyon was incurable. “I do not blame our\nold friend,” Jekyll wrote, “but I share his view that we must never\nmeet. I mean from henceforth to lead a life of extreme seclusion; you\nmust not be surprised, nor must you doubt my friendship, if my door is\noften shut even to you. You must suffer me to go my own dark way. I\nhave brought on myself a punishment and a danger that I cannot name. If\nI am the chief of sinners, I am the chief of sufferers also. I could\nnot think that this earth contained a place for sufferings and terrors\nso unmanning; and you can do but one thing, Utterson, to lighten this\ndestiny, and that is to respect my silence.” Utterson was amazed; the\ndark influence of Hyde had been withdrawn, the doctor had returned to\nhis old tasks and amities; a week ago, the prospect had smiled with\nevery promise of a cheerful and an honoured age; and now in a moment,\nfriendship, and peace of mind, and the whole tenor of his life were\nwrecked. So great and unprepared a change pointed to madness; but in\nview of Lanyon’s manner and words, there must lie for it some deeper\nground.",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "Dr. Jekyll"
+  },
+  {
+    "text_id": "cap7_ch07_chunk_01",
+    "chapter": 7,
+    "chunk_index": 1,
+    "chunk_count": 1,
+    "char_start": 0,
+    "char_end": 2962,
+    "text": "INCIDENT AT THE WINDOW\n\nIt chanced on Sunday, when Mr. Utterson was on his usual walk with Mr.\nEnfield, that their way lay once again through the by-street; and that\nwhen they came in front of the door, both stopped to gaze on it.\n\n“Well,” said Enfield, “that story’s at an end at least. We shall never\nsee more of Mr. Hyde.”\n\n“I hope not,” said Utterson. “Did I ever tell you that I once saw him,\nand shared your feeling of repulsion?”\n\n“It was impossible to do the one without the other,” returned Enfield.\n“And by the way, what an ass you must have thought me, not to know that\nthis was a back way to Dr. Jekyll’s! It was partly your own fault that\nI found it out, even when I did.”\n\n“So you found it out, did you?” said Utterson. “But if that be so, we\nmay step into the court and take a look at the windows. To tell you the\ntruth, I am uneasy about poor Jekyll; and even outside, I feel as if\nthe presence of a friend might do him good.”\n\nThe court was very cool and a little damp, and full of premature\ntwilight, although the sky, high up overhead, was still bright with\nsunset. The middle one of the three windows was half-way open; and\nsitting close beside it, taking the air with an infinite sadness of\nmien, like some disconsolate prisoner, Utterson saw Dr. Jekyll.\n\n“What! Jekyll!” he cried. “I trust you are better.”\n\n“I am very low, Utterson,” replied the doctor drearily, “very low. It\nwill not last long, thank God.”\n\n“You stay too much indoors,” said the lawyer. “You should be out,\nwhipping up the circulation like Mr. Enfield and me. (This is my\ncousin—Mr. Enfield—Dr. Jekyll.) Come now; get your hat and take a quick\nturn with us.”\n\n“You are very good,” sighed the other. “I should like to very much; but\nno, no, no, it is quite impossible; I dare not. But indeed, Utterson, I\nam very glad to see you; this is really a great pleasure; I would ask\nyou and Mr. Enfield up, but the place is really not fit.”\n\n“Why, then,” said the lawyer, good-naturedly, “the best thing we can do\nis to stay down here and speak with you from where we are.”\n\n“That is just what I was about to venture to propose,” returned the\ndoctor with a smile. But the words were hardly uttered, before the\nsmile was struck out of his face and succeeded by an expression of such\nabject terror and despair, as froze the very blood of the two gentlemen\nbelow. They saw it but for a glimpse for the window was instantly\nthrust down; but that glimpse had been sufficient, and they turned and\nleft the court without a word. In silence, too, they traversed the\nby-street; and it was not until they had come into a neighbouring\nthoroughfare, where even upon a Sunday there were still some stirrings\nof life, that Mr. Utterson at last turned and looked at his companion.\nThey were both pale; and there was an answering horror in their eyes.\n\n“God forgive us, God forgive us,” said Mr. Utterson.\n\nBut Mr. Enfield only nodded his head very seriously, and walked on once\nmore in silence.",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "Dr. Jekyll"
+  },
+  {
+    "text_id": "cap8_ch08_chunk_01",
+    "chapter": 8,
+    "chunk_index": 1,
+    "chunk_count": 4,
+    "char_start": 0,
+    "char_end": 6499,
+    "text": "THE LAST NIGHT\n\nMr. Utterson was sitting by his fireside one evening after dinner, when\nhe was surprised to receive a visit from Poole.\n\n“Bless me, Poole, what brings you here?” he cried; and then taking a\nsecond look at him, “What ails you?” he added; “is the doctor ill?”\n\n“Mr. Utterson,” said the man, “there is something wrong.”\n\n“Take a seat, and here is a glass of wine for you,” said the lawyer.\n“Now, take your time, and tell me plainly what you want.”\n\n“You know the doctor’s ways, sir,” replied Poole, “and how he shuts\nhimself up. Well, he’s shut up again in the cabinet; and I don’t like\nit, sir—I wish I may die if I like it. Mr. Utterson, sir, I’m afraid.”\n\n“Now, my good man,” said the lawyer, “be explicit. What are you afraid\nof?”\n\n“I’ve been afraid for about a week,” returned Poole, doggedly\ndisregarding the question, “and I can bear it no more.”\n\nThe man’s appearance amply bore out his words; his manner was altered\nfor the worse; and except for the moment when he had first announced\nhis terror, he had not once looked the lawyer in the face. Even now, he\nsat with the glass of wine untasted on his knee, and his eyes directed\nto a corner of the floor. “I can bear it no more,” he repeated.\n\n“Come,” said the lawyer, “I see you have some good reason, Poole; I see\nthere is something seriously amiss. Try to tell me what it is.”\n\n“I think there’s been foul play,” said Poole, hoarsely.\n\n“Foul play!” cried the lawyer, a good deal frightened and rather\ninclined to be irritated in consequence. “What foul play! What does the\nman mean?”\n\n“I daren’t say, sir,” was the answer; “but will you come along with me\nand see for yourself?”\n\nMr. Utterson’s only answer was to rise and get his hat and greatcoat;\nbut he observed with wonder the greatness of the relief that appeared\nupon the butler’s face, and perhaps with no less, that the wine was\nstill untasted when he set it down to follow.\n\nIt was a wild, cold, seasonable night of March, with a pale moon, lying\non her back as though the wind had tilted her, and flying wrack of the\nmost diaphanous and lawny texture. The wind made talking difficult, and\nflecked the blood into the face. It seemed to have swept the streets\nunusually bare of passengers, besides; for Mr. Utterson thought he had\nnever seen that part of London so deserted. He could have wished it\notherwise; never in his life had he been conscious of so sharp a wish\nto see and touch his fellow-creatures; for struggle as he might, there\nwas borne in upon his mind a crushing anticipation of calamity. The\nsquare, when they got there, was full of wind and dust, and the thin\ntrees in the garden were lashing themselves along the railing. Poole,\nwho had kept all the way a pace or two ahead, now pulled up in the\nmiddle of the pavement, and in spite of the biting weather, took off\nhis hat and mopped his brow with a red pocket-handkerchief. But for all\nthe hurry of his coming, these were not the dews of exertion that he\nwiped away, but the moisture of some strangling anguish; for his face\nwas white and his voice, when he spoke, harsh and broken.\n\n“Well, sir,” he said, “here we are, and God grant there be nothing\nwrong.”\n\n“Amen, Poole,” said the lawyer.\n\nThereupon the servant knocked in a very guarded manner; the door was\nopened on the chain; and a voice asked from within, “Is that you,\nPoole?”\n\n“It’s all right,” said Poole. “Open the door.”\n\nThe hall, when they entered it, was brightly lighted up; the fire was\nbuilt high; and about the hearth the whole of the servants, men and\nwomen, stood huddled together like a flock of sheep. At the sight of\nMr. Utterson, the housemaid broke into hysterical whimpering; and the\ncook, crying out “Bless God! it’s Mr. Utterson,” ran forward as if to\ntake him in her arms.\n\n“What, what? Are you all here?” said the lawyer peevishly. “Very\nirregular, very unseemly; your master would be far from pleased.”\n\n“They’re all afraid,” said Poole.\n\nBlank silence followed, no one protesting; only the maid lifted her\nvoice and now wept loudly.\n\n“Hold your tongue!” Poole said to her, with a ferocity of accent that\ntestified to his own jangled nerves; and indeed, when the girl had so\nsuddenly raised the note of her lamentation, they had all started and\nturned towards the inner door with faces of dreadful expectation. “And\nnow,” continued the butler, addressing the knife-boy, “reach me a\ncandle, and we’ll get this through hands at once.” And then he begged\nMr. Utterson to follow him, and led the way to the back garden.\n\n“Now, sir,” said he, “you come as gently as you can. I want you to\nhear, and I don’t want you to be heard. And see here, sir, if by any\nchance he was to ask you in, don’t go.”\n\nMr. Utterson’s nerves, at this unlooked-for termination, gave a jerk\nthat nearly threw him from his balance; but he recollected his courage\nand followed the butler into the laboratory building through the\nsurgical theatre, with its lumber of crates and bottles, to the foot of\nthe stair. Here Poole motioned him to stand on one side and listen;\nwhile he himself, setting down the candle and making a great and\nobvious call on his resolution, mounted the steps and knocked with a\nsomewhat uncertain hand on the red baize of the cabinet door.\n\n“Mr. Utterson, sir, asking to see you,” he called; and even as he did\nso, once more violently signed to the lawyer to give ear.\n\nA voice answered from within: “Tell him I cannot see anyone,” it said\ncomplainingly.\n\n“Thank you, sir,” said Poole, with a note of something like triumph in\nhis voice; and taking up his candle, he led Mr. Utterson back across\nthe yard and into the great kitchen, where the fire was out and the\nbeetles were leaping on the floor.\n\n“Sir,” he said, looking Mr. Utterson in the eyes, “Was that my master’s\nvoice?”\n\n“It seems much changed,” replied the lawyer, very pale, but giving look\nfor look.\n\n“Changed? Well, yes, I think so,” said the butler. “Have I been twenty\nyears in this man’s house, to be deceived about his voice? No, sir;\nmaster’s made away with; he was made away with eight days ago, when we\nheard him cry out upon the name of God; and _who’s_ in there instead of\nhim, and _why_ it stays there, is a thing that cries to Heaven, Mr.\nUtterson!”\n\n“This is a very strange tale, Poole; this is rather a wild tale my\nman,” said Mr. Utterson, biting his finger. “Suppose it were as you\nsuppose, supposing Dr. Jekyll to have been—well, murdered, what could\ninduce the murderer to stay? That won’t hold water; it doesn’t commend\nitself to reason.”",
+    "_retrieval_score": 9.25,
+    "_retrieval_query_index": 2,
+    "_retrieval_query": "Dr. Jekyll"
+  }
+]
+
+CURRENT CHAPTER CHUNK WITH POSSIBLE ERRORS:
+Twelve o’clock had scarce rung out over London, ere the knocker sounded
+very gently on the door. I went myself at the summons, and found a
+small man crouching against the pillars of the portico.
+
+“Are you come from Dr. Jekyll?” I asked.
+
+He told me “yes” by a constrained gesture; and when I had bidden him
+enter, he did not obey me without a searching backward glance into the
+darkness of the square. There was a policeman not far off, advancing
+with his bull’s eye open; and at the sight, I thought my visitor
+started and made greater haste.
+
+These particulars struck me, I confess, disagreeably; and as I followed
+him into the bright light of the consulting room, I kept my hand ready
+on my weapon. Here, at last, I had a chance of clearly seeing him. I
+had never set eyes on him before, so much was certain. He was small, as
+I have said; I was struck besides with the shocking expression of his
+face, with his remarkable combination of great muscular activity and
+great apparent debility of constitution, and—last but not least—with
+the odd, subjective disturbance caused by his neighbourhood. This bore
+some resemblance to incipient rigour, and was accompanied by a marked
+sinking of the pulse. At the time, I set it down to some idiosyncratic,
+personal distaste, and merely wondered at the acuteness of the
+symptoms; but I have since had reason to believe the cause to lie much
+deeper in the nature of man, and to turn on some nobler hinge than the
+principle of hatred.
+
+This person (who had thus, from the first moment of his entrance,
+struck in me what I can only describe as a disgustful curiosity) was
+dressed in a fashion that would have made an ordinary person laughable;
+his clothes, that is to say, although they were of rich and sober
+fabric, were enormously too large for him in every measurement—the
+trousers hanging on his legs and rolled up to keep them from the
+ground, the waist of the coat below his haunches, and the collar
+sprawling wide upon his shoulders. Strange to relate, this ludicrous
+accoutrement was far from moving me to laughter. Rather, as there was
+something abnormal and misbegotten in the very essence of the creature
+that now faced me—something seizing, surprising and revolting—this
+fresh disparity seemed but to fit in with and to reinforce it; so that
+to my interest in the man’s nature and character, there was added a
+curiosity as to his origin, his life, his fortune and status in the
+world.
+
+These observations, though they have taken so great a space to be set
+down in, were yet the work of a few seconds. My visitor was, indeed, on
+fire with sombre excitement.
+
+“Have you got it?” he cried. “Have you got it?” And so lively was his
+impatience that he even laid his hand upon my arm and sought to shake
+me.
+
+I put him back, conscious at his touch of a certain icy pang along my
+blood. “Come, sir,” said I. “You forget that I have not yet the
+pleasure of your acquaintance. Be seated, if you please.” And I showed
+him an example, and sat down myself in my customary seat and with as
+fair an imitation of my ordinary manner to a patient, as the lateness
+of the hour, the nature of my preoccupations, and the horror I had of
+my visitor, would suffer me to muster.
+
+“I beg your pardon, Mr. Utterson,” he replied civilly enough. “What you
+say is very well founded; and my impatience has shown its heels to my
+politeness. I come here at the instance of your colleague, Dr. Henry
+Jekyll, on a piece of business of some moment; and I understood...” He
+paused and put his hand to his throat, and I could see, in spite of his
+collected manner, that he was wrestling against the approaches of the
+hysteria—“I understood, a drawer...”
+
+But here I took pity on my visitor’s suspense, and some perhaps on my
+own growing curiosity.
+
+“There it is, sir,” said I, pointing to the drawer, where it lay on the
+floor behind a table and still covered with the sheet.
+
+He sprang to it, and then paused, and laid his hand upon his heart; I
+could hear his teeth grate with the convulsive action of his jaws; and
+his face was so ghastly to see that I grew alarmed both for his life
+and reason.
+
+“Compose yourself,” said I.
+
+He turned a dreadful smile to me, and as if with the decision of
+despair, plucked away the sheet. At sight of the contents, he uttered
+one loud sob of such immense relief that I sat petrified. And the next
+moment, in a voice that was already fairly well under control, “Have
+you a graduated glass?” he asked.
+
+I rose from my place with something of an effort and gave him what he
+asked.
+
+He thanked me with a smiling nod, measured out a few minims of the red
+tincture and added one of the powders. The mixture, which was at first
+of a reddish hue, began, in proportion as the crystals melted, to
+brighten in colour, to effervesce audibly, and to throw off small fumes
+of vapour. Suddenly and at the same moment, the ebullition ceased and
+the compound changed to a dark purple, which faded again more slowly to
+a watery green. My visitor, who had watched these metamorphoses with a
+keen eye, smiled, set down the glass upon the table, and then turned
+and looked upon me with an air of scrutiny.
+
+“And now,” said he, “to settle what remains. Will you be wise? will you
+be guided? will you suffer me to take this glass in my hand and to go
+forth from your house without further parley? or has the greed of
+curiosity too much command of you? Think before you answer, for it
+shall be done as you decide. As you decide, you shall be left as you
+were before, and neither richer nor wiser, unless the sense of service
+rendered to a man in mortal distress may be counted as a kind of riches
+of the soul. Or, if you shall so prefer to choose, a new province of
+knowledge and new avenues to fame and power shall be laid open to you,
+here, in this room, upon the instant; and your sight shall be blasted
+by a prodigy to stagger the unbelief of Satan.”
+
+“Sir,” said I, affecting a coolness that I was far from truly
+possessing, “you speak enigmas, and you will perhaps not wonder that I
+hear you with no very strong impression of belief. But I have gone too
+far in the way of inexplicable services to pause before I see the end.”
+
+“It is well,” replied my visitor. “Lanyon, you remember your vows: what
+follows is under the seal of our profession. And now, you who have so
+long been bound to the most narrow and material views, you who have
+denied the virtue of transcendental medicine, you who have derided your
+superiors—behold!”
+
+He put the glass to his lips and drank at one gulp. A cry followed; he
+reeled, staggered, clutched at the table and held on, staring with
+injected eyes, gasping with open mouth; and as I looked there came, I
+thought, a change—he seemed to swell—his face became suddenly black and
+the features seemed to melt and alter—and the next moment, I had sprung
+to my feet and leaped back against the wall, my arms raised to shield
+me from that prodigy, my mind submerged in terror.

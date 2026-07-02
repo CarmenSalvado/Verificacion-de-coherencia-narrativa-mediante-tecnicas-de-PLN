@@ -1,0 +1,283 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 6.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 6,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: oz_hasta_cap5:L1:20
+kind: summary
+layer: 1
+node_index: 20
+similarity: 
+text: Dorothy lived on a Kansas farm with her Uncle Henry and Aunt Em, along with her dog, Toto. Their house was small and weathered, lacking a cellar except for a cyclone cellar. The prairie surrounding them was gray and barren due to the harsh sun. Aunt Em and Uncle Henry were worn down by the environment, and Dorothy often laughed to brighten their moods. One day, a cyclone struck, lifting their house into the air. Dorothy and Toto clung to each other as the house spun violently. After a long and frightening journey, the house landed gently in a beautiful, colorful land filled with lush greenery, sparkling brooks, and friendly people called Munchkins. Dorothy discovered she had landed in the midst of a country of marvelous beauty, and that the house had crushed the Wicked Witch of the East. The Munchkins, freed from the witch's oppression, celebrated Dorothy as a hero and advised her to seek the help of the Great Oz in the Emerald City to return home to Kansas. Dorothy, wearing silver shoes that belonged to the deceased witch, set off along a yellow brick road toward the Emerald City, accompanied by Toto.
+
+[SUMMARY 2]
+node_id: oz_hasta_cap5:L1:21
+kind: summary
+layer: 1
+node_index: 21
+similarity: 
+text: Dorothy arrived in the Land of the East after accidentally killing the Wicked Witch of the East. A friendly Witch of the North appeared and explained that the Wicked Witch of the East had enslaved the Munchkins for many years, and Dorothy’s actions freed them. The Witch of the North identified herself as a good witch and informed Dorothy that there was only one remaining Wicked Witch in the Land of Oz, who resided in the West. Dorothy was surprised to learn this, as she had been told all witches were dead. The Witch of the North gave Dorothy a kiss on the forehead, leaving a shining mark, and instructed her to follow the yellow brick road to the Emerald City to seek help from the Great Oz to return to Kansas. She also warned Dorothy not to be afraid of Oz. The Munchkins celebrated their freedom and Dorothy spent the night with a rich Munchkin named Boq, who believed she was a sorceress due to her silver shoes and white dress. The next morning, Dorothy encountered a Scarecrow who was stuck on a pole, scaring away crows. Dorothy removed the pole, freeing the Scarecrow. The Scarecrow, who admitted he had no brains, expressed a desire to travel to the Emerald City to ask the Great
+
+[SUMMARY 3]
+node_id: oz_hasta_cap5:L1:22
+kind: summary
+layer: 1
+node_index: 22
+similarity: 
+text: Today, Dorothy and her family – Uncle Henry, Aunt Em, and Toto – observed a worsening storm. Uncle Henry went to secure the livestock while Aunt Em warned Dorothy to seek shelter in the cellar. As Dorothy attempted to retrieve Toto, a cyclone struck, lifting the house into the air. The house spun and rose until it reached the top of the cyclone. Dorothy then found herself in a new land, where she was greeted by Munchkins who claimed she had killed the Wicked Witch of the East when her house fell on her. They presented her with the witch’s silver shoes. Dorothy expressed a desire to return home to Kansas, but the Munchkins informed her that the surrounding lands – a desert to the east, the country of the Quadlings to the south, and the land of the Winkies ruled by the Wicked Witch of the West to the west – were impassable. The Munchkins suggested she seek help from Oz, the Great Wizard, in the City of Emeralds. Dorothy then encountered a Scarecrow who lamented his lack of brains. He explained he was created by a farmer to scare crows, but the crows quickly realized he was merely stuffed with straw. The Scarecrow expressed his desire to obtain brains from the Wizard of Oz.
+
+[SUMMARY 4]
+node_id: oz_hasta_cap5:L1:23
+kind: summary
+layer: 1
+node_index: 23
+similarity: 
+text: The Witch of the North questioned Dorothy about whether Kansas was a civilized country, explaining that the Land of Oz, being un-civilized, still retained witches and wizards. She revealed that Oz himself, the Great Wizard, resided in the City of Emeralds and was more powerful than all the witches combined. Following this, the Munchkins pointed out that the Wicked Witch of the East had disappeared, leaving only her silver shoes, which the Witch of the North declared belonged to Dorothy. A Munchkin noted that the shoes possessed an unknown charm. Dorothy then warned of the dangers ahead on the road to the Emerald City. She bid farewell to her friends and continued along the yellow brick road, encountering a Scarecrow in a cornfield. The Scarecrow, whose head was stuffed with straw, expressed a desire for brains. Dorothy offered to ask the Great Oz for help, and they traveled together, with Toto initially wary of the Scarecrow. The Scarecrow carried Dorothy’s basket and admitted his only fear was a lighted match. Their journey continued along a rough road, leading them into a dark forest where they found a cottage and Dorothy slept while the Scarecrow kept watch.
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+Chapter V
+The Rescue of the Tin Woodman
+
+
+When Dorothy awoke the sun was shining through the trees and Toto had
+long been out chasing birds around him and squirrels. She sat up and
+looked around her. There was the Scarecrow, still standing patiently in
+his corner, waiting for her.
+
+“We must go and search for water,” she said to him.
+
+“Why do you want water?” he asked.
+
+“To wash my face clean after the dust of the road, and to drink, so the
+dry bread will not stick in my throat.”
+
+“It must be inconvenient to be made of flesh,” said the Scarecrow
+thoughtfully, “for you must sleep, and eat and drink. However, you have
+brains, and it is worth a lot of bother to be able to think properly.”
+
+They left the cottage and walked through the trees until they found a
+little spring of clear water, where Dorothy drank and bathed and ate
+her breakfast. She saw there was not much bread left in the basket, and
+the girl was thankful the Scarecrow did not have to eat anything, for
+there was scarcely enough for herself and Toto for the day.
+
+When she had finished her meal, and was about to go back to the road of
+yellow brick, she was startled to hear a deep groan near by.
+
+“What was that?” she asked timidly.
+
+“I cannot imagine,” replied the Scarecrow; “but we can go and see.”
+
+Just then another groan reached their ears, and the sound seemed to
+come from behind them. They turned and walked through the forest a few
+steps, when Dorothy discovered something shining in a ray of sunshine
+that fell between the trees. She ran to the place and then stopped
+short, with a little cry of surprise.
+
+One of the big trees had been partly chopped through, and standing
+beside it, with an uplifted axe in his hands, was a man made entirely
+of tin. His head and arms and legs were jointed upon his body, but he
+stood perfectly motionless, as if he could not stir at all.
+
+Dorothy looked at him in amazement, and so did the Scarecrow, while
+Toto barked sharply and made a snap at the tin legs, which hurt his
+teeth.
+
+“Did you groan?” asked Dorothy.
+
+“Yes,” answered the tin man, “I did. I’ve been groaning for more than a
+year, and no one has ever heard me before or come to help me.”
+
+“What can I do for you?” she inquired softly, for she was moved by the
+sad voice in which the man spoke.
+
+“Get an oil-can and oil my joints,” he answered. “They are rusted so
+badly that I cannot move them at all; if I am well oiled I shall soon
+be all right again. You will find an oil-can on a shelf in my cottage.”
+
+Dorothy at once ran back to the cottage and found the oil-can, and then
+she returned and asked anxiously, “Where are your joints?”
+
+“Oil my neck, first,” replied the Tin Woodman. So she oiled it, and as
+it was quite badly rusted the Scarecrow took hold of the tin head and
+moved it gently from side to side until it worked freely, and then the
+man could turn it himself.
+
+“Now oil the joints in my arms,” he said. And Dorothy oiled them and
+the Scarecrow bent them carefully until they were quite free from rust
+and as good as new.
+
+The Tin Woodman gave a sigh of satisfaction and lowered his axe, which
+he leaned against the tree.
+
+“This is a great comfort,” he said. “I have been holding that axe in
+the air ever since I rusted, and I’m glad to be able to put it down at
+last. Now, if you will oil the joints of my legs, I shall be all right
+once more.”
+
+So they oiled his legs until he could move them freely; and he thanked
+them again and again for his release, for he seemed a very polite
+creature, and very grateful.
+
+“I might have stood there always if you had not come along,” he said;
+“so you have certainly saved my life. How did you happen to be here?”
+
+“We are on our way to the Emerald City to see the Great Oz,” she
+answered, “and we stopped at your cottage to pass the night.”
+
+“Why do you wish to see Oz?” he asked.
+
+“I want him to send me back to Kansas, and the Scarecrow wants him to
+put a few brains into his head,” she replied.
+
+The Tin Woodman appeared to think deeply for a moment. Then he said:
+
+“Do you suppose Oz could give me a heart?”
+
+“Why, I guess so,” Dorothy answered. “It would be as easy as to give
+the Scarecrow brains.”
+
+“True,” the Tin Woodman returned. “So, if you will allow me to join
+your party, I will also go to the Emerald City and ask Oz to help me.”
+
+“Come along,” said the Scarecrow heartily, and Dorothy added that she
+would be pleased to have his company. So the Tin Woodman shouldered his
+axe and they all passed through the forest until they came to the road
+that was paved with yellow brick.
+
+The Tin Woodman had asked Dorothy to put the oil-can in her basket.
+“For,” he said, “if I should get caught in the rain, and rust again, I
+would need the oil-can badly.”
+
+It was a bit of good luck to have their new comrade join the party, for
+soon after they had begun their journey again they came to a place
+where the trees and branches grew so thick over the road that the
+travelers could not pass. But the Tin Woodman set to work with his axe
+and chopped so well that soon he cleared a passage for the entire
+party.
+
+Dorothy was thinking so earnestly as they walked along that she did not
+notice when the Scarecrow stumbled into a hole and rolled over to the
+side of the road. Indeed he was obliged to call to her to help him up
+again.
+
+“Why didn’t you walk around the hole?” asked the Tin Woodman.
+
+“I don’t know enough,” replied the Scarecrow cheerfully. “My head is
+stuffed with straw, you know, and that is why I am going to Oz to ask
+him for some brains.”
+
+“Oh, I see,” said the Tin Woodman. “But, after all, brains are not the
+best things in the world.”
+
+“Have you any?” inquired the Scarecrow.
+
+“No, my head is quite empty,” answered the Woodman. “But once I had
+brains, and a heart also; so, having tried them both, I should much
+rather have a heart.”
+
+“And why is that?” asked the Scarecrow.
+
+“I will tell you my story, and then you will know.”
+
+So, while they were walking through the forest, the Tin Woodman told
+the following story:
+
+“I was born the son of a woodman who chopped down trees in the forest
+and sold the wood for a living. When I grew up, I too became a
+wood-chopper, and after my father died I took care of my old mother as
+long as she lived. Then I made up my mind that instead of living alone
+I would marry, so that I might not become lonely.
+
+“There was one of the Munchkin girls who was so beautiful that I soon
+grew to love her with all my heart. She, on her part, promised to marry
+me as soon as I could earn enough money to build a better house for
+her; so I set to work harder than ever. But the girl lived with an old
+woman who did not want her to marry anyone, for she was so lazy she
+wished the girl to remain with her and do the cooking and the
+housework. So the old woman went to the Wicked Witch of the East, and
+promised her two sheep and a cow if she would prevent the marriage.
+Thereupon the Wicked Witch enchanted my axe, and when I was chopping
+away at my best one day, for I was anxious to get the new house and my
+wife as soon as possible, the axe slipped all at once and cut off my
+left leg.
+
+“This at first seemed a great misfortune, for I knew a one-legged man
+could not do very well as a wood-chopper. So I went to a tinsmith and
+had him make me a new leg out of tin. The leg worked very well, once I
+was used to it. But my action angered the Wicked Witch of the East, for
+she had promised the old woman I should not marry the pretty Munchkin
+girl. When I began chopping again, my axe slipped and cut off my right
+leg. Again I went to the tinsmith, and again he made me a leg out of
+tin. After this the enchanted axe cut off my arms, one after the other;
+but, nothing daunted, I had them replaced with tin ones. The Wicked
+Witch then made the axe slip and cut off my head, and at first I
+thought that was the end of me. But the tinsmith happened to come
+along, and he made me a new head out of tin.
+
+“I thought I had beaten the Wicked Witch then, and I worked harder than
+ever; but I little knew how cruel my enemy could be. She thought of a
+new way to kill my love for the beautiful Munchkin maiden, and made my
+axe slip again, so that it cut right through my body, splitting me into
+two halves. Once more the tinsmith came to my help and made me a body
+of tin, fastening my tin arms and legs and head to it, by means of
+joints, so that I could move around as well as ever. But, alas! I had
+now no heart, so that I lost all my love for the Munchkin girl, and did
+not care whether I married her or not. I suppose she is still living
+with the old woman, waiting for me to come after her.
+
+“My body shone so brightly in the sun that I felt very proud of it and
+it did not matter now if my axe slipped, for it could not cut me. There
+was only one danger—that my joints would rust; but I kept an oil-can in
+my cottage and took care to oil myself whenever I needed it. However,
+there came a day when I forgot to do this, and, being caught in a
+rainstorm, before I thought of the danger my joints had rusted, and I
+was left to stand in the woods until you came to help me. It was a
+terrible thing to undergo, but during the year I stood there I had time
+to think that the greatest loss I had known was the loss of my heart.
+While I was in love I was the happiest man on earth; but no one can
+love who has not a heart, and so I am resolved to ask Oz to give me
+one. If he does, I will go back to the Munchkin maiden and marry her.”
+
+Both Dorothy and the Scarecrow had been greatly interested in the story
+of the Tin Woodman, and now they knew why he was so anxious to get a
+new heart.
+
+“All the same,” said the Scarecrow, “I shall ask for brains instead of
+a heart; for a fool would not know what to do with a heart if he had
+one.”
+
+“I shall take the heart,” returned the Tin Woodman; “for brains do not
+make one happy, and happiness is the best thing in the world.”
+
+Dorothy did not say anything, for she was puzzled to know which of her
+two friends was right, and she decided if she could only get back to
+Kansas and Aunt Em, it did not matter so much whether the Woodman had
+no brains and the Scarecrow no heart, or each got what he wanted.
+
+What worried her most was that the bread was nearly gone, and another
+meal for herself and Toto would empty the basket. To be sure, neither
+the Woodman nor the Scarecrow ever ate anything, but she was not made
+of tin nor straw, and could not live unless she was fed.

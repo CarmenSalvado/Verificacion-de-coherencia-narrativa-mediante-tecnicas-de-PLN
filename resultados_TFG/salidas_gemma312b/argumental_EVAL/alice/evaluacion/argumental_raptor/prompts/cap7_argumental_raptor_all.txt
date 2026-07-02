@@ -1,0 +1,439 @@
+Detect narrative or argumentative incoherences in the current chapter.
+
+You have RAPTOR summaries extracted only from correct chapters before chapter 7.
+
+Use them as narrative context to decide whether the current chapter is inconsistent with the plot, motivations, causal sequence, chronology, or established narrative situation.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "chapter": 7,
+  "is_incoherent": true,
+  "incoherences": [
+    {
+      "description": "brief explanation",
+      "conflict_with_context": "what established narrative context is contradicted",
+      "evidence_context": "short quote or summary id from the provided context",
+      "evidence_current": "short quote from current chapter",
+      "correction": {
+        "explanation": "simple explanation of how the chapter should be corrected narratively"
+      }
+    }
+  ]
+}
+
+If there is no incoherence, use "is_incoherent": false and an empty incoherences list.
+
+RAPTOR CONTEXT:
+[SUMMARY 1]
+node_id: alice_hasta_cap6:L1:40
+kind: summary
+layer: 1
+node_index: 40
+similarity: 
+text: Alice falls down a rabbit hole and finds herself in a strange world. She encounters a Mouse and, after offending it, tries to apologize. They head to the shore with other animals who have fallen into a pool, including a Duck, Dodo, Lory, and Eaglet. The group assembles on the bank, wet and uncomfortable, and discusses how to dry off. The Dodo suggests a Caucus-race, which is explained as a race where everyone starts and stops whenever they like, and everyone wins. The Dodo then points to Alice to give the prizes. Alice then encounters a Rabbit and hears voices discussing a missing ladder and an arm in a window. She then meets a Caterpillar who is in a bad mood and asks her who she is. Alice tries to recite poems but fails. She then encounters a Pigeon who accuses her of being a serpent and denies being one herself. Alice then nibbles on a mushroom to return to her normal size and finds a small house.
+
+[SUMMARY 2]
+node_id: alice_hasta_cap6:L1:41
+kind: summary
+layer: 1
+node_index: 41
+similarity: 
+text: An old man demonstrates his agility by performing a back-somersault and eating a goose, attributing his youthfulness to a tonic he sells. His father explains his own strength came from arguing cases in court with his wife. The man then abruptly dismisses the youth, prompting a Caterpillar to correct his phrasing. Alice is contradicted by the Caterpillar, who asks her what size she wishes to be. She replies she doesn't like changing size frequently. Alice then encounters two footmen, one with a fish-like appearance and the other resembling a frog, both wearing livery and powdered wigs. They deliver an invitation from the Queen for the Duchess to play croquet, repeating the message with slight variations. Alice laughs and hides, then attempts to enter a house, but the Footman discourages her, stating it's pointless to knock because he is on the same side of the door and the noise inside is too loud. He continues speaking while staring at the sky, which Alice finds rude. A plate narrowly misses the Footman's head, and he continues his monologue. The Footman questions whether Alice is even meant to enter, and when she asks for guidance, he suggests she do "anything she likes" before whistling. Alice deems
+
+[SUMMARY 3]
+node_id: alice_hasta_cap6:L1:42
+kind: summary
+layer: 1
+node_index: 42
+similarity: 
+text: Alice found herself wanting to get into the garden and considered whether to grow smaller or larger to do so. After eating a bit of cake, she realized she hadn't changed size, which she found surprisingly ordinary. She then fell into the Pool of Tears after exclaiming "Curiouser and curiouser." While there, she noticed her feet were getting far away and worried about who would put on her shoes. She imagined sending boots to her own feet via a carrier. She then saw a large mushroom and, peering over it, encountered a blue caterpillar smoking a hookah. The caterpillar questioned her identity, and Alice explained she wasn't sure who she was, having changed sizes. The caterpillar dismissed her concerns and told her one side of the mushroom would make her grow taller and the other shorter. Alice tried nibbling the mushroom, causing her to shrink, and then grow. She then encountered the Duchess, who was singing a song about speaking roughly to children and shaking her baby violently. The Duchess then threw the baby at Alice, saying she needed to go play croquet with the Queen.
+
+[SUMMARY 4]
+node_id: alice_hasta_cap6:L1:43
+kind: summary
+layer: 1
+node_index: 43
+similarity: 
+text: Alice finds herself in a pool of her own tears, lamenting her crying. She encounters a Mouse and attempts to ask for directions, believing it might understand English. Later, she attends a gathering where a Dodo awards prizes – comfits and a thimble. She then falls into a wood, where she encounters a puppy and attempts to play with it. She shrinks after eating a cake and runs into a crowd of animals. While wandering, she encounters a puppy and engages in a playful chase. Subsequently, she experiences a bizarre size change, her head rising from a sea of green leaves, and loses her shoulders and hands. A pigeon mistakes her for a serpent and attacks her.
+
+[SUMMARY 5]
+node_id: alice_hasta_cap6:L1:44
+kind: summary
+layer: 1
+node_index: 44
+similarity: 
+text: Alice, bored by her sister's book, notices a White Rabbit with pink eyes wearing a waistcoat and carrying a watch. The rabbit mutters about being late and checks the time. Intrigued, Alice follows the rabbit down a large rabbit-hole, falling a long way down a deep well. She worries about disappearing like a candle. Upon landing, she finds a door and tries to reach a golden key on a table, but fails. She then cries, scolds herself, and remembers a past incident of cheating at croquet. She spots a small glass box containing a cake marked "EAT ME." Alice considers eating it to grow larger and reach the key, pondering what she would be like if she changed. She tries to recall the names of children her age, attempting to determine if she has been transformed into one of them. She struggles to remember basic facts like multiplication and geography, further confusing her. Reciting a poem, she realizes the words are incorrect and fears she will be forced to live a dreary life. Reflecting on her situation, she wishes a book would be written about her. She contemplates whether she will remain her current age forever, then scolds herself for thinking about lessons in a place with so little room
+
+[SUMMARY 6]
+node_id: alice_hasta_cap6:L1:45
+kind: summary
+layer: 1
+node_index: 45
+similarity: 
+text: A group of animals, including a Mouse, Lory, Duck, and Dodo, are gathered in a circle, and the Mouse is attempting to tell a story to dry them off after a bath. The story begins with a recitation of historical events concerning William the Conqueror and the English earls. The Lory and Duck interrupt with questions and comments, frustrating the Mouse. Alice, present and still wet, expresses her disappointment that the story isn't drying her. The Dodo proposes a motion, which is followed by a recitation of a poem where Fury threatens to prosecute a mouse in a trial, to be judged and presided over by Fury himself. The Mouse then scolds Alice for not paying attention and abruptly leaves, offended by her comments. The other animals lament the Mouse's departure, with an old Crab advising his daughter against losing her temper. Alice expresses her longing for her cat, Dinah, describing her hunting prowess and fondness for birds. This causes a stir among the assembled birds, who quickly disperse. Alice, feeling lonely, wishes she hadn't mentioned Dinah. Shortly after, the White Rabbit returns, frantically searching for a fan and white kid gloves, muttering about the Duchess and potential execution.
+
+[SUMMARY 7]
+node_id: alice_hasta_cap6:L1:46
+kind: summary
+layer: 1
+node_index: 46
+similarity: 
+text: Alice falls down a hole and finds herself in a strange world. She thinks about her cat, Dinah, and wonders if cats eat bats. She continues falling and lands in a heap of sticks and leaves. She then encounters the White Rabbit, who is hurrying along a passage. Alice follows him into a long, low hall filled with locked doors. She finds a little three-legged table with a tiny golden key, which opens a small door leading to a beautiful garden, but she is too small to pass through. She shrinks due to a fan and then slips, falling into salt water. She imagines being mistaken for a housemaid by the White Rabbit and runs to his house to fetch gloves and a fan. Inside, she overhears a chaotic conversation about a character named Bill, who is ordered to go down a chimney, followed by a chorus of voices and a discussion about burning the house down. Alice threatens to unleash her cat, Dinah, if they do.
+
+[SUMMARY 8]
+node_id: alice_hasta_cap6:L1:47
+kind: summary
+layer: 1
+node_index: 47
+similarity: 
+text: Alice first attempted to see what she was falling towards down a well, but it was too dark. She noticed the well's sides were lined with cupboards and bookshelves, decorated with maps and pictures. She took an empty jar labeled "ORANGE MARMALADE" from a shelf and put it in a cupboard. Alice thought about how brave she would appear if she fell down stairs. She then pondered how far she had fallen, estimating four thousand miles towards the center of the earth, and considered Latitude and Longitude. She imagined falling through the earth and encountering people walking upside down. After finding no key or instructions at a table, Alice discovered a small bottle labeled "DRINK ME." Despite her initial hesitation, she tasted the drink, finding it delicious, and finished it. This caused her to shrink to ten inches tall, allowing her to consider entering a small door into a garden. She briefly struck her head against the hall's roof, growing to nine feet tall. She then cried, creating a pool of tears four inches deep. The White Rabbit, dressed and hurried, passed by muttering about the Duchess, dropping his gloves and fan. Alice, desperate, asked for help, startling the Rabbit, who fled. She fanned
+
+[SUMMARY 9]
+node_id: alice_hasta_cap6:L1:48
+kind: summary
+layer: 1
+node_index: 48
+similarity: 
+text: Alice encounters a Mouse in the pool, and they have a brief, tense conversation about cats, with the Mouse expressing a strong dislike for them due to his family's history. Alice attempts to change the subject, asking about dogs, but the Mouse refuses to continue the conversation. Later, Alice finds a baby, which she initially tries to care for, but it transforms into a pig. She then encounters a Cheshire Cat, who disappears and reappears, and engages in a nonsensical conversation with Alice about madness. The Cat asks about the baby, and Alice informs him it turned into a pig. Finally, Alice approaches the March Hare's house, shaped like a rabbit, and contemplates whether it will be mad, before seeing the Cheshire Cat again, who asks if she said "pig" or "fig."
+
+CURRENT CHAPTER WITH POSSIBLE ERRORS:
+CHAPTER VII.
+A Mad Tea-Party
+
+
+There was a table set out under a tree in front of the house, and the
+March Hare and the Hatter were having tea at it: a Dormouse was sitting
+between them, fast asleep, and the other two were using it as a
+cushion, resting their elbows on it, and talking over its head. “Very
+uncomfortable for the Dormouse,” thought Alice; “only, as it’s asleep,
+I suppose it doesn’t mind.”
+
+The table was a large one, but the three were all crowded together at
+one corner of it: “No room! No room!” they cried out when they saw
+Alice coming. “There’s _plenty_ of room!” said Alice indignantly, and
+she sat down in a large arm-chair at one end of the table.
+
+“Have some wine,” the March Hare said in an encouraging tone.
+
+Alice looked all round the table, but there was nothing on it but tea.
+“I don’t see any wine,” she remarked.
+
+“There isn’t any,” said the March Hare.
+
+“Then it wasn’t very civil of you to offer it,” said Alice angrily.
+
+“It wasn’t very civil of you to sit down without being invited,” said
+the March Hare.
+
+“I didn’t know it was _your_ table,” said Alice; “it’s laid for a great
+many more than three.”
+
+“Your hair wants cutting,” said the Hatter. He had been looking at
+Alice for some time with great curiosity, and this was his first
+speech.
+
+“You should learn not to make personal remarks,” Alice said with some
+severity; “it’s very rude.”
+
+The Hatter opened his eyes very wide on hearing this; but all he _said_
+was, “Why is a raven like a writing-desk?”
+
+“Come, we shall have some fun now!” thought Alice. “I’m glad they’ve
+begun asking riddles.—I believe I can guess that,” she added aloud.
+
+“Do you mean that you think you can find out the answer to it?” said
+the March Hare.
+
+“Exactly so,” said Alice.
+
+“Then you should say what you mean,” the March Hare went on.
+
+“I do,” Alice hastily replied; “at least—at least I mean what I
+say—that’s the same thing, you know.”
+
+“Not the same thing a bit!” said the Hatter. “You might just as well
+say that ‘I see what I eat’ is the same thing as ‘I eat what I see’!”
+
+“You might just as well say,” added the March Hare, “that ‘I like what
+I get’ is the same thing as ‘I get what I like’!”
+
+“You might just as well say,” added the Dormouse, who seemed to be
+talking in his sleep, “that ‘I breathe when I sleep’ is the same thing
+as ‘I sleep when I breathe’!”
+
+“It _is_ the same thing with you,” said the Hatter, and here the
+conversation dropped, and the party sat silent for a minute, while
+Alice thought over all she could remember about ravens and
+writing-desks, which wasn’t much.
+
+The Hatter was the first to break the silence. “What day of the month
+is it?” he said, turning to Alice: he had taken his watch out of his
+pocket, and was looking at it uneasily, shaking it every now and then,
+and holding it to his ear.
+
+Alice considered a little, and then said “The fourth.”
+
+“Two days wrong!” sighed the Hatter. “I told you butter wouldn’t suit
+the works!” he added looking angrily at the March Hare.
+
+“It was the _best_ butter,” the March Hare meekly replied.
+
+“Yes, but some crumbs must have got in as well,” the Hatter grumbled:
+“you shouldn’t have put it in with the bread-knife.”
+
+The March Hare took the watch and looked at it gloomily: then he dipped
+it into his cup of tea, and looked at it again: but he could think of
+nothing better to say than his first remark, “It was the _best_ butter,
+you know.”
+
+Alice had been looking over his shoulder with some curiosity. “What a
+funny watch!” she remarked. “It tells the day of the month, and doesn’t
+tell what o’clock it is!”
+
+“Why should it?” muttered the Hatter. “Does _your_ watch tell you what
+year it is?”
+
+“Of course not,” Alice replied very readily: “but that’s because it
+stays the same year for such a long time together.”
+
+“Which is just the case with _mine_,” said the Hatter.
+
+Alice felt dreadfully puzzled, The Hatter’s remark seemed to have no
+sort of meaning in it, and yet it was certainly English. “I don’t quite
+understand you,” she said, as politely as she could.
+
+“The Dormouse is asleep again,” said the Hatter, and he poured a little
+hot tea upon its nose.
+
+The Dormouse shook its head impatiently, and said, without opening its
+eyes, “Of course, of course; just what I was going to remark myself.”
+
+“Have you guessed the riddle yet?” the Hatter said, turning to Alice
+again.
+
+“No, I give it up,” Alice replied: “what’s the answer?”
+
+“I haven’t the slightest idea,” said the Hatter.
+
+“Nor I,” said the March Hare.
+
+Alice sighed wearily. “I think you might do something better with the
+time,” she said, “than waste it in asking riddles that have no
+answers.”
+
+“If you knew Time as well as I do,” said the Hatter, “you wouldn’t talk
+about wasting _it_. It’s _him_.”
+
+“I don’t know what you mean,” said Alice.
+
+“Of course you don’t!” the Hatter said, tossing his head
+contemptuously. “I dare say you never even spoke to Time!”
+
+“Perhaps not,” Alice cautiously replied: “but I know I have to beat
+time when I learn music.”
+
+“Ah! that accounts for it,” said the Hatter. “He won’t stand beating.
+Now, if you only kept on good terms with him, he’d do almost anything
+you liked with the clock. For instance, suppose it were nine o’clock in
+the morning, just time to begin lessons: you’d only have to whisper a
+hint to Time, and round goes the clock in a twinkling! Half-past one,
+time for dinner!”
+
+(“I only wish it was,” the March Hare said to itself in a whisper.)
+
+“That would be grand, certainly,” said Alice thoughtfully: “but then—I
+shouldn’t be hungry for it, you know.”
+
+“Not at first, perhaps,” said the Hatter: “but you could keep it to
+half-past one as long as you liked.”
+
+“Is that the way _you_ manage?” Alice asked.
+
+The Hatter shook his head mournfully. “Not I!” he replied. “We
+quarrelled last March—just before _he_ went mad, you know—” (pointing
+with his tea spoon at the March Hare,) “—it was at the great concert
+given by the Queen of Hearts, and I had to sing
+
+‘Twinkle, twinkle, little bat!
+How I wonder what you’re at!’
+
+
+You know the song, perhaps?”
+
+“I’ve heard something like it,” said Alice.
+
+“It goes on, you know,” the Hatter continued, “in this way:—
+
+‘Up above the world you fly,
+Like a tea-tray in the sky.
+                    Twinkle, twinkle—’”
+
+
+Here the Dormouse shook itself, and began singing in its sleep
+“_Twinkle, twinkle, twinkle, twinkle_—” and went on so long that they
+had to pinch it to make it stop.
+
+“Well, I’d hardly finished the first verse,” said the Hatter, “when the
+Queen jumped up and bawled out, ‘He’s murdering the time! Off with his
+head!’”
+
+“How dreadfully savage!” exclaimed Alice.
+
+“And ever since that,” the Hatter went on in a mournful tone, “he won’t
+do a thing I ask! It’s always six o’clock now.”
+
+A bright idea came into Alice’s head. “Is that the reason so many
+tea-things are put out here?” she asked.
+
+“Yes, that’s it,” said the Hatter with a sigh: “it’s always tea-time,
+and we’ve no time to wash the things between whiles.”
+
+“Then you keep moving round, I suppose?” said Alice.
+
+“Exactly so,” said the Hatter: “as the things get used up.”
+
+“But what happens when you come to the beginning again?” Alice ventured
+to ask.
+
+“Suppose we change the subject,” the March Hare interrupted, yawning.
+“I’m getting tired of this. I vote the young lady tells us a story.”
+
+“I’m afraid I don’t know one,” said Alice, rather alarmed at the
+proposal.
+
+“Then the Dormouse shall!” they both cried. “Wake up, Dormouse!” And
+they pinched it on both sides at once.
+
+The Dormouse slowly opened his eyes. “I wasn’t asleep,” he said in a
+hoarse, feeble voice: “I heard every word you fellows were saying.”
+
+“Tell us a story!” said the March Hare.
+
+“Yes, please do!” pleaded Alice.
+
+“And be quick about it,” added the Hatter, “or you’ll be asleep again
+before it’s done.”
+
+“Once upon a time there were three little sisters,” the Dormouse began
+in a great hurry; “and their names were Elsie, Lacie, and Tillie; and
+they lived at the bottom of a well—”
+
+“What did they live on?” said Alice, who always took a great interest
+in questions of eating and drinking.
+
+“They lived on treacle,” said the Dormouse, after thinking a minute or
+two.
+
+“They couldn’t have done that, you know,” Alice gently remarked;
+“they’d have been ill.”
+
+“So they were,” said the Dormouse; “_very_ ill.”
+
+Alice tried to fancy to herself what such an extraordinary way of
+living would be like, but it puzzled her too much, so she went on: “But
+why did they live at the bottom of a well?”
+
+“Take some more tea,” the March Hare said to Alice, very earnestly.
+
+“I’ve had nothing yet,” Alice replied in an offended tone, “so I can’t
+take more.”
+
+“You mean you can’t take _less_,” said the Hatter: “it’s very easy to
+take _more_ than nothing.”
+
+“Nobody asked _your_ opinion,” said Alice.
+
+“Who’s making personal remarks now?” the Hatter asked triumphantly.
+
+Alice did not quite know what to say to this: so she helped herself to
+some tea and bread-and-butter, and then turned to the Dormouse, and
+repeated her question. “Why did they live at the bottom of a well?”
+
+The Dormouse again took a minute or two to think about it, and then
+said, “It was a treacle-well.”
+
+“There’s no such thing!” Alice was beginning very angrily, but the
+Hatter and the March Hare went “Sh! sh!” and the Dormouse sulkily
+remarked, “If you can’t be civil, you’d better finish the story for
+yourself.”
+
+“No, please go on!” Alice said very humbly; “I won’t interrupt again. I
+dare say there may be _one_.”
+
+“One, indeed!” said the Dormouse indignantly. However, he consented to
+go on. “And so these three little sisters—they were learning to draw,
+you know—”
+
+“What did they draw?” said Alice, quite forgetting her promise.
+
+“Treacle,” said the Dormouse, without considering at all this time.
+
+“I want a clean cup,” interrupted the Hatter: “let’s all move one place
+on.”
+
+He moved on as he spoke, and the Dormouse followed him: the March Hare
+moved into the Dormouse’s place, and Alice rather unwillingly took the
+place of the March Hare. The Hatter was the only one who got any
+advantage from the change: and Alice was a good deal worse off than
+before, as the March Hare had just upset the milk-jug into his plate.
+
+Alice did not wish to offend the Dormouse again, so she began very
+cautiously: “But I don’t understand. Where did they draw the treacle
+from?”
+
+“You can draw water out of a water-well,” said the Hatter; “so I should
+think you could draw treacle out of a treacle-well—eh, stupid?”
+
+“But they were _in_ the well,” Alice said to the Dormouse, not choosing
+to notice this last remark.
+
+“Of course they were,” said the Dormouse; “—well in.”
+
+This answer so confused poor Alice, that she let the Dormouse go on for
+some time without interrupting it.
+
+“They were learning to draw,” the Dormouse went on, yawning and rubbing
+its eyes, for it was getting very sleepy; “and they drew all manner of
+things—everything that begins with an M—”
+
+“Why with an M?” said Alice.
+
+“Why not?” said the March Hare.
+
+Alice was silent.
+
+The Dormouse had closed its eyes by this time, and was going off into a
+doze; but, on being pinched by the Hatter, it woke up again with a
+little shriek, and went on: “—that begins with an M, such as
+mouse-traps, and the moon, and memory, and muchness—you know you say
+things are “much of a muchness”—did you ever see such a thing as a
+drawing of a muchness?”
+
+“Really, now you ask me,” said Alice, very much confused, “I don’t
+think—”
+
+“Then you shouldn’t talk,” said the Hatter.
+
+This piece of rudeness was more than Alice could bear: she got up in
+great disgust, and walked off; the Dormouse fell asleep instantly, and
+neither of the others took the least notice of her going, though she
+looked back once or twice, half hoping that they would call after her:
+the last time she saw them, they were trying to put the Dormouse into
+the teapot.
+
+“At any rate I’ll never go _there_ again!” said Alice as she picked her
+way through the wood. “It’s the stupidest tea-party I ever was at in
+all my life!”
+
+Just as she said this, she noticed that one of the trees had a door
+leading right into it. “That’s very curious!” she thought. “But
+everything’s curious today. I think I may as well go in at once.” And
+in she went.
+
+For the first time, she found herself in the long hall, and close to the little glass table. “Now, I’ll manage better this time,” she said to herself,
+and began by taking the little golden key, and unlocking the door that
+led into the garden. Then she went to work nibbling at the mushroom
+(she had lost all pieces of it days ago) till she was about a foot
+high: then she walked down the little passage: and _then_—she found
+herself at last in the beautiful garden, among the bright flower-beds
+and the cool fountains.
