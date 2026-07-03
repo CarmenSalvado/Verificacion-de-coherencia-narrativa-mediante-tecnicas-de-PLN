@@ -39,13 +39,12 @@ from configuracion.prompts.prompts_evaluacion import (
     ARGUMENTAL_BASELINE_PROMPT,
     FACTUAL_BASELINE_PROMPT,
     FACTUAL_TRIPLETS_PROMPT,
-    RLM_CHUNK_COHERENCE_PROMPT,
     RLM_DYNAMIC_TEXT_COHERENCE_PROMPT,
     RLM_DYNAMIC_TRIPLETS_COHERENCE_PROMPT,
-    RLM_CHUNK_TRIPLETS_COHERENCE_PROMPT,
     RLM_TEXT_QUERY_PROMPT,
     RLM_TRIPLET_QUERY_PROMPT,
 )
+from BD.base_factual import cargar_documento_libro as cargar_documento_mongodb
 from BD.base_resumenes import resumenes_desde_arbol
 from funciones_factual.iniciar_RLM import chunk_text
 from funciones_RAPTOR.inspect_raptor_summaries import load_tree
@@ -91,7 +90,7 @@ EVALUACION_RLM_QUERY_REASON_MAX_CHARS = getattr(
     240,
 )
 EVALUACION_ARGUMENTAL_TOP_K = getattr(CONFIG, "EVALUACION_ARGUMENTAL_TOP_K", 3)
-EVALUACION_RAPTOR_FUENTE = getattr(CONFIG, "EVALUACION_RAPTOR_FUENTE", "mongodb")
+EVALUACION_RAPTOR_FUENTE = getattr(CONFIG, "EVALUACION_RAPTOR_FUENTE", "local")
 LLM_HTTP_TIMEOUT_NONE = getattr(CONFIG, "LLM_HTTP_TIMEOUT_NONE", True)
 LLM_REQUEST_TIMEOUT_SECONDS = getattr(CONFIG, "LLM_REQUEST_TIMEOUT_SECONDS", 180.0)
 LLM_CONNECT_TIMEOUT_SECONDS = getattr(CONFIG, "LLM_CONNECT_TIMEOUT_SECONDS", 20.0)
@@ -296,19 +295,12 @@ def texto_capitulos_previos(carpeta_originales: Path, hasta_excluido: int) -> st
 
 
 def cargar_documento_libro(nombre_libro: str) -> dict[str, Any]:
-    from pymongo import MongoClient
-
-    cliente = MongoClient(MONGO_URI)
-    try:
-        documento = cliente[MONGO_DATABASE][MONGO_COLECCION_LIBROS].find_one(
-            {"nombre_libro": nombre_libro}
-        )
-    finally:
-        cliente.close()
-
-    if not documento:
-        raise ValueError(f"No existe documento MongoDB para el libro {nombre_libro!r}.")
-    return documento
+    return cargar_documento_mongodb(
+        nombre_libro=nombre_libro,
+        mongo_uri=MONGO_URI,
+        database_name=MONGO_DATABASE,
+        collection_name=MONGO_COLECCION_LIBROS,
+    )
 
 
 def extraer_tripletas_payload(payload: Any) -> list[dict[str, Any]]:
@@ -564,38 +556,6 @@ def puntuacion_tripleta_para_chunk(
     score += min(max(narrative_value, 1), 4) * 0.1
 
     return score
-
-
-def consultar_tripletas_por_campos(
-    tripletas: list[dict[str, Any]],
-    chunk: ChunkCapitulo,
-    *,
-    campos: list[str],
-    top_k: int,
-    min_score: float,
-) -> list[dict[str, Any]]:
-    chunk_tokens = tokens_campo_rlm(chunk.text)
-    puntuadas = []
-
-    for indice, tripleta in enumerate(tripletas):
-        score = puntuacion_tripleta_para_chunk(
-            tripleta,
-            chunk.text,
-            chunk_tokens,
-            campos,
-        )
-        if score >= min_score:
-            puntuadas.append((score, indice, tripleta))
-
-    puntuadas.sort(key=lambda item: (-item[0], item[1]))
-    return [
-        {
-            **tripleta,
-            "_retrieval_score": round(score, 4),
-            "_retrieval_fields": campos,
-        }
-        for score, _, tripleta in puntuadas[:top_k]
-    ]
 
 
 def limitar_texto_consulta(texto: str, max_chars: int = EVALUACION_RLM_QUERY_MAX_CHARS) -> str:
@@ -1515,6 +1475,7 @@ def evaluar_factual(
     ruta_salida: Path,
     ruta_traza_reemplazos: Path | None,
     ruta_tripletas: Path | None,
+    usar_bd_tripletas: bool,
     modos: list[str],
     desde: int,
     hasta: int | None,
@@ -1533,8 +1494,6 @@ def evaluar_factual(
     modos_validos = {
         "factual_text_only",
         "factual_triplets",
-        "rlm_chunks",
-        "rlm_chunks_triplets",
         "rlm_dynamic_text",
         "rlm_dynamic_triplets",
     }
@@ -1543,18 +1502,29 @@ def evaluar_factual(
         raise ValueError(f"Modos factuales invalidos: {', '.join(invalidos)}")
 
     requiere_tripletas = bool(
-        {"factual_triplets", "rlm_chunks_triplets", "rlm_dynamic_triplets"} & set(modos)
+        {"factual_triplets", "rlm_dynamic_triplets"} & set(modos)
     )
-    if {"rlm_chunks_triplets", "rlm_dynamic_triplets"} & set(modos):
+    if "rlm_dynamic_triplets" in modos:
         campos_tripletas_rlm = validar_campos_tripletas_rlm(campos_tripletas_rlm)
     cliente = cliente_llm(base_url, api_key)
     if requiere_tripletas and ruta_tripletas is not None:
         tripletas_disponibles: list[dict[str, Any]] = cargar_tripletas_json(ruta_tripletas)
         fuente_tripletas: dict[str, Any] | None = {"type": "json", "path": str(ruta_tripletas)}
     elif requiere_tripletas:
-        documento = cargar_documento_libro(nombre_libro)
-        tripletas_disponibles = cargar_tripletas_documento(documento)
-        fuente_tripletas = {"type": "mongodb", "book": nombre_libro}
+        if usar_bd_tripletas:
+            documento = cargar_documento_libro(nombre_libro)
+            tripletas_disponibles = cargar_tripletas_documento(documento)
+            fuente_tripletas = {"type": "mongodb", "book": nombre_libro}
+        else:
+            ruta_local_tripletas = CARPETA_SALIDAS_FACTUAL / nombre_libro / "hechos_LLM.jsonl"
+            if not ruta_local_tripletas.exists():
+                raise FileNotFoundError(
+                    "No existe el JSONL local de tripletas: "
+                    f"{ruta_local_tripletas}. Pasa --tripletas o usa "
+                    "--usar-bd-tripletas para leer desde MongoDB."
+                )
+            tripletas_disponibles = cargar_tripletas_json(ruta_local_tripletas)
+            fuente_tripletas = {"type": "json", "path": str(ruta_local_tripletas)}
     else:
         tripletas_disponibles = []
         fuente_tripletas = None
@@ -1572,27 +1542,20 @@ def evaluar_factual(
         "output": str(ruta_salida),
         "triplets_source": fuente_tripletas,
         "chunk_chars": chunk_chars
-        if {"rlm_chunks", "rlm_chunks_triplets", "rlm_dynamic_text", "rlm_dynamic_triplets"}
-        & set(modos)
+        if {"rlm_dynamic_text", "rlm_dynamic_triplets"} & set(modos)
         else None,
         "rlm_triplet_query_fields": (
-            campos_tripletas_rlm
-            if {"rlm_chunks_triplets", "rlm_dynamic_triplets"} & set(modos)
-            else None
+            campos_tripletas_rlm if "rlm_dynamic_triplets" in modos else None
         ),
         "rlm_triplet_top_k": (
-            top_k_tripletas_rlm
-            if {"rlm_chunks_triplets", "rlm_dynamic_triplets"} & set(modos)
-            else None
+            top_k_tripletas_rlm if "rlm_dynamic_triplets" in modos else None
         ),
         "rlm_text_top_k": top_k_texto_rlm if "rlm_dynamic_text" in modos else None,
         "rlm_text_min_score": min_score_texto_rlm
         if "rlm_dynamic_text" in modos
         else None,
         "rlm_triplet_min_score": (
-            min_score_tripletas_rlm
-            if {"rlm_chunks_triplets", "rlm_dynamic_triplets"} & set(modos)
-            else None
+            min_score_tripletas_rlm if "rlm_dynamic_triplets" in modos else None
         ),
     }
 
@@ -1679,12 +1642,7 @@ def evaluar_factual(
             )
             summary["passes"]["factual_triplets"] += 1
 
-        if (
-            "rlm_chunks" in modos
-            or "rlm_chunks_triplets" in modos
-            or "rlm_dynamic_text" in modos
-            or "rlm_dynamic_triplets" in modos
-        ):
+        if "rlm_dynamic_text" in modos or "rlm_dynamic_triplets" in modos:
             chunks = dividir_capitulo_en_chunks(
                 current_chapter,
                 capitulo=chapter,
@@ -1708,78 +1666,6 @@ def evaluar_factual(
                     "expected_change_count": len(expected_changes_chunk),
                     "expected_changes": expected_changes_chunk,
                 }
-
-                if "rlm_chunks" in modos:
-                    prompt = RLM_CHUNK_COHERENCE_PROMPT.format(
-                        chapter=chapter,
-                        chunk_id=chunk.chunk_id,
-                        previous_chapters=previous_chapters,
-                        current_chunk=chunk.text,
-                    )
-                    ejecutar_pasada_llm(
-                        cliente=cliente,
-                        modelo=modelo,
-                        temperatura=temperatura,
-                        max_tokens=max_tokens,
-                        prompt=prompt,
-                        prompt_dir=prompt_dir,
-                        prompt_name=f"cap{chapter}_{chunk.chunk_id}_rlm_chunks.txt",
-                        log_path=ruta_salida,
-                        base_record={**chunk_common, "pass_name": "rlm_chunks"},
-                    )
-                    summary["passes"]["rlm_chunks"] += 1
-
-                if "rlm_chunks_triplets" in modos:
-                    tripletas_chunk = consultar_tripletas_por_campos(
-                        tripletas_previas,
-                        chunk,
-                        campos=campos_tripletas_rlm,
-                        top_k=top_k_tripletas_rlm,
-                        min_score=min_score_tripletas_rlm,
-                    )
-                    validar_tripletas_previas(tripletas_chunk, chapter)
-                    tripletas_prompt = serializar_tripletas_rlm_para_prompt(
-                        tripletas_chunk
-                    )
-                    prompt = RLM_CHUNK_TRIPLETS_COHERENCE_PROMPT.format(
-                        chapter=chapter,
-                        chunk_id=chunk.chunk_id,
-                        query_fields=", ".join(campos_tripletas_rlm),
-                        triplets=json.dumps(
-                            tripletas_prompt,
-                            ensure_ascii=False,
-                            indent=2,
-                        ),
-                        previous_chapters=previous_chapters,
-                        current_chunk=chunk.text,
-                    )
-                    ejecutar_pasada_llm(
-                        cliente=cliente,
-                        modelo=modelo,
-                        temperatura=temperatura,
-                        max_tokens=max_tokens,
-                        prompt=prompt,
-                        prompt_dir=prompt_dir,
-                        prompt_name=(
-                            f"cap{chapter}_{chunk.chunk_id}_rlm_chunks_triplets.txt"
-                        ),
-                        log_path=ruta_salida,
-                        base_record={
-                            **chunk_common,
-                            "pass_name": "rlm_chunks_triplets",
-                            "triplet_count": len(tripletas_chunk),
-                            "triplets_until_chapter": chapter - 1,
-                            "triplets_source": fuente_tripletas,
-                            "triplet_query_fields": campos_tripletas_rlm,
-                            "triplet_top_k": top_k_tripletas_rlm,
-                            "triplet_min_score": min_score_tripletas_rlm,
-                            "selected_triplet_ids": [
-                                tripleta.get("fact_id")
-                                for tripleta in tripletas_chunk
-                            ],
-                        },
-                    )
-                    summary["passes"]["rlm_chunks_triplets"] += 1
 
                 if "rlm_dynamic_text" in modos:
                     ejecutar_pasada_rlm_dinamica_texto(
@@ -2031,9 +1917,14 @@ def parse_args() -> argparse.Namespace:
         "--tripletas",
         type=Path,
         help=(
-            "JSON/JSONL de tripletas para factual_triplets, rlm_chunks_triplets "
-            "o rlm_dynamic_triplets. Si se omite, se cargan desde MongoDB."
+            "JSON/JSONL de tripletas para factual_triplets "
+            "o rlm_dynamic_triplets. Si se omite, se usa hechos_LLM.jsonl local."
         ),
+    )
+    parser.add_argument(
+        "--usar-bd-tripletas",
+        action="store_true",
+        help="Carga tripletas desde MongoDB cuando no se pasa --tripletas.",
     )
     parser.add_argument(
         "--modos-factuales",
@@ -2042,14 +1933,12 @@ def parse_args() -> argparse.Namespace:
         choices=(
             "factual_text_only",
             "factual_triplets",
-            "rlm_chunks",
-            "rlm_chunks_triplets",
             "rlm_dynamic_text",
             "rlm_dynamic_triplets",
         ),
         help=(
-            "Pasadas factuales a ejecutar. Usa solo factual_text_only o "
-            "rlm_chunks para evitar cargar tripletas o MongoDB. "
+            "Pasadas factuales a ejecutar. Usa factual_text_only o "
+            "rlm_dynamic_text para evitar cargar tripletas o MongoDB. "
             "rlm_dynamic_text genera consultas por chunk para recuperar texto previo. "
             "rlm_dynamic_triplets genera consultas por chunk antes de recuperar tripletas."
         ),
@@ -2061,7 +1950,7 @@ def parse_args() -> argparse.Namespace:
         default=EVALUACION_RLM_CAMPOS_TRIPLETAS,
         help=(
             "Campos usados para seleccionar tripletas previas relevantes "
-            "en rlm_chunks_triplets."
+            "en rlm_dynamic_triplets."
         ),
     )
     parser.add_argument("--top-k-tripletas-rlm", type=int, default=EVALUACION_RLM_TOP_K_TRIPLETAS)
@@ -2141,6 +2030,7 @@ def main() -> None:
                 ruta_salida=salida_factual,
                 ruta_traza_reemplazos=args.traza_reemplazos,
                 ruta_tripletas=args.tripletas,
+                usar_bd_tripletas=args.usar_bd_tripletas,
                 modos=args.modos_factuales,
                 desde=args.desde,
                 hasta=args.hasta,

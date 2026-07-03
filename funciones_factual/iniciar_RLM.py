@@ -13,7 +13,7 @@ from openai import OpenAI
 from configuracion.config import (
     DEFAULT_API_KEY,
     DEFAULT_BASE_URL,
-    CARPETA_RLM_LOGS_POR_DEFECTO,
+    CARPETA_LOGS_EXTRACCION_HECHOS,
     MODELO_HECHOS,
     RLM_BATCH_MAX_WORKERS,
     RLM_CHUNK_CHARS,
@@ -374,7 +374,7 @@ def write_llm_log(
     chapter_number: int,
     payload: dict[str, Any],
 ) -> None:
-    resolved_log_dir = Path(log_dir) if log_dir is not None else CARPETA_RLM_LOGS_POR_DEFECTO
+    resolved_log_dir = Path(log_dir) if log_dir is not None else CARPETA_LOGS_EXTRACCION_HECHOS
     resolved_log_dir.mkdir(parents=True, exist_ok=True)
     ruta = resolved_log_dir / f"llm_{chapter_number}_{uuid4().hex[:8]}.json"
     ruta.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

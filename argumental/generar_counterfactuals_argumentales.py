@@ -42,6 +42,7 @@ from configuracion.config import (
 from configuracion.prompts.prompts_counterfactuals import (
     PROMPT_COUNTERFACTUALS_ARGUMENTALES,
 )
+from BD.base_factual import cargar_documento_libro as cargar_documento_mongodb
 from BD.base_resumenes import resumenes_desde_arbol
 from factual.generar_counterfactuals import (
     anexar_jsonl,
@@ -82,19 +83,12 @@ def carpeta_raptor_por_defecto(nombre_libro: str) -> Path:
 
 
 def cargar_documento_libro(nombre_libro: str) -> dict[str, Any]:
-    from pymongo import MongoClient
-
-    cliente = MongoClient(MONGO_URI)
-    try:
-        documento = cliente[MONGO_DATABASE][MONGO_COLECCION_LIBROS].find_one(
-            {"nombre_libro": nombre_libro}
-        )
-    finally:
-        cliente.close()
-
-    if not documento:
-        raise ValueError(f"No existe documento MongoDB para el libro {nombre_libro!r}.")
-    return documento
+    return cargar_documento_mongodb(
+        nombre_libro=nombre_libro,
+        mongo_uri=MONGO_URI,
+        database_name=MONGO_DATABASE,
+        collection_name=MONGO_COLECCION_LIBROS,
+    )
 
 
 def cargar_nodos_raptor_previos_bd(
@@ -470,7 +464,7 @@ def generar_counterfactuals_argumentales(
     textos_capitulos: dict[int, str],
     documento_raptor: dict[str, Any] | None = None,
     carpeta_raptor: Path | None = None,
-    usar_bd_raptor: bool = True,
+    usar_bd_raptor: bool = False,
     cliente: OpenAI,
     modelo_embeddings: LocalSBertEmbeddingModel,
     modelo: str,
@@ -856,17 +850,26 @@ def parse_args() -> argparse.Namespace:
         "--carpeta-raptor",
         type=Path,
         help=(
-            "Carpeta local con RAPTOR incremental cuando se usa "
-            "--no-usar-bd-raptor. Por defecto usa "
+            "Carpeta local con RAPTOR incremental. Por defecto usa "
             "salidas/argumental/{nombre_libro}/raptor_incremental."
         ),
     )
     parser.add_argument(
-        "--no-usar-bd-raptor",
+        "--usar-bd-raptor",
         action="store_true",
+        dest="usar_bd_raptor",
+        default=ARG_COUNTERFACTUALS_USAR_BD_RAPTOR,
         help=(
-            "Desactiva la lectura de RAPTOR desde MongoDB y usa la carpeta "
-            "local indicada con --carpeta-raptor."
+            "Lee RAPTOR desde MongoDB en vez de usar la carpeta local."
+        ),
+    )
+    parser.add_argument(
+        "--no-usar-bd-raptor",
+        action="store_false",
+        dest="usar_bd_raptor",
+        default=argparse.SUPPRESS,
+        help=(
+            "Compatibilidad: usa RAPTOR local, que ya es el valor por defecto."
         ),
     )
     parser.add_argument("--modelo", default=MODELO_COUNTERFACTUALS_ARGUMENTALES)
@@ -903,7 +906,7 @@ def main() -> None:
         carpeta_capitulos=args.carpeta_capitulos,
         ruta_salida=args.salida,
         carpeta_raptor=args.carpeta_raptor,
-        usar_bd_raptor=not args.no_usar_bd_raptor,
+        usar_bd_raptor=args.usar_bd_raptor,
         carpeta_logs=args.carpeta_logs,
         modelo=args.modelo,
         base_url=args.base_url,

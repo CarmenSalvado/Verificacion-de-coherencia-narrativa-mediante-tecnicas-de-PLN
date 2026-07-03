@@ -279,6 +279,8 @@ def rutas_salida_libro(nombre_libro: str) -> dict[str, Path]:
 
 def ejecutar_pipeline_hechos(
     nombre_archivo_libro: str = LIBRO_ACTUAL,
+    *,
+    guardar_bd_hechos: bool = False,
 ) -> dict[str, object]:
     contexto = preparar_libro(nombre_archivo_libro)
     nombre_libro = str(contexto["nombre_libro"])
@@ -292,7 +294,7 @@ def ejecutar_pipeline_hechos(
         capitulos=capitulos,
         ruta_tripletas=rutas["ruta_tripletas"],
         carpeta_logs=rutas["carpeta_logs"],
-        guardar_bd=True,
+        guardar_bd=guardar_bd_hechos,
     )
     print("Hechos listos")
 
@@ -574,6 +576,7 @@ def ejecutar_pipelines_libros(
     pipeline: str = "hechos",
     ruta_tripletas_existentes: Path | None = None,
     desde_capitulo_raptor: int = PIPELINE_RAPTOR_DESDE_CAPITULO,
+    guardar_bd_hechos: bool = False,
     guardar_bd_raptor: bool = PIPELINE_GUARDAR_BD_RAPTOR,
     relajar_filtros_counterfactuals: bool = PIPELINE_RELAX_COUNTERFACTUAL_FILTERS,
     usar_bd_raptor_argumental: bool = ARG_COUNTERFACTUALS_USAR_BD_RAPTOR,
@@ -605,6 +608,7 @@ def ejecutar_pipelines_libros(
         if pipeline == "hechos":
             resultado = ejecutar_pipeline_hechos(
                 nombre_archivo_libro=nombre_archivo_libro,
+                guardar_bd_hechos=guardar_bd_hechos,
             )
         elif pipeline == "raptor":
             resultado = ejecutar_pipeline_raptor(
@@ -702,11 +706,38 @@ def parse_args() -> argparse.Namespace:
         help="Primer capitulo acumulado para construir RAPTOR incremental.",
     )
     parser.add_argument(
-        "--no-guardar-bd-raptor",
+        "--guardar-bd-hechos",
         action="store_true",
+        default=False,
         help=(
-            "Para --pipeline raptor, genera los .pkl y el manifest local sin "
-            "guardar resumenes en MongoDB."
+            "Para --pipeline hechos, guarda tambien las tripletas en MongoDB."
+        ),
+    )
+    parser.add_argument(
+        "--no-guardar-bd-hechos",
+        action="store_false",
+        dest="guardar_bd_hechos",
+        default=argparse.SUPPRESS,
+        help=(
+            "Compatibilidad: no guarda tripletas en MongoDB, que ya es el valor por defecto."
+        ),
+    )
+    parser.add_argument(
+        "--guardar-bd-raptor",
+        action="store_true",
+        dest="guardar_bd_raptor",
+        default=PIPELINE_GUARDAR_BD_RAPTOR,
+        help=(
+            "Para --pipeline raptor, guarda tambien los resumenes en MongoDB."
+        ),
+    )
+    parser.add_argument(
+        "--no-guardar-bd-raptor",
+        action="store_false",
+        dest="guardar_bd_raptor",
+        default=argparse.SUPPRESS,
+        help=(
+            "Compatibilidad: no guarda resumenes en MongoDB, que ya es el valor por defecto."
         ),
     )
     parser.add_argument(
@@ -737,16 +768,26 @@ def parse_args() -> argparse.Namespace:
         help=(
             "Carpeta local con RAPTOR incremental para "
             "counterfactuals_argumentales cuando se usa "
-            "--no-usar-bd-raptor-argumental. Por defecto usa "
+            "RAPTOR local. Por defecto usa "
             "salidas/argumental/{libro}/raptor_incremental."
         ),
     )
     parser.add_argument(
-        "--no-usar-bd-raptor-argumental",
+        "--usar-bd-raptor-argumental",
         action="store_true",
+        dest="usar_bd_raptor_argumental",
+        default=ARG_COUNTERFACTUALS_USAR_BD_RAPTOR,
         help=(
-            "Para counterfactuals_argumentales, desactiva la lectura de RAPTOR "
-            "desde MongoDB y usa una carpeta local."
+            "Para counterfactuals_argumentales, lee RAPTOR desde MongoDB."
+        ),
+    )
+    parser.add_argument(
+        "--no-usar-bd-raptor-argumental",
+        action="store_false",
+        dest="usar_bd_raptor_argumental",
+        default=argparse.SUPPRESS,
+        help=(
+            "Compatibilidad: usa RAPTOR local, que ya es el valor por defecto."
         ),
     )
     parser.add_argument(
@@ -812,7 +853,8 @@ if __name__ == "__main__":
         pipeline=args.pipeline,
         ruta_tripletas_existentes=args.tripletas_existentes,
         desde_capitulo_raptor=args.desde_capitulo_raptor,
-        guardar_bd_raptor=PIPELINE_GUARDAR_BD_RAPTOR and not args.no_guardar_bd_raptor,
+        guardar_bd_hechos=args.guardar_bd_hechos,
+        guardar_bd_raptor=args.guardar_bd_raptor,
         relajar_filtros_counterfactuals=(
             args.relajar_filtros_counterfactuals
             or (
@@ -820,10 +862,7 @@ if __name__ == "__main__":
                 and not args.filtros_estrictos_counterfactuals
             )
         ),
-        usar_bd_raptor_argumental=(
-            ARG_COUNTERFACTUALS_USAR_BD_RAPTOR
-            and not args.no_usar_bd_raptor_argumental
-        ),
+        usar_bd_raptor_argumental=args.usar_bd_raptor_argumental,
         carpeta_raptor_argumental=args.carpeta_raptor_argumental,
         top_k_argumental=args.top_k_argumental,
         max_por_capitulo_argumental=args.max_por_capitulo_argumental,

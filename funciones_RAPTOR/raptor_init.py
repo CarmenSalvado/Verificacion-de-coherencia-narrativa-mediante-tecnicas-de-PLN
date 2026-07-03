@@ -39,7 +39,7 @@ from openai import OpenAI
 logging.basicConfig(format="%(asctime)s - %(levelname)s - %(message)s", level=logging.INFO)
 
 
-# Crea cliente compatible con Ollama.
+# Cliente OpenAI-compatible; el nombre Ollama es historico.
 def crear_cliente_ollama() -> OpenAI:
     return OpenAI(
         base_url=DEFAULT_BASE_URL,
@@ -93,7 +93,7 @@ def extractive_summary(context: str, max_tokens: int) -> str:
     return " ".join(selected).strip()
 
 
-# Modelo de resumen con Ollama.
+# Modelo de resumen para backends OpenAI-compatible.
 class OllamaSummarizationModel:
     def __init__(self, client: OpenAI, model: str = MODELO_NARRATIVA):
         self.client = client
@@ -132,7 +132,7 @@ class OllamaSummarizationModel:
 
                 last_error = "empty assistant content"
                 logging.warning(
-                    "Ollama returned an empty summary with model %s (attempt %s/%s).",
+                    "LLM backend returned an empty summary with model %s (attempt %s/%s).",
                     self.model,
                     attempt,
                     RAPTOR_EMPTY_RESPONSE_RETRIES,
@@ -140,7 +140,7 @@ class OllamaSummarizationModel:
             except Exception as error:
                 last_error = error
                 logging.warning(
-                    "Ollama summarization failed with model %s (attempt %s/%s): %s",
+                    "LLM backend summarization failed with model %s (attempt %s/%s): %s",
                     self.model,
                     attempt,
                     RAPTOR_EMPTY_RESPONSE_RETRIES,
@@ -149,13 +149,13 @@ class OllamaSummarizationModel:
 
         fallback = extractive_summary(context, max_tokens)
         logging.warning(
-            "Using extractive fallback summary after Ollama failed to produce text: %s",
+            "Using extractive fallback summary after LLM backend failed to produce text: %s",
             last_error,
         )
         return fallback
 
 
-# Modelo QA opcional.
+# Modelo QA por si se quiere anhadir QA sobre los resumenes raptor. Compatible con vLLM
 class OllamaQAModel:
     def __init__(self, client: OpenAI, model: str = MODELO_NARRATIVA):
         self.client = client
@@ -181,7 +181,7 @@ class OllamaQAModel:
         )
         answer = extract_response_text(response)
         if not answer:
-            raise RuntimeError("Ollama returned an empty answer.")
+            raise RuntimeError("LLM backend returned an empty answer.")
         return answer
 
 
@@ -253,7 +253,7 @@ def crear_configuracion_raptor():
     ):
         pass
 
-    class RaptorOllamaQAModel(OllamaQAModel, BaseQAModel):
+    class RaptorOllamaQAModel(OllamaQAModel, BaseQAModel): #puede ser util en version futura
         pass
 
     class RaptorLocalSBertEmbeddingModel(

@@ -102,19 +102,25 @@ def connect_to_mongodb(
             "pymongo is not installed. Install requirements.txt before using MongoDB."
         ) from error
 
+    client = None
+
     try:
         client = PyMongoClient(
             mongo_uri,
             serverSelectionTimeoutMS=server_selection_timeout_ms,
         )
         client.admin.command("ping")
+        collection = client[database_name][collection_name]
+        collection.create_index(unique_field, unique=True)
     except ConnectionFailure as error:
+        if client is not None:
+            client.close()
         raise RuntimeError(f"Could not connect to MongoDB: {error}") from error
     except PyMongoError as error:
+        if client is not None:
+            client.close()
         raise RuntimeError(f"MongoDB error: {error}") from error
 
-    collection = client[database_name][collection_name]
-    collection.create_index(unique_field, unique=True)
     return client, collection
 
 
@@ -161,6 +167,30 @@ def guardar_hechos_libro(
     finally:
         if client is not None:
             client.close()
+
+
+def cargar_documento_libro(
+    nombre_libro: str,
+    mongo_uri: str,
+    database_name: str,
+    collection_name: str,
+) -> dict[str, Any]:
+    client = None
+    try:
+        client, collection = connect_to_mongodb(
+            mongo_uri=mongo_uri,
+            database_name=database_name,
+            collection_name=collection_name,
+            unique_field="nombre_libro",
+        )
+        documento = collection.find_one({"nombre_libro": nombre_libro})
+    finally:
+        if client is not None:
+            client.close()
+
+    if not documento:
+        raise ValueError(f"No existe documento MongoDB para el libro {nombre_libro!r}.")
+    return documento
 
 
 # Prepara counterfactuals para guardar.
