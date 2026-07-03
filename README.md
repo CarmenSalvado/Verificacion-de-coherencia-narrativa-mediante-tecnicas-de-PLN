@@ -26,7 +26,7 @@ Los modelos y rutas se cambian en `configuracion/config.py`.
 | `salidas/` | Salidas nuevas si se ejecuta el pipeline localmente. |
 
 Las obras originales se recopilaron desde Project Gutenberg. Las versiones modificadas son artefactos derivados de este proyecto y no pertenecen ni estan asociadas a Project Gutenberg.
-Asimismo, en el directorio \path{/externos} se incluye el código de RAPTOR utilizado como dependencia externa para la generación de resúmenes jerárquicos. Dicho código no forma parte de la contribución propia de este trabajo y se mantiene separado del resto del proyecto para diferenciarlo del código desarrollado específicamente para esta memoria.
+Asimismo, en el directorio /externos se incluye el código de RAPTOR utilizado como dependencia externa para la generación de resúmenes jerárquicos. Dicho código no forma parte de la contribución propia de este trabajo y se mantiene separado del resto del proyecto para diferenciarlo del código desarrollado específicamente para esta memoria.
 
 ## Comandos basicos
 
