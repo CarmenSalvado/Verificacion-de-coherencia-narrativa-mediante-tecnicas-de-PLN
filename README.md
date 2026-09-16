@@ -1,3 +1,38 @@
+<div align="center">
+
+# Narrative Consistency Checker
+
+### Keep your novel consistent while you write.
+
+An AI-assisted workspace that helps authors track facts, characters, relationships,
+and plot threads as their novel grows, catching contradictions before readers do.
+
+</div>
+
+![Narrative Consistency Checker demo](visualizador/readme.gif)
+
+<p align="center">
+  <a href="https://vimeo.com/1218858794"><strong>▶ Watch the demo video</strong></a>
+</p>
+
+## Make narrative coherence measurable
+
+Long novels become harder to keep consistent as they grow: facts drift, relationships
+change, and plot-level contradictions can hide chapters away from their evidence.
+Narrative Consistency Checker helps authors spot those problems during the writing
+process and trace each warning back to the relevant parts of the story.
+
+## One workspace, the full experiment
+
+- **Build a narrative memory** from chapter-level facts and hierarchical RAPTOR summaries.
+- **Catch factual and plot contradictions** while the novel is still being written.
+- **Generate controlled contradictions** at both factual and plot level.
+- **Benchmark detection strategies** using raw text, structured triples, or retrieved summaries.
+- **Inspect every result visually** through an interactive reader, story map, and knowledge graph.
+- **Run pipelines and evaluations** from the same browser-based workspace.
+
+---
+
 # TFG USC - Verificacion de coherencia narrativa mediante tecnicas de PLN
 
 Pipeline para generar y evaluar incoherencias narrativas factuales y argumentales en novelas.
@@ -76,3 +111,28 @@ python ejecutar_pipeline.py pinocho.txt --pipeline counterfactuals_argumentales 
 python evaluacion/evaluar_incoherencias.py --libro pinocho --tipo factual --usar-bd-tripletas
 python evaluacion/evaluar_incoherencias.py --libro pinocho --tipo argumental --raptor-fuente mongodb
 ```
+
+## Visualizador local
+
+```bash
+python3 visualizador/server.py
+# http://127.0.0.1:5555
+```
+
+El visualizador lee datos reales, ejecuta el pipeline y el evaluador, permite cancelar procesos y calcula precision, recall y F1. Su configuracion esta centralizada en `visualizador/config.json`:
+
+- `paths`: scripts, libros fuente, raices de lectura y salida, y nombres o plantillas de todos los artefactos.
+- `books`: nombre visible, icono, fichero fuente y capitulo inicial de cada libro.
+- `defaults`: puntos iniciales de lectura/evaluacion y modos activos.
+- `labels`: nombres visibles de tipos, modos y etapas.
+
+Las rutas pueden ser absolutas o relativas a la raiz del proyecto. Las raices de datos se consultan en orden, por lo que `salidas/` puede sobreescribir artefactos concretos de `dataset_QWEN/` sin ocultar el resto del corpus.
+
+Para usar otro fichero completo de configuracion:
+
+```bash
+python3 visualizador/server.py --config /ruta/a/visualizador.json
+# equivalente: VISUALIZADOR_CONFIG=/ruta/a/visualizador.json python3 visualizador/server.py
+```
+
+Tambien se admiten overrides por entorno: `CARPETA_LIBROS`, `CARPETA_SALIDAS_FACTUAL`, `CARPETA_SALIDAS_ARGUMENTAL`, `VISUALIZADOR_FACTUAL_DIRS`, `VISUALIZADOR_ARGUMENTAL_DIRS`, `VISUALIZADOR_EVALUACION_DIRS`, `VISUALIZADOR_PIPELINE_SCRIPT`, `VISUALIZADOR_EVALUATION_SCRIPT` y `VISUALIZADOR_SCORE_SCRIPT`. Las listas de carpetas usan el separador de rutas del sistema (`:` en Linux/macOS).
