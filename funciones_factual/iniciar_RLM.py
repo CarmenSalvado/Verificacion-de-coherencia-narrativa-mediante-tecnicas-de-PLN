@@ -11,6 +11,7 @@ import httpx
 from openai import OpenAI
 
 from configuracion.config import (
+    GUARDAR_LOGS,
     DEFAULT_API_KEY,
     DEFAULT_BASE_URL,
     CARPETA_LOGS_EXTRACCION_HECHOS,
@@ -374,6 +375,8 @@ def write_llm_log(
     chapter_number: int,
     payload: dict[str, Any],
 ) -> None:
+    if not GUARDAR_LOGS:
+        return
     resolved_log_dir = Path(log_dir) if log_dir is not None else CARPETA_LOGS_EXTRACCION_HECHOS
     resolved_log_dir.mkdir(parents=True, exist_ok=True)
     ruta = resolved_log_dir / f"llm_{chapter_number}_{uuid4().hex[:8]}.json"

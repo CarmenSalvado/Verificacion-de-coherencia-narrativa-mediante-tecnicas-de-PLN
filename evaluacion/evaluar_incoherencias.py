@@ -19,6 +19,7 @@ if str(RAIZ_PROYECTO) not in sys.path:
 
 from configuracion import config as CONFIG
 from configuracion.config import (
+    GUARDAR_LOGS,
     CARPETA_SALIDAS_ARGUMENTAL,
     CARPETA_SALIDAS_FACTUAL,
     DEFAULT_API_KEY,
@@ -191,11 +192,15 @@ def leer_texto(ruta: Path) -> str:
 
 def escribir_jsonl(ruta: Path, registro: dict[str, Any]) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
+    if "error" in registro:
+        print(f"[evaluation error] {registro['pass_name']} cap{registro['chapter']}: {registro['error']}", flush=True)
     with ruta.open("a", encoding="utf-8") as archivo:
         archivo.write(json.dumps(registro, ensure_ascii=False) + "\n")
 
 
 def guardar_prompt(carpeta: Path, nombre: str, prompt: str) -> str:
+    if not GUARDAR_LOGS:
+        return ""
     carpeta.mkdir(parents=True, exist_ok=True)
     ruta = carpeta / nombre
     ruta.write_text(prompt, encoding="utf-8")
@@ -1906,6 +1911,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--originales", type=Path, default=carpeta_factual / "capitulos")
     parser.add_argument("--errores", type=Path, default=carpeta_factual / "counterfactuals")
+    parser.add_argument("--errores-argumentales", type=Path, help="Capítulos argumentales modificados. Por defecto usa --errores.")
     parser.add_argument("--traza-reemplazos", type=Path, default=carpeta_factual / "reemplazos.jsonl")
     parser.add_argument(
         "--traza-reemplazos-argumental",
@@ -2053,7 +2059,7 @@ def main() -> None:
             evaluar_argumental(
                 nombre_libro=args.libro,
                 carpeta_originales=args.originales,
-                carpeta_errores=args.errores,
+                carpeta_errores=args.errores_argumentales or args.errores,
                 ruta_salida=salida_argumental,
                 ruta_traza_reemplazos=args.traza_reemplazos_argumental,
                 desde=args.desde,

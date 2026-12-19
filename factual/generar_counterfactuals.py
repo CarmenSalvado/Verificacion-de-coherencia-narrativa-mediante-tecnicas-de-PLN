@@ -19,6 +19,7 @@ if str(RAIZ_PROYECTO) not in sys.path:
     sys.path.insert(0, str(RAIZ_PROYECTO))
 
 from configuracion.config import (
+    GUARDAR_LOGS,
     COUNTERFACTUALS_APPEND_SALIDA,
     COUNTERFACTUALS_BATCH_SIZE,
     COUNTERFACTUALS_ESCRITURA_INCREMENTAL,
@@ -104,7 +105,7 @@ def escribir_log_counterfactuals(
     chapter_number: int,
     payload: dict[str, Any],
 ) -> None:
-    if log_dir is None:
+    if not GUARDAR_LOGS or log_dir is None:
         return
     resolved_log_dir = Path(log_dir)
     resolved_log_dir.mkdir(parents=True, exist_ok=True)

@@ -114,25 +114,27 @@ python evaluacion/evaluar_incoherencias.py --libro pinocho --tipo argumental --r
 
 ## Visualizador local
 
+Con el entorno preparado, abre [el visualizador](http://127.0.0.1:5555) si ya está activo. Para iniciarlo y abrir el navegador desde el proyecto usa `python3 visualizador/server.py --open`. Este mismo comando sirve como destino de un acceso directo. Mantén el servidor en localhost y carga solo árboles RAPTOR de confianza.
+
+En la esquina superior derecha, el selector de idioma permite alternar entre español e inglés sin recargar la página ni perder la selección. El navegador recuerda la preferencia. El idioma de la interfaz no cambia el texto de las novelas, las respuestas del modelo ni los registros técnicos.
+
+1. En **Añadir novela**, selecciona un TXT en UTF-8 y revisa el identificador y el número de capítulos. Se reconocen encabezados como `Capítulo 1` o `CHAPTER IV`. Si no se encuentran al menos dos encabezados, se importa un solo capítulo. Se guarda una copia en `configuracion/libros/` y los capítulos en `salidas/factual/<libro>/capitulos/`. El original se conserva y los identificadores repetidos se rechazan.
+2. En **Modelo**, indica la URL base de una API compatible con OpenAI y la clave si corresponde. **Consultar modelos** consulta `/models`. También puedes introducir el ID a mano. La selección se comparte entre el pipeline y la evaluación mientras la página siga abierta. Al cambiar la URL se borra la clave introducida. Comprueba el proveedor antes de enviarle texto de la novela.
+3. En **Preparar**, elige una novela y el tipo de prueba. El primer paso anota hechos o resume la historia. El segundo propone cambios. En el tercero, compara cada propuesta con el original, marca las que quieras probar y crea una copia. La selección se guarda en `seleccion_visualizador.jsonl` dentro de la carpeta de trabajo de esa novela y rama. También puedes usar un archivo revisado o, para datos y personajes, aplicar las propuestas automáticamente. Antes de ejecutar, revisa qué archivos se crearán o sustituirán. Los registros y textos enviados al modelo son opcionales.
+4. En **Evaluar**, elige datos, trama o ambas opciones. Al entrar desde **Evaluar la copia** se propone el primer capítulo con cambios. Por defecto se analiza un solo capítulo mediante lectura del texto anterior. Puedes ampliar el intervalo y comparar varios métodos. Los métodos basados en resúmenes necesitan el árbol del capítulo anterior. Al terminar, abre el capítulo en el lector. **Medir los aciertos** compara los avisos con los cambios de datos conocidos. Comprueba si se usan resultados históricos. El emparejamiento automático puede diferir de la revisión semántica de la memoria.
+5. En **Datos** puedes consultar capítulos, cambios, hechos, detecciones, árboles y el grafo. Se usan primero los artefactos de `salidas/` y se completan los que falten con `dataset_QWEN/`. El lector incorpora detecciones de `resultados_TFG/`. El grafo carga D3 desde Internet.
+
+| Rama | Modos disponibles |
+| --- | --- |
+| Factual | `factual_text_only`, `factual_triplets`, `rlm_dynamic_text`, `rlm_dynamic_triplets` |
+| Argumental | `raptor_topk`, `raptor_all`, `text_only` |
+
+Las evaluaciones escriben por defecto en `salidas/factual/<libro>/evaluacion/{factual,argumental}.jsonl`. **Repetir una ejecución sustituye la salida anterior.** Elige otra ruta para conservarla. Detener un proceso puede dejar resultados parciales.
+
+Las rutas se configuran con `CARPETA_LIBROS`, `CARPETA_SALIDAS`, `CARPETA_SALIDAS_FACTUAL` y `CARPETA_SALIDAS_ARGUMENTAL`. Para añadir resultados al lector usa `VISUALIZADOR_EVALUACION_DIRS` con rutas separadas por `:` en Linux. El puerto se cambia con `--port`.
+
+Pruebas locales sin llamadas al LLM:
+
 ```bash
-python3 visualizador/server.py
-# http://127.0.0.1:5555
+python3 -m unittest discover -s visualizador
 ```
-
-El visualizador lee datos reales, ejecuta el pipeline y el evaluador, permite cancelar procesos y calcula precision, recall y F1. Su configuracion esta centralizada en `visualizador/config.json`:
-
-- `paths`: scripts, libros fuente, raices de lectura y salida, y nombres o plantillas de todos los artefactos.
-- `books`: nombre visible, icono, fichero fuente y capitulo inicial de cada libro.
-- `defaults`: puntos iniciales de lectura/evaluacion y modos activos.
-- `labels`: nombres visibles de tipos, modos y etapas.
-
-Las rutas pueden ser absolutas o relativas a la raiz del proyecto. Las raices de datos se consultan en orden, por lo que `salidas/` puede sobreescribir artefactos concretos de `dataset_QWEN/` sin ocultar el resto del corpus.
-
-Para usar otro fichero completo de configuracion:
-
-```bash
-python3 visualizador/server.py --config /ruta/a/visualizador.json
-# equivalente: VISUALIZADOR_CONFIG=/ruta/a/visualizador.json python3 visualizador/server.py
-```
-
-Tambien se admiten overrides por entorno: `CARPETA_LIBROS`, `CARPETA_SALIDAS_FACTUAL`, `CARPETA_SALIDAS_ARGUMENTAL`, `VISUALIZADOR_FACTUAL_DIRS`, `VISUALIZADOR_ARGUMENTAL_DIRS`, `VISUALIZADOR_EVALUACION_DIRS`, `VISUALIZADOR_PIPELINE_SCRIPT`, `VISUALIZADOR_EVALUATION_SCRIPT` y `VISUALIZADOR_SCORE_SCRIPT`. Las listas de carpetas usan el separador de rutas del sistema (`:` en Linux/macOS).

@@ -20,6 +20,7 @@ if str(RAIZ_PROYECTO) not in sys.path:
     sys.path.insert(0, str(RAIZ_PROYECTO))
 
 from configuracion.config import (
+    GUARDAR_LOGS,
     ARG_COUNTERFACTUALS_APPEND_SALIDA,
     ARG_COUNTERFACTUALS_CHUNK_CHARS,
     ARG_COUNTERFACTUALS_ESCRITURA_INCREMENTAL,
@@ -451,7 +452,7 @@ def escribir_log_argumental(
     capitulo: int,
     payload: dict[str, Any],
 ) -> None:
-    if carpeta_logs is None:
+    if not GUARDAR_LOGS or carpeta_logs is None:
         return
     carpeta_logs.mkdir(parents=True, exist_ok=True)
     ruta = carpeta_logs / f"argcf_{capitulo}_{uuid4().hex[:8]}.json"

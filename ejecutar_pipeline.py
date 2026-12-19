@@ -145,7 +145,7 @@ def dividir_por_titulos(texto: str, titulos: list[str]) -> list[dict[str, object
 
 
 def dividir_por_patron_generico(texto: str) -> list[dict[str, object]]:
-    patron = re.compile(r"(?m)^[ \t]*(?:CHAPTER|CAP[IÍ]TULO)\s+([IVXLCDM\d]+).*$")
+    patron = re.compile(r"(?im)^[ \t]*(?:CHAPTER|CAP[IÍ]TULO)[ \t]+([IVXLCDM\d]+)\b.*$")
     coincidencias_por_numero = {}
     for coincidencia in patron.finditer(texto):
         coincidencias_por_numero[coincidencia.group(1).upper()] = coincidencia
@@ -243,14 +243,17 @@ def construir_resumenes_raptor_incrementales(
 
     return registros
 
+def segmentar_libro(texto: str, archivo: str) -> list[dict[str, object]]:
+    return dividir_novela_en_capitulos(simple_cleaner(texto).strip(), archivo)
+
+
 def preparar_libro(nombre_archivo_libro: str) -> dict[str, object]:
     ruta_libro = CARPETA_LIBROS / nombre_archivo_libro
     if not ruta_libro.exists():
         raise FileNotFoundError(f"No existe el libro configurado: {ruta_libro}")
 
     nombre_libro = ruta_libro.stem
-    texto_limpio = simple_cleaner(ruta_libro.read_text(encoding="utf-8")).strip()
-    capitulos = dividir_novela_en_capitulos(texto_limpio, nombre_archivo_libro)
+    capitulos = segmentar_libro(ruta_libro.read_text(encoding="utf-8"), nombre_archivo_libro)
     return {
         "archivo": nombre_archivo_libro,
         "nombre_libro": nombre_libro,

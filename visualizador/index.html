@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Coherencia narrativa</title>
+  <meta name="description" content="Interactive thesis visualizer and experiment manager." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=lang-2" />
+</head>
+<body>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <h1 class="logo-text">Coherencia narrativa</h1>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <button class="sidebar-nav-btn active" id="nav-datos" data-view="datos" title="Explorar datos">
+        <span class="sidebar-nav-icon">01</span>
+        <span>Datos</span>
+      </button>
+      <button class="sidebar-nav-btn" id="nav-pipeline" data-view="pipeline" title="Preparar la novela">
+        <span class="sidebar-nav-icon">02</span>
+        <span>Preparar</span>
+      </button>
+      <button class="sidebar-nav-btn" id="nav-ejecutar" data-view="ejecutar" title="Evaluar la copia">
+        <span class="sidebar-nav-icon">03</span>
+        <span>Evaluar</span>
+      </button>
+    </div>
+
+    <div class="library-actions">
+      <button id="add-novel">+ Añadir novela</button>
+      <button id="model-settings">Modelo</button>
+    </div>
+    <nav id="book-list" class="book-list" aria-label="Novel list">
+      <p class="book-list-placeholder">Loading novels…</p>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="stats-mini" id="stats-mini">
+        <span class="stats-mini-item" id="stat-total-facts">— facts</span>
+        <span class="stats-mini-item" id="stat-total-cfs">— ejemplos contrafactuales</span>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main-content" class="main-content">
+    <select id="language" aria-label="Idioma">
+      <option value="es" lang="es" translate="no">Español</option>
+      <option value="en" lang="en" translate="no">English</option>
+    </select>
+    <section id="welcome-screen" class="welcome-screen active">
+      <div class="welcome-inner">
+        <div class="welcome-kicker">Trabajo de fin de grado · USC</div>
+        <h2>Coherencia narrativa</h2>
+        <p>Selecciona una novela para consultar su análisis o pulsa «Añadir novela» para importar un archivo de texto. En «Modelo» puedes conectar tu proveedor de IA.</p>
+        <div class="welcome-stats" id="welcome-stats"></div>
+      </div>
+    </section>
+
+    <section id="book-view" class="book-view">
+      <header id="book-header" class="book-header">
+        <div class="book-header-info">
+          <h2 id="book-title" class="book-title"></h2>
+          <div id="book-meta" class="book-meta"></div>
+        </div>
+      </header>
+
+      <div class="tab-bar" id="tab-bar">
+        <button class="tab active" data-tab="hechos" id="tab-hechos">
+          <span class="tab-icon">🔍</span>
+          <span class="tab-label">Facts</span>
+          <span class="tab-count" id="tab-count-hechos"></span>
+        </button>
+        <button class="tab" data-tab="counterfactuals" id="tab-counterfactuals">
+          <span class="tab-icon">⚡</span>
+          <span class="tab-label">Counterfactuals</span>
+          <span class="tab-count" id="tab-count-cfs"></span>
+        </button>
+        <button class="tab" data-tab="capitulos" id="tab-capitulos">
+          <span class="tab-icon">📑</span>
+          <span class="tab-label">Chapters</span>
+          <span class="tab-count" id="tab-count-caps"></span>
+        </button>
+        <button class="tab" data-tab="lectura" id="tab-lectura">
+          <span class="tab-icon">◫</span>
+          <span class="tab-label">Reader</span>
+        </button>
+        <button class="tab" data-tab="raptor" id="tab-raptor">
+          <span class="tab-icon">§</span>
+          <span class="tab-label">Story map</span>
+          <span class="tab-count" id="tab-count-raptor"></span>
+        </button>
+        <button class="tab" data-tab="grafo" id="tab-grafo">
+          <span class="tab-icon">🕸️</span>
+          <span class="tab-label">Graph</span>
+        </button>
+      </div>
+
+      <div class="filters-bar" id="filters-bar">
+        <div class="filter-group" id="filter-evaluation-group" hidden>
+          <label for="filter-evaluation">Evaluation</label>
+          <select id="filter-evaluation">
+            <option value="all">All</option>
+            <option value="factual">Factual</option>
+            <option value="argumental">Plot-based</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-chapter">Chapter</label>
+          <select id="filter-chapter">
+            <option value="all">All</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-type">Type</label>
+          <select id="filter-type">
+            <option value="all">All</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-subject">Subject</label>
+          <select id="filter-subject">
+            <option value="all">All</option>
+          </select>
+        </div>
+        <div class="filter-group search-group">
+          <label for="filter-search">Search</label>
+          <input type="text" id="filter-search" placeholder="Search evidence…" />
+        </div>
+        <button class="btn-clear-filters" id="btn-clear-filters">✕ Clear</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="tab-panel active" id="panel-hechos"></div>
+        <div class="tab-panel" id="panel-counterfactuals"></div>
+        <div class="tab-panel" id="panel-capitulos"></div>
+        <div class="tab-panel" id="panel-lectura"></div>
+        <div class="tab-panel" id="panel-raptor"></div>
+        <div class="tab-panel" id="panel-grafo">
+          <div class="graph-controls">
+            <input class="graph-search" id="graph-search" list="graph-node-options" placeholder="Search nodes" />
+            <datalist id="graph-node-options"></datalist>
+            <label class="graph-control-field">Min. degree <input id="graph-min-degree" type="number" min="1" max="20" step="1" value="2" /></label>
+            <div class="graph-type-filters" id="graph-type-filters"></div>
+            <span class="graph-stats" id="grafo-stats-badge"></span>
+            <button class="graph-btn" id="btn-graph-clear" title="Clear focus">×</button>
+            <button class="graph-btn" id="btn-graph-export" title="Download SVG">⇩</button>
+            <button class="graph-btn" id="btn-zoom-in" title="Zoom In">+</button>
+            <button class="graph-btn" id="btn-zoom-out" title="Zoom Out">−</button>
+            <button class="graph-btn" id="btn-zoom-fit" title="Fit to Screen">⛶</button>
+          </div>
+          <aside class="graph-inspector" id="graph-inspector"></aside>
+          <svg id="grafo-svg"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline-view" class="pipeline-view">
+      <header class="pipeline-header">
+        <small class="rubric">01 / Preparación</small>
+        <h2 class="pipeline-title">Prepara una copia de prueba</h2>
+        <p class="pipeline-subtitle">Introduce contradicciones a propósito para comprobar si el modelo las descubre. Tu novela original se conserva.</p>
+      </header>
+      <div class="book-line">
+        <label for="prep-book">Novela</label>
+        <select id="prep-book"></select>
+        <span id="prep-count"></span>
+        <button id="multi-open" class="link-action" aria-expanded="false">Elegir varias</button>
+      </div>
+      <div id="multi-panel" hidden>
+        <div class="pipeline-books-grid" id="pipeline-books-grid"></div>
+        <button id="pipeline-refresh" class="link-action">Actualizar biblioteca</button>
+      </div>
+      <div class="runner-tool-selector" id="prep-kind">
+        <button class="runner-tool-btn" data-kind="factual"><span class="choice-symbol" aria-hidden="true">Aa</span>
+          <span><strong>Factual · Datos y personajes</strong><span>Por ejemplo, cambiar el color de los ojos de un personaje.</span></span></button>
+        <button class="runner-tool-btn" data-kind="argumental"><span class="choice-symbol" aria-hidden="true">↝</span>
+          <span><strong>Argumental · Trama y acontecimientos</strong><span>Por ejemplo, usar una llave que se perdió en una escena anterior.</span></span></button>
+      </div>
+      <div class="workbench">
+        <div class="pipeline-stage-tabs" id="pipeline-stage-tabs"></div>
+        <div class="stage-sheet">
+          <div id="pipeline-stage-params"></div>
+          <div class="pipeline-grid-header" id="pipeline-grid-header"></div>
+        </div>
+      </div>
+      <div class="activity" id="pipeline-activity" hidden>
+        <span class="pipeline-job-status" id="pipeline-job-status" role="status"></span>
+        <button class="link-action" id="pipeline-btn-stop">Detener</button>
+        <button class="link-action" id="pipeline-next" hidden></button>
+      </div>
+      <details class="pipeline-terminal-section" id="pipeline-terminal-section" style="display:none"><summary>Detalles técnicos</summary>
+        <div class="terminal-wrapper">
+          <div class="terminal-header">
+            <span class="terminal-title" id="pipeline-terminal-title">Registro de preparación</span>
+            <div class="terminal-controls">
+
+              <button class="terminal-btn" id="pipeline-btn-scroll-bottom" title="Ir al final">↓</button>
+              <button class="terminal-btn" id="pipeline-btn-copy" title="Copiar">⎘</button>
+              <button class="terminal-btn" id="pipeline-btn-clear" title="Cerrar">✕</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="pipeline-terminal-body"></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="runner-view" class="runner-view">
+      <header class="runner-header">
+        <small class="rubric">02 / Evaluación</small>
+        <h2 class="runner-title">¿Qué contradicciones encuentra el modelo?</h2>
+        <p class="runner-subtitle">Prueba con un capítulo de la copia. Después podrás ampliar la lectura o comparar métodos.</p>
+      </header>
+      <div class="runner-body">
+        <div class="runner-tool-selector" id="runner-tool-selector">
+          </div>
+
+        <div id="runner-forms-container">
+          </div>
+
+        <div id="run-guide" class="guide" aria-live="polite"></div>
+        <div class="runner-actions">
+          <button class="btn-run" id="btn-run">
+            <span class="btn-run-icon">▶</span>
+            <span id="btn-run-label">Revisar ejecución</span>
+          </button>
+          <button class="btn-stop" id="btn-stop" disabled>
+            <span>■</span>
+            <span>Detener</span>
+          </button>
+          <div class="runner-status" id="runner-status" role="status"></div>
+        </div>
+
+        <button id="read-result" class="link-action" hidden>Ver el capítulo en el lector →</button>
+        <details id="run-details" hidden><summary>Detalles técnicos</summary>
+        <div class="cmd-preview" id="cmd-preview" style="display:none">
+          <div class="cmd-preview-label">Comando ejecutado</div>
+          <code class="cmd-preview-code" id="cmd-preview-code"></code>
+        </div>
+
+        <div class="terminal-wrapper" id="terminal-wrapper" style="display:none">
+          <div class="terminal-header">
+            <span class="terminal-title">Registro de ejecución</span>
+            <div class="terminal-controls">
+              <button class="terminal-btn" id="btn-scroll-bottom" title="Ir al final">↓</button>
+              <button class="terminal-btn" id="btn-copy-output" title="Copiar">⎘</button>
+              <button class="terminal-btn" id="btn-clear-terminal" title="Limpiar">✕</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="terminal-body"></div>
+        </div>
+
+        </details>
+        <div class="score-results" id="score-results" style="display:none">
+          <h4 class="score-results-title">Resultados por método</h4>
+          <div id="score-results-body"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="import-dialog" class="setup" aria-labelledby="import-title">
+    <form id="import-form">
+      <small>Biblioteca · TXT</small>
+      <h2 id="import-title">Añadir novela</h2>
+      <p>Selecciona un TXT en UTF-8. Se guardará una copia local. El original quedará intacto.</p>
+      <label>Archivo de la novela<input id="novel-file" type="file" accept=".txt,text/plain" required></label>
+      <label>Identificador del libro<input id="novel-id" required maxlength="100" pattern="[a-z0-9][a-z0-9_\-]*" placeholder="mi_novela"></label>
+      <p id="import-message" role="status"></p>
+      <footer><button type="button" class="quiet" data-close>Cancelar</button><button class="btn-run" id="import-submit">Revisar capítulos</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="review-dialog" class="setup" aria-labelledby="review-title">
+    <form id="review-form">
+      <small id="review-context">Configuración</small>
+      <h2 id="review-title">Modelo y conexión</h2>
+      <p id="review-description"></p>
+      <fieldset id="provider">
+        <label>URL base de la API<input type="url" required id="ei-base-url" list="providers" autocomplete="off"></label>
+        <datalist id="providers">
+          <option value="https://api.openai.com/v1">OpenAI</option>
+          <option value="http://localhost:11434/v1">Ollama</option>
+          <option value="http://localhost:8000/v1">Servidor local</option>
+        </datalist>
+        <label>Clave de API<input type="password" id="ei-api-key" autocomplete="off" placeholder="Opcional para servidores locales"></label>
+        <p>La clave que introduzcas solo se usa en esta sesión. Al cambiar de servidor se borra del formulario.</p>
+        <div class="model-row">
+          <label>Modelo<input id="ei-modelo" list="models" autocomplete="off" placeholder="ID del modelo"></label>
+          <datalist id="models"></datalist>
+          <button type="button" class="quiet" id="load-models">Consultar modelos</button>
+        </div>
+        <p id="model-message" role="status"></p>
+        <p id="model-warning">Al ejecutar, se enviará texto de la novela al servidor indicado.</p>
+      </fieldset>
+      <section id="outputs">
+        <h3>Archivos de salida</h3>
+        <label id="log-choice"><input type="checkbox" id="keep-logs"> Guardar registros y textos enviados al modelo</label>
+        <p id="output-summary"></p>
+        <details id="output-paths"><summary>Ver nombres y ubicaciones</summary><ul id="output-list"></ul></details>
+        <p id="output-note"></p>
+      </section>
+      <footer><button type="button" class="quiet" data-close>Cancelar</button><button class="btn-run" id="confirm-run">Guardar en esta sesión</button></footer>
+    </form>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js?v=lang-1"></script>
+  <script src="runner.js?v=lang-1"></script>
+</body>
+</html>

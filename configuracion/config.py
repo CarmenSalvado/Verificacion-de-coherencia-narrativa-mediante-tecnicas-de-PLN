@@ -81,6 +81,8 @@ LLM_MAX_RETRIES = env_int("LLM_MAX_RETRIES", 0)
 LLM_HTTP_TIMEOUT_NONE = env_bool("LLM_HTTP_TIMEOUT_NONE", True)
 
 
+GUARDAR_LOGS = env_bool("TFG_GUARDAR_LOGS", True)
+
 # Rutas
 RAIZ_PROYECTO = env_path("RAIZ_PROYECTO", Path(__file__).resolve().parents[1])
 CARPETA_CONFIGURACION = env_path("CARPETA_CONFIGURACION", RAIZ_PROYECTO / "configuracion")

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import httpx
 import logging
 import os
 import re
@@ -44,7 +45,7 @@ def crear_cliente_ollama() -> OpenAI:
     return OpenAI(
         base_url=DEFAULT_BASE_URL,
         api_key=DEFAULT_API_KEY,
-        timeout=RAPTOR_OLLAMA_TIMEOUT_SECONDS,
+        http_client=httpx.Client(timeout=RAPTOR_OLLAMA_TIMEOUT_SECONDS),
     )
 
 

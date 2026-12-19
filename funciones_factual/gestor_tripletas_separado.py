@@ -185,7 +185,6 @@ def generar_hechos(
     *,
     guardar_bd: bool = False,
 ) -> dict[str, Any]:
-    carpeta_logs.mkdir(parents=True, exist_ok=True)
     ruta_tripletas.parent.mkdir(parents=True, exist_ok=True)
     ruta_tripletas.write_text("", encoding="utf-8")
     claves_vistas: set[tuple[str, str, str]] = set()
